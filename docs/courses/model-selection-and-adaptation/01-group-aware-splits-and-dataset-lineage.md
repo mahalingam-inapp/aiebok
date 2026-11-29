@@ -27,6 +27,10 @@ Several students use the same residence template for a network issue. Randomly s
 
 Group by site and incident pattern where possible. Keep related records together and report those grouping decisions with the split. A realistic holdout includes unfamiliar phrasing.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Related records</li><li>Group before splitting</li><li>Record source and split revisions</li></ol>
+
 ## How it works
 
 Allocate related examples to the same split. Grouping by source, customer, or template prevents paraphrases of one event appearing in both the train and holdout sets. Keep a version and record counts for each slice. A tiny fixture demonstrates the mechanics while leaving uncertainty visible.

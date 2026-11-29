@@ -27,6 +27,10 @@ The upstream form sends an old category value and the same ticket can arrive twi
 
 Validate schema version and expected types at intake. Preserve source identity so staff can resolve errors. Route unknown categories to an explicit review state instead of assuming a default.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Customer record</li><li>Validate required fields</li><li>Transform to the pilot contract</li></ol>
+
 ## How it works
 
 Map external fields to internal types and preserve provenance. Reject incomplete records before calling a downstream dependency. Agree who owns the upstream schema and define the service behavior if an unexpected version arrives.
@@ -45,7 +49,7 @@ A partner sends a customer ticket ID, topic, and audience flag. Normalize known 
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/customer-pilot-engineering.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from dataclasses import dataclass

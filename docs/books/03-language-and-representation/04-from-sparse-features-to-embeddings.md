@@ -53,15 +53,9 @@ Use exact term and identifier evidence alongside dense retrieval. Favor semantic
 !!! note "Enduring principle"
     Different representations preserve different relationships; no representation is universally best.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Raw language"] --> N1["Tokens"]
-  N1["Tokens"] --> N2["Representation"]
-  N2["Representation"] --> N3["Similarity"]
-  N3["Similarity"] --> N4["Retrieved meaning"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Documents</li><li>Compare term weights and learned vectors</li><li>Rank matches</li></ol>
 
 ## Core concepts
 
@@ -128,15 +122,26 @@ Sentence embeddings encode whole utterances into vectors for semantic search and
 Run this short Python demonstration of **from sparse features to embeddings**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-docs = {"a": "remote office allowance for home equipment", "b": "expense report submission deadline"}
-query_terms = set("work from home equipment stipend".split())
-def tfidf_score(q, doc):
-    doc_terms = doc.lower().split()
-    overlap = len(q & set(doc_terms))
-    return overlap / (len(doc_terms) + 1)
-scores = {k: tfidf_score(query_terms, v) for k, v in docs.items()}
-print("ranking:", sorted(scores.items(), key=lambda x: -x[1]))
+from collections import Counter
+from math import log
+
+documents = {
+    "allowance": "remote equipment equipment allowance",
+    "deadlines": "equipment submission deadline",
+}
+query = ("equipment", "allowance")
+
+def tfidf(text, term):
+    tf = Counter(text.split())[term]
+    df = sum(term in doc.split() for doc in documents.values())
+    return tf * (1 + log((len(documents) + 1) / (df + 1)))
+
+scores = {name: sum(tfidf(text, term) for term in query) for name, text in documents.items()}
+assert scores["allowance"] > scores["deadlines"]
+print({name: round(score, 3) for name, score in scores.items()})
 ```
+
+**Read the result.** The allowance document wins because it repeats equipment and contains the rarer query term allowance. The demonstration compares lexical weights. An embedding baseline would be tested on paraphrases using the same labels.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -186,16 +191,21 @@ For a production design in **Language and Representation**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** When does BM25 beat cosine on identical vocabulary?
+
+??? question "Diagnosis guidance"
+    Short queries with exact rare tokens and no paraphrase.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover one-hot vectors or tf–idf | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | from sparse features to embeddings is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | from sparse features to embeddings is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in sentence embeddings without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream one-hot vectors behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Move from one-hot vectors, n-grams, TF–IDF, and BM25 to learned dense representations. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Move from one-hot vectors, n-grams, TF–IDF, and BM25 to learned dense representations. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +233,7 @@ Move from one-hot vectors, n-grams, TF–IDF, and BM25 to learned dense represen
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after tf–idf; authorization before any side effect or retrieval of restricted data; observability at the transition from sparse features to embeddings introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after tf–idf; authorization before any side effect or retrieval of restricted data; observability at the transition from sparse features to embeddings introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Different representations preserve different relationships; no representation is universally best.
 

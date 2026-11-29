@@ -27,6 +27,10 @@ Amal wants to paste the parent mailing sheet to tailor the draft. The public ann
 
 Provide the public facts and an audience description instead. Before sharing a file, check whether each field changes the task outcome and what your organization allows. Replacing names alone can leave combinations of details that still identify someone.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Sensitive request</li><li>Keep only authorized task data</li><li>Ask a person if unsure</li></ol>
+
 ## How it works
 
 Check the organization's policy, the tool's approval for the data, and whether the task needs the information. Sensitive details can appear in text, attachments, transcripts, and metadata. Removing names may leave other details that identify a person.

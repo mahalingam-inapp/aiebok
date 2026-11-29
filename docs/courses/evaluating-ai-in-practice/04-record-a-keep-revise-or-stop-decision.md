@@ -27,6 +27,10 @@ Routine notices pass and save time. The tool gets one time-sensitive notice wron
 
 Record a limited use decision for routine work and keep time-sensitive notices on the manual path. Say what extra evidence or workflow change would make you reconsider.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Evidence by case</li><li>Agree on allowed scope</li><li>Record decision and revisit trigger</li></ol>
+
 ## How it works
 
 Use the fixed criteria and record which cases support the decision. Keep a short note of what you tested, what failed, the allowed scope, and what evidence would change the decision. A three-case scorecard supports a small experiment and leaves uncertainty explicit.

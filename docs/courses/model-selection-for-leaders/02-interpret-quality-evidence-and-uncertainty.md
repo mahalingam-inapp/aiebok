@@ -27,6 +27,10 @@ Two testers agree that one candidate passed both critical checks. Its sales lead
 
 Record the denominator and scope. Two pass cases are evidence about those two inputs. Ask for more cases from the actual workload and for examples where graders initially disagreed.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Two vendor outputs for each case</li><li>Compare differences and reviewer uncertainty</li><li>Identify decisive failures</li></ol>
+
 ## How it works
 
 A score without a denominator says little about uncertainty. Ask whether the examples represent the workload and whether reviewers agreed on grading. Track critical failures independently.

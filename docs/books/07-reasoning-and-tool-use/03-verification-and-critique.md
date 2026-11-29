@@ -53,15 +53,9 @@ Verify against a rule or a separate evidence source. Keep proposal and verificat
 !!! note "Enduring principle"
     Verification should exploit signals different from those used to generate the answer.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["Candidate plans"]
-  N1["Candidate plans"] --> N2["Tools"]
-  N2["Tools"] --> N3["Observations"]
-  N3["Observations"] --> N4["Verifier"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Proposed answer or plan</li><li>Verify constraints independently</li><li>Accept, revise, or abstain</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Reasoning and Tool Use**, make the following explic
 
 ## Failure clinic
 
+**Diagnosis exercise:** When does self-consistency fail?
+
+??? question "Diagnosis guidance"
+    All samples share same hallucination mode.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover verifiers or critique | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | verification and critique is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | verification and critique is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in tests without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream verifiers behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Use deterministic checks, tests, rubrics, critics, self-consistency, best-of-N, and external evidence. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Use deterministic checks, tests, rubrics, critics, self-consistency, best-of-N, and external evidence. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Use deterministic checks, tests, rubrics, critics, self-consistency, best-of-N, 
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after critique; authorization before any side effect or retrieval of restricted data; observability at the transition verification and critique introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after critique; authorization before any side effect or retrieval of restricted data; observability at the transition verification and critique introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Verification should exploit signals different from those used to generate the answer.
 

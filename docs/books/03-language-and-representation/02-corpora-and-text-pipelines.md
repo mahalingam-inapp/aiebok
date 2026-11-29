@@ -53,15 +53,9 @@ Keep original source text and use normalized copies for lookup. Record language,
 !!! note "Enduring principle"
     Representation quality cannot recover information destroyed during ingestion.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Raw language"] --> N1["Tokens"]
-  N1["Tokens"] --> N2["Representation"]
-  N2["Representation"] --> N3["Similarity"]
-  N3["Similarity"] --> N4["Retrieved meaning"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Raw document</li><li>Normalize and deduplicate</li><li>Split by source</li><li>Record lineage</li></ol>
 
 ## Core concepts
 
@@ -128,16 +122,17 @@ Data provenance records origin, transformations, timestamps, and responsible par
 Run this short Python demonstration of **corpora and text pipelines**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-CHAPTER = "3.2"
-print("chapter hook:", CHAPTER)
 import unicodedata
-samples = ["café", "caf\u0301", "PT\u200bO policy"]
-for s in samples:
-    nfc = unicodedata.normalize("NFC", s)
-    print({"raw": repr(s), "nfc": repr(nfc), "len": len(s), "nfc_len": len(nfc)})
-print("---")
-print("change one input above, predict output, re-run")
+
+samples = ("caf\u00e9", "cafe\u0301", "PT\u200bO policy")
+normalized = [unicodedata.normalize("NFC", text) for text in samples]
+assert samples[0] != samples[1] and normalized[0] == normalized[1]
+assert "\u200b" in normalized[2]
+for raw, nfc in zip(samples, normalized):
+    print(ascii(raw), "->", ascii(nfc), len(raw), len(nfc))
 ```
+
+**Read the result.** The two representations of café become equal under NFC. The zero-width separator in the third string survives, so normalization is one step of a text policy.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -187,16 +182,21 @@ For a production design in **Language and Representation**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** How would zero-width characters evade a naive tokenizer?
+
+??? question "Diagnosis guidance"
+    Invisible chars split tokens so banned terms never index.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover unicode or normalization | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | corpora and text pipelines is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | corpora and text pipelines is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in data provenance without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream unicode behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Learn how collection, encoding, normalization, language detection, segmentation, privacy, and provenance shape every downstream model. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Learn how collection, encoding, normalization, language detection, segmentation, privacy, and provenance shape every downstream model. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -224,7 +224,7 @@ Learn how collection, encoding, normalization, language detection, segmentation,
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after normalization; authorization before any side effect or retrieval of restricted data; observability at the transition corpora and text pipelines introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after normalization; authorization before any side effect or retrieval of restricted data; observability at the transition corpora and text pipelines introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Representation quality cannot recover information destroyed during ingestion.
 

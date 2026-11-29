@@ -27,6 +27,10 @@ Teams keep adding examples after seeing candidate mistakes. The more examples th
 
 Separate exploratory cases from a frozen comparison set with versioned provenance and critical slices. Evaluate the same inputs for all models. New discoveries can inform the next round without changing the meaning of this one.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Task workload</li><li>Freeze representative cases</li><li>Version expectations and slices</li></ol>
+
 ## How it works
 
 A paired benchmark uses the same inputs for every candidate. Store intended behavior, source provenance, slice labels, and versions so results remain comparable. Keep iteration cases separate from the final held-out set.

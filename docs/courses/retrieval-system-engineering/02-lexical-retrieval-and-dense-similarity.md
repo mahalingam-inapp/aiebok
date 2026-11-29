@@ -27,6 +27,10 @@ A user alternates between ‘holiday’ and ‘annual leave’ while another ask
 
 Use the same query labels for lexical and dense methods. Semantic closeness can help synonyms and still fail exact references. Report those slices separately before choosing a hybrid.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Question and chunks</li><li>Score lexical and dense relevance</li><li>Compare retrieved evidence</li></ol>
+
 ## How it works
 
 Lexical matching rewards shared terms and can miss synonyms. Dense vectors represent related meanings as nearby points. The lab uses manually constructed low-dimensional concept vectors so the rankings can be diagnosed by inspection.
@@ -45,7 +49,7 @@ The query “holidays” should retrieve a policy titled “vacation leave” ev
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/retrieval-system-engineering.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from math import sqrt

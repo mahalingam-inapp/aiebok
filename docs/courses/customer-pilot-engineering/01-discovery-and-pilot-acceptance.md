@@ -27,6 +27,10 @@ The sponsor asks for smart intake. The shift lead says reporters will still call
 
 Observe actual handoffs and name which delay the pilot must reduce. Establish manual median time, escalation behavior, and a safety gate. Ask the shift lead to confirm the expected human follow-up.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Customer workflow</li><li>Name the accepted outcome</li><li>Write a testable pilot brief</li></ol>
+
 ## How it works
 
 Observe who does the work, what they decide, how long it takes, and who can approve a change. Separate a business outcome from service behavior. Define acceptance by case and agree on a comparison before building.

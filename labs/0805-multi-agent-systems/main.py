@@ -1,12 +1,13 @@
 """Lab 8.5: Multi-Agent Systems"""
 
-CHAPTER = "8.5"
-print("chapter hook:", CHAPTER)
-workers = {"A": "fetch HR policy", "B": "fetch IT policy"}
-shared = []
-for w, task in workers.items():
-    shared.append({"worker": w, "result": f"evidence from {task}"})
-conflicts = len({r["result"][:10] for r in shared}) < len(shared)
-print({"evidence": shared, "conflict": conflicts})
-print("---")
-print("change one input above, predict output, re-run")
+def reconcile(reports):
+    values = {}
+    for source, field, value in reports:
+        values.setdefault((source, field), set()).add(value)
+    return {key: sorted(options) for key, options in values.items() if len(options) > 1}
+
+reports = [("leave-v2", "cap", 240), ("expenses-v1", "cap", 500)]
+assert not reconcile(reports)
+reports.append(("leave-v2", "cap", 300))
+assert reconcile(reports) == {("leave-v2", "cap"): [240, 300]}
+print("conflicts requiring review", reconcile(reports))

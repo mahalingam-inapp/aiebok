@@ -27,6 +27,10 @@ The cheapest candidate fails a critical case and a better-scoring candidate miss
 
 Show each candidate’s blocked conditions and recommend only eligible options. If none qualify, record a hold and the test or mitigation that could change the decision.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Critical checks and aggregate score</li><li>Apply release gate</li><li>Write selection evidence</li></ol>
+
 ## How it works
 
 Set the gates before looking at results. Require enough evidence for critical slices, then compare eligible candidates by cost and latency. Save the reason, unresolved uncertainties, and what would reverse the decision.
@@ -45,7 +49,7 @@ The lowest-cost candidate misses one access-boundary case. It is ineligible even
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/llm-evaluation-benchmarks.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def select(reports, latency_limit=800):

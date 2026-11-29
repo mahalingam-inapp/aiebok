@@ -19,6 +19,7 @@ from chapter_enrichments import (
 )
 from concept_library import render_core_concepts
 from course_catalog import TECHNICAL_COURSES
+from lecture_illustrations import mechanism, render_mechanism
 from lecture_cases import CASES, course_case_intro, lecture_case
 from learning_cards import render_book_catalog_cards, render_book_cluster_cards
 from spec_driven_content import render_chapter_spec_section
@@ -220,22 +221,6 @@ SAMPLE_FILES = [
     "12-cloud-capability-map.py", "13-multimodal-provenance.py",
 ]
 
-VISUAL_STAGES = [
-    ["Goal", "State model", "Search or learn", "Decision", "Feedback"],
-    ["Problem frame", "Dataset", "Train", "Evaluate slices", "Operate"],
-    ["Raw language", "Tokens", "Representation", "Similarity", "Retrieved meaning"],
-    ["Tokens", "Attention", "Transformer layers", "Logits", "Sampled token"],
-    ["Trusted instructions", "Selected state", "Evidence", "Model", "Validated output"],
-    ["Sources", "Ingest", "Retrieve and rerank", "Generate", "Cite and evaluate"],
-    ["Goal", "Candidate plans", "Tools", "Observations", "Verifier"],
-    ["Goal and state", "Plan", "Act", "Checkpoint", "Stop or continue"],
-    ["User problem", "Specification", "Implementation", "Evaluation", "Release evidence"],
-    ["Requirements", "Cases and threats", "Measures", "Risk gate", "Assurance record"],
-    ["Data", "Adapt", "Serve", "Trace", "Canary or rollback"],
-    ["Logical capability", "Trust boundary", "Managed service", "SLO", "Governance"],
-    ["Multimodal input", "Representation", "Fusion or action", "Provenance", "Evaluation"],
-]
-
 WORKED_SCENARIOS = [
     "A support team must route incidents without mistaking fluent descriptions for reliable decisions.",
     "A lender needs a prediction service whose errors can be explained across customer groups.",
@@ -307,7 +292,7 @@ def render_chapter(book_no: int, chapter_no: int, book: dict, chapter: tuple) ->
     core = render_core_concepts(topics, summary)
     objectives = learning_objectives(title, topics, summary)
     practice_block = engineering_practice(practice, topics, title)
-    failures = failure_clinic(title, topics, summary)
+    failures = failure_clinic(book_no, chapter_no, title, topics, summary)
     architecture = architecture_lens(title, topics, book["title"])
     evolution = evolution_lens(title, topics, principle)
     scenario = WORKED_SCENARIOS[book_no - 1]
@@ -315,11 +300,7 @@ def render_chapter(book_no: int, chapter_no: int, book: dict, chapter: tuple) ->
     mastery = mastery_exemplars(title, topics, principle)
     worked = render_worked_example(book_no, chapter_no, title, summary, topics, scenario)
     knowledge = render_knowledge_check(book_no, chapter_no, topics)
-    stages = VISUAL_STAGES[book_no - 1]
-    diagram = "\n".join(
-        f"  N{i}[\"{stage}\"] --> N{i+1}[\"{stages[i+1]}\"]"
-        for i, stage in enumerate(stages[:-1])
-    )
+    visual = render_mechanism(mechanism(book_no, chapter_no))
     sample_file = SAMPLE_FILES[book_no - 1]
     expected = EXPECTED_OBSERVATIONS[book_no - 1]
     prerequisite_lines = "\n".join(f"- {item}" for item in PREREQUISITES[book_no - 1])
@@ -371,12 +352,7 @@ def render_chapter(book_no: int, chapter_no: int, book: dict, chapter: tuple) ->
 !!! note "Enduring principle"
     {principle}
 
-## Mental model
-
-```mermaid
-flowchart LR
-{diagram}
-```
+{visual}
 
 ## Core concepts
 

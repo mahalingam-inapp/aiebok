@@ -53,15 +53,9 @@ The policy trade-off is measurable. Estimate effects on urgent misses and techni
 !!! note "Enduring principle"
     The best model is the simplest one that meets the real decision requirement.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Problem frame"] --> N1["Dataset"]
-  N1["Dataset"] --> N2["Train"]
-  N2["Train"] --> N3["Evaluate slices"]
-  N3["Evaluate slices"] --> N4["Operate"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Features and labels</li><li>Predict probabilities</li><li>Update weights</li><li>Score held-out predictions</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Machine Learning Systems**, make the following expl
 
 ## Failure clinic
 
+**Diagnosis exercise:** What symptom indicates regularization is too weak on small lending data?
+
+??? question "Diagnosis guidance"
+    Large train/val gap and wild coefficients.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover regression or classification | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | supervised learning is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | supervised learning is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in optimization without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream regression behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Understand regression and classification as function approximation under a chosen loss. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Understand regression and classification as function approximation under a chosen loss. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Understand regression and classification as function approximation under a chose
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after classification; authorization before any side effect or retrieval of restricted data; observability at the transition supervised learning introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after classification; authorization before any side effect or retrieval of restricted data; observability at the transition supervised learning introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* The best model is the simplest one that meets the real decision requirement.
 

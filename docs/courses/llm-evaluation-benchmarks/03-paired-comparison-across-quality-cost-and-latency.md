@@ -27,6 +27,10 @@ The fast candidate is cheap per request but produces more outputs requiring revi
 
 Use paired quality differences on the same workload and include the uncertainty associated with a small sample. Compare latency and cost per correct task, including paid failures and clearly identified review assumptions.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Same cases for each candidate</li><li>Compare paired outcomes and costs</li><li>Inspect changed rows</li></ol>
+
 ## How it works
 
 Evaluate candidates on identical cases and resample paired score differences to preserve that comparison. Keep sample size visible and explain why a tiny set has wide uncertainty. Cost per correct task includes spend on failures. Report unavailable metrics explicitly.
@@ -45,7 +49,7 @@ A cheap model can cost more per correct result when its mistakes are frequent. A
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/llm-evaluation-benchmarks.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from random import Random

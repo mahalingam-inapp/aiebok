@@ -57,6 +57,7 @@ jobs:
       - name: Execute notebooks
         run: python scripts/check_notebooks.py
       - run: mkdocs build --strict
+      - run: python scripts/audit_learning_cards.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

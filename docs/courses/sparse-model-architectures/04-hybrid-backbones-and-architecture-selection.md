@@ -27,6 +27,10 @@ Support wants exact citations in a long policy. Maintenance wants a summary of r
 
 Measure memory against input length and run each task separately. A lower cache estimate can be a useful reason to benchmark and says little about quality on an exact lookup.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Sequence length and layer types</li><li>Count KV growth and recurrent state</li><li>Compare workload fit</li></ol>
+
 ## How it works
 
 MoE changes the feed-forward path. Attention variants change how a layer represents or accesses sequence history. Grouped-query attention shares key and value heads across query heads. Multi-head latent attention stores a compressed latent representation with implementation-specific cache overhead. Hybrid models can mix gated linear or state-space layers with full-attention layers, so the remaining full-attention layers still grow a cache with context.
@@ -46,7 +50,7 @@ A 32-layer hybrid with eight full-attention layers can grow less token-dependent
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/sparse-model-architectures.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def estimate_state(tokens, layers, attention_layers, kv_heads=4, head_dim=128, scalar_bytes=2,

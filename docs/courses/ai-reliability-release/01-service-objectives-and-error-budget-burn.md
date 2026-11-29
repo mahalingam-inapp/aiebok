@@ -27,6 +27,10 @@ A late summary eventually arrives, after an agent already opened a second ticket
 
 Define a good outcome in terms of valid and timely work. Use the cohort denominator and the agreed objective to estimate burn. Keep the observation window and sample size attached to the number.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Service objective and events</li><li>Count eligible successes</li><li>Compute budget burn</li></ol>
+
 ## How it works
 
 A service objective uses outcomes a user cares about, such as a valid, grounded result delivered under a latency bound. The error budget is the allowed fraction of bad requests. Burn rate compares the observed bad fraction with that allowance.

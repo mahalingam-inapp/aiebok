@@ -53,15 +53,9 @@ Include failed attempts and rework in the comparison. Use realistic tasks that c
 !!! note "Enduring principle"
     A technically impressive feature is not successful until it improves a valued workflow.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["User problem"] --> N1["Specification"]
-  N1["Specification"] --> N2["Implementation"]
-  N2["Implementation"] --> N3["Evaluation"]
-  N3["Evaluation"] --> N4["Release evidence"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Eligible cohort</li><li>Observe verified use and effort</li><li>Decide whether to expand</li></ol>
 
 ## Core concepts
 
@@ -187,16 +181,21 @@ For a production design in **AI Software and Product Engineering**, make the fol
 
 ## Failure clinic
 
+**Diagnosis exercise:** How can faster completion indicate harm?
+
+??? question "Diagnosis guidance"
+    Users skip safety steps—time down, errors up.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover a/b testing or task success | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | experiments, adoption, and value is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | experiments, adoption, and value is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in build versus buy without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream a/b testing behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Measure task success, time, correction effort, retention, adoption, cost, risk, and ROI through staged experiments. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Measure task success, time, correction effort, retention, adoption, cost, risk, and ROI through staged experiments. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -224,7 +223,7 @@ Measure task success, time, correction effort, retention, adoption, cost, risk, 
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after task success; authorization before any side effect or retrieval of restricted data; observability at the transition experiments, adoption, and value introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after task success; authorization before any side effect or retrieval of restricted data; observability at the transition experiments, adoption, and value introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* A technically impressive feature is not successful until it improves a valued workflow.
 

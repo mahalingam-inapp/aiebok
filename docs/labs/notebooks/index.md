@@ -28,6 +28,8 @@ For a second end-to-end case, use the [UnderCover claims harness practicum](../.
 | [Sparse Models and Mixture of Experts](../../courses/sparse-model-architectures/index.md) | [Download](../../assets/notebooks/sparse-model-architectures.ipynb){ download } |
 | [Reasoning and Efficient Model Inference](../../courses/reasoning-efficient-inference/index.md) | [Download](../../assets/notebooks/reasoning-efficient-inference.ipynb){ download } |
 | [Decision Models, Optimization, and Feedback](../../courses/decision-models-and-policies/index.md) | [Download](../../assets/notebooks/decision-models-and-policies.ipynb){ download } |
+| [Enterprise AI Enablement and Operating Model](../../courses/enterprise-ai-operating-model/index.md) | [Download](../../assets/notebooks/enterprise-ai-operating-model.ipynb){ download } |
+| [LangSmith Observability and Evaluation](../../courses/langsmith-observability-and-evals/index.md) | [Download](../../assets/notebooks/langsmith-observability-and-evals.ipynb){ download } |
 
 ## Technical core workbooks
 

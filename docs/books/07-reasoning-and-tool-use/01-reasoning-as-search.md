@@ -53,15 +53,9 @@ Use deterministic lookup for unique matches. Reserve a bounded candidate search 
 !!! note "Enduring principle"
     Additional inference helps when the task benefits from exploring and rejecting alternatives.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["Candidate plans"]
-  N1["Candidate plans"] --> N2["Tools"]
-  N2["Tools"] --> N3["Observations"]
-  N3["Observations"] --> N4["Verifier"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Initial state and goal</li><li>Search an allowed space</li><li>Return a path or stop at budget</li></ol>
 
 ## Core concepts
 
@@ -188,16 +182,21 @@ For a production design in **Reasoning and Tool Use**, make the following explic
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does backtracking appear in policy research tasks?
+
+??? question "Diagnosis guidance"
+    Conflict between paragraphs triggers alternate path.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover decomposition or search | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | reasoning as search is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | reasoning as search is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in termination without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream decomposition behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Separate recall from deliberate search and study decomposition, candidate generation, backtracking, and stopping. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Separate recall from deliberate search and study decomposition, candidate generation, backtracking, and stopping. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -225,7 +224,7 @@ Separate recall from deliberate search and study decomposition, candidate genera
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after search; authorization before any side effect or retrieval of restricted data; observability at the transition reasoning as search introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after search; authorization before any side effect or retrieval of restricted data; observability at the transition reasoning as search introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Additional inference helps when the task benefits from exploring and rejecting alternatives.
 

@@ -53,15 +53,9 @@ Monitor the output contract and the completed handoff, not just model uptime. Ti
 !!! note "Enduring principle"
     A trained model is an artifact; value and risk emerge from its full operating system.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Problem frame"] --> N1["Dataset"]
-  N1["Dataset"] --> N2["Train"]
-  N2["Train"] --> N3["Evaluate slices"]
-  N3["Evaluate slices"] --> N4["Operate"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Versioned data and model</li><li>Validate and deploy</li><li>Observe drift</li><li>Roll back or retrain</li></ol>
 
 ## Core concepts
 
@@ -188,16 +182,21 @@ For a production design in **Machine Learning Systems**, make the following expl
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does schema drift appear before label drift?
+
+??? question "Diagnosis guidance"
+    Feature null rates spike while labels lag weeks.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover experiment tracking or model registry | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the ml lifecycle is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the ml lifecycle is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in monitoring without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream experiment tracking behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Connect data, experiments, models, releases, monitoring, drift, retraining, and retirement into an accountable lifecycle. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Connect data, experiments, models, releases, monitoring, drift, retraining, and retirement into an accountable lifecycle. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -225,7 +224,7 @@ Connect data, experiments, models, releases, monitoring, drift, retraining, and 
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after model registry; authorization before any side effect or retrieval of restricted data; observability at the transition the ml lifecycle introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after model registry; authorization before any side effect or retrieval of restricted data; observability at the transition the ml lifecycle introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* A trained model is an artifact; value and risk emerge from its full operating system.
 

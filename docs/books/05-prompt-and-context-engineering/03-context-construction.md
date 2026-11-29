@@ -53,15 +53,9 @@ Budget for the current policy and evidence before adding conversation history. T
 !!! note "Enduring principle"
     Context is a scarce, ordered working set—not a dumping ground.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Trusted instructions"] --> N1["Selected state"]
-  N1["Selected state"] --> N2["Evidence"]
-  N2["Evidence"] --> N3["Model"]
-  N3["Model"] --> N4["Validated output"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>System instructions and evidence</li><li>Allocate context by priority</li><li>Include complete supported passages</li></ol>
 
 ## Core concepts
 
@@ -128,20 +122,25 @@ Context assembly is the pipeline that gathers instructions, state, evidence, too
 Run this short Python demonstration of **context construction**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-BUDGET = 100
-sections = [("system", 30, 1), ("auth", 20, 1), ("evidence", 80, 2), ("user", 40, 3)]
-sections.sort(key=lambda x: x[2])
-used = 0
-packed = []
-for name, tokens, _prio in sections:
-    allow = min(tokens, BUDGET - used)
-    if allow <= 0:
-        packed.append((name, "TRUNCATED"))
-    else:
-        packed.append((name, allow))
-        used += allow
-print({"budget": BUDGET, "packed": packed, "used": used})
+def pack(budget, required, evidence):
+    used = sum(size for _, size in required)
+    if used > budget:
+        return None
+    selected = [name for name, _ in required]
+    for name, size in evidence:
+        if used + size <= budget:
+            selected.append(name)
+            used += size
+    return selected, used
+
+required = [("system", 30), ("authorization", 20), ("user request", 40)]
+evidence = [("passage too large", 80), ("short passage", 10)]
+assert pack(100, required, evidence) == (["system", "authorization", "user request", "short passage"], 100)
+assert pack(80, required, evidence) is None
+print(pack(100, required, evidence))
 ```
+
+**Read the result.** The required fields take 90 units. The long passage is skipped and the 10-unit passage fits. If the required fields cannot fit together, the packer returns an explicit failure.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -191,16 +190,21 @@ For a production design in **Prompt and Context Engineering**, make the followin
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does priority-based packing differ from FIFO truncation?
+
+??? question "Diagnosis guidance"
+    Critical instructions survive while low-priority history compresses first.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover context windows or token budgeting | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | context construction is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | context construction is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in context assembly without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream context windows behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Assemble instructions, user input, state, evidence, tools, and examples under priority and token constraints. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Assemble instructions, user input, state, evidence, tools, and examples under priority and token constraints. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -228,7 +232,7 @@ Assemble instructions, user input, state, evidence, tools, and examples under pr
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after token budgeting; authorization before any side effect or retrieval of restricted data; observability at the transition context construction introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after token budgeting; authorization before any side effect or retrieval of restricted data; observability at the transition context construction introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Context is a scarce, ordered working set—not a dumping ground.
 

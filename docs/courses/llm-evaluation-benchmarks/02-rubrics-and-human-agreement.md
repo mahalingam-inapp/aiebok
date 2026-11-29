@@ -27,6 +27,10 @@ Two evaluators score one response differently because the evidence supports only
 
 Double-rate a shared sample and inspect the disagreement. Revise the rubric and report both raw and chance-adjusted agreement where meaningful. Then rerate a fresh subset to see whether the clarification worked.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Response and rubric</li><li>Collect independent labels</li><li>Resolve and report disagreements</li></ol>
+
 ## How it works
 
 Write observable criteria. Report the confusion counts and both raw and chance-adjusted agreement for a binary grading task. Inspect disagreement cases and document adjudication. Perfect agreement with one label used everywhere may make chance adjustment undefined.
@@ -45,7 +49,7 @@ Two reviewers agree on five of six assistant answers. The one disagreement invol
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/llm-evaluation-benchmarks.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def agreement(left, right):

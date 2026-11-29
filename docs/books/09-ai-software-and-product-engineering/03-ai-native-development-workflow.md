@@ -53,15 +53,9 @@ Use small proposals with a scoped diff, tests, and assumptions. Read the diff be
 !!! note "Enduring principle"
     AI accelerates change production, making specification and verification more important.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["User problem"] --> N1["Specification"]
-  N1["Specification"] --> N2["Implementation"]
-  N2["Implementation"] --> N3["Evaluation"]
-  N3["Evaluation"] --> N4["Release evidence"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Repository and change brief</li><li>Propose a bounded patch</li><li>Run checks and review the diff</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **AI Software and Product Engineering**, make the fol
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do skills differ from generic repo rules?
+
+??? question "Diagnosis guidance"
+    Skills encode repeatable multi-step domain procedures.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover repo instructions or skills | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | ai-native development workflow is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | ai-native development workflow is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in code review without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream repo instructions behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Organize repositories, instructions, skills, context files, branches, reviews, tests, and coding-agent collaboration. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Organize repositories, instructions, skills, context files, branches, reviews, tests, and coding-agent collaboration. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Organize repositories, instructions, skills, context files, branches, reviews, t
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after skills; authorization before any side effect or retrieval of restricted data; observability at the transition ai-native development workflow introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after skills; authorization before any side effect or retrieval of restricted data; observability at the transition ai-native development workflow introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* AI accelerates change production, making specification and verification more important.
 

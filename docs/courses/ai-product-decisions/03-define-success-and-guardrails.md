@@ -27,6 +27,10 @@ A pilot deflects more calls, but one caller reaches the wrong appointment queue 
 
 Keep deflection as a benefit metric. Add a separate gate for wrong routing on consequential cases and measure successful handoffs. Decide before launch which errors pause the trial.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Pilot results</li><li>Separate benefits and critical failures</li><li>Apply both gates</li></ol>
+
 ## How it works
 
 The primary metric describes the intended gain. A guardrail limits a downside that could make the gain unacceptable. Both need a population, a measurement method, and a decision threshold before the pilot begins.

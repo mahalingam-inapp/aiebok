@@ -27,6 +27,10 @@ A cheap candidate returns a confident answer about a closed station. Its source 
 
 Use verifiable source age as an escalation signal. Benchmark the whole escalation path, including both attempts and the capacity needed for a manual handoff.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Question</li><li>Try cheap candidate</li><li>Escalate failed verification</li><li>Record both attempts</li></ol>
+
 ## How it works
 
 Some hosted models expose a reasoning-effort setting. A service can also route between smaller and larger models or vary a search budget. Extra compute has diminishing returns and can increase tail latency. Use a pre-specified escalation signal, such as failure to produce a verifiable answer or a difficult input slice. An internally reported confidence score needs calibration before it can drive a cascade.

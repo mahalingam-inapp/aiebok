@@ -1,10 +1,9 @@
 """Lab 6.3: Retrieval"""
 
-CHAPTER = "6.3"
-print("chapter hook:", CHAPTER)
-docs = {"a": "PTO accrual cap is 240 hours", "b": "Leave policy overview"}
+documents = {"a": "pto accrual cap is 240 hours", "b": "leave policy overview"}
 query = set("pto cap".split())
-scores = {k: len(query & set(v.lower().split())) for k, v in docs.items()}
-print("bm25_proxy:", sorted(scores.items(), key=lambda x: -x[1]))
-print("---")
-print("change one input above, predict output, re-run")
+scores = {name: len(query & set(text.split())) for name, text in documents.items()}
+ranked = sorted(scores, key=lambda name: (-scores[name], name))
+gold = {"a"}
+assert set(ranked[:1]) & gold
+print("word overlap rankings", ranked, "recall at 1", len(set(ranked[:1]) & gold) / len(gold))

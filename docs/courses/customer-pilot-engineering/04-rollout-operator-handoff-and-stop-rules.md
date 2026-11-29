@@ -27,6 +27,10 @@ The pilot reaches its time target on routine tickets. The shift lead worries abo
 
 Show the restricted-case result and a working stop rule. Name the owner of manual fallback, provide a reproducible smoke case, and document how the customer can pause the pilot without the engineering team.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Pilot scorecard</li><li>Assign stop and recovery owners</li><li>Demonstrate the fallback</li></ol>
+
 ## How it works
 
 Report the cohort, case counts, observed limitations, and actions after launch. A stop rule links evidence to an action and owner. The handoff includes a smoke case, fallback route, data boundary, and how to read the service record.
@@ -45,7 +49,7 @@ The pilot meets its median time target, but a restricted case routes automatical
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/customer-pilot-engineering.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def decide(observed_times, restricted_case_ok, completed_smoke_test):

@@ -27,6 +27,10 @@ The fallback returns a result, but Helena sees only a successful transport statu
 
 Record requested and served versions, elapsed time, and fallback reason without storing sensitive input. Query failures by requested version so a successful fallback doesn’t hide a broken candidate.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Provider failure</li><li>Use stable fallback</li><li>Store a classified trace</li></ol>
+
 ## How it works
 
 A fallback may preserve availability while hiding primary failures from aggregate success. Measure the primary failure rate separately. Capture request ID, requested and served versions, elapsed time, and the fallback outcome. Persist the telemetry so the release gate can query it.
@@ -45,7 +49,7 @@ A candidate fails to answer during a dry run. The baseline serves it and the tra
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/operating-ai-services.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 import sqlite3

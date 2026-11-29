@@ -431,7 +431,7 @@ def ka_template(ka_id: str, title: str, purpose: str, book_link: str, topics: li
 ## Guided path
 
 - Primary book: [{book_link}](../books/{book_link}/index.md)
-- Quick reference: [Concept decks](../concept-decks/index.md)
+- Quick reference: [Learning cards](../concept-decks/index.md)
 - Matching labs: search `labs/` for this knowledge area number
 
 ## Architecture studio
@@ -773,7 +773,7 @@ def update_index_pages(cards: int, labs: int, patterns: int, arch: int) -> None:
     (DOCS / "concepts" / "index.md").write_text(
         f"""# Concept Cards
 
-Use [Concept decks](../concept-decks/index.md) to look up any of **{cards} concepts**. The featured readings below give more context.
+Use [Learning cards](../concept-decks/index.md) to look up any of **{cards} concepts**. The featured readings below give more context.
 
 ## Featured cards
 
@@ -783,7 +783,7 @@ Use [Concept decks](../concept-decks/index.md) to look up any of **{cards} conce
 - [Tool Calling](tool-calling.md), [Fine-Tuning](fine-tuning.md), [Chunking](chunking.md), [Reranking](reranking.md)
 - [Skills & Harnesses](skills-harnesses.md)
 
-Use [Concept decks](../concept-decks/index.md) for a quick lookup.
+Use [Learning cards](../concept-decks/index.md) for a quick lookup.
 """,
         encoding="utf-8",
     )

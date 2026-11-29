@@ -27,6 +27,10 @@ A performance report looks good on repeated policy prompts. A contractor batch u
 
 Fix separate gates for warm and cold cohorts. Record prompt lengths and concurrency so a follow-up can reproduce the failure.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Warm and cold traffic</li><li>Compute p95 per cohort</li><li>Hold on the failing slice</li></ol>
+
 ## How it works
 
 Continuous batching can admit a new request between generation steps. Prefix caching can reuse prefill work for a compatible model and prefix. KV paging manages allocation, while quantization changes storage or arithmetic. Prefill/decode disaggregation adds a transfer path. These mechanisms target different bottlenecks. Benchmark warm and cold requests, concurrency, input length and output length under the same quality contract.
@@ -46,7 +50,7 @@ A cache improves repeated short prompts. A cohort with long unique prompts gains
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/reasoning-efficient-inference.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from math import ceil

@@ -53,15 +53,9 @@ Split the task into identifying the asset, estimating the situation, and decidin
 !!! note "Enduring principle"
     Intelligence is system behavior under goals and constraints, not a property inferred from fluent language.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["State model"]
-  N1["State model"] --> N2["Search or learn"]
-  N2["Search or learn"] --> N3["Decision"]
-  N3["Decision"] --> N4["Feedback"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Incident report</li><li>Represent symptoms</li><li>Decide severity</li><li>Route to an owner</li></ol>
 
 ## Core concepts
 
@@ -187,16 +181,21 @@ For a production design in **Foundations of Intelligence**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** How would you distinguish a failure in bounded rationality from a failure in capability decomposition using ticket logs?
+
+??? question "Diagnosis guidance"
+    Bounded-rationality failures show resource limits (timeouts, truncated context); decomposition failures show the wrong module owning the decision.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover goal-directed behavior or rational agents | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | what intelligence means is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | what intelligence means is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in feedback without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream goal-directed behavior behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Treat intelligence as a collection of capabilities rather than a mystical substance. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Treat intelligence as a collection of capabilities rather than a mystical substance. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -224,7 +223,7 @@ Treat intelligence as a collection of capabilities rather than a mystical substa
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after rational agents; authorization before any side effect or retrieval of restricted data; observability at the transition what intelligence means introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after rational agents; authorization before any side effect or retrieval of restricted data; observability at the transition what intelligence means introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Intelligence is system behavior under goals and constraints, not a property inferred from fluent language.
 

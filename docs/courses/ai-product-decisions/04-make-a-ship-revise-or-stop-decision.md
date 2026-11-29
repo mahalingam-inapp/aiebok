@@ -40,6 +40,10 @@ A short release memo could make that distinction concrete.
 
 The last line matters. A hold can be reviewed when someone knows what evidence would change the decision. A vague promise to revisit it leaves both the sponsor and staff guessing.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Pilot evidence and ownership</li><li>Review risks</li><li>Ship, revise or stop</li></ol>
+
 ## How it works
 
 Use the agreed thresholds. Report what was measured, which cases were underrepresented, and the next decision. A small pilot can justify a larger trial when uncertainty remains. It rarely establishes that a result will carry over to every team or workload.

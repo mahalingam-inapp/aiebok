@@ -53,15 +53,9 @@ Test short and long versions of the same transcript. If attribution worsens with
 !!! note "Enduring principle"
     Architectures evolve in response to information-flow and optimization bottlenecks.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Tokens"] --> N1["Attention"]
-  N1["Attention"] --> N2["Transformer layers"]
-  N2["Transformer layers"] --> N3["Logits"]
-  N3["Logits"] --> N4["Sampled token"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Input sequence</li><li>Update state one step at a time</li><li>Use retained context for prediction</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Transformers and Foundation Models**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** What symptom shows an RNN bottleneck without mentioning transformers?
+
+??? question "Diagnosis guidance"
+    Hidden state saturates—early tokens forgotten in long tickets.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover n-grams or rnns | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | sequence models before transformers is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | sequence models before transformers is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in bottlenecks without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream n-grams behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Understand n-grams, recurrent networks, LSTMs, encoder–decoder models, bottlenecks, and why long-range dependencies and serial computation were difficult. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Understand n-grams, recurrent networks, LSTMs, encoder–decoder models, bottlenecks, and why long-range dependencies and serial computation were difficult. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Understand n-grams, recurrent networks, LSTMs, encoder–decoder models, bottlen
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after rnns; authorization before any side effect or retrieval of restricted data; observability at the transition sequence models before transformers introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after rnns; authorization before any side effect or retrieval of restricted data; observability at the transition sequence models before transformers introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Architectures evolve in response to information-flow and optimization bottlenecks.
 

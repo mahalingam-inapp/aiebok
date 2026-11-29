@@ -53,15 +53,9 @@ Keep read permissions and action approvals independent of generated content. A t
 !!! note "Enduring principle"
     Treat models and retrieved content as untrusted components inside ordinary security boundaries.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Requirements"] --> N1["Cases and threats"]
-  N1["Cases and threats"] --> N2["Measures"]
-  N2["Measures"] --> N3["Risk gate"]
-  N3["Risk gate"] --> N4["Assurance record"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Untrusted request or evidence</li><li>Enforce trusted boundaries</li><li>Record denied or minimized output</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Evaluation, Safety, and Governance**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does tool abuse differ from prompt injection?
+
+??? question "Diagnosis guidance"
+    Injection manipulates intent; tool abuse executes effects.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover prompt injection or data exfiltration | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | security of ai systems is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | security of ai systems is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in threat modeling without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream prompt injection behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Threat-model prompt injection, data exfiltration, tool abuse, identity confusion, insecure output handling, supply chain, and denial of service. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Threat-model prompt injection, data exfiltration, tool abuse, identity confusion, insecure output handling, supply chain, and denial of service. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Threat-model prompt injection, data exfiltration, tool abuse, identity confusion
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after data exfiltration; authorization before any side effect or retrieval of restricted data; observability at the transition security of ai systems introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after data exfiltration; authorization before any side effect or retrieval of restricted data; observability at the transition security of ai systems introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Treat models and retrieved content as untrusted components inside ordinary security boundaries.
 

@@ -53,15 +53,9 @@ Test a degraded mode that can run under different constraints, even if it only c
 !!! note "Enduring principle"
     Deployment choices allocate control, cost, latency, and operational burden.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Data"] --> N1["Adapt"]
-  N1["Adapt"] --> N2["Serve"]
-  N2["Serve"] --> N3["Trace"]
-  N3["Trace"] --> N4["Canary or rollback"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Request and service limits</li><li>Route to an eligible backend</li><li>Validate response or fall back</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Training, Serving, and AI Operations**, make the fo
 
 ## Failure clinic
 
+**Diagnosis exercise:** When are fallbacks mandatory?
+
+??? question "Diagnosis guidance"
+    Any production user-facing path with SLA needs fallback model/route.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover containers or autoscaling | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | deployment and routing is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | deployment and routing is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in resilience without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream containers behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Design containers, serverless endpoints, Kubernetes, autoscaling, routing, fallbacks, regional placement, and disaster recovery. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Design containers, serverless endpoints, Kubernetes, autoscaling, routing, fallbacks, regional placement, and disaster recovery. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Design containers, serverless endpoints, Kubernetes, autoscaling, routing, fallb
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after autoscaling; authorization before any side effect or retrieval of restricted data; observability at the transition deployment and routing introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after autoscaling; authorization before any side effect or retrieval of restricted data; observability at the transition deployment and routing introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Deployment choices allocate control, cost, latency, and operational burden.
 

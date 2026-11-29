@@ -27,6 +27,10 @@ Retrieval and validation look similar across versions. Generation in the pilot s
 
 Compare stage traces for stable and pilot requests with similar inputs. Separate observed divergence from the proposed cause. The operator needs a bounded reason to disable the candidate while deeper diagnosis continues.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Failed request trace</li><li>Check each stage border</li><li>Identify the faulty dependency</li></ol>
+
 ## How it works
 
 Record the first failing stage and bounded latency signals for retrieval, generation, and validation. Separate infrastructure failures from poor answer quality and group by version and cohort.
@@ -45,7 +49,7 @@ Candidate users receive several timeouts during generation. Retrieval is fast fo
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/ai-reliability-release.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from collections import Counter

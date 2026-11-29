@@ -27,6 +27,10 @@ One provider returns prose where the app expects a structured reply. Another ret
 
 Validate shape before consuming the response. Then validate what the response claims separately. A timeout and a malformed reply can both fall back safely while retaining different diagnostic reasons.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Provider reply</li><li>Parse and validate typed fields</li><li>Return result or classified fallback</li></ol>
+
 ## How it works
 
 Define a small typed contract before choosing a model. Treat a response as untrusted input and validate each required field, value, and relationship. A malformed JSON reply and a provider timeout should both activate the fallback while remaining distinguishable in logs. Keep provider-specific code behind one callable.

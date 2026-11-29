@@ -53,15 +53,9 @@ Make eligibility a dependency before drafting. Represent missing evidence as a r
 !!! note "Enduring principle"
     Plans are hypotheses about action sequences and must be updated by observations.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["Candidate plans"]
-  N1["Candidate plans"] --> N2["Tools"]
-  N2["Tools"] --> N3["Observations"]
-  N3["Observations"] --> N4["Verifier"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Goal and dependencies</li><li>Order executable steps</li><li>Review preconditions before acting</li></ol>
 
 ## Core concepts
 
@@ -129,14 +123,22 @@ Run this short Python demonstration of **planning**. Identify the input, the dec
 
 ```python
 steps = {"fetch_US": [], "fetch_CA": [], "compare": ["fetch_US", "fetch_CA"], "draft": ["compare"]}
-def valid_plan(completed):
-    for step, prereqs in steps.items():
-        if step in completed and not all(p in completed for p in prereqs):
-            return False, step
-    return True, "ok"
-completed = {"fetch_US", "compare"}
-print(valid_plan(completed))
+
+def valid_plan(plan):
+    completed = set()
+    for step in plan:
+        if step not in steps or step in completed or not set(steps[step]) <= completed:
+            return False
+        completed.add(step)
+    return completed == set(steps)
+
+assert not valid_plan(["compare", "fetch_US", "fetch_CA", "draft"])
+assert not valid_plan(["fetch_US"])
+assert valid_plan(["fetch_CA", "fetch_US", "compare", "draft"])
+print("order and completeness checks passed")
 ```
+
+**Read the result.** A plan with all steps in the wrong order fails. A partial plan also fails the full-plan contract. Both conditions matter for later execution.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -186,16 +188,21 @@ For a production design in **Reasoning and Tool Use**, make the following explic
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do dependency graphs prevent impossible tool order?
+
+??? question "Diagnosis guidance"
+    Validator blocks compare before both fetches complete.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover goal decomposition or plan representation | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | planning is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | planning is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in state without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream goal decomposition behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Represent goals, prerequisites, steps, dependencies, state, uncertainty, and replanning without confusing a plausible plan with execution. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Represent goals, prerequisites, steps, dependencies, state, uncertainty, and replanning without confusing a plausible plan with execution. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +230,7 @@ Represent goals, prerequisites, steps, dependencies, state, uncertainty, and rep
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after plan representation; authorization before any side effect or retrieval of restricted data; observability at the transition planning introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after plan representation; authorization before any side effect or retrieval of restricted data; observability at the transition planning introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Plans are hypotheses about action sequences and must be updated by observations.
 

@@ -1,10 +1,10 @@
 # Concept Card Index
 
-**372 cards** — expand a letter group or use search. Featured topics live on the [concept index](../index.md).
+**377 cards** — expand a letter group or use search. Featured topics live on the [concept index](../index.md).
 
 Each row includes a one-line definition; open the card for examples, checklists, and links.
 
-??? abstract "A (33)"
+??? abstract "A (34)"
     | Topic | Definition |
     | --- | --- |
     | [A](a.md) | A* expands the lowest estimated total-cost node first, combining path cost g(n) with heuristic h(n) toward the goal |
@@ -23,6 +23,7 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Ai Coding Agents](ai-coding-agents.md) | AI coding agents autonomously edit repositories given goals, tools, and constraints |
     | [Ai Gateways](ai-gateways.md) | AI gateways centralize model access with auth, rate limits, logging, routing, and policy enforcement for enterprise teams |
     | [Ai Inventory](ai-inventory.md) | AI inventory catalogs models, datasets, prompts, and features with owners, risk tier, and dependencies |
+    | [Ai Model Gateway](ai-model-gateway.md) | An AI model gateway mediates access to approved endpoints and can apply policy, quotas, routing, and telemetry |
     | [Aks And Functions](aks-and-functions.md) | AKS and Azure Functions run containerized model servers and event-driven AI glue code on Azure |
     | [Amazon Bedrock](amazon-bedrock.md) | Amazon Bedrock provides managed access to foundation models from multiple providers via unified AWS APIs with IAM integration and private networking |
     | [Ambiguity](ambiguity.md) | Ambiguity arises when the same text supports multiple interpretations without disambiguating context |
@@ -145,11 +146,12 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Drift](drift.md) | Drift is change in input or label distributions over time—covariate, prior, or concept drift |
     | [Durable Execution](durable-execution.md) | Durable execution persists workflow state across process restarts and deploys—Temporal, Step Functions patterns |
 
-??? abstract "E (12)"
+??? abstract "E (13)"
     | Topic | Definition |
     | --- | --- |
     | [Embedding Evaluation](embedding-evaluation.md) | Embedding evaluation measures retrieval quality—recall, MRR, nDCG—on realistic queries with hard negatives |
     | [End To End Evals](end-to-end-evals.md) | End-to-end evals measure full pipeline outcomes on realistic inputs including latency and cost |
+    | [Enterprise Ai Enablement](enterprise-ai-enablement.md) | Enterprise AI enablement provides a supported way to select, build, evaluate, and operate cross-team AI use cases |
     | [Entra Id And Monitor](entra-id-and-monitor.md) | Microsoft Entra ID and Azure Monitor provide identity, RBAC, and observability for Azure AI workloads |
     | [Entropy](entropy.md) | Entropy measures uncertainty or information content in a distribution—high when outcomes are evenly spread, low when one dominates |
     | [Episodic Memory](episodic-memory.md) | Episodic memory stores past run trajectories—what was tried, what failed—for future reference within or across sessions |
@@ -229,10 +231,11 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Knowledge Representation](knowledge-representation.md) | Knowledge representation chooses how facts, relations, and uncertainty are stored—graphs, frames, schemas, or vectors |
     | [Kv Cache](kv-cache.md) | The KV cache stores key and value tensors for prior tokens during autoregressive decoding, avoiding recomputation of the prefix |
 
-??? abstract "L (12)"
+??? abstract "L (13)"
     | Topic | Definition |
     | --- | --- |
     | [Lambda And Eks](lambda-and-eks.md) | AWS Lambda and EKS provide serverless functions and Kubernetes clusters for AI orchestration, agents, and custom servers |
+    | [Langsmith](langsmith.md) | LangSmith records model-backed application runs as traces, organizes labeled examples in datasets, and records evaluations as experiments |
     | [Latency](latency.md) | Latency is time from request to usable response—dominated by model, retrieval, tools, and serialization |
     | [Latent Space](latent-space.md) | Latent space in generative models compresses images to lower-dimensional representations for efficient editing and generation |
     | [Layout Models](layout-models.md) | Layout models detect reading order, tables, figures, and headings in documents beyond raw OCR boxes |
@@ -277,7 +280,7 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Neurons And Layers](neurons-and-layers.md) | Neurons apply activations to weighted sums; layers stack these transforms into composable functions |
     | [Normalization](normalization.md) | Text normalization lowercases, strips diacritics, standardizes whitespace, and canonicalizes equivalents before indexing or tokenization |
 
-??? abstract "O (7)"
+??? abstract "O (8)"
     | Topic | Definition |
     | --- | --- |
     | [Ocr](ocr.md) | OCR extracts text from scanned images and photos, introducing recognition errors that propagate to chunks and answers |
@@ -285,6 +288,7 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [One Hot Vectors](one-hot-vectors.md) | One-hot vectors encode categorical items as sparse binary indicators—simple but high-dimensional and semantically blind |
     | [Open Weights](open-weights.md) | Open-weights models publish parameters for local deployment, fine-tuning, and inspection—versus API-only access |
     | [Opensearch](opensearch.md) | Amazon OpenSearch supports lexical, vector, and hybrid search with k-NN indexes for RAG on AWS |
+    | [Opentelemetry Genai Conventions](opentelemetry-genai-conventions.md) | OpenTelemetry GenAI semantic conventions define shared telemetry names for generative AI operations |
     | [Optimization](optimization.md) | Optimization finds parameters that minimize loss—SGD, Adam, learning-rate schedules, and batch size interact with convergence speed and final quality |
     | [Optimizers](optimizers.md) | Optimizers like Adam, AdamW, and SGD with momentum adapt update rules beyond vanilla gradient descent |
 
@@ -402,7 +406,7 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Syntax](syntax.md) | Syntax governs how words combine into grammatical structures—phrases, clauses, dependencies |
     | [Synthetic Data](synthetic-data.md) | Synthetic data generates training examples via models or rules—useful when real data is scarce but risks model collapse if overused |
 
-??? abstract "T (26)"
+??? abstract "T (27)"
     | Topic | Definition |
     | --- | --- |
     | [Task Definitions](task-definitions.md) | Task definitions specify input, expected output, constraints, and graders for eval cases |
@@ -427,6 +431,7 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Tool Registry](tool-registry.md) | Tool registry catalogs approved agent tools with schemas, owners, and security review status |
     | [Tool Schemas](tool-schemas.md) | Tool schemas define parameter names, types, required fields, and descriptions models use to construct calls |
     | [Tool Success](tool-success.md) | Tool success rate tracks correct schema, auth, execution, and useful results from tool calls |
+    | [Trace To Dataset](trace-to-dataset.md) | A trace-to-dataset loop converts a reviewed production failure into a reproducible example |
     | [Tracing](tracing.md) | Tracing records spans for retrieval, model calls, tools, and validation with correlation IDs across services |
     | [Training](training.md) | Training fits model parameters to data by minimizing a loss over many examples |
     | [Transparency](transparency.md) | Transparency discloses when users interact with AI, what data is used, and system limitations |

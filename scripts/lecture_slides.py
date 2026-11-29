@@ -18,10 +18,13 @@ if str(SCRIPTS) not in sys.path:
 from applied_courses import APPLIED_COURSES
 from catalog_helpers import title_from_slug
 from concept_card_enrichments import card_enrichment
-from chapter_catalog import get_knowledge_check, get_worked_example
+from chapter_catalog import get_chapter_hook, get_knowledge_check, get_worked_example
 from generate_books import BOOKS, WORKED_SCENARIOS, chapter_filename, course_slug
 from generate_learning_paths import lecture_filename
 from lecture_cases import CASES
+from lecture_illustrations import DEMONSTRATION_NOTES, mechanism
+from practicum_code import lecture_cells
+from textbook_readings import READINGS
 from no_code_courses import NO_CODE_COURSES
 from topic_knowledge import TOPIC_FACTS, get_topic_entry, normalize
 from worked_lecture_traces import TRACE_PAIRS
@@ -35,6 +38,10 @@ class Slide:
     questions: tuple[str, ...] = ()
     answers: tuple[str, ...] = ()
     topic: str = ""
+    role: str = ""
+    back_section: str = ""
+    steps: tuple[str, ...] = ()
+    code: str = ""
 
 
 @dataclass(frozen=True)
@@ -46,12 +53,32 @@ class Deck:
 
 
 CONCEPT_INDEX = "concept-decks/index.md"
+REFERENCE_TITLES = {
+    "langsmith": "LangSmith",
+    "opentelemetry-genai-conventions": "OpenTelemetry GenAI conventions",
+}
 CARD_LINK = re.compile(r"\[([^]\n]+)\]\(((?:\.\./)*(?:concepts/)?cards/[a-z0-9-]+\.md)\)")
 
 
 def case_slide(course, number):
     moment = CASES[course].moments[number - 1]
-    return Slide(moment.title, moment.scene, answers=(moment.reasoning,))
+    return Slide(moment.title, moment.scene, answers=(moment.reasoning,), role="case")
+
+
+def mechanism_card(course, number):
+    return Slide("Trace the mechanism", steps=mechanism(course, number),
+                 role="mechanism", back_section="follow-the-mechanism")
+
+
+def code_card(code, note):
+    return Slide("Code experiment", note, role="code", back_section="follow-the-code", code=code)
+
+
+def reading_cards(reading):
+    for title, body in re.findall(r"^### ([^\n]+)\n([\s\S]*?)(?=^### |\Z)", reading, re.MULTILINE):
+        first_paragraph = re.split(r"\n\s*\n", body.strip(), maxsplit=1)[0]
+        if first_paragraph:
+            yield Slide(title, " ".join(first_paragraph.split()), role="reading", back_section="how-it-works")
 
 
 def build_decks():
@@ -65,33 +92,56 @@ def build_decks():
             answers = tuple(re.split(r"\s*Q\d+:\s*", answer.removeprefix("Q1: ")))
             yield Deck(f"books/{directory}/{chapter_filename(number, title)}", book["title"], (
                 Slide(title, principle),
-                Slide("What you’ll learn", summary),
+                Slide("What you’ll learn", summary, role="outcome", back_section="why-this-chapter-exists"),
                 case_slide(book_no, number),
+                mechanism_card(book_no, number),
                 *(concept_slide(topic) for topic in topics),
                 Slide("Worked example", fields["Situation"], (
                     ("Baseline", fields["Baseline"]), ("Application", fields["Application"]),
-                )),
+                ), role="example", back_section="worked-example"),
                 Slide("How to evaluate it", terms=(
                     ("Test cases", fields["Test cases"]), ("Measurement", fields["Measurement"]),
-                )),
-                Slide("Practice", practice, questions=(fields["Design question"],)),
-                Slide("Knowledge check", questions=tuple(questions), answers=answers),
+                ), role="evaluation", back_section="worked-example"),
+                code_card(get_chapter_hook(book_no, number, title, topics), DEMONSTRATION_NOTES.get(
+                    (book_no, number), "Predict the result, then change one input and explain what changed.")),
+                Slide("Diagnose a failure", questions=(questions[1],), answers=(answers[1],),
+                      role="failure", back_section="failure-clinic"),
+                Slide("Practice", practice, questions=(fields["Design question"],),
+                      role="practice", back_section="engineering-practice"),
+                Slide("Knowledge check", questions=tuple(questions), answers=answers,
+                      role="check", back_section="knowledge-check"),
             ))
 
     for course in (*NO_CODE_COURSES, *APPLIED_COURSES):
         lectures = (lecture for _, group in course.sections for lecture in group)
         traces = TRACE_PAIRS.get(course.slug)
+        cells = lecture_cells(course)
         for number, lecture in enumerate(lectures, 1):
             trace = traces[number - 1] if traces else None
-            worked = Slide("Worked example", lecture.example)
+            worked = Slide("Worked example", lecture.example, role="example", back_section="worked-example")
             if trace:
-                worked = Slide("Follow the example", trace[0], terms=(("Result", trace[1]),))
+                worked = Slide("Follow the example", trace[0], terms=(("Result", trace[1]),),
+                               role="worked-trace", back_section="worked-example")
+            expanded = (
+                (Slide("Worked example", lecture.example, role="example", back_section="worked-example"),)
+                if trace else ()
+            )
+            exercise = (
+                (code_card(cells[number - 1], "Run in Python 3.10 or later." if number == 1 else
+                           "Run the earlier workbook cells before this experiment."),)
+                if cells else ()
+            )
             yield Deck(f"courses/{course.slug}/{lecture_filename(number, lecture)}", course.title, (
-                Slide(lecture.title, lecture.outcome),
+                Slide(lecture.title, lecture.outcome, role="outcome", back_section="what-you-will-learn"),
                 case_slide(course.slug, number),
-                Slide("How it works", lecture.explanation),
+                mechanism_card(course.slug, number),
+                Slide("How it works", lecture.explanation, role="explanation", back_section="how-it-works"),
+                *reading_cards(READINGS[course.slug][number - 1]),
+                *expanded,
                 worked,
-                Slide("Try it yourself", lecture.practice, answers=(lecture.answer,)),
+                *exercise,
+                Slide("Try it yourself", lecture.practice, answers=(lecture.answer,), role="practice",
+                      back_section="try-it-yourself"),
             ))
 
 
@@ -103,7 +153,7 @@ def concept_slide(topic):
     key = normalize(topic)
     explanation, example, evidence = get_topic_entry(key)
     title = topic.capitalize() if topic.islower() else topic
-    return Slide(title, explanation, (("Example", example), ("What to check", evidence)), topic=key)
+    return Slide(title, explanation, (("Example", example), ("What to check", evidence)), topic=key, role="concept", back_section="core-concepts")
 
 
 def reference_path(key):
@@ -122,7 +172,7 @@ def deck_collection():
     for key in sorted(TOPIC_FACTS.keys() - references.keys()):
         definition, example, evidence = get_topic_entry(key)
         extra = card_enrichment(key)
-        title = title_from_slug(key)
+        title = REFERENCE_TITLES.get(key, title_from_slug(key))
         references[key] = (title, reference_path(key), "Reference deck")
         course = extra.get("course")
         source = f"courses/{course}/index.md" if course else CONCEPT_INDEX
@@ -159,6 +209,7 @@ def on_files(files, *, config):
             lecture_url=relative(lecture.url),
             concept_url=relative(files.get_file_from_path(CONCEPT_INDEX).url),
             css=relative("assets/slides/deck.css"),
+            flow_css=relative("assets/stylesheets/lecture-flow.css"),
             script=relative("assets/slides/deck.js"),
         )))
     return files
@@ -186,7 +237,7 @@ def on_page_markdown(markdown, *, page, config, files):
     if uri.startswith("concepts/cards/") and key in concepts:
         href = posixpath.relpath(concepts[key][1], directory)
         heading, _, body = markdown.partition("\n")
-        markdown = (f"{heading}\n\n[Open concept slide]({href}#concept-{key})"
+        markdown = (f"{heading}\n\n[Open learning card]({href}#concept-{key})"
                     f"{{ .md-button .md-button--primary }}\n{body}")
 
     own = next((item for item in lectures if item.lecture == uri), None)
@@ -196,7 +247,7 @@ def on_page_markdown(markdown, *, page, config, files):
         label, target = match.groups()
         target = posixpath.normpath(posixpath.join(directory, target))
         if target == "concepts/cards/index.md":
-            return f"[Concept decks]({posixpath.relpath(CONCEPT_INDEX, directory)})"
+            return f"[Learning cards]({posixpath.relpath(CONCEPT_INDEX, directory)})"
         target_key = PurePosixPath(target).stem
         if not target.startswith("concepts/cards/") or target_key not in concepts:
             return match.group(0)
@@ -212,4 +263,4 @@ def on_page_markdown(markdown, *, page, config, files):
         return markdown
     href = posixpath.relpath(deck.src_uri, posixpath.dirname(uri))
     heading, _, body = markdown.partition("\n")
-    return f"{heading}\n\n[Open slide deck]({href}){{ .md-button }}\n{body}"
+    return f"{heading}\n\n[Open learning cards]({href}){{ .md-button }}\n{body}"

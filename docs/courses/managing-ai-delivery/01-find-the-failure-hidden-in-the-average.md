@@ -27,6 +27,10 @@ The trial gets 90 of 100 reports right. It misses 4 of 10 urgent reports and 6 o
 
 Compare the urgent miss rate of 40% with roughly 7% for routine reports. The overall score does not describe either group. Require a separately justified decision for urgent routing.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Combined results</li><li>Break down by workload</li><li>Find the group causing failures</li></ol>
+
 ## How it works
 
 A slice is a meaningful subset of cases, such as a language or request type. Aggregate accuracy can be high while a small group experiences frequent errors. Review slices with distinct consequences and report how many examples were checked.

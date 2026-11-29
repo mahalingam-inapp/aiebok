@@ -6,6 +6,7 @@ from applied_courses import APPLIED_COURSES
 from course_types import Course, Lecture
 from course_catalog import PATHS, SPECIALIST_PATHS, TECHNICAL_COURSES
 from generate_books import BOOKS, chapter_filename, course_slug, slug
+from lecture_illustrations import mechanism, render_mechanism
 from lecture_cases import CASES, course_case_intro, lecture_case
 from no_code_courses import NO_CODE_COURSES
 from practicum_code import lecture_cells
@@ -45,6 +46,9 @@ def write_course(course: Course) -> None:
     workbook = f"[Download the workbook](../../assets/notebooks/{course.slug}.ipynb){{ download }}"
     outline = []
     examples = lecture_cells(course)
+    traces = WORKED_TRACES.get(course.slug)
+    if traces and len(traces) != len(lectures):
+        raise ValueError(f"Worked traces must cover every lecture in {course.title}")
     number = 0
     for section, group in course.sections:
         outline.append(f"### {section}\n")
@@ -52,6 +56,7 @@ def write_course(course: Course) -> None:
             filename = titles[number]
             number += 1
             moment = lecture_case(course.slug, number)
+            visual = render_mechanism(mechanism(course.slug, number))
             progress = lecture_progress(course.slug, filename, section, number, len(titles))
             navigation = directions(numbered_titles, number)
             jump = lecture_outline(groups, filename)
@@ -60,12 +65,11 @@ def write_course(course: Course) -> None:
                 "See [Jupyter setup](../../labs/notebooks/index.md#set-up-jupyter) if needed."
                 if course.workbook else ""
             )
-            trace = WORKED_TRACES.get(course.slug)
-            walkthrough = f"\n\n{trace[number - 1]}" if trace else ""
+            walkthrough = f"\n\n{traces[number - 1]}" if traces else ""
             demonstration = ""
             if examples:
                 setup = (
-                    "Run this cell after the preceding cells in the course workbook."
+                    f"{workbook} and run the earlier cells before this one."
                     if number > 1 else "Run this cell in Python 3.10 or later."
                 )
                 demonstration = (
@@ -89,6 +93,8 @@ def write_course(course: Course) -> None:
 {lecture.outcome}
 
 {moment}
+
+{visual}
 
 ## How it works
 

@@ -53,15 +53,9 @@ Compare lexical, dense, and filtered retrieval for this labeled query. Look at t
 !!! note "Enduring principle"
     Retrieval is candidate selection under relevance and policy constraints.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Sources"] --> N1["Ingest"]
-  N1["Ingest"] --> N2["Retrieve and rerank"]
-  N2["Retrieve and rerank"] --> N3["Generate"]
-  N3["Generate"] --> N4["Cite and evaluate"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Scoped candidates and query</li><li>Apply relevance ranking</li><li>Measure recall at k</li></ol>
 
 ## Core concepts
 
@@ -128,15 +122,16 @@ Parent–child retrieval indexes small child chunks for precision but returns pa
 Run this short Python demonstration of **retrieval**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-CHAPTER = "6.3"
-print("chapter hook:", CHAPTER)
-docs = {"a": "PTO accrual cap is 240 hours", "b": "Leave policy overview"}
+documents = {"a": "pto accrual cap is 240 hours", "b": "leave policy overview"}
 query = set("pto cap".split())
-scores = {k: len(query & set(v.lower().split())) for k, v in docs.items()}
-print("bm25_proxy:", sorted(scores.items(), key=lambda x: -x[1]))
-print("---")
-print("change one input above, predict output, re-run")
+scores = {name: len(query & set(text.split())) for name, text in documents.items()}
+ranked = sorted(scores, key=lambda name: (-scores[name], name))
+gold = {"a"}
+assert set(ranked[:1]) & gold
+print("word overlap rankings", ranked, "recall at 1", len(set(ranked[:1]) & gold) / len(gold))
 ```
+
+**Read the result.** The correct document ranks first in the fixture. The score is word overlap. When testing a stronger ranker, change the ranker while holding this relevant-document label fixed.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -186,16 +181,21 @@ For a production design in **Knowledge and Retrieval Systems**, make the followi
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does hybrid search help policy number plus paraphrase queries?
+
+??? question "Diagnosis guidance"
+    Lexical hits IDs, dense hits paraphrase—fusion covers both.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover bm25 or dense retrieval | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | retrieval is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | retrieval is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in parent-child retrieval without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream bm25 behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Compare lexical, dense, sparse, hybrid, filtered, multi-query, parent-child, and late-interaction retrieval. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Compare lexical, dense, sparse, hybrid, filtered, multi-query, parent-child, and late-interaction retrieval. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +223,7 @@ Compare lexical, dense, sparse, hybrid, filtered, multi-query, parent-child, and
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after dense retrieval; authorization before any side effect or retrieval of restricted data; observability at the transition retrieval introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after dense retrieval; authorization before any side effect or retrieval of restricted data; observability at the transition retrieval introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Retrieval is candidate selection under relevance and policy constraints.
 

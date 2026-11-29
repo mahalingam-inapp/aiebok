@@ -32,3 +32,21 @@ The [real-world casebook](../casebook/index.md) provides sourced examples. Ficti
 Start on a learning path, open a course, and use **Jump to a lecture** or the previous and next links. The course overview offers to resume the last opened lecture when browser storage is available. When a learner enters through a path, links lead back to it and from the course overview to the next course. The last lecture leads to the course project. The slides keep the presenter view concise, with the longer explanation on the lecture page.
 
 A useful follow-up audit is to observe someone learning a new topic without help. Check whether they can explain the mechanism and complete the exercise using the reading, and note which assumptions still require outside context. The present audit checks coverage and structure across the catalog. It does not measure learner outcomes.
+
+## Engineering audit · 29 November 2026
+
+The follow-up covers **162 lectures in 34 courses**. It checks the lessons separately from the published learning cards.
+
+| Review | Evidence |
+|---|---|
+| 78 core technical lectures | Each has an outcome, concept explanations, a worked example, an independent Python demonstration, a diagnosis exercise, and feedback. The audit runs the Python from the Markdown in a fresh process. |
+| 60 applied lectures | Each has a worked example and a code cell that matches the downloadable notebook. The notebook suite runs the cells in sequence, including the setup required by later lectures. |
+| 24 no-code lectures | Each teaches a decision with a worked trace, a practice prompt, and answer guidance. |
+| All 162 lectures | Each has its own mechanism diagram with a reading order that works without JavaScript. |
+| Published learning cards | The separate audit reads the HTML emitted by MkDocs and compares learning outcomes, examples, diagrams, practice, and exact Python against the lecture source. It verifies links in both directions and the 377 concept-card entry points. |
+
+Several code defects would have taught the wrong boundary. The tokenization and text-pipeline material now distinguishes Unicode normalization from other text policies. The embedding lesson compares both versions on each cohort. Attention computes the weighted value after masking. Context packing preserves the required fields or returns a failure. Citation checks distinguish a correct number from an incorrect unit, and plan verification tests both dependencies and order. [Attention](../books/04-transformers-and-foundation-models/02-attention.md) · [Context construction](../books/05-prompt-and-context-engineering/03-context-construction.md) · [RAG generation and citations](../books/06-knowledge-and-retrieval-systems/05-rag-generation-and-citations.md)
+
+The [Learning cards](../concept-decks/index.md) retain the lecture’s mechanism and examples in a review sequence. They include knowledge checks with revealable guidance, and technical card sets show the same Python as their lectures. Section links let the reader return to deeper explanation and setup.
+
+The execution checks use local or synthetic data and the notebook defaults. Hosted variants and production performance require separate evaluation. The audits check correspondence and instructional coverage. They do not measure learning outcomes.

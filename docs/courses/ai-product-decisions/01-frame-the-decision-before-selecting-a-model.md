@@ -27,6 +27,10 @@ Callers asking for hours wait in the same queue as callers who need staff attent
 
 Observe one shift and count repeat questions, time to answer, and which requests staff redirect. Pick a bottleneck such as routine lookup, then compare ways to reduce it before allocating scope to AI.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Broad proposal</li><li>Name the user and bottleneck</li><li>Define one measurable improvement</li></ol>
+
 ## How it works
 
 Start with who does the work, which decision they make, how often it occurs, and where the current process fails. Quantifying the baseline makes proposals comparable. A narrow problem gives a pilot a result you can attribute to the change.

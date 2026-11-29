@@ -40,6 +40,10 @@ Across this tiny sample, drafting time dropped by 22 minutes, but review time gr
 
 Before extending the trial, Maya asks whether that reviewer is available near the publication deadline. If not, the four-minute saving per notice may make little difference to whether announcements go out on time. Write one observable condition that would make the workflow worthwhile for both people.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Comparable tasks</li><li>Count drafting, checking and repair</li><li>Compare total effort and quality</li></ol>
+
 ## How it works
 
 A baseline records what happens today for comparable work. Count time spent prompting, checking, and reworking alongside drafting time. Track outcome quality and time separately so a faster draft does not hide larger review costs.

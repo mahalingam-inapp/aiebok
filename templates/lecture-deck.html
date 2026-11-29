@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ deck.slides[0].title }} · AIeBOK Slides</title>
+  <title>{{ deck.slides[0].title }} · AIeBOK Learning Cards</title>
   <link rel="stylesheet" href="{{ css }}">
+  <link rel="stylesheet" href="{{ flow_css }}">
   <script src="{{ script }}" defer></script>
 </head>
 <body>
@@ -16,9 +17,9 @@
       {% elif lecture_url != concept_url %}
       <a href="{{ lecture_url }}">Course practicum</a>
       {% endif %}
-      <a href="{{ concept_url }}">Concept decks</a>
+      <a href="{{ concept_url }}">Learning cards</a>
       <details class="slide-index">
-        <summary>Slide index</summary>
+        <summary>Card index</summary>
         <ol>
           {% for slide in deck.slides %}
           <li><a href="#slide-{{ loop.index }}">{{ slide.title }}</a></li>
@@ -28,10 +29,10 @@
     </div>
   </header>
 
-  <main id="deck" aria-label="{{ 'Concept reference' if deck.is_reference else 'Lecture presentation' }}">
+  <main id="deck" aria-label="{{ 'Concept learning cards' if deck.is_reference else 'Lecture learning cards' }}">
     {% for slide in deck.slides %}
     <section class="slide{% if loop.first %} slide--title{% endif %}" id="slide-{{ loop.index }}"
-             aria-labelledby="title-{{ loop.index }}"{% if slide.topic %} data-concept="concept-{{ slide.topic }}"{% endif %}>
+             aria-labelledby="title-{{ loop.index }}"{% if slide.role %} data-card-role="{{ slide.role }}"{% endif %}{% if slide.topic %} data-concept="concept-{{ slide.topic }}"{% endif %}>
       {% if slide.topic %}<span id="concept-{{ slide.topic }}"></span>{% endif %}
       {% if loop.first %}
       <p class="course">{{ deck.course }}</p>
@@ -40,6 +41,17 @@
       <h2 id="title-{{ loop.index }}" tabindex="-1">{{ slide.title }}</h2>
       {% endif %}
       {% if slide.text %}<p class="lead">{{ slide.text }}</p>{% endif %}
+      {% if slide.steps %}
+      <ol class="lecture-flow" aria-label="Steps of the mechanism">
+        {% for step in slide.steps %}<li>{{ step }}</li>{% endfor %}
+      </ol>
+      {% endif %}
+      {% if slide.code %}
+      <details class="answer code-example">
+        <summary>Show Python example</summary>
+        <pre tabindex="0"><code>{{ slide.code }}</code></pre>
+      </details>
+      {% endif %}
       {% if slide.terms %}
       <dl class="terms">
         {% for term, definition in slide.terms %}
@@ -64,17 +76,20 @@
         {% endif %}
       </details>
       {% endif %}
+      {% if slide.back_section %}
+      <a class="card-section-link" data-lecture-section href="{{ lecture_url }}#{{ slide.back_section }}">Read this section in the lecture</a>
+      {% endif %}
     </section>
     {% endfor %}
   </main>
 
-  <nav class="deck-controls" aria-label="Slide navigation" hidden>
-    <button type="button" id="previous" aria-label="Previous slide" aria-controls="deck">←</button>
+  <nav class="deck-controls" aria-label="Card navigation" hidden>
+    <button type="button" id="previous" aria-label="Previous card" aria-controls="deck">←</button>
     <div class="deck-status">
-      <progress id="slide-progress" value="1" max="{{ deck.slides|length }}" aria-label="Current slide"></progress>
+      <progress id="slide-progress" value="1" max="{{ deck.slides|length }}" aria-label="Current card"></progress>
       <span id="slide-count" aria-hidden="true"></span>
     </div>
-    <button type="button" id="next" aria-label="Next slide" aria-controls="deck">→</button>
+    <button type="button" id="next" aria-label="Next card" aria-controls="deck">→</button>
     <button type="button" id="fullscreen" aria-label="Toggle fullscreen" aria-pressed="false" hidden>⛶</button>
     <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
   </nav>

@@ -27,6 +27,10 @@ The service reports ready. A smoke request through the public interface gets the
 
 Probe readiness and the actual versioned response separately. Record caller-visible status and active version. It is possible for every component to be up and for the customer-facing route to be wrong.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Request</li><li>Validate the service contract</li><li>Route by revision</li><li>Return the versioned reply</li></ol>
+
 ## How it works
 
 A model service has an externally testable contract and versioned implementation. Readiness answers whether the service may receive traffic. A smoke test sends a known request across the same transport the caller uses and checks the response and version.

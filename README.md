@@ -20,10 +20,10 @@ To publish, push to a GitHub repository, open **Settings → Pages**, and choose
 ## What is included
 
 <!-- site-stats:readme:start -->
-- 15 role-based learning paths, 32 courses, and 154 lectures
-- 26 downloadable course workbooks and 5 starter notebooks
+- 16 role-based learning paths, 34 courses, and 162 lectures
+- 28 downloadable course workbooks and 5 starter notebooks
 - 20 knowledge-area maps
-- 372 concepts in slide decks, 100 patterns, 25 architecture studios
+- 377 concepts in learning cards, 100 patterns, 25 architecture studios
 - 13 build guides · 26 cloud capability guides
 - 5 runnable starter labs (+ 78 chapter labs in the repo)
 - Content templates and editorial quality system
@@ -52,6 +52,7 @@ python scripts/validate_content.py
 python scripts/audit_book_coverage.py
 node scripts/check_interactive_workbook.js
 mkdocs build --strict
+python scripts/audit_learning_cards.py
 ```
 
 After installing the notebook requirements, run `python scripts/check_notebooks.py` to validate and execute every workbook and starter notebook.
@@ -62,8 +63,8 @@ The published site is **static HTML only** (MkDocs → GitHub Actions → Pages)
 
 | Need | Where |
 |---|---|
-| Read lectures, search, and browse [concept decks](docs/concept-decks/index.md) | Hosted site |
-| Lecture slide decks | **Open slide deck** on each lecture page |
+| Read lectures, search, and browse [learning cards](docs/concept-decks/index.md) | Hosted site |
+| Lecture learning cards | **Open learning cards** on each lecture page |
 | Course workbooks | [Jupyter Notebooks](docs/labs/notebooks/index.md) in the site |
 | Offline interactive workbook | [HarborLink](docs/labs/interactive-workbook.md) under Labs |
 | Starter lab notebooks | <a href="https://github.com/mahalingam-inapp/aiebok/tree/main/labs" target="_blank" rel="noopener"><code>labs/*/lab.ipynb</code></a> in the repo — start at **Labs → Hands-on Start** on the site |

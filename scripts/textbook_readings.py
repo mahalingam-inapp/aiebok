@@ -528,3 +528,35 @@ A log provides a reward only for the action it took. A deterministic target puts
 A one-step bandit ignores subsequent state. Planning with a transition model allows a choice now to change later workload and rewards. Offline trajectory methods need coverage for the sequences a policy might produce, and observational logs can omit important influences. For a pilot, freeze a baseline, decide which decisions stay with staff, and set clear guardrails on repeat visits or unresolved requests.""",
     ),
 })
+
+
+READINGS.update({
+    "enterprise-ai-operating-model": (
+        """### Make intake a decision you can review
+
+Ask for one ordinary request and one request the workflow should send to a person. Those are more useful than a description like ‘automate policy’. Write down the unit of value, the current process, who owns the outcome, and what data the workflow needs. If the proposal cannot name who corrects a wrong result, send it back with that question. A reusable intake packet helps the next reviewer make the same decision.""",
+        """### Draw the route a request actually takes
+
+Separate the caller's identity from the model's service identity. For a model-backed lookup, both the gateway and data service may enforce policy, but they protect different resources. Verify that evidence is scoped before ranking, and that the chosen provider is approved for the environment. Keep budget limits and telemetry rules versioned. Teams can then use the same supported integration and still own their workflows.""",
+        """### Ask what changed before asking who approved it
+
+Store model, prompt, data and evaluation revisions in the release record. An approver may accept a precise experiment today. If a fallback or dataset changes tomorrow, decide whether the same evidence still applies. A shadow run can expose real traffic patterns while leaving the existing workflow in charge. Treat the shadow plan itself as an approved data use and verify that the stable route continues to work.""",
+        """### Give usage a meaningful denominator
+
+Count staff who can use the workflow, staff or tasks that actually use it, and outcomes people verified. Compare total service costs and review time across the same task boundary. Track costs per team and review load before deciding how to allocate funding. If quality holds but adoption falls, interview the people relying on the old route and check which requests the new one can handle.""",
+    ),
+    "langsmith-observability-and-evals": (
+        """### Decide what telemetry can leave the service
+
+Use the parent run to align nested operations with the request outcome. Status, version and duration often explain where a problem occurred without recording payloads. Allowlist values and fields before export; a safe-looking metadata field can otherwise carry a full prompt or an exception with query text. Set environment-specific access and retention. Compare with pinned OpenTelemetry GenAI conventions if your organization needs portable spans. Inspect how your exporter handles each field before assuming equivalent semantics.""",
+        """### Separate a reference from an evaluator
+
+The reference captures what the owner expects on the case. The evaluator implements the check, so a rubric edit can change a score without any application changes. Keep revisions for both. For a score from a model judge, ask reviewers to label a small set with known disagreements and check consistency before treating the score as release evidence. A deterministic check is easier to explain for a closed set of source IDs.""",
+        """### Make the paired comparison easy to replay
+
+Use the same cases, evaluator, and decision rule for both candidates. Record the target configuration separately from the human-readable experiment name. In CI, a failed critical fixture or missing critical coverage can block promotion even if the overall pass rate is unchanged. Preserve both experiment records so the person approving a release can see exactly which cases improved and which regressed.""",
+        """### Close the feedback loop without contaminating the test set
+
+An online rule can surface a pattern and send sampled runs for annotation. A reviewer can confirm facts, select a failure category, and approve a minimized reproduction. Capture the reason for promotion and keep personal or tenant-bound information out of portable fixtures. Use a separate development set if you tune against the reproduction. Re-run a frozen holdout and track recurrence on the next version.""",
+    ),
+})

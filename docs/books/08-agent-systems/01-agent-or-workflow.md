@@ -53,15 +53,9 @@ Use a fixed workflow for constraints and approval. Bound a model-assisted step t
 !!! note "Enduring principle"
     Use the least autonomy that handles the uncertainty in the task.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal and state"] --> N1["Plan"]
-  N1["Plan"] --> N2["Act"]
-  N2["Act"] --> N3["Checkpoint"]
-  N3["Checkpoint"] --> N4["Stop or continue"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Bounded request</li><li>Compare fixed steps and replanning</li><li>Choose the simplest adequate control</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Agent Systems**, make the following explicit for **
 
 ## Failure clinic
 
+**Diagnosis exercise:** When is autonomy unnecessary cost?
+
+??? question "Diagnosis guidance"
+    Fully deterministic tasks with stable APIs.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover agency or workflows | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | agent or workflow? is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | agent or workflow? is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in control without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream agency behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Define agents by goal-directed action selection in a loop and contrast them with deterministic workflows and single tool calls. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Define agents by goal-directed action selection in a loop and contrast them with deterministic workflows and single tool calls. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Define agents by goal-directed action selection in a loop and contrast them with
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after workflows; authorization before any side effect or retrieval of restricted data; observability at the transition agent or workflow? introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after workflows; authorization before any side effect or retrieval of restricted data; observability at the transition agent or workflow? introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Use the least autonomy that handles the uncertainty in the task.
 

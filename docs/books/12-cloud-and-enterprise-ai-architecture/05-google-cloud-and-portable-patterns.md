@@ -53,15 +53,9 @@ Decide which artifacts must be portable and test their restore path. Migration r
 !!! note "Enduring principle"
     Portability is achieved through deliberate contracts and data ownership, not lowest-common-denominator design.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Logical capability"] --> N1["Trust boundary"]
-  N1["Trust boundary"] --> N2["Managed service"]
-  N2["Managed service"] --> N3["SLO"]
-  N3["SLO"] --> N4["Governance"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Google Cloud workload</li><li>Scope a service account</li><li>Connect Vertex AI and approved evidence</li><li>Preserve the application contract</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Cloud and Enterprise AI Architecture**, make the fo
 
 ## Failure clinic
 
+**Diagnosis exercise:** What is wrong with lowest-common-denominator portability?
+
+??? question "Diagnosis guidance"
+    It sacrifices needed features without real exit path.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover vertex ai or vertex ai search | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | google cloud and portable patterns is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | google cloud and portable patterns is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in portable interfaces without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream vertex ai behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Map Vertex AI, search, Cloud Run, GKE, data, events, identity, and operations while identifying portable seams. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Map Vertex AI, search, Cloud Run, GKE, data, events, identity, and operations while identifying portable seams. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Map Vertex AI, search, Cloud Run, GKE, data, events, identity, and operations wh
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after vertex ai search; authorization before any side effect or retrieval of restricted data; observability at the transition google cloud and portable patterns introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after vertex ai search; authorization before any side effect or retrieval of restricted data; observability at the transition google cloud and portable patterns introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Portability is achieved through deliberate contracts and data ownership, not lowest-common-denominator design.
 

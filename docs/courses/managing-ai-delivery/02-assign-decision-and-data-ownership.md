@@ -27,6 +27,10 @@ The supplier knows the tool, the routing team owns the guidance, and residents n
 
 Name who can approve a policy change, who watches the rollout, and who can switch routing back to manual. Give residents a named point of contact or clearly staffed queue. A vendor escalation alone does not resolve today’s report.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Data, model and process changes</li><li>Name a decision owner per boundary</li><li>Escalate exceptions</li></ol>
+
 ## How it works
 
 A release has several distinct decisions. The product owner weighs benefit, the data owner approves use, the reviewer judges evidence, and an operator can pause service. A named person or accountable role for each decision helps prevent gaps.

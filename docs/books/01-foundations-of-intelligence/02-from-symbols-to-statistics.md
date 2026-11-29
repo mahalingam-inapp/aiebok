@@ -53,15 +53,9 @@ A hard rule is appropriate for the verified emergency because the consequence is
 !!! note "Enduring principle"
     New paradigms usually absorb rather than erase earlier engineering techniques.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["State model"]
-  N1["State model"] --> N2["Search or learn"]
-  N2["Search or learn"] --> N3["Decision"]
-  N3["Decision"] --> N4["Feedback"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Incident wording</li><li>Rule match or learned features</li><li>Compare routes on ambiguous cases</li></ol>
 
 ## Core concepts
 
@@ -192,16 +186,21 @@ For a production design in **Foundations of Intelligence**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** What symptom would indicate the team jumped to deep learning too early?
+
+??? question "Diagnosis guidance"
+    Small labeled set still dominated by regex false positives yet team deploys a large model without slice metrics.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover symbolic ai or expert systems | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | from symbols to statistics is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | from symbols to statistics is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in deep learning without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream symbolic ai behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Trace the path from symbolic rules and expert systems to statistical learning, deep learning, foundation models, and agents. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Trace the path from symbolic rules and expert systems to statistical learning, deep learning, foundation models, and agents. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -229,7 +228,7 @@ Trace the path from symbolic rules and expert systems to statistical learning, d
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after expert systems; authorization before any side effect or retrieval of restricted data; observability at the transition from symbols to statistics introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after expert systems; authorization before any side effect or retrieval of restricted data; observability at the transition from symbols to statistics introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* New paradigms usually absorb rather than erase earlier engineering techniques.
 

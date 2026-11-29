@@ -27,6 +27,10 @@ One vendor showed routine policy lookups. Another was asked about an unclear exc
 
 Write the task and sources once and use the same held-out cases for every candidate. Include an exception where the expected behavior is to hand off. Agree which mistakes are unacceptable before looking at scores.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Deployment scope</li><li>Define workload and critical failures</li><li>Freeze requirements</li></ol>
+
 ## How it works
 
 Define the users, tasks, wrong outcomes, and acceptable fallback. Use equivalent inputs and evidence for each candidate. Reserve a critical slice for outcomes that should block a pilot.

@@ -830,3 +830,43 @@ CASES.update({
         ),
     ),
 })
+
+
+CASES.update({
+    "enterprise-ai-operating-model": CourseCase(
+        "One shared platform, two pilot requests",
+        "HarborLink has two teams asking for AI help. Nisha, who runs enablement, needs a way to distinguish a workable pilot from an appealing idea. Support can offer an internal policy guide. Finance wants a workflow that can affect reimbursements.",
+        (
+            Moment("Rank the proposal after the owner is named",
+                   "The reimbursement sponsor shows a large savings estimate, but the intake form has no manual fallback or reviewer.",
+                   "Return the request with the concrete decisions the sponsor must own. A measurable benefit helps choose among eligible requests."),
+            Moment("The shared gateway serves teams with different records",
+                   "Claims and support share approved model access. The support test fixture accidentally includes a claims evidence ID.",
+                   "Test the authorization where evidence is read. The gateway's approved model list answers a different question from who can read a source."),
+            Moment("A scorecard changes the release decision",
+                   "A candidate fixes a stale policy answer and accidentally answers a restricted request.",
+                   "Review the critical checks and store the exact candidate revision beside the outcome. Have the on-call lead demonstrate the manual route."),
+            Moment("The service bill falls and review time rises",
+                   "The candidate is cheap to call, but the help desk spends another hour reviewing its drafts.",
+                   "Compare costs per verified task rather than per model call. Give the reviewer time and a named support owner before expanding the cohort."),
+        ),
+    ),
+    "langsmith-observability-and-evals": CourseCase(
+        "A policy answer cites last month's rules",
+        "HarborLink's pilot answers employee questions from dated policies. Meera receives a report that a citation was stale. Her team needs a way to distinguish bad source retrieval from a prompt error without sharing the original employee message.",
+        (
+            Moment("Start with the failing stage",
+                   "The request succeeded at the API boundary, although the reference source was an old policy revision.",
+                   "Use a small trace tree to distinguish retrieval, output validation and final outcome. Keep employee input and unrestricted tool payloads out of the trace."),
+            Moment("Add a case for what should not be answered",
+                   "One evaluation example rewards a current citation, while another should produce an abstention.",
+                   "Require the output shape as well as the expected value. A missing source field is different from a deliberate null source on a valid abstention."),
+            Moment("Tie a reviewer decision to the experiment",
+                   "Two runs each pass two fixtures, but only one honors the restricted-source case.",
+                   "Open the case-level experiment view and label the failing slice. A revision can be ready for review only when that slice has evidence."),
+            Moment("Keep feedback distinct from a regression fixture",
+                   "A production report includes a document and a comment from an employee.",
+                   "Ask a policy owner to verify the failure and create a synthetic case with the same mechanism. Keep the trace under its original access policy."),
+        ),
+    ),
+})

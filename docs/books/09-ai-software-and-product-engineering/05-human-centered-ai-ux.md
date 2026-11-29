@@ -53,15 +53,9 @@ Expose uncertain or rejected suggestions with their reason and permit editing in
 !!! note "Enduring principle"
     Trust grows from control, evidence, and recoverability—not from confident prose.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["User problem"] --> N1["Specification"]
-  N1["Specification"] --> N2["Implementation"]
-  N2["Implementation"] --> N3["Evaluation"]
-  N3["Evaluation"] --> N4["Release evidence"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Uncertain output</li><li>Show evidence and a next action</li><li>Capture correction or handoff</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **AI Software and Product Engineering**, make the fol
 
 ## Failure clinic
 
+**Diagnosis exercise:** How should citations appear in high-risk flows?
+
+??? question "Diagnosis guidance"
+    Inline evidence beside action buttons, not footnotes after confirm.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover uncertainty ux or citations | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | human-centered ai ux is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | human-centered ai ux is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in accessibility without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream uncertainty ux behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Design uncertainty, citations, previews, correction, undo, approval, feedback, accessibility, and graceful failure. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Design uncertainty, citations, previews, correction, undo, approval, feedback, accessibility, and graceful failure. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Design uncertainty, citations, previews, correction, undo, approval, feedback, a
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after citations; authorization before any side effect or retrieval of restricted data; observability at the transition human-centered ai ux introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after citations; authorization before any side effect or retrieval of restricted data; observability at the transition human-centered ai ux introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Trust grows from control, evidence, and recoverability—not from confident prose.
 

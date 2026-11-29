@@ -38,6 +38,10 @@ The revisions may look small on a screen. They create different plans for a pare
 
 Try another version of the exercise. The school moves only one class online. Which words prevent a parent of a different class from mistakenly staying home?
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Fluent claim</li><li>Find the authoritative record</li><li>Keep only supported statements</li></ol>
+
 ## How it works
 
 Language models generate plausible continuations based on learned patterns and supplied context. A fluent answer can include unsupported facts, outdated details, or an invented source. A link or citation is useful only when it actually supports the claim.

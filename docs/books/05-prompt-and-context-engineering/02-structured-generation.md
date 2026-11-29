@@ -53,15 +53,9 @@ Use schema validation for required fields and format. Separately verify assertio
 !!! note "Enduring principle"
     Free-form model output must become validated data before software trusts it.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Trusted instructions"] --> N1["Selected state"]
-  N1["Selected state"] --> N2["Evidence"]
-  N2["Evidence"] --> N3["Model"]
-  N3["Model"] --> N4["Validated output"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Model output</li><li>Parse the structure</li><li>Validate fields and rules</li><li>Accept or fall back</li></ol>
 
 ## Core concepts
 
@@ -128,16 +122,22 @@ Retries re-invoke models or tools after transient failures or validation misses,
 Run this short Python demonstration of **structured generation**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-schema = {"type": "object", "required": ["total"], "properties": {"total": {"type": "number"}}}
-payloads = [{"total": 12.5}, {"total": "12.50"}, {"total": 12.5, "note": "'; DROP TABLE--"}]
-def validate(p):
-    if not isinstance(p.get("total"), (int, float)):
-        return False, "total must be numeric"
-    return True, "ok"
-for p in payloads:
-    ok, msg = validate(p)
-    print({"payload": p, "valid": ok, "msg": msg})
+from math import isfinite
+
+def validate(payload):
+    if not isinstance(payload, dict) or set(payload) != {"total"}:
+        return False
+    total = payload["total"]
+    return type(total) in (int, float) and isfinite(total)
+
+cases = [(12.5, True), ("12.50", False), (True, False), (float("inf"), False)]
+for total, expected in cases:
+    assert validate({"total": total}) == expected
+assert not validate({"total": 12.5, "unexpected": 1})
+print("validated", len(cases) + 1, "cases")
 ```
+
+**Read the result.** The validator rejects a numeric string, a boolean, a non-finite value, and an extra field. Parsing JSON and enforcing a contract are separate steps.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -187,16 +187,21 @@ For a production design in **Prompt and Context Engineering**, make the followin
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do repair loops differ from hoping the model self-corrects silently?
+
+??? question "Diagnosis guidance"
+    Repairs log failures and feed errors back explicitly.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover json schema or structured output | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | structured generation is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | structured generation is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in retries without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream json schema behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Use schemas, constrained decoding, validation, repair, retries, and typed application boundaries. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Use schemas, constrained decoding, validation, repair, retries, and typed application boundaries. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -224,7 +229,7 @@ Use schemas, constrained decoding, validation, repair, retries, and typed applic
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after structured output; authorization before any side effect or retrieval of restricted data; observability at the transition structured generation introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after structured output; authorization before any side effect or retrieval of restricted data; observability at the transition structured generation introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Free-form model output must become validated data before software trusts it.
 

@@ -27,6 +27,10 @@ A stricter threshold improves accuracy among answered cases and doubles the case
 
 Report accepted error, coverage, and review workload together. Choose the threshold on validation using an explicit error and handoff cost, then report results on held-out cases once.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Predictions and confidence</li><li>Vary abstention threshold</li><li>Compare error and coverage</li></ol>
+
 ## How it works
 
 A selective classifier can hand uncertain cases to a person. Accuracy among answered cases can look high if the system answers very little, so report coverage alongside it. Use independently estimated costs for mistakes and reviews. Choose the threshold with validation data and freeze it before evaluating test.
@@ -45,7 +49,7 @@ If one mistaken route costs four minutes and a review costs one, a threshold may
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/model-selection-and-adaptation.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from collections import defaultdict

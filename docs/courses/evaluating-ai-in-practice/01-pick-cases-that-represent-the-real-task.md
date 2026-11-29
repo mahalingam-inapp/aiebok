@@ -27,6 +27,10 @@ Ben’s first three examples are routine meeting reminders. None contains a canc
 
 Sample typical work and add cases a polished draft could get wrong. For example, include a notice with no confirmed date, one with a late change, and one with private detail that should stay out.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Real workload</li><li>Pick routine, uncertain and unsupported cases</li><li>Write expected outcomes</li></ol>
+
 ## How it works
 
 A useful comparison begins with real work patterns. Choose cases that expose different demands rather than multiple versions of the easiest example. Define the intended answer or decision from a trusted source before testing. Replace personal information with invented equivalents.

@@ -27,6 +27,10 @@ Two routes look reasonable in the planner's prose. One uses a closed lift and th
 
 Run an independent feasibility check over the structured routes. Track when a valid route is never proposed separately from when the verifier accepts a bad route.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Candidate routes and closed stations</li><li>Check feasibility and cost</li><li>Select a valid result</li></ol>
+
 ## How it works
 
 A generator proposes candidates, and a separate verifier checks observable conditions. For deterministic tasks, a test or solver can verify an answer. A learned judge adds another fallible estimate. Increasing sample count helps only when candidates add useful diversity and the verifier recognizes valid answers.
@@ -46,7 +50,7 @@ A route planner proposes traces. The verifier checks which edges exist, whether 
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/reasoning-efficient-inference.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 edges = {("West", "Lift"): 2, ("Lift", "East"): 2, ("West", "East"): 7}

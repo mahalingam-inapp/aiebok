@@ -27,6 +27,10 @@ A maintenance alert is neither clearly routine nor obviously urgent. The model i
 
 Write the action and review costs before choosing a threshold. Track how often the policy defers and whether the team can handle that load.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Estimated probability and outcome costs</li><li>Compare act, wait and review</li><li>Pick lowest expected cost</li></ol>
+
 ## How it works
 
 A predictive model estimates outcomes. A policy chooses an action given the estimate, constraints and consequences. For binary action with two wrong-decision costs and zero cost for correct decisions, act when the probability exceeds the false-positive cost divided by the sum of error costs. Deferral adds a third option with its own cost and capacity. A reliability diagram checks calibration across groups of forecasts.

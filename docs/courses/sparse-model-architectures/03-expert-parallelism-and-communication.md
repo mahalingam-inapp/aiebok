@@ -27,6 +27,10 @@ The sparsest candidate reduces expert FLOPs in a spreadsheet. Its busiest expert
 
 Estimate the outgoing and return payload. Mark the synchronization cost and collective startup as unknown. Watch the busiest rank before attributing a latency miss to the model math.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Token and expert devices</li><li>Count remote sends and returns</li><li>Identify the busiest rank</li></ol>
+
 ## How it works
 
 Expert parallelism distributes expert weights across devices. A token whose chosen expert is remote must send an activation and receive the transformed activation. Traffic depends on the routing distribution, placement, shared replication, and message layout. A simplified byte count excludes collective startup, padding and synchronization, so it cannot predict latency by itself.
@@ -46,7 +50,7 @@ For 64 remote assignments of width 4096 at two bytes per number, dispatch and re
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/sparse-model-architectures.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def remote_bytes(assignments, placements, width, element_bytes):

@@ -27,6 +27,10 @@ Whitespace should collapse in tickets. Empty inputs must still go to review. The
 
 Write acceptance cases before implementation. Include a failing case that demonstrates the new requirement and a passing case for what people already expect.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Change brief</li><li>Freeze old and new expected behavior</li><li>Reproduce a failed acceptance case</li></ol>
+
 ## How it works
 
 An acceptance case states an observable input and expected output. Freeze current behaviors you want to preserve before asking for a change, and keep acceptance cases independent from any particular implementation. A small fixture makes a failing example cheap to inspect.

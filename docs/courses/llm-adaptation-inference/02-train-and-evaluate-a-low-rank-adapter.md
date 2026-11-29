@@ -27,6 +27,10 @@ A low-rank correction learns the labels in training. The evaluation set also con
 
 Compare loss and routing accuracy on data held out before training. Verify that base parameters stayed fixed. Compare against retrieval because a change in adaptation accuracy alone cannot tell you which system to ship.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Frozen weights and examples</li><li>Train low-rank change</li><li>Measure held-out error</li></ol>
+
 ## How it works
 
 A low-rank adapter writes a correction as the product of two small matrices. The base weights stay frozen. Optimize on training loss and compare held-out metrics using the same tokenizer, cases, and scoring approach.
@@ -45,7 +49,7 @@ A repeated output convention can be learned from examples. A recently changed ph
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/llm-adaptation-inference.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 # Rank one correction: A maps two input features to one number; B maps that to three logits.

@@ -39,6 +39,10 @@ In the existing workflow, the desk retains ownership until the shift lead sees a
 
 Ask an operator to perform these steps using the workbook output as evidence. They should be able to tell whether the pilot acted, whether staff still own the ticket, and when they need to do something. A green automated assertion can confirm a route; the rehearsal checks whether the customer can safely run the process.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Shadow traffic</li><li>Replay representative cases</li><li>Attribute contract and service failures</li></ol>
+
 ## How it works
 
 A shadow run records proposed actions while the original workflow retains control. Test the same inputs for both workflows and compare decisions and timing. Make failures easy to retry without duplicating the outcome.
@@ -57,7 +61,7 @@ When the routing dependency is unavailable, leave the ticket in manual triage. I
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/customer-pilot-engineering.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 class Intake:

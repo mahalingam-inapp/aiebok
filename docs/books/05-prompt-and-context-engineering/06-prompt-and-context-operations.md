@@ -53,15 +53,9 @@ Version the prompt, input fixture, output validation, and reviewer decision toge
 !!! note "Enduring principle"
     Context changes are software changes and require evidence, review, and rollback.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Trusted instructions"] --> N1["Selected state"]
-  N1["Selected state"] --> N2["Evidence"]
-  N2["Evidence"] --> N3["Model"]
-  N3["Model"] --> N4["Validated output"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Prompt revision</li><li>Replay fixed cases</li><li>Compare metrics</li><li>Promote or restore</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Prompt and Context Engineering**, make the followin
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do context traces help debug a regression?
+
+??? question "Diagnosis guidance"
+    Traces show which sections/assemblies differ between versions.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover prompt versioning or context traces | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | prompt and context operations is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | prompt and context operations is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in regression evaluation without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream prompt versioning behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Version prompts, trace context, cache safely, run regressions, compare variants, and monitor cost and quality. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Version prompts, trace context, cache safely, run regressions, compare variants, and monitor cost and quality. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Version prompts, trace context, cache safely, run regressions, compare variants,
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after context traces; authorization before any side effect or retrieval of restricted data; observability at the transition prompt and context operations introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after context traces; authorization before any side effect or retrieval of restricted data; observability at the transition prompt and context operations introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Context changes are software changes and require evidence, review, and rollback.
 

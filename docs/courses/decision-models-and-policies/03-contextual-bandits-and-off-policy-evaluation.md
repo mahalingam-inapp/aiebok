@@ -27,6 +27,10 @@ The log has thousands of observations, but a rarely selected region has very lit
 
 Record the logging policy's action probabilities and measure overlap. Examine effective sample size and stop the comparison if the target action has no historical support.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Logged actions, propensities and rewards</li><li>Check support</li><li>Estimate value and effective sample size</li></ol>
+
 ## How it works
 
 A contextual bandit observes context, chooses one action and receives feedback for that action. Logged outcomes are therefore selected by the behavior policy. Inverse propensity scoring reweights a logged reward by target probability divided by logging probability. For a deterministic target, the numerator is an indicator. A policy that chooses actions with zero logging probability cannot be evaluated this way in those contexts.
@@ -46,7 +50,7 @@ When an action has probability one quarter under the logger and the new policy a
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/decision-models-and-policies.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def ips(rows):

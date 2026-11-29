@@ -53,15 +53,9 @@ Make progress observable and set a stopping condition tied to budget and evidenc
 !!! note "Enduring principle"
     An agent loop without explicit state and stopping rules is an unreliable retry loop.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal and state"] --> N1["Plan"]
-  N1["Plan"] --> N2["Act"]
-  N2["Act"] --> N3["Checkpoint"]
-  N3["Checkpoint"] --> N4["Stop or continue"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>State and goal</li><li>Select an allowed action</li><li>Observe result</li><li>Continue or stop</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Agent Systems**, make the following explicit for **
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does reflection differ from blind retry?
+
+??? question "Diagnosis guidance"
+    Reflection diagnoses failure cause before next action.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover plan-act-observe or state | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the agent loop is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the agent loop is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in budgets without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream plan-act-observe behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Connect goal, state, planning, action, observation, reflection, and termination into a bounded state machine. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Connect goal, state, planning, action, observation, reflection, and termination into a bounded state machine. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Connect goal, state, planning, action, observation, reflection, and termination 
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after state; authorization before any side effect or retrieval of restricted data; observability at the transition the agent loop introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after state; authorization before any side effect or retrieval of restricted data; observability at the transition the agent loop introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* An agent loop without explicit state and stopping rules is an unreliable retry loop.
 

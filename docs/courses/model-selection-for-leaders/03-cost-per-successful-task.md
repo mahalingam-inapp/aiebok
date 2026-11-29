@@ -27,6 +27,10 @@ A candidate costs 12 units for a run and gives 9 acceptable answers. A second co
 
 The measured service costs are about 1.33 and 2.22 per acceptable answer. Compare them after adding reviewer time at a consistent rate. Keep costs and critical failure gates separate.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Service and review costs</li><li>Divide by verified completions</li><li>Compare operational burden</li></ol>
+
 ## How it works
 
 Divide total spend on the cases by the number of correct outcomes. Review and rework contribute to operating costs. Report latency and reliability on the actual workflow because they change who can use the system.

@@ -27,6 +27,10 @@ Facilities confirms the entrance but asks Maya to verify a portable ramp. The pu
 
 Send the reviewer the draft, the confirmed entrance, the unanswered ramp question, and the time the notice must go out. Give the reviewer a safe interim option such as publishing confirmed details with a contact for accessibility questions.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Conflicting dates</li><li>Send both sources to the owner</li><li>Wait for a decision</li></ol>
+
 ## How it works
 
 A handoff names who reviews the issue, what evidence they receive, and what action waits for their decision. Define the trigger before using the workflow so the same situation gets the same treatment.

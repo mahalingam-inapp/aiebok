@@ -27,6 +27,10 @@ The preferred candidate meets the speed budget for routine cases. Its results fo
 
 Record the approved audience, who verifies outputs, the failure that pauses use, and what evidence permits a broader rollout. A defensible recommendation can include a manual path for untested work.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Candidate and test versions</li><li>Agree on the approved scope</li><li>Set repeat and stop conditions</li></ol>
+
 ## How it works
 
 Agree on release gates before comparing results. Among eligible options, choose on the most relevant measured dimensions. Record what new evidence, price change, or rollout failure would alter the decision.

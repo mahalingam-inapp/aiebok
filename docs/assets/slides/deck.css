@@ -202,3 +202,25 @@ h2 { font-size: clamp(1.65rem, 3.7vw, 3rem); }
   .slide:last-child { break-after: auto; }
   .slide--title .course, .slide--title .lead { color: #1a1c2e; }
 }
+
+.card-section-link {
+  display: inline-block;
+  margin-top: .9rem;
+  color: var(--accent-dark);
+  text-underline-offset: .18em;
+  font-weight: 650;
+}
+.slide--title .card-section-link { color: #f9dadb; }
+.code-example {
+  max-inline-size: 100%;
+}
+.code-example pre {
+  margin: .6rem 0;
+  padding: .75rem;
+  max-block-size: 23rem;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  background: var(--paper-alt);
+  border-radius: .35rem;
+  font-size: .9rem;
+}

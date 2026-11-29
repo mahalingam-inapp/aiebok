@@ -27,6 +27,10 @@ A reviewer and a guest supply the same meeting identifier. Both requests satisfy
 
 Check caller and resource policy in addition to argument shape. Record a denied request without sending it to the tool. This keeps a correctness check from being mistaken for authorization.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Proposed tool and arguments</li><li>Check actor scope and schema</li><li>Deny or allow</li></ol>
+
 ## How it works
 
 A schema constrains shape. Application policy decides who may call a tool and on which resource. Bound the tool surface to a known registry, and route invalid requests to a reviewable outcome.
@@ -45,7 +49,7 @@ A reviewer may look up a team agenda. A guest with the same input shape has no p
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/durable-agent-tool-runtime.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 events = []

@@ -1,18 +1,19 @@
 """Lab 1.4: The Mathematics Engineers Need"""
 
 import math
-a = [3.0, 0.0, 1.0]
-b = [2.0, 0.0, 2.0]
+
 def cosine(u, v):
-    dot = sum(x*y for x, y in zip(u, v))
-    nu = math.sqrt(sum(x*x for x in u))
-    nv = math.sqrt(sum(y*y for y in v))
-    return dot / (nu * nv)
+    if len(u) != len(v):
+        raise ValueError("vectors must have the same dimension")
+    norm = math.hypot(*u) * math.hypot(*v)
+    return sum(x * y for x, y in zip(u, v)) / norm if norm else None
+
 def softmax(xs):
-    m = max(xs)
-    ex = [math.exp(x - m) for x in xs]
-    s = sum(ex)
-    return [e/s for e in ex]
-sims = [cosine(a, b), cosine(a, a), cosine(b, b)]
-print("cosines:", [round(c, 3) for c in sims])
-print("softmax:", [round(p, 3) for p in softmax(sims)])
+    weights = [math.exp(x - max(xs)) for x in xs]
+    return [weight / sum(weights) for weight in weights]
+
+a, b = [3.0, 0.0, 1.0], [2.0, 0.0, 2.0]
+scores = [cosine(a, b), cosine(a, a)]
+assert cosine(a, [0.0] * len(a)) is None
+print([round(score, 3) for score in scores])
+print([round(weight, 3) for weight in softmax(scores)])

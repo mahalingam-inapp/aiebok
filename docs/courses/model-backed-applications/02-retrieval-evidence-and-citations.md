@@ -27,6 +27,10 @@ A reviewer can see a private payroll policy. A normal employee asks the same que
 
 Filter evidence by role before ranking and validate each citation against material actually available to the response. Test both roles using the same question so a retrieval success never excuses a permission failure.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Query and audience</li><li>Filter allowed passages before ranking</li><li>Return scoped citation IDs</li></ol>
+
 ## How it works
 
 Start with lexical retrieval over passages with stable IDs and explicit roles. Filter relevance candidates by permission before scoring, then check that model citations refer to the actual retrieved snippets. ID validation catches fabricated citations. Checking the answer against the passage is a separate step.
@@ -45,7 +49,7 @@ A travel-policy question may retrieve a correct current article and an unrelated
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/model-backed-applications.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 import re

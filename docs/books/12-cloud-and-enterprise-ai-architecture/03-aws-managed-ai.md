@@ -53,15 +53,9 @@ Tie each managed dependency to a service boundary and test a reduced-capability 
 !!! note "Enduring principle"
     Start with logical capabilities; use managed services where their constraints match the system.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Logical capability"] --> N1["Trust boundary"]
-  N1["Trust boundary"] --> N2["Managed service"]
-  N2["Managed service"] --> N3["SLO"]
-  N3["SLO"] --> N4["Governance"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>AWS workload</li><li>Scope a workload IAM role</li><li>Connect Bedrock and approved evidence</li><li>Verify telemetry and recovery</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Cloud and Enterprise AI Architecture**, make the fo
 
 ## Failure clinic
 
+**Diagnosis exercise:** What trade do managed services impose?
+
+??? question "Diagnosis guidance"
+    Less ops, more coupling and constraint.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover amazon bedrock or sagemaker | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | aws managed ai is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | aws managed ai is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in cloudwatch and iam without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream amazon bedrock behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Map foundation models, ML lifecycle, retrieval, serverless compute, containers, workflow, identity, storage, and monitoring to AWS services. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Map foundation models, ML lifecycle, retrieval, serverless compute, containers, workflow, identity, storage, and monitoring to AWS services. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Map foundation models, ML lifecycle, retrieval, serverless compute, containers, 
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after sagemaker; authorization before any side effect or retrieval of restricted data; observability at the transition aws managed ai introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after sagemaker; authorization before any side effect or retrieval of restricted data; observability at the transition aws managed ai introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Start with logical capabilities; use managed services where their constraints match the system.
 

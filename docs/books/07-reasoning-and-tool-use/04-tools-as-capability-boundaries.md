@@ -53,15 +53,9 @@ Make read and write separate tools with independent authorizations. Confirm the 
 !!! note "Enduring principle"
     Probabilistic intent must cross a deterministic, authorized boundary before effects occur.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["Candidate plans"]
-  N1["Candidate plans"] --> N2["Tools"]
-  N2["Tools"] --> N3["Observations"]
-  N3["Observations"] --> N4["Verifier"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Proposed tool call</li><li>Check capability and arguments</li><li>Execute only the scoped action</li></ol>
 
 ## Core concepts
 
@@ -136,10 +130,12 @@ def search_tool(query: str) -> dict:
     return {"results": [f"hit for {query!r}"]}
 for q in ["budget policy", "", 123]:
     try:
-        print(search_tool(q) if isinstance(q, str) else search_tool(str(q)))
+        print(search_tool(q))
     except ValueError as e:
         print({"error": str(e)})
 ```
+
+**Read the result.** A non-string stays a non-string until validation rejects it. Converting it to a string before the check would hide the invalid input.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -189,16 +185,21 @@ For a production design in **Reasoning and Tool Use**, make the following explic
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do timeouts protect the agent loop?
+
+??? question "Diagnosis guidance"
+    Hung tools exhaust step budget.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover function calling or tool schemas | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | tools as capability boundaries is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | tools as capability boundaries is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in permissions without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream function calling behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Design typed tools, schemas, descriptions, errors, timeouts, idempotency, permissions, and audit records. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Design typed tools, schemas, descriptions, errors, timeouts, idempotency, permissions, and audit records. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +227,7 @@ Design typed tools, schemas, descriptions, errors, timeouts, idempotency, permis
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after tool schemas; authorization before any side effect or retrieval of restricted data; observability at the transition tools as capability boundaries introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after tool schemas; authorization before any side effect or retrieval of restricted data; observability at the transition tools as capability boundaries introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Probabilistic intent must cross a deterministic, authorized boundary before effects occur.
 

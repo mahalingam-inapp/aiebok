@@ -53,15 +53,9 @@ Write an observable rubric for each dimension and ask both reviewers to rate a s
 !!! note "Enduring principle"
     Every metric encodes a theory of quality; validate that theory against real decisions.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Requirements"] --> N1["Cases and threats"]
-  N1["Cases and threats"] --> N2["Measures"]
-  N2["Measures"] --> N3["Risk gate"]
-  N3["Risk gate"] --> N4["Assurance record"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Response and rubric</li><li>Collect scores and reviewer labels</li><li>Measure agreement</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Evaluation, Safety, and Governance**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do confidence intervals change release decisions?
+
+??? question "Diagnosis guidance"
+    Wide CI on small slice means pass rate uncertain—gate may fail.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover deterministic metrics or human evaluation | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | metrics and human judgment is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | metrics and human judgment is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in inter-rater agreement without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream deterministic metrics behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Combine exact metrics, semantic similarity, pairwise comparison, human review, LLM judges, calibration, and uncertainty. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Combine exact metrics, semantic similarity, pairwise comparison, human review, LLM judges, calibration, and uncertainty. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Combine exact metrics, semantic similarity, pairwise comparison, human review, L
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after human evaluation; authorization before any side effect or retrieval of restricted data; observability at the transition metrics and human judgment introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after human evaluation; authorization before any side effect or retrieval of restricted data; observability at the transition metrics and human judgment introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Every metric encodes a theory of quality; validate that theory against real decisions.
 

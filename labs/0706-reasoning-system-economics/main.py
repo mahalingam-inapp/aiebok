@@ -7,8 +7,10 @@ routes = [
 ]
 def pick(uncertainty, budget):
     opts = [r for r in routes if r["cost"] <= budget]
+    if not opts:
+        return None
     if uncertainty < 0.3:
-        return opts[0]
+        return min(opts, key=lambda r: r["cost"])
     return max(opts, key=lambda r: r["quality"])
 print(pick(0.25, 4))
 print(pick(0.8, 4))

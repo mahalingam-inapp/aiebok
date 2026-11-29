@@ -53,15 +53,9 @@ Observe elapsed time from request to accepted change. If the constraint is revie
 !!! note "Enduring principle"
     Optimize the human outcome, not the amount of AI in the product.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["User problem"] --> N1["Specification"]
-  N1["Specification"] --> N2["Implementation"]
-  N2["Implementation"] --> N3["Evaluation"]
-  N3["Evaluation"] --> N4["Release evidence"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>User workflow and friction</li><li>Define measurable improvement</li><li>Test a scoped pilot</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **AI Software and Product Engineering**, make the fol
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do gameable metrics create false success?
+
+??? question "Diagnosis guidance"
+    Metric improves while compliance worsens.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover user research or jobs-to-be-done | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | discovering the right problem is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | discovering the right problem is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in success metrics without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream user research behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Identify user jobs, workflow constraints, baseline performance, capability fit, failure cost, and measurable value before building. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Identify user jobs, workflow constraints, baseline performance, capability fit, failure cost, and measurable value before building. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Identify user jobs, workflow constraints, baseline performance, capability fit, 
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after jobs-to-be-done; authorization before any side effect or retrieval of restricted data; observability at the transition discovering the right problem introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after jobs-to-be-done; authorization before any side effect or retrieval of restricted data; observability at the transition discovering the right problem introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Optimize the human outcome, not the amount of AI in the product.
 

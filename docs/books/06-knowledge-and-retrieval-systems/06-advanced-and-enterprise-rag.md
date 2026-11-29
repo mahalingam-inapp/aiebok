@@ -53,15 +53,9 @@ Apply access controls before retrieval or context assembly and maintain separate
 !!! note "Enduring principle"
     Advanced orchestration cannot compensate for weak data, retrieval, authorization, or evaluation.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Sources"] --> N1["Ingest"]
-  N1["Ingest"] --> N2["Retrieve and rerank"]
-  N2["Retrieve and rerank"] --> N3["Generate"]
-  N3["Generate"] --> N4["Cite and evaluate"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Trusted identity and current policy</li><li>Enforce scope at query time</li><li>Trace access and retrieval</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Knowledge and Retrieval Systems**, make the followi
 
 ## Failure clinic
 
+**Diagnosis exercise:** When is adaptive retrieval worth the routing complexity?
+
+??? question "Diagnosis guidance"
+    When simple queries dominate and multi-hop slice is small but costly.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover graph rag or multi-hop retrieval | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | advanced and enterprise rag is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | advanced and enterprise rag is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in freshness without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream graph rag behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Study graph, multi-hop, adaptive, and agentic retrieval together with tenancy, freshness, security, resilience, and cost. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Study graph, multi-hop, adaptive, and agentic retrieval together with tenancy, freshness, security, resilience, and cost. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Study graph, multi-hop, adaptive, and agentic retrieval together with tenancy, f
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after multi-hop retrieval; authorization before any side effect or retrieval of restricted data; observability at the transition advanced and enterprise rag introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after multi-hop retrieval; authorization before any side effect or retrieval of restricted data; observability at the transition advanced and enterprise rag introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Advanced orchestration cannot compensate for weak data, retrieval, authorization, or evaluation.
 

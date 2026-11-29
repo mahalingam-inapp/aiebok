@@ -8,6 +8,6 @@ def search_tool(query: str) -> dict:
     return {"results": [f"hit for {query!r}"]}
 for q in ["budget policy", "", 123]:
     try:
-        print(search_tool(q) if isinstance(q, str) else search_tool(str(q)))
+        print(search_tool(q))
     except ValueError as e:
         print({"error": str(e)})

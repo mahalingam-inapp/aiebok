@@ -63,15 +63,9 @@ These checks isolate a missing source, a wrong conclusion, and a poor fallback. 
 !!! note "Enduring principle"
     A citation is useful only when it supports the nearby claim and resolves to source evidence.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Sources"] --> N1["Ingest"]
-  N1["Ingest"] --> N2["Retrieve and rerank"]
-  N2["Retrieve and rerank"] --> N3["Generate"]
-  N3["Generate"] --> N4["Cite and evaluate"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Claim and retrieved passages</li><li>Check source ID and support</li><li>Answer or abstain</li></ol>
 
 ## Core concepts
 
@@ -138,17 +132,19 @@ Answer validation runs programmatic checks—schema, arithmetic, citation alignm
 Run this short Python demonstration of **rag generation and citations**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-CHAPTER = "6.5"
-print("chapter hook:", CHAPTER)
-claim = "PTO cap is 300 hours"
-source = "PTO accrual cap is 240 hours"
-claim_tokens = set(claim.lower().split())
-source_tokens = set(source.lower().split())
-overlap = len(claim_tokens & source_tokens) / len(claim_tokens)
-print({"overlap": round(overlap, 2), "supported": "240" in source and "240" in claim})
-print("---")
-print("change one input above, predict output, re-run")
+# Fixture of structured claims extracted from a single policy field.
+source = {"id": "leave-v2", "section": "accrual_cap", "value": 240, "unit": "hours"}
+
+def supported(claim, evidence):
+    keys = ("id", "section", "value", "unit")
+    return all(key in claim and claim[key] == evidence[key] for key in keys)
+
+fixtures = [source, {**source, "value": 300}, {**source, "unit": "days"}]
+assert [supported(claim, source) for claim in fixtures] == [True, False, False]
+print([supported(claim, source) for claim in fixtures])
 ```
+
+**Read the result.** The changed value and changed unit both fail. The fixture checks one structured policy field. It does not verify an unrestricted paraphrase.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -243,16 +239,21 @@ For a production design in **Knowledge and Retrieval Systems**, make the followi
 
 ## Failure clinic
 
+**Diagnosis exercise:** How should the system behave with missing evidence?
+
+??? question "Diagnosis guidance"
+    Abstain or ask clarifying question—never invent.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover grounded generation or abstention | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | rag generation and citations is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | rag generation and citations is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in answer validation without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream grounded generation behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Construct grounded prompts, handle missing evidence, attribute claims, validate citations, and avoid unsupported synthesis. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Construct grounded prompts, handle missing evidence, attribute claims, validate citations, and avoid unsupported synthesis. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -280,7 +281,7 @@ Construct grounded prompts, handle missing evidence, attribute claims, validate 
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after abstention; authorization before any side effect or retrieval of restricted data; observability at the transition rag generation and citations introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after abstention; authorization before any side effect or retrieval of restricted data; observability at the transition rag generation and citations introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* A citation is useful only when it supports the nearby claim and resolves to source evidence.
 

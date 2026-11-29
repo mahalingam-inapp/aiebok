@@ -27,6 +27,10 @@ The tool saves eight minutes drafting a notice. Ben then spends five minutes ver
 
 This draft took one minute more than the baseline once the extra review work is included. Keep a time column for each stage and count which corrections were consequential. Do not remove aborted drafts from the comparison.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Two workflows</li><li>Count elapsed work and corrections</li><li>Compare total review burden</li></ol>
+
 ## How it works
 
 Measure drafting, verification, rework, and handoff separately. Track how many outputs required major edits. A faster initial answer can increase total effort if checking and correction are expensive.

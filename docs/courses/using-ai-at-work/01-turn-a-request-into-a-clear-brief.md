@@ -27,6 +27,10 @@ Maya has confirmed the address, room number, and start time. An earlier message 
 
 Separate verified facts from pending details in the brief. Say who will read it, what the reader needs to do, and which uncertainty must stay visible. For the entrance, ask the draft to say accessibility directions will follow.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Informal request</li><li>Specify audience, sources and acceptance</li><li>Check the draft</li></ol>
+
 ## How it works
 
 A useful brief specifies who will read the output, the intended decision or action, which facts to use, and the shape of the response. Explicit unknowns give the reviewer a way to distinguish missing information from invented detail.

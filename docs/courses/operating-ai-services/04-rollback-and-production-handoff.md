@@ -27,6 +27,10 @@ The on-call operator moves the active pointer back to the last stable revision. 
 
 Reopen the state if relevant and send a smoke request through the serving interface. Compare requested and served versions and log the decision. A successful configuration write is not itself evidence of recovery.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Rollback request</li><li>Restore stable revision</li><li>Verify a known request and hand off</li></ol>
+
 ## How it works
 
 Rollback restores the previous serving version. Keep the decision durable and include it in the operator log. After changing the pointer, send a smoke request through the serving endpoint. In hosted environments, use a managed secret store, readiness checks, and an explicit release owner.
@@ -45,7 +49,7 @@ A blocked canary reassigns the production pointer to v1. After reopening its sta
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/operating-ai-services.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from urllib.request import Request, ProxyHandler, build_opener

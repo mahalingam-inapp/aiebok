@@ -27,6 +27,10 @@ Amal considers using the same service to translate a short public message and to
 
 Begin with a reversible drafting task and arrange a competent review of names, dates, meaning, and accessibility. Eligibility decisions need the school's policy and a responsible person with authority. The convenience of a tool does not extend its authority.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Candidate tasks</li><li>Compare consequence and reversibility</li><li>Select a reviewed pilot</li></ol>
+
 ## How it works
 
 Consider the consequences of a wrong answer, how quickly someone can catch it, and whether it can be reversed. Low-stakes drafting can be a good trial when a reviewer understands the source material. Decisions affecting people, money, or safety call for tighter controls and a clear owner.

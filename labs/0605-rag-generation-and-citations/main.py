@@ -1,12 +1,12 @@
 """Lab 6.5: RAG Generation and Citations"""
 
-CHAPTER = "6.5"
-print("chapter hook:", CHAPTER)
-claim = "PTO cap is 300 hours"
-source = "PTO accrual cap is 240 hours"
-claim_tokens = set(claim.lower().split())
-source_tokens = set(source.lower().split())
-overlap = len(claim_tokens & source_tokens) / len(claim_tokens)
-print({"overlap": round(overlap, 2), "supported": "240" in source and "240" in claim})
-print("---")
-print("change one input above, predict output, re-run")
+# Fixture of structured claims extracted from a single policy field.
+source = {"id": "leave-v2", "section": "accrual_cap", "value": 240, "unit": "hours"}
+
+def supported(claim, evidence):
+    keys = ("id", "section", "value", "unit")
+    return all(key in claim and claim[key] == evidence[key] for key in keys)
+
+fixtures = [source, {**source, "value": 300}, {**source, "unit": "days"}]
+assert [supported(claim, source) for claim in fixtures] == [True, False, False]
+print([supported(claim, source) for claim in fixtures])

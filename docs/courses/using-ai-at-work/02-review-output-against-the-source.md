@@ -27,6 +27,10 @@ The draft adds ‘plenty of parking’ and changes the start from 10:30 to 10:00
 
 Mark claims that could change what a participant does. Trace each one to a source and remove unsupported additions. Review usefulness and factual support separately so a pleasant tone does not hide the wrong start time.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Draft and notes</li><li>Check each material claim</li><li>Correct omissions and unsupported details</li></ol>
+
 ## How it works
 
 Review a draft against its request and original evidence. Check names, dates, numbers, claims, and audience. A polished rewrite can silently change a requirement or remove a caveat.

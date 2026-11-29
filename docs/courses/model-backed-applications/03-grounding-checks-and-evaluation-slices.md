@@ -27,6 +27,10 @@ The right paragraph is in the retrieved set, but the assistant cites a source it
 
 Separate candidate recall, citation validity, and final behavior. Keep the same cases for each model and record a distinct abstention reason. That makes it possible to improve a prompt without masking a retrieval regression.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Frozen cases</li><li>Score retrieval and grounding separately</li><li>Locate invalid responses</li></ol>
+
 ## How it works
 
 Keep a frozen set of inputs with expected outcomes and evidence. Evaluate retrieval, citation support, and final decisions separately. Report per-slice counts so a class of failure cannot disappear in aggregate accuracy. Exact-match excerpts are a conservative support check for this exercise. Evaluate paraphrases with a human rubric before accepting them.
@@ -45,7 +49,7 @@ A candidate may retrieve the right policy yet cite an unavailable ID. That case 
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/model-backed-applications.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from collections import defaultdict

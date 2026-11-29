@@ -73,6 +73,7 @@ extra_css:
   - assets/stylesheets/extra.css
   - assets/stylesheets/study-navigation.css
   - assets/stylesheets/learning-layout.css
+  - assets/stylesheets/lecture-flow.css
 
 extra_javascript:
   - assets/javascripts/external-links.js
@@ -107,6 +108,7 @@ nav:
           - "LLM Adaptation & Inference Engineer": getting-started/learning-paths/llm-adaptation-inference-engineer.md
           - "AI Reliability & Release Engineer": getting-started/learning-paths/ai-reliability-release-engineer.md
           - "Model Architecture & Decision Systems Engineer": getting-started/learning-paths/model-architecture-decision-engineer.md
+          - "Enterprise AI Enablement": getting-started/learning-paths/enterprise-ai-enablement.md
   - Courses:
       - Course Catalog: courses/index.md
       - Casebook: casebook/index.md
@@ -264,6 +266,22 @@ nav:
               - "Learn and evaluate from feedback":
                   - "Contextual bandits and off-policy evaluation": courses/decision-models-and-policies/03-contextual-bandits-and-off-policy-evaluation.md
                   - "Sequential decisions and safe policy rollout": courses/decision-models-and-policies/04-sequential-decisions-and-safe-policy-rollout.md
+          - "Enterprise AI Enablement and Operating Model":
+              - Overview: courses/enterprise-ai-operating-model/index.md
+              - "Select the work and design the platform boundary":
+                  - "Intake, baseline, and pilot ownership": courses/enterprise-ai-operating-model/01-intake-baseline-and-pilot-ownership.md
+                  - "The shared platform and its trust boundaries": courses/enterprise-ai-operating-model/02-the-shared-platform-and-its-trust-boundaries.md
+              - "Turn evidence into a controlled rollout":
+                  - "Approval, evidence, and release gates": courses/enterprise-ai-operating-model/03-approval-evidence-and-release-gates.md
+                  - "Adoption, support, and cost per verified task": courses/enterprise-ai-operating-model/04-adoption-support-and-cost-per-verified-task.md
+          - "LangSmith Observability and Evaluation":
+              - Overview: courses/langsmith-observability-and-evals/index.md
+              - "Instrument the workflow and collect evaluation evidence":
+                  - "LangSmith traces, projects, and data boundaries": courses/langsmith-observability-and-evals/01-langsmith-traces-projects-and-data-boundaries.md
+                  - "Freeze datasets and validate evaluators": courses/langsmith-observability-and-evals/02-freeze-datasets-and-validate-evaluators.md
+              - "Evaluate and act on feedback":
+                  - "Offline experiments and release decisions": courses/langsmith-observability-and-evals/03-offline-experiments-and-release-decisions.md
+                  - "Online evaluation, annotation, and feedback": courses/langsmith-observability-and-evals/04-online-evaluation-annotation-and-feedback.md
       - Technical Courses:
           - "Foundations of Intelligence":
               - Overview: books/01-foundations-of-intelligence/index.md
@@ -423,6 +441,7 @@ nav:
               - Cursor: guides/coding-agents/cursor.md
               - OpenCode: guides/coding-agents/opencode.md
               - Claude Code: guides/coding-agents/claude-code.md
+          - LangSmith Quickstart: guides/langsmith-enterprise-quickstart.md
           - UnderCover Claims Harness: guides/undercover-harness.md
   - Library:
       - Overview: reference/index.md
@@ -430,7 +449,7 @@ nav:
           - Map: knowledge-areas/index.md
       - Topic Index:
           - Lesson Catalog: lessons/index.md
-      - Concept Decks: concept-decks/index.md
+      - Learning Cards: concept-decks/index.md
       - Patterns:
           - Pattern Library: patterns/index.md
       - Architectures:

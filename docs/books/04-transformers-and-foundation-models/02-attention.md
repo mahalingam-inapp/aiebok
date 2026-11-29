@@ -53,15 +53,9 @@ Attention creates input-dependent mixtures of representations. It does not guara
 !!! note "Enduring principle"
     Attention is content-dependent routing of information.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Tokens"] --> N1["Attention"]
-  N1["Attention"] --> N2["Transformer layers"]
-  N2["Transformer layers"] --> N3["Logits"]
-  N3["Logits"] --> N4["Sampled token"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Query and keys</li><li>Scale dot products</li><li>Apply mask and softmax</li><li>Weight the values</li></ol>
 
 ## Core concepts
 
@@ -128,19 +122,21 @@ Attention masks zero out disallowed positions—future tokens in decoding, paddi
 Run this short Python demonstration of **attention**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-import math
-q = [1.0, 0.0]
-keys = [[0.9, 0.1], [0.0, 1.0], [0.9, 0.1]]
-def scaled_dot(q, k, scale):
-    return sum(a*b for a, b in zip(q, k)) / scale
-scale = math.sqrt(len(q))
-scores = [scaled_dot(q, k, scale) for k in keys]
-m = max(scores)
-weights = [math.exp(s-m) for s in scores]
-Z = sum(weights)
-weights = [w/Z for w in weights]
-print("weights:", [round(w, 3) for w in weights])
+from math import exp, sqrt
+
+query = (1, 0)
+keys = [(1, 0), (0, 1), (1, 0)]
+values = [10, 2, 99]
+allowed = [True, True, False]
+scores = [sum(q * k for q, k in zip(query, key)) / sqrt(len(query)) for key in keys]
+largest = max(score for score, keep in zip(scores, allowed) if keep)
+weights = [exp(score - largest) if keep else 0 for score, keep in zip(scores, allowed)]
+weights = [weight / sum(weights) for weight in weights]
+assert weights[2] == 0
+print("attention output", round(sum(w * v for w, v in zip(weights, values)), 3))
 ```
+
+**Read the result.** The last key would match the query but its weight is zero after masking. The value 99 makes a masking error visible in the final weighted output.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -190,16 +186,21 @@ For a production design in **Transformers and Foundation Models**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** How would an unscaled dot product distort weights when dimension grows?
+
+??? question "Diagnosis guidance"
+    Large dimensions inflate dot products → sharp softmax → vanishing gradients for other keys.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover queries or keys | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | attention is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | attention is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in attention masks without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream queries behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Build attention from queries, keys, values, similarity scores, normalization, and weighted aggregation. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Build attention from queries, keys, values, similarity scores, normalization, and weighted aggregation. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -227,7 +228,7 @@ Build attention from queries, keys, values, similarity scores, normalization, an
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after keys; authorization before any side effect or retrieval of restricted data; observability at the transition attention introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after keys; authorization before any side effect or retrieval of restricted data; observability at the transition attention introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Attention is content-dependent routing of information.
 

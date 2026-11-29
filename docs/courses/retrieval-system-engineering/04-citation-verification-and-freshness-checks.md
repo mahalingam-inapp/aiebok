@@ -27,6 +27,10 @@ A cached answer correctly quotes a passage that is now expired. The current inde
 
 Bind cached responses to relevant policy, audience, and revision state or revalidate before reuse. Test stale and denied citations along with a supported quote. An honest abstention is preferable when authoritative evidence is missing.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Draft citation</li><li>Check source, audience and date</li><li>Accept or abstain</li></ol>
+
 ## How it works
 
 Validate source IDs against the passages the response received and verify the supporting text. Treat a stale revision as unavailable even if it was present in a prior cached result. Reevaluate after indexes or access policies change.
@@ -45,7 +49,7 @@ A candidate quotes an old leave policy accurately. The citation is still invalid
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/retrieval-system-engineering.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def verify_quote(source, quote, retrieved_sources, eligible_rows):

@@ -27,6 +27,10 @@ The highest-value job needs both available time blocks. Two smaller jobs fit tog
 
 Solve for the set of jobs rather than the rank of an individual ticket. If a compulsory job cannot fit, escalate the schedule instead of dropping it silently.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Tasks and capacity</li><li>Enumerate feasible sets</li><li>Select largest total benefit</li></ol>
+
 ## How it works
 
 When decisions share a constraint, a per-item score cannot choose the full action set. Represent choices as variables with an objective and explicit constraints. For small instances, exhaustive search is usable as a reference. For larger instances, a solver such as CP-SAT can optimize discrete assignments under a time limit. For sequential choices, planning adds transitions and a horizon.
@@ -46,7 +50,7 @@ One job pays 9 units and occupies both available slots. Two smaller jobs pay 6 u
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/decision-models-and-policies.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from itertools import combinations

@@ -27,6 +27,10 @@ Two rankings contain the right record, but after combining them the passage appe
 
 Inspect candidate recall and rank at each stage. Reranking can improve ordering when a passage is present, but it cannot recover a passage removed before scoring. Keep a labeled example of each failure.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Lexical and dense rank lists</li><li>Fuse shared and unmatched hits</li><li>Diagnose what was missed</li></ol>
+
 ## How it works
 
 Rank fusion combines evidence from different scorers. A second pass can use higher-cost features to reorder a short list. Measure recall at K and reciprocal rank on open, restricted, and no-answer queries, distinguishing answerable queries from safe abstention.
@@ -45,7 +49,7 @@ An exact term match for ‘board’ can favor an equipment policy over a travel 
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/retrieval-system-engineering.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from collections import defaultdict

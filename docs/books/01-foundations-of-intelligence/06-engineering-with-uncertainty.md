@@ -53,15 +53,9 @@ A probability estimate can inform two policies with different action costs. Rout
 !!! note "Enduring principle"
     Prediction and decision are separate layers; consequences belong in the decision layer.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["State model"]
-  N1["State model"] --> N2["Search or learn"]
-  N2["Search or learn"] --> N3["Decision"]
-  N3["Decision"] --> N4["Feedback"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Estimated risk</li><li>Compare action and error costs</li><li>Act, wait, or request review</li></ol>
 
 ## Core concepts
 
@@ -130,15 +124,17 @@ Run this short Python demonstration of **engineering with uncertainty**. Identif
 ```python
 scores = [0.92, 0.61, 0.48, 0.33]
 COST = {"fp": 200, "fn": 50000}
-def expected_cost(threshold):
+def observed_cost(threshold):
     decisions = [s >= threshold for s in scores]
     truth = [True, True, False, False]
     fp = sum(d and not t for d, t in zip(decisions, truth))
     fn = sum(not d and t for d, t in zip(decisions, truth))
     return fp * COST["fp"] + fn * COST["fn"]
 for t in [0.5, 0.6, 0.7, 0.8]:
-    print(f"threshold={t} expected_cost={expected_cost(t)}")
+    print(f"threshold={t} observed_cost={observed_cost(t)}")
 ```
+
+**Read the result.** These are observed costs on four labeled examples. An expected cost for a future request would require calibrated outcome probabilities and explicit action costs.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -188,16 +184,21 @@ For a production design in **Foundations of Intelligence**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** How would miscalibration appear in an incident paging policy?
+
+??? question "Diagnosis guidance"
+    High scores on non-outages in reliability diagram.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover calibration or decision thresholds | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | engineering with uncertainty is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | engineering with uncertainty is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in human review without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream calibration behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Translate uncertain predictions into decisions with thresholds, costs, calibration, fallback behavior, and human oversight. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Translate uncertain predictions into decisions with thresholds, costs, calibration, fallback behavior, and human oversight. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -225,7 +226,7 @@ Translate uncertain predictions into decisions with thresholds, costs, calibrati
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after decision thresholds; authorization before any side effect or retrieval of restricted data; observability at the transition engineering with uncertainty introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after decision thresholds; authorization before any side effect or retrieval of restricted data; observability at the transition engineering with uncertainty introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Prediction and decision are separate layers; consequences belong in the decision layer.
 

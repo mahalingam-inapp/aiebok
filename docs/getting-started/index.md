@@ -13,9 +13,9 @@ Use the [newcomer guide](newcomer-guide.md) to choose a starting point. If you k
 
 -   :material-magnify:{{ .lg .middle }} __Look up a concept__
 
-    Find a definition, a worked example, or a check in the concept decks.
+    Find a definition, a worked example, or a check in the learning cards.
 
-    [Concept decks →](../concept-decks/index.md)
+    [Learning cards →](../concept-decks/index.md)
 
 -   :material-hammer-wrench:{{ .lg .middle }} __Build something__
 

@@ -53,15 +53,9 @@ Store the version, evidence, decision owner, allowed scope, and rollback conditi
 !!! note "Enduring principle"
     Governance should make safe delivery easier by clarifying authority, evidence, and escalation.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Requirements"] --> N1["Cases and threats"]
-  N1["Cases and threats"] --> N2["Measures"]
-  N2["Measures"] --> N3["Risk gate"]
-  N3["Risk gate"] --> N4["Assurance record"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Versioned changes and controls</li><li>Collect auditable evidence</li><li>Approve or hold</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Evaluation, Safety, and Governance**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** What belongs in an AI inventory entry?
+
+??? question "Diagnosis guidance"
+    Owner, data, model, evals, risk tier, approvals.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover ai inventory or risk tiers | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | governance and assurance is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | governance and assurance is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in incident response without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream ai inventory behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Define ownership, inventory, risk tiers, policies, approvals, audit evidence, incidents, exceptions, vendor review, and retirement. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Define ownership, inventory, risk tiers, policies, approvals, audit evidence, incidents, exceptions, vendor review, and retirement. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Define ownership, inventory, risk tiers, policies, approvals, audit evidence, in
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after risk tiers; authorization before any side effect or retrieval of restricted data; observability at the transition governance and assurance introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after risk tiers; authorization before any side effect or retrieval of restricted data; observability at the transition governance and assurance introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Governance should make safe delivery easier by clarifying authority, evidence, and escalation.
 

@@ -27,6 +27,10 @@ The candidate is disabled and the next test request succeeds. Olivia needs to pr
 
 Check both cohorts, note the observed version and outcome, then record detection, decision, mitigation, and validation in order. Attach one owned follow-up with a concrete verification condition.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Restored revision</li><li>Run a smoke case</li><li>Record recovery evidence and follow-up</li></ol>
+
 ## How it works
 
 After a rollback, verify that new requests reach the expected version and that the service indicators recover. Record detection, decision, mitigation, and validation times. Write follow-up actions with an owner and verification criterion.
@@ -45,7 +49,7 @@ The on-call engineer pauses the candidate, confirms stable responses from the af
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/ai-reliability-release.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 class Rollout:

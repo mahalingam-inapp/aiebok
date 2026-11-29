@@ -27,6 +27,10 @@ The draft system expects a policy sentence to end with 'business days'. The targ
 
 Keep the matching prefix and continue from the target's chosen token. Any later draft token was proposed in an obsolete context.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Draft tokens</li><li>Verify against target up to mismatch</li><li>Continue from corrected prefix</li></ol>
+
 ## How it works
 
 Prefill processes the prompt. Decode produces incremental continuations and accesses cached state. A speculative system proposes several draft tokens and asks the target to check them together. In greedy decoding, accept matching tokens through the first mismatch and emit the target token at that position. Exact stochastic sampling requires acceptance and correction using the draft and target distributions.
@@ -46,7 +50,7 @@ A four-token draft with a mismatch at position three commits the first two draft
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/reasoning-efficient-inference.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def greedy_speculation(draft, target):

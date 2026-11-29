@@ -91,6 +91,26 @@ TRACE_PAIRS = {
         ("Deferring gives 3 units now and creates a repeat visit costing 5. Inspecting gives 1 now and leaves the job resolved.",
          "A one-period policy defers. A two-period policy with no discount compares −2 and 1 and inspects. Include repeat visits in the eval before changing the schedule."),
     ),
+    "enterprise-ai-operating-model": (
+        ("Support could save 100 minutes a week. Payment automation could save 800 minutes but has unapproved data and no manual route.",
+         "Admit support to pilot review. Return the payment proposal with its blockers. Rank savings only after ownership, controls and fallback are in place."),
+        ("The support team chooses an approved endpoint and requests a source owned by claims.",
+         "The model check passes. The evidence check returns source_denied. Export that controlled outcome, while the restricted record stays inside the data boundary."),
+        ("The candidate passes 11 routine cases and fails the only critical case. An earlier revision still has approval.",
+         "Hold the candidate. A high aggregate score and old approval do not satisfy the critical gate. The stable revision and manual route remain available."),
+        ("The stable cohort verifies 60 tasks for $80 plus 30 reviewer minutes. The candidate verifies 75 for $50 plus 90 minutes. Reviewer time costs $1 per minute.",
+         "Stable costs about $1.83 per verified task. The candidate costs about $1.87. Investigate the review work before expanding access even though more candidate tasks were attempted."),
+    ),
+    "langsmith-observability-and-evals": (
+        ("Run r1 takes 90 ms. Retrieval r2 and validation r3 both point to r1 and take 33 and 4 ms respectively.",
+         "Use the parent ID to reconstruct the tree. Check retrieval and validation separately. The remaining time is unattributed in this fixture, and real children can overlap."),
+        ("Case unknown expects {status: abstain, source: null}. A response returns only {status: abstain}.",
+         "The status check passes and the schema check for source fails. A missing field cannot demonstrate that the application chose to return no citation."),
+        ("Stable and candidate each score 2 of 3. The candidate improves the current-policy case but fails the restricted case.",
+         "Inspect row-level scores before making the release decision. Keep the stable route and give the candidate a new revision after the restricted regression is fixed."),
+        ("Two events enter a review queue. Only one has been confirmed and has an approved synthetic reproduction.",
+         "Promote that reproduction to a proposed next dataset revision. Leave the unconfirmed event in review, and keep production trace inputs separate from the dataset."),
+    ),
 }
 
 

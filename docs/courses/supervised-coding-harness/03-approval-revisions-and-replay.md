@@ -27,6 +27,10 @@ A reviewer approves a proposed revision in the morning. A later edit changes the
 
 Bind approval to the exact reviewed revision and record a stable request identifier. A stale approval should cause a new review. A retry of an already applied version should return its recorded outcome.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Approved revision</li><li>Compare with current revision</li><li>Apply once, wait, or reject</li></ol>
+
 ## How it works
 
 Approval is a decision about a specific candidate and the state against which it was tested. Compare the reviewed revision with the current revision before applying the change. Store a stable request ID and outcome so retries can return the previous result without repeating the action.
@@ -45,7 +49,7 @@ A reviewer approves the whitespace change at revision 1. Another edit lands befo
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/supervised-coding-harness.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from dataclasses import replace

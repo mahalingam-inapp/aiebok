@@ -27,6 +27,10 @@ A candidate uses a permitted operation but changes a part of the workflow outsid
 
 Validate scope and run focused regression cases separately. Do not give an assistant arbitrary execution authority for a narrow formatting task. Give the reviewer the failing case and a small diff.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Typed proposal</li><li>Check allowed action</li><li>Run acceptance fixtures</li><li>Report failures</li></ol>
+
 ## How it works
 
 A model can propose a typed change request without receiving a shell or arbitrary file-writing capability. In the workbook, a proposal selects one registered formatter. The harness rejects unknown actions and runs the same fixtures against each candidate. The review record retains test details.
@@ -45,7 +49,7 @@ A known but incorrect formatter lowercases text while preserving doubled spaces.
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/supervised-coding-harness.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from dataclasses import dataclass

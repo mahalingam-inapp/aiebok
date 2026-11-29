@@ -27,6 +27,10 @@ A maintenance request goes to the long-document endpoint. A diagram on the team 
 
 Draw one box around the endpoint decision and another around the token-level operation. A request can take one endpoint and still use many experts inside it across tokens and layers.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Token and router logits</li><li>Select top k experts</li><li>Normalize weights</li><li>Combine expert outputs</li></ol>
+
 ## How it works
 
 A sparse transformer can replace its feed-forward block with a bank of feed-forward experts. A learned router scores experts from each token's hidden state. The layer combines the chosen expert outputs, then returns the result to the transformer. The routing weights can be normalized over the selected experts. A request router operates outside the network and selects a model or workflow for a whole request.

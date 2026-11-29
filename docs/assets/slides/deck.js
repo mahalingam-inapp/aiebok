@@ -24,7 +24,7 @@
       if (i === current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-    announcement.textContent = `Slide ${current + 1} of ${slides.length}. ${heading.textContent}`;
+    announcement.textContent = `Card ${current + 1} of ${slides.length}. ${heading.textContent}`;
     previous.setAttribute("aria-disabled", String(current === 0));
     next.setAttribute("aria-disabled", String(current === slides.length - 1));
 
@@ -53,7 +53,7 @@
   window.addEventListener("hashchange", () => show(readHash(), { updateUrl: false, focus: true }));
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey
-        || event.target.closest?.("input, textarea, select, [contenteditable], summary")) return;
+        || event.target.closest?.("input, textarea, select, [contenteditable], summary, pre")) return;
     const targets = {
       ArrowLeft: current - 1,
       ArrowRight: current + 1,

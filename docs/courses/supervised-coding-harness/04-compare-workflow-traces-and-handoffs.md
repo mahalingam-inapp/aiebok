@@ -27,6 +27,10 @@ The on-call engineer finds that three proposals were blocked. A log with only â€
 
 Record the proposed revision, check result, owner, and next action. Distinguish an invalid proposal from pending approval and an applied replay so another colleague can safely continue.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Proposal and check events</li><li>Reconstruct the decision</li><li>Hand off exact evidence</li></ol>
+
 ## How it works
 
 Count validated proposals, test passes, approval waits, and applications separately. A trace should be detailed enough to reproduce the decision and compact enough for a reviewer to scan. In a framework, carry the proposal ID and revision through each transition and keep the executor boundary explicit.
@@ -45,7 +49,7 @@ Two candidates may look identical in a summary. A trace showing a failed whitesp
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/supervised-coding-harness.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 trace = []

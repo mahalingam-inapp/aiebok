@@ -53,15 +53,9 @@ Version query and document vectors together. Build and test a second index befor
 !!! note "Enduring principle"
     Embedding changes are data migrations with quality, compatibility, and operational consequences.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Raw language"] --> N1["Tokens"]
-  N1["Tokens"] --> N2["Representation"]
-  N2["Representation"] --> N3["Similarity"]
-  N3["Similarity"] --> N4["Retrieved meaning"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Versioned embedding model</li><li>Encode documents and queries consistently</li><li>Switch indexes after validation</li></ol>
 
 ## Core concepts
 
@@ -128,15 +122,21 @@ Vector governance covers access control, versioning, retention, and audit for em
 Run this short Python demonstration of **embedding systems in production**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-eval_set = [
-    {"q": "PTO carryover", "gold": "doc-leave-2024", "lang": "en"},
-    {"q": "congé report", "gold": "doc-leave-fr", "lang": "fr"},
+cases = [
+    ("en", "leave-en", {"v1": ["leave-en"], "v2": ["expense-en"]}),
+    ("fr", "leave-fr", {"v1": ["expense-fr"], "v2": ["leave-fr"]}),
 ]
-model_versions = {"v1": 0.82, "v2": 0.71}
-for row in eval_set:
-    score = model_versions["v2"] if row["lang"] == "fr" else model_versions["v1"]
-    print({"query": row["q"], "ndcg_proxy": score, "pass": score >= 0.75})
+
+for cohort in sorted({row[0] for row in cases}):
+    rows = [row for row in cases if row[0] == cohort]
+    recall_at_1 = {
+        version: sum(ranked[version][:1] == [expected] for _, expected, ranked in rows) / len(rows)
+        for version in ("v1", "v2")
+    }
+    print(cohort, recall_at_1)
 ```
+
+**Read the result.** Version v1 wins the English case and v2 wins the French case. The tiny fixture shows why the same version must be scored on every cohort and why a one-case result cannot establish production gains.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -186,16 +186,21 @@ For a production design in **Language and Representation**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do hard negatives reveal regressions average metrics hide?
+
+??? question "Diagnosis guidance"
+    Top doc is plausible but wrong; average NDCG stays flat.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover embedding evaluation or multilingual models | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | embedding systems in production is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | embedding systems in production is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in vector governance without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream embedding evaluation behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Select and evaluate embedding models, manage versions and re-indexing, protect tenant boundaries, and monitor drift. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Select and evaluate embedding models, manage versions and re-indexing, protect tenant boundaries, and monitor drift. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +228,7 @@ Select and evaluate embedding models, manage versions and re-indexing, protect t
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after multilingual models; authorization before any side effect or retrieval of restricted data; observability at the transition embedding systems in production introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after multilingual models; authorization before any side effect or retrieval of restricted data; observability at the transition embedding systems in production introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Embedding changes are data migrations with quality, compatibility, and operational consequences.
 

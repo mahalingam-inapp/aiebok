@@ -27,6 +27,10 @@ A policy defers tricky jobs to improve today's completed jobs per hour. Repeat v
 
 Include future workload and unresolved work in the objective. Evaluate a candidate with a shadow workload and connect delayed outcomes to the original policy decision.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Current state and horizon</li><li>Include later outcomes</li><li>Compare immediate and planned actions</li></ol>
+
 ## How it works
 
 A one-step reward can favor actions that make later outcomes worse. A Markov decision process represents state, actions, transition dynamics and reward. Offline reinforcement learning and return-conditioned sequence models such as Decision Transformer learn from trajectories. Prompting for a high return does not provide evidence for actions outside the training distribution. Delayed outcomes, missing feedback, and shifts in the data-collection policy can all distort release decisions.
@@ -46,7 +50,7 @@ Deferring an inspection frees a slot immediately but increases the chance of a l
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/decision-models-and-policies.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 # Deterministic transitions for a two-period planning fixture.

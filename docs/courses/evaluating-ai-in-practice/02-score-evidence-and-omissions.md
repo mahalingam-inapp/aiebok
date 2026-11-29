@@ -41,6 +41,10 @@ Two of three checks pass. A person who cannot reach the room will still experien
 
 Apply the same check to the manual draft. It is easy to compare a tool's mistakes with an ideal version of manual work. Use evidence from the actual baseline.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Output and sources</li><li>Score each claim or omission</li><li>Record the evidence</li></ol>
+
 ## How it works
 
 Define the evidence before reading results. Use observable checks such as correct date, source supports the central claim, and unresolved details remain visible. One serious failure can outweigh several correct cosmetic details.

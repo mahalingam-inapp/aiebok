@@ -27,6 +27,10 @@ Jo approves a draft after the workflow restarts. A corrected draft exists with a
 
 Persist the proposed payload and its fingerprint before pause. Bind the human decision to exactly that version. A changed payload should be reviewed anew.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Waiting approval</li><li>Persist reviewed checkpoint</li><li>Reload and validate the revision</li></ol>
+
 ## How it works
 
 Persist pending work before waiting for a reviewer. Bind approval to the specific proposal so a modified payload needs review. On restart, reconstruct the next permitted transition from stored state.
@@ -45,7 +49,7 @@ A reviewer approves a note for meeting M1. Editing the text after review changes
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/durable-agent-tool-runtime.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from hashlib import sha256

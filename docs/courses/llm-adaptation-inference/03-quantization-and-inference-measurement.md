@@ -27,6 +27,10 @@ A lower-precision correction is smaller to store, but unpacking it for each requ
 
 Measure payload size including scale metadata and compare repeated timings on the same hardware. Report quality drift separately from memory and speed. Name the parts of inference the timing actually includes.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Adapter weights</li><li>Quantize and restore values</li><li>Compare payload and quality</li></ol>
+
 ## How it works
 
 Symmetric quantization maps floating-point values to an integer range using a scale. Keep model quality and numeric drift separate from performance. A smaller payload can reduce transfers, while dequantization can add work on hardware without suitable kernels.
@@ -45,7 +49,7 @@ An int8 correction uses fewer payload bytes. In a small Python implementation, u
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/llm-adaptation-inference.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 from array import array

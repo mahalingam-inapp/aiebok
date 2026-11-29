@@ -392,6 +392,15 @@ SPECIALIST_PATHS = (
         "Compare expert capacity and inference budgets, then ship a reproducible synthetic policy evaluation with a human handoff and release gate.",
         "model-architecture-decision-capstone.md",
     ),
+    LearningPath(
+        "enterprise-ai-enablement", "Enterprise AI Enablement",
+        "Specialist · platform, governance and adoption",
+        "Engineering leads, platform teams, product sponsors, and enablement practitioners setting up AI delivery across teams.",
+        "Basic AI literacy. Sponsors can complete the decisions and case exercises; the two practicums use introductory Python for the implementation.",
+        ("managing-ai-delivery", "enterprise-ai-operating-model", "langsmith-observability-and-evals", "operating-ai-services"),
+        "Deliver a governed pilot with approved data access, ownership, trace and evaluation evidence, and a reviewable rollout and adoption plan.",
+        "enterprise-ai-enablement-capstone.md",
+    ),
 )
 
 PATHS += SPECIALIST_PATHS

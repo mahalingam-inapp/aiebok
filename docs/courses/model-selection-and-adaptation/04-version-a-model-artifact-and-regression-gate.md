@@ -27,6 +27,10 @@ The model artifact reloads correctly. Another team loads it with a different thr
 
 Version parameters, preprocessing, threshold, and split evidence together. Run an artifact round trip and a gate check so the deployed decision matches the one that reviewers evaluated.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Artifact and eval checks</li><li>Record version</li><li>Hold or promote against frozen results</li></ol>
+
 ## How it works
 
 Persist parameters, label order, model configuration, and dataset lineage. Check loaded predictions against the in-memory result. Gate on meaningful evidence and inspect slice sample counts before trusting a pass. Changing parameters or the decision threshold should produce a new artifact and reevaluation.
@@ -45,7 +49,7 @@ A new model achieves better accepted accuracy by deferring half the traffic. A m
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/model-selection-and-adaptation.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 import json

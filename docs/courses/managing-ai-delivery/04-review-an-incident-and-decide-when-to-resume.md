@@ -27,6 +27,10 @@ A pilot route is paused after several urgent reports land in general intake. The
 
 Ask for evidence that the original urgent cases now route correctly and that staff can handle a manual fallback. Record the decision and resume within a small cohort until operational evidence is available.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Incident evidence</li><li>Establish the failure and repair</li><li>Replay the recovery test</li></ol>
+
 ## How it works
 
 Contain the failure first and preserve records needed to understand its impact. Identify the cause, add a test that would catch it, and verify the correction before resuming. Record who approves the relaunch and which limits still apply.

@@ -53,15 +53,9 @@ Compare expected resolution time and review cost. A second call is justified if 
 !!! note "Enduring principle"
     Spend additional computation only where expected outcome improvement justifies it.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["Candidate plans"]
-  N1["Candidate plans"] --> N2["Tools"]
-  N2["Tools"] --> N3["Observations"]
-  N3["Observations"] --> N4["Verifier"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Task and budget</li><li>Choose reasoning effort</li><li>Compare marginal quality and spend</li></ol>
 
 ## Core concepts
 
@@ -135,12 +129,16 @@ routes = [
 ]
 def pick(uncertainty, budget):
     opts = [r for r in routes if r["cost"] <= budget]
+    if not opts:
+        return None
     if uncertainty < 0.3:
-        return opts[0]
+        return min(opts, key=lambda r: r["cost"])
     return max(opts, key=lambda r: r["quality"])
 print(pick(0.25, 4))
 print(pick(0.8, 4))
 ```
+
+**Read the result.** The option set can be empty. A budgeted selector then returns no route, which a deployed system should handle through a documented fallback.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -190,16 +188,21 @@ For a production design in **Reasoning and Tool Use**, make the following explic
 
 ## Failure clinic
 
+**Diagnosis exercise:** How do attackers exploit unbounded reasoning loops?
+
+??? question "Diagnosis guidance"
+    Ambiguity triggers repeated tool/model cycles.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover test-time compute or latency | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | reasoning-system economics is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | reasoning-system economics is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in budgets without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream test-time compute behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Balance accuracy, latency, token use, parallel candidates, tool calls, caches, failure rates, and task value. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Balance accuracy, latency, token use, parallel candidates, tool calls, caches, failure rates, and task value. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -227,7 +230,7 @@ Balance accuracy, latency, token use, parallel candidates, tool calls, caches, f
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after latency; authorization before any side effect or retrieval of restricted data; observability at the transition reasoning-system economics introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after latency; authorization before any side effect or retrieval of restricted data; observability at the transition reasoning-system economics introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Spend additional computation only where expected outcome improvement justifies it.
 

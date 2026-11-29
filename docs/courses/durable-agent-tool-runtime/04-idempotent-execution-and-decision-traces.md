@@ -27,6 +27,10 @@ A write completes and the worker is interrupted before the caller sees success. 
 
 Commit the local note and its completion record atomically. Use the command identity to return the existing result on replay. For external effects, rely on the external idempotency contract or reconcile before trying again.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Retried action</li><li>Look up execution key</li><li>Return prior result or record one effect</li></ol>
+
 ## How it works
 
 Record the action and its state transition in the same transaction for a local database effect. A retry can then find the completed record. A remote effect needs its own idempotency contract or a reconciliation process.
@@ -45,7 +49,7 @@ The worker restarts after saving an approved agenda note and before returning su
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/durable-agent-tool-runtime.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def execute(db, identifier):

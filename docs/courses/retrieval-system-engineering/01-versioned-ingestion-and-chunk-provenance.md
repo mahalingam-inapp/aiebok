@@ -27,6 +27,10 @@ An amended policy states a new effective date. The indexed copy includes the sou
 
 Retain source identity, revision, and effective and access metadata at chunk creation. Test when the old and new versions should enter retrieval. A reviewer needs to be able to reopen exactly the cited evidence.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Document revision</li><li>Chunk source</li><li>Attach provenance and effective dates</li></ol>
+
 ## How it works
 
 Use stable IDs for documents and distinct IDs for revisions or passages. Replace previous revisions predictably and filter by effective date and role before passing evidence downstream. Keep original IDs for citation and traceability.

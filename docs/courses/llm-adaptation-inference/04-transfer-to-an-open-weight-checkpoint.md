@@ -27,6 +27,10 @@ The small fixture improves, while a transformer checkpoint uses another tokenize
 
 Confirm the output label representation and compare frozen and adapted versions on the same checkpoint and cases. A lab fixture teaches the measurement method. Production quality still needs representative traffic, a tested fallback, and proportionate rollout.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Open-weight checkpoint</li><li>Record model and settings</li><li>Replay the same evaluation contract</li></ol>
+
 ## How it works
 
 An open-weight model adds tokenization, pretrained weights, and hardware-dependent serving. Freeze the checkpoint and train a low-rank output correction using synthetic labels. Use isolated train and test cases, and compare whether the change improves the intended task enough to justify deployment.
@@ -45,7 +49,7 @@ A small local causal LM can be adapted to choose two response labels. Changes in
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/llm-adaptation-inference.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 import os

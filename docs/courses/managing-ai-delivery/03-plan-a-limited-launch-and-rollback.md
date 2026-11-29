@@ -27,6 +27,10 @@ A limited rollout can be paused by switching a queue configuration. The reviewer
 
 Practice rollback with a test report submitted immediately before the switch. Confirm it is visible to staff and stays associated with its original identifier. Write down who owns the in-flight work.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Reviewed candidate</li><li>Launch to one cohort</li><li>Pause or restore the stable route</li></ol>
+
 ## How it works
 
 A limited launch exposes a feature to a controlled audience first. Decide which signals pause it, who monitors those signals, and what users experience after rollback. Validate the fallback before opening access.

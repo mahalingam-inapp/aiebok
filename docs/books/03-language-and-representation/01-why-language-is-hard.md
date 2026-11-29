@@ -53,15 +53,9 @@ Treat ambiguity as a task condition rather than a vocabulary defect. A narrow fo
 !!! note "Enduring principle"
     Language is not a string-processing problem; it is communication under context and assumptions.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Raw language"] --> N1["Tokens"]
-  N1["Tokens"] --> N2["Representation"]
-  N2["Representation"] --> N3["Similarity"]
-  N3["Similarity"] --> N4["Retrieved meaning"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Ambiguous phrase</li><li>Use the surrounding context</li><li>Compare plausible interpretations</li></ol>
 
 ## Core concepts
 
@@ -188,16 +182,21 @@ For a production design in **Language and Representation**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** How would you distinguish syntactic ambiguity from missing shared context?
+
+??? question "Diagnosis guidance"
+    Syntax parses cleanly but intent unclear without org glossary.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover syntax or semantics | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | why language is hard is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | why language is hard is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in discourse without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream syntax behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Explore ambiguity, reference, syntax, semantics, pragmatics, intent, and the dependence of meaning on context and shared knowledge. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Explore ambiguity, reference, syntax, semantics, pragmatics, intent, and the dependence of meaning on context and shared knowledge. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -225,7 +224,7 @@ Explore ambiguity, reference, syntax, semantics, pragmatics, intent, and the dep
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after semantics; authorization before any side effect or retrieval of restricted data; observability at the transition why language is hard introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after semantics; authorization before any side effect or retrieval of restricted data; observability at the transition why language is hard introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Language is not a string-processing problem; it is communication under context and assumptions.
 

@@ -1881,6 +1881,35 @@ TOPIC_FACTS.update({
 })
 
 
+TOPIC_FACTS.update({
+    "langsmith": (
+        "LangSmith records model-backed application runs as traces, organizes labeled examples in datasets, and records evaluations as experiments. Online evaluators and annotation queues support production feedback.",
+        "A stale policy answer is traced to the retrieval run. Its minimized reproduction becomes a case for the next dataset revision.",
+        "Inspect nested runs, compare the same cases across release revisions, and hold rollout on a failed critical case.",
+    ),
+    "trace-to-dataset": (
+        "A trace-to-dataset loop converts a reviewed production failure into a reproducible example. A reviewer checks the expectation and minimizes the input before promotion to a versioned dataset.",
+        "A dated-policy complaint becomes a synthetic stale-source fixture without copying the original employee message.",
+        "Show who approved the transformation, which fields were retained, and whether the new case belongs in development or a future holdout.",
+    ),
+    "enterprise-ai-enablement": (
+        "Enterprise AI enablement provides a supported way to select, build, evaluate, and operate cross-team AI use cases. Its operating model connects intake, ownership, shared controls, and evidence of adoption.",
+        "A policy lookup goes to a bounded pilot, while a proposal that changes payments waits for a reviewer and approved data.",
+        "Demonstrate an accepted and a held proposal, a manual fallback, and cost per verified task at a defined adoption rate.",
+    ),
+    "ai-model-gateway": (
+        "An AI model gateway mediates access to approved endpoints and can apply policy, quotas, routing, and telemetry. The data and tools downstream still require their own authorization checks.",
+        "A support workspace can use an approved enterprise endpoint but cannot read claims-team policy evidence.",
+        "Prove that an unapproved endpoint and cross-team source access are independently denied.",
+    ),
+    "opentelemetry-genai-conventions": (
+        "OpenTelemetry GenAI semantic conventions define shared telemetry names for generative AI operations. Instrumentation and exporter versions affect field behavior, especially for optional content capture.",
+        "Two services record retrieval and generation operations in a shared trace without collecting raw prompts.",
+        "Pin the convention version, verify parent span links, and inspect the exported fields for accidental content.",
+    ),
+})
+
+
 def get_topic_entry(topic: str) -> tuple[str, str, str]:
     """Return (explanation, example, evidence) for a catalog topic.
 

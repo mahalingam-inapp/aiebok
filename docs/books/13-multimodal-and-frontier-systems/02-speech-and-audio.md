@@ -53,15 +53,9 @@ Slice by speaker and recording condition, and check whether meaning survived rat
 !!! note "Enduring principle"
     Audio systems are temporal, identity-sensitive, and latency-constrained.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Multimodal input"] --> N1["Representation"]
-  N1["Representation"] --> N2["Fusion or action"]
-  N2["Fusion or action"] --> N3["Provenance"]
-  N3["Provenance"] --> N4["Evaluation"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Audio segment</li><li>Transcribe and align</li><li>Inspect quality by speaker or condition</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Multimodal and Frontier Systems**, make the followi
 
 ## Failure clinic
 
+**Diagnosis exercise:** How should low-confidence spans surface in UX?
+
+??? question "Diagnosis guidance"
+    Highlight for human verify before acting.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover speech recognition or diarization | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | speech and audio is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | speech and audio is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in voice safety without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream speech recognition behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Connect ASR, diarization, audio understanding, TTS, streaming, latency, consent, and voice safety. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Connect ASR, diarization, audio understanding, TTS, streaming, latency, consent, and voice safety. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Connect ASR, diarization, audio understanding, TTS, streaming, latency, consent,
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after diarization; authorization before any side effect or retrieval of restricted data; observability at the transition speech and audio introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after diarization; authorization before any side effect or retrieval of restricted data; observability at the transition speech and audio introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Audio systems are temporal, identity-sensitive, and latency-constrained.
 

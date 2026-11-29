@@ -53,15 +53,9 @@ Track tensor shapes and isolate one change in the input. Compare the resulting o
 !!! note "Enduring principle"
     Depth repeatedly mixes information and transforms representations.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Tokens"] --> N1["Attention"]
-  N1["Attention"] --> N2["Transformer layers"]
-  N2["Transformer layers"] --> N3["Logits"]
-  N3["Logits"] --> N4["Sampled token"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Incoming hidden state</li><li>Add attention and feed-forward updates</li><li>Normalize the residual stream</li></ol>
 
 ## Core concepts
 
@@ -188,16 +182,21 @@ For a production design in **Transformers and Foundation Models**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** What bug does a causal mask prevent in autoregressive training?
+
+??? question "Diagnosis guidance"
+    Position t attends to t+1, leaking future tokens.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover multi-head attention or residual connections | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the transformer block is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the transformer block is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in position without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream multi-head attention behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Compose multi-head attention, feed-forward layers, residual paths, normalization, positional information, and masking. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Compose multi-head attention, feed-forward layers, residual paths, normalization, positional information, and masking. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -225,7 +224,7 @@ Compose multi-head attention, feed-forward layers, residual paths, normalization
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after residual connections; authorization before any side effect or retrieval of restricted data; observability at the transition the transformer block introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after residual connections; authorization before any side effect or retrieval of restricted data; observability at the transition the transformer block introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Depth repeatedly mixes information and transforms representations.
 

@@ -53,15 +53,9 @@ Use a draft–review–publish workflow and make the evidence available at the a
 !!! note "Enduring principle"
     Patterns trade flexibility for additional state, calls, latency, and failure surfaces.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal and state"] --> N1["Plan"]
-  N1["Plan"] --> N2["Act"]
-  N2["Act"] --> N3["Checkpoint"]
-  N3["Checkpoint"] --> N4["Stop or continue"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Complex work</li><li>Choose planner, executor, or reviewer roles</li><li>Validate handoffs</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Agent Systems**, make the following explicit for **
 
 ## Failure clinic
 
+**Diagnosis exercise:** When is a reviewer agent worth the extra call?
+
+??? question "Diagnosis guidance"
+    High-risk actions needing independent gate.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover planner-executor or supervisor-worker | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | agent patterns is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | agent patterns is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in approval gates without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream planner-executor behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Apply planner–executor, supervisor–worker, reviewer, evaluator–optimizer, routing, and human-approval patterns. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Apply planner–executor, supervisor–worker, reviewer, evaluator–optimizer, routing, and human-approval patterns. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Apply planner–executor, supervisor–worker, reviewer, evaluator–optimizer, 
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after supervisor-worker; authorization before any side effect or retrieval of restricted data; observability at the transition agent patterns introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after supervisor-worker; authorization before any side effect or retrieval of restricted data; observability at the transition agent patterns introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Patterns trade flexibility for additional state, calls, latency, and failure surfaces.
 

@@ -1,11 +1,11 @@
 """Lab 10.3: Evaluation by System Stage"""
 
-CHAPTER = "10.3"
-print("chapter hook:", CHAPTER)
-matrix = {"retrieval": 0.6, "rerank": 0.8, "generation": 0.9}
-symptom = "wrong doc cited"
-if symptom == "wrong doc cited":
-    first = min(matrix, key=matrix.get)
-print("investigate first:", first)
-print("---")
-print("change one input above, predict output, re-run")
+cases = [
+    {"id": "scope", "retrieved": False, "grounded": False, "valid": False},
+    {"id": "source", "retrieved": True, "grounded": False, "valid": False},
+    {"id": "schema", "retrieved": True, "grounded": True, "valid": False},
+]
+stages = ("retrieved", "grounded", "valid")
+location = {row["id"]: next((stage for stage in stages if not row[stage]), None) for row in cases}
+assert location == {"scope": "retrieved", "source": "grounded", "schema": "valid"}
+print("first failing stage per case", location)

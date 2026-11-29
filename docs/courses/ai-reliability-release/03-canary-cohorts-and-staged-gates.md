@@ -35,6 +35,10 @@ The combined number clears the threshold while the candidate fails it. Hold the 
 
 Now change the pilot to one failure in 20. The observed rate equals the threshold. Would you expand immediately? Check whether the minimum sample addresses the workload you are about to expose, including any consequential slice missing from the pilot.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Canary and stable cohorts</li><li>Compare critical checks and error rates</li><li>Protect stable traffic</li></ol>
+
 ## How it works
 
 Keep stable and candidate traffic separately attributed and compare them over a defined window. A gate checks sample size, the critical failures, and cost before expanding. Report the exact gate that stops the rollout.
@@ -53,7 +57,7 @@ A cheaper candidate misses the quality and latency gates during a 10% cohort. Pa
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/ai-reliability-release.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def gate(rows, sample=20, burn_limit=2, latency_limit=350, cost_limit=0.003):

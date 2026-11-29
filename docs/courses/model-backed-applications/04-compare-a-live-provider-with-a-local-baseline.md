@@ -27,6 +27,10 @@ The local fixture responds instantly. A working model gives richer phrasing and 
 
 Keep corpus, cases, and validator fixed. Record runtime and measurement conditions separately from answer quality. If you want to accept paraphrases, add a rubric and test that change rather than silently relaxing it for one model.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Local baseline and endpoint adapter</li><li>Replay the same cases</li><li>Compare quality and timing</li></ol>
+
 ## How it works
 
 An endpoint adapter is useful only if it preserves request and result semantics. Use a timeout, record the endpoint and model version, and separate infrastructure failures from model-quality failures. Capture median latency with the number of runs and distinguish a cold first request from warmed requests.
@@ -45,7 +49,7 @@ A fast local baseline can quote retrieved evidence verbatim. A live model might 
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/model-backed-applications.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 import os

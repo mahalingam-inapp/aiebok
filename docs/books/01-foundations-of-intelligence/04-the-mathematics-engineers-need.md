@@ -64,15 +64,9 @@ Five cases are enough to see the trade-off, and far too few to estimate the wors
 !!! note "Enduring principle"
     Mathematics is a compact language for relationships, uncertainty, and change.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["State model"]
-  N1["State model"] --> N2["Search or learn"]
-  N2["Search or learn"] --> N3["Decision"]
-  N3["Decision"] --> N4["Feedback"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Two vectors</li><li>Normalize dot product</li><li>Compare similarity</li><li>Convert scores to weights</li></ol>
 
 ## Core concepts
 
@@ -140,22 +134,25 @@ Run this short Python demonstration of **the mathematics engineers need**. Ident
 
 ```python
 import math
-a = [3.0, 0.0, 1.0]
-b = [2.0, 0.0, 2.0]
+
 def cosine(u, v):
-    dot = sum(x*y for x, y in zip(u, v))
-    nu = math.sqrt(sum(x*x for x in u))
-    nv = math.sqrt(sum(y*y for y in v))
-    return dot / (nu * nv)
+    if len(u) != len(v):
+        raise ValueError("vectors must have the same dimension")
+    norm = math.hypot(*u) * math.hypot(*v)
+    return sum(x * y for x, y in zip(u, v)) / norm if norm else None
+
 def softmax(xs):
-    m = max(xs)
-    ex = [math.exp(x - m) for x in xs]
-    s = sum(ex)
-    return [e/s for e in ex]
-sims = [cosine(a, b), cosine(a, a), cosine(b, b)]
-print("cosines:", [round(c, 3) for c in sims])
-print("softmax:", [round(p, 3) for p in softmax(sims)])
+    weights = [math.exp(x - max(xs)) for x in xs]
+    return [weight / sum(weights) for weight in weights]
+
+a, b = [3.0, 0.0, 1.0], [2.0, 0.0, 2.0]
+scores = [cosine(a, b), cosine(a, a)]
+assert cosine(a, [0.0] * len(a)) is None
+print([round(score, 3) for score in scores])
+print([round(weight, 3) for weight in softmax(scores)])
 ```
+
+**Read the result.** The identical-vector score is 1 and the other score is about 0.894. A zero vector or an incompatible dimension needs explicit handling before normalization.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -205,16 +202,21 @@ For a production design in **Foundations of Intelligence**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** What failure looks like when softmax is applied to unscaled logits in duplicate detection?
+
+??? question "Diagnosis guidance"
+    One pair dominates probability mass despite moderate cosine.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover vectors or matrix transformations | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the mathematics engineers need is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the mathematics engineers need is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in gradient descent without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream vectors behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Develop intuition for vectors, matrices, probability, distributions, statistics, entropy, gradients, and optimization without turning the book into a mathematics degree. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Develop intuition for vectors, matrices, probability, distributions, statistics, entropy, gradients, and optimization without turning the book into a mathematics degree. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -242,7 +244,7 @@ Develop intuition for vectors, matrices, probability, distributions, statistics,
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after matrix transformations; authorization before any side effect or retrieval of restricted data; observability at the transition the mathematics engineers need introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after matrix transformations; authorization before any side effect or retrieval of restricted data; observability at the transition the mathematics engineers need introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Mathematics is a compact language for relationships, uncertainty, and change.
 

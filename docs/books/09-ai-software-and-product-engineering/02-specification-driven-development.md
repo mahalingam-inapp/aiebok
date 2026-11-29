@@ -53,15 +53,9 @@ Write observable acceptance cases for both allowed and denied actions. Clarify w
 !!! note "Enduring principle"
     Specifications align humans and agents around observable outcomes and constraints.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["User problem"] --> N1["Specification"]
-  N1["Specification"] --> N2["Implementation"]
-  N2["Implementation"] --> N3["Evaluation"]
-  N3["Evaluation"] --> N4["Release evidence"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Expected behavior and boundary cases</li><li>Write acceptance tests</li><li>Compare candidate changes</li></ol>
 
 ## Core concepts
 
@@ -318,16 +312,21 @@ For a production design in **AI Software and Product Engineering**, make the fol
 
 ## Failure clinic
 
+**Diagnosis exercise:** What belongs in a tool contract versus a prompt?
+
+??? question "Diagnosis guidance"
+    Contracts: types, errors, auth; prompts: intent and format.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover functional specifications or acceptance criteria | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | specification-driven development is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | specification-driven development is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in evaluation specs without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream functional specifications behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Translate intent into functional, prompt, tool, agent, data, safety, and evaluation specifications with acceptance criteria. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Translate intent into functional, prompt, tool, agent, data, safety, and evaluation specifications with acceptance criteria. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -355,7 +354,7 @@ Translate intent into functional, prompt, tool, agent, data, safety, and evaluat
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after acceptance criteria; authorization before any side effect or retrieval of restricted data; observability at the transition specification-driven development introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after acceptance criteria; authorization before any side effect or retrieval of restricted data; observability at the transition specification-driven development introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Specifications align humans and agents around observable outcomes and constraints.
 

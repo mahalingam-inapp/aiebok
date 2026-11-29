@@ -27,6 +27,10 @@ The trained classifier beats the majority rule on examples written by staff. Its
 
 Fit both choices on the same training scope and compare on the same validation cases. Look at errors by source and length. A gain on polished examples may be irrelevant to workload routing.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Training rows</li><li>Fit baseline</li><li>Evaluate with held-out groups</li></ol>
+
 ## How it works
 
 Naive Bayes combines empirical class priors with smoothed token likelihoods. Use Laplace smoothing to avoid assigning zero probability to unseen terms. Compare with a majority baseline trained on the same partition. Its score puts any gain from text features into context.
@@ -45,7 +49,7 @@ A model trained on Wi-Fi and image-projector reports may learn the word projecto
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/model-selection-and-adaptation.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 import math

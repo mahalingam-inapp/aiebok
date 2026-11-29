@@ -53,15 +53,9 @@ Split by meeting series before creating windows, then deduplicate across splits.
 !!! note "Enduring principle"
     Pretraining compresses statistical regularities into parameters; it does not create a fact database.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Tokens"] --> N1["Attention"]
-  N1["Attention"] --> N2["Transformer layers"]
-  N2["Transformer layers"] --> N3["Logits"]
-  N3["Logits"] --> N4["Sampled token"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Training corpus</li><li>Build prediction targets</li><li>Update model</li><li>Check clean held-out data</li></ol>
 
 ## Core concepts
 
@@ -187,16 +181,21 @@ For a production design in **Transformers and Foundation Models**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does template duplication distort scaling estimates?
+
+??? question "Diagnosis guidance"
+    Effective tokens << raw tokens—inflated capacity estimates.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover pretraining objectives or data mixtures | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | training foundation models is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | training foundation models is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in mixture of experts without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream pretraining objectives behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Study autoregressive, masked, and sequence-to-sequence objectives; data mixtures; scaling; checkpoints; and mixture-of-experts. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Study autoregressive, masked, and sequence-to-sequence objectives; data mixtures; scaling; checkpoints; and mixture-of-experts. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -224,7 +223,7 @@ Study autoregressive, masked, and sequence-to-sequence objectives; data mixtures
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after data mixtures; authorization before any side effect or retrieval of restricted data; observability at the transition training foundation models introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after data mixtures; authorization before any side effect or retrieval of restricted data; observability at the transition training foundation models introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Pretraining compresses statistical regularities into parameters; it does not create a fact database.
 

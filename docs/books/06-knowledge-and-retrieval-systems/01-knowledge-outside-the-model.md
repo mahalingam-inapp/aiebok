@@ -53,15 +53,9 @@ Persist effective dates outside the model and resolve which revision applies to 
 !!! note "Enduring principle"
     Put knowledge in the component best suited to update, govern, query, and verify it.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Sources"] --> N1["Ingest"]
-  N1["Ingest"] --> N2["Retrieve and rerank"]
-  N2["Retrieve and rerank"] --> N3["Generate"]
-  N3["Generate"] --> N4["Cite and evaluate"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Question</li><li>Look up external evidence</li><li>Answer with a source or abstain</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Knowledge and Retrieval Systems**, make the followi
 
 ## Failure clinic
 
+**Diagnosis exercise:** When does fine-tuning fail freshness requirements?
+
+??? question "Diagnosis guidance"
+    Weights lag policy changes; cannot cite reliably.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover knowledge freshness or grounding | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | knowledge outside the model is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | knowledge outside the model is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in fine-tuning without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream knowledge freshness behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Decide among direct context, search, databases, knowledge graphs, RAG, fine-tuning, and deterministic rules. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Decide among direct context, search, databases, knowledge graphs, RAG, fine-tuning, and deterministic rules. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Decide among direct context, search, databases, knowledge graphs, RAG, fine-tuni
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after grounding; authorization before any side effect or retrieval of restricted data; observability at the transition knowledge outside the model introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after grounding; authorization before any side effect or retrieval of restricted data; observability at the transition knowledge outside the model introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Put knowledge in the component best suited to update, govern, query, and verify it.
 

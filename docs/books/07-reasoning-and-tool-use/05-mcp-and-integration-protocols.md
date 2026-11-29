@@ -53,15 +53,9 @@ Keep a compatibility check at the tool boundary and treat missing data explicitl
 !!! note "Enduring principle"
     Protocols standardize capability exchange; they do not remove authorization or trust decisions.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["Candidate plans"]
-  N1["Candidate plans"] --> N2["Tools"]
-  N2["Tools"] --> N3["Observations"]
-  N3["Observations"] --> N4["Verifier"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Client and MCP server</li><li>Discover schema</li><li>Validate invocation</li><li>Inspect structured result</li></ol>
 
 ## Core concepts
 
@@ -187,16 +181,21 @@ For a production design in **Reasoning and Tool Use**, make the following explic
 
 ## Failure clinic
 
+**Diagnosis exercise:** How is tool discovery different from authorization?
+
+??? question "Diagnosis guidance"
+    Discovery lists possibilities; auth gates each call.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover mcp or resources | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | mcp and integration protocols is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | mcp and integration protocols is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in authentication without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream mcp behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Understand clients, servers, tools, resources, prompts, discovery, transport, authentication, and protocol security. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Understand clients, servers, tools, resources, prompts, discovery, transport, authentication, and protocol security. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -224,7 +223,7 @@ Understand clients, servers, tools, resources, prompts, discovery, transport, au
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after resources; authorization before any side effect or retrieval of restricted data; observability at the transition mcp and integration protocols introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after resources; authorization before any side effect or retrieval of restricted data; observability at the transition mcp and integration protocols introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Protocols standardize capability exchange; they do not remove authorization or trust decisions.
 

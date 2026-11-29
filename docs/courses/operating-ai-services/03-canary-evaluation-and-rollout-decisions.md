@@ -27,6 +27,10 @@ Stable requests dominate traffic. The candidate exceeds its fallback rate for on
 
 Apply the gate to the candidate cohort with a predeclared denominator. Require enough observations and a tolerable operational burden. Record why you held rollout and the evidence needed to retry.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Traffic cohort</li><li>Compare stable and canary results</li><li>Apply release and recovery gates</li></ol>
+
 ## How it works
 
 A canary is a limited rollout of a labeled version. Define sample requirements, acceptable fallback or error rates, and a latency bound. Evaluate on traffic attributed to the requested version, so fallbacks do not improve the apparent reliability of the failing version.
@@ -45,7 +49,7 @@ If the candidate has two failures in ten comparable requests and the maximum is 
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/operating-ai-services.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def gate(store, version, minimum=4, max_fallback_rate=0.2, p95_limit_ms=1000):

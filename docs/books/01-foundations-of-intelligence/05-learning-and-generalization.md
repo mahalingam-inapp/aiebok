@@ -53,15 +53,9 @@ Hold out whole stations or newer periods. A random split can put near-duplicate 
 !!! note "Enduring principle"
     A system is useful when it performs under future conditions, not merely on its training examples.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal"] --> N1["State model"]
-  N1["State model"] --> N2["Search or learn"]
-  N2["Search or learn"] --> N3["Decision"]
-  N3["Decision"] --> N4["Feedback"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Labeled examples</li><li>Fit on training rows</li><li>Freeze the model</li><li>Score a held-out group</li></ol>
 
 ## Core concepts
 
@@ -129,7 +123,6 @@ Run this short Python demonstration of **learning and generalization**. Identify
 
 ```python
 data = [(1, 0), (2, 0), (3, 1), (4, 1), (5, 2)]
-labels = [0, 0, 1, 1, 0]
 def mse_line(m, b, pts):
     return sum((m*x + b - y)**2 for x, y in pts) / len(pts)
 best = min(((m, b, mse_line(m, b, data)) for m in [0, 0.5, 1.0] for b in [0, 0.5]), key=lambda t: t[2])
@@ -186,16 +179,21 @@ For a production design in **Foundations of Intelligence**, make the following e
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does a time-based split change your interpretation of validation error?
+
+??? question "Diagnosis guidance"
+    Random split hides temporal shift; time split surfaces rename failures.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover training or inference | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | learning and generalization is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | learning and generalization is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in distribution shift without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream training behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Distinguish memorization from generalization and training from inference. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Distinguish memorization from generalization and training from inference. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +221,7 @@ Distinguish memorization from generalization and training from inference. When t
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after inference; authorization before any side effect or retrieval of restricted data; observability at the transition learning and generalization introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after inference; authorization before any side effect or retrieval of restricted data; observability at the transition learning and generalization introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* A system is useful when it performs under future conditions, not merely on its training examples.
 

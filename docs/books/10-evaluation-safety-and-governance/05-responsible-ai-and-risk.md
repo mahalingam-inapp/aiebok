@@ -53,15 +53,9 @@ Track errors and correction burden per slice. Include an escalation route, colle
 !!! note "Enduring principle"
     Responsible AI is a lifecycle of decisions and evidence, not a one-time checklist.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Requirements"] --> N1["Cases and threats"]
-  N1["Cases and threats"] --> N2["Measures"]
-  N2["Measures"] --> N3["Risk gate"]
-  N3["Risk gate"] --> N4["Assurance record"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Affected groups and outcomes</li><li>Compare risks by slice</li><li>Assign mitigation ownership</li></ol>
 
 ## Core concepts
 
@@ -189,16 +183,21 @@ For a production design in **Evaluation, Safety, and Governance**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does transparency differ from marketing trust badges?
+
+??? question "Diagnosis guidance"
+    Transparency shows limits and data use; badges claim virtue without evidence.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover fairness or privacy | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | responsible ai and risk is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | responsible ai and risk is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in impact assessment without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream fairness behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Assess bias, privacy, transparency, human impact, misuse, accessibility, high-impact decisions, and safe failure. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Assess bias, privacy, transparency, human impact, misuse, accessibility, high-impact decisions, and safe failure. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -226,7 +225,7 @@ Assess bias, privacy, transparency, human impact, misuse, accessibility, high-im
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after privacy; authorization before any side effect or retrieval of restricted data; observability at the transition responsible ai and risk introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after privacy; authorization before any side effect or retrieval of restricted data; observability at the transition responsible ai and risk introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Responsible AI is a lifecycle of decisions and evidence, not a one-time checklist.
 

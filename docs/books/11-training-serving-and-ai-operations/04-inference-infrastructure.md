@@ -53,15 +53,9 @@ Separate arrival rates, input length, generation work, and wait time. Compare a 
 !!! note "Enduring principle"
     Inference performance is a queueing and memory problem as much as a model problem.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Data"] --> N1["Adapt"]
-  N1["Adapt"] --> N2["Serve"]
-  N2["Serve"] --> N3["Trace"]
-  N3["Trace"] --> N4["Canary or rollback"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Incoming requests</li><li>Separate prefill and decode</li><li>Measure cache, queueing and throughput</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Training, Serving, and AI Operations**, make the fo
 
 ## Failure clinic
 
+**Diagnosis exercise:** When does KV cache stop helping?
+
+??? question "Diagnosis guidance"
+    Unique prefixes every request—no reuse.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover gpus or quantization | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | inference infrastructure is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | inference infrastructure is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in kv cache without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream gpus behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Connect accelerators, memory, quantization, model formats, servers, batching, streaming, caches, and speculative decoding. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Connect accelerators, memory, quantization, model formats, servers, batching, streaming, caches, and speculative decoding. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Connect accelerators, memory, quantization, model formats, servers, batching, st
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after quantization; authorization before any side effect or retrieval of restricted data; observability at the transition inference infrastructure introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after quantization; authorization before any side effect or retrieval of restricted data; observability at the transition inference infrastructure introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Inference performance is a queueing and memory problem as much as a model problem.
 

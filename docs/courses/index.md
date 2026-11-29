@@ -26,6 +26,8 @@ Each course groups self-contained lectures into sections and ends with a project
 - [Sparse Models and Mixture of Experts](sparse-model-architectures/index.md) — Build a token router, measure imbalance and communication, and compare sparse and hybrid architectures for a target workload.
 - [Reasoning and Efficient Model Inference](reasoning-efficient-inference/index.md) — Compare reasoning budgets, verifier-backed search, and speculative decoding under explicit quality and latency constraints.
 - [Decision Models, Optimization, and Feedback](decision-models-and-policies/index.md) — Turn predictions into constrained decisions, evaluate a contextual policy offline, and measure consequences before rollout.
+- [Enterprise AI Enablement and Operating Model](enterprise-ai-operating-model/index.md) — Set up a repeatable path from use-case intake to an owned, measurable production rollout.
+- [LangSmith Observability and Evaluation](langsmith-observability-and-evals/index.md) — Trace a model-backed workflow, build reproducible offline evaluations, and turn production feedback into a regression case.
 
 ## Technical courses
 

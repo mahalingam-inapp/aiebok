@@ -27,6 +27,10 @@ A model chooses the wrong team for a newly reorganized unit. On older cases its 
 
 Use a retrieval-assisted baseline for the current directory. Measure it alongside the frozen model on the same held-out requests. Reserve adaptation for a recurring behavior where updating facts alone cannot solve the problem.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Prompt and known target</li><li>Score continuation predictions</li><li>Compare frozen and retrieval baselines</li></ol>
+
 ## How it works
 
 An autoregressive model assigns probabilities to next tokens. Compare task behavior and log loss on the same cases. A retrieval baseline can supply new facts without changing model parameters, which is useful when facts change frequently.

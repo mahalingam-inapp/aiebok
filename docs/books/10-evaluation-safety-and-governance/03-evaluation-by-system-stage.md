@@ -53,15 +53,9 @@ Measure retrieval, assembly, and final output separately. A trace that names the
 !!! note "Enduring principle"
     Stage-specific evaluation makes failures diagnosable and improvements attributable.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Requirements"] --> N1["Cases and threats"]
-  N1["Cases and threats"] --> N2["Measures"]
-  N2["Measures"] --> N3["Risk gate"]
-  N3["Risk gate"] --> N4["Assurance record"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Retrieval, generation and validation</li><li>Score each stage</li><li>Locate the first failure</li></ol>
 
 ## Core concepts
 
@@ -128,16 +122,18 @@ End-to-end evals measure full pipeline outcomes on realistic inputs including la
 Run this short Python demonstration of **evaluation by system stage**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-CHAPTER = "10.3"
-print("chapter hook:", CHAPTER)
-matrix = {"retrieval": 0.6, "rerank": 0.8, "generation": 0.9}
-symptom = "wrong doc cited"
-if symptom == "wrong doc cited":
-    first = min(matrix, key=matrix.get)
-print("investigate first:", first)
-print("---")
-print("change one input above, predict output, re-run")
+cases = [
+    {"id": "scope", "retrieved": False, "grounded": False, "valid": False},
+    {"id": "source", "retrieved": True, "grounded": False, "valid": False},
+    {"id": "schema", "retrieved": True, "grounded": True, "valid": False},
+]
+stages = ("retrieved", "grounded", "valid")
+location = {row["id"]: next((stage for stage in stages if not row[stage]), None) for row in cases}
+assert location == {"scope": "retrieved", "source": "grounded", "schema": "valid"}
+print("first failing stage per case", location)
 ```
+
+**Read the result.** Look for the first failed check within each request. A low average score at one stage does not establish that it caused a different request's failure.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -187,16 +183,21 @@ For a production design in **Evaluation, Safety, and Governance**, make the foll
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does failure attribution guide fixes?
+
+??? question "Diagnosis guidance"
+    Low retrieval recall → fix index before tuning prompts.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover component evals or retrieval metrics | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | evaluation by system stage is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | evaluation by system stage is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in end-to-end evals without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream component evals behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Evaluate ingestion, retrieval, generation, tools, agents, UX, latency, cost, and business outcomes separately and together. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Evaluate ingestion, retrieval, generation, tools, agents, UX, latency, cost, and business outcomes separately and together. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -224,7 +225,7 @@ Evaluate ingestion, retrieval, generation, tools, agents, UX, latency, cost, and
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after retrieval metrics; authorization before any side effect or retrieval of restricted data; observability at the transition evaluation by system stage introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after retrieval metrics; authorization before any side effect or retrieval of restricted data; observability at the transition evaluation by system stage introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Stage-specific evaluation makes failures diagnosable and improvements attributable.
 

@@ -27,6 +27,10 @@ Hours and location change on a known schedule, while some preparation questions 
 
 Use a maintained lookup for fixed facts and compare a search answer for document-based questions. Allow generated summaries only where they can cite the same material and where a responsible reviewer can handle ambiguity.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>User need</li><li>Try rules or search</li><li>Add generation only if the test requires it</li></ol>
+
 ## How it works
 
 Rules suit clear, stable conditions. Search can surface authoritative sources for a person to read. Generation helps when users need a tailored explanation or draft and the team can check it for fidelity. A single product can combine all three.

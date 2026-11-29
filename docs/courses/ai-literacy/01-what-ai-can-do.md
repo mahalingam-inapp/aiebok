@@ -27,6 +27,10 @@ Amal can ask a tool to simplify the closure notice or ask it what the district w
 
 Rewriting confirmed information can save time because Amal can compare the draft with the original. A model's prediction about reopening cannot substitute for a decision by the school. Look for who has access to the relevant facts and who has authority to act.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Confirmed event</li><li>Identify rule, prediction or generation</li><li>Verify what would be published</li></ol>
+
 ## How it works
 
 A rule applies a condition someone specified. A predictive model estimates a label or value from patterns. A generative model produces content, such as text or an image, from a request and the information it receives. Several of these can coexist in one workflow.

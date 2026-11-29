@@ -1,14 +1,14 @@
 """Lab 4.2: Attention"""
 
-import math
-q = [1.0, 0.0]
-keys = [[0.9, 0.1], [0.0, 1.0], [0.9, 0.1]]
-def scaled_dot(q, k, scale):
-    return sum(a*b for a, b in zip(q, k)) / scale
-scale = math.sqrt(len(q))
-scores = [scaled_dot(q, k, scale) for k in keys]
-m = max(scores)
-weights = [math.exp(s-m) for s in scores]
-Z = sum(weights)
-weights = [w/Z for w in weights]
-print("weights:", [round(w, 3) for w in weights])
+from math import exp, sqrt
+
+query = (1, 0)
+keys = [(1, 0), (0, 1), (1, 0)]
+values = [10, 2, 99]
+allowed = [True, True, False]
+scores = [sum(q * k for q, k in zip(query, key)) / sqrt(len(query)) for key in keys]
+largest = max(score for score, keep in zip(scores, allowed) if keep)
+weights = [exp(score - largest) if keep else 0 for score, keep in zip(scores, allowed)]
+weights = [weight / sum(weights) for weight in weights]
+assert weights[2] == 0
+print("attention output", round(sum(w * v for w, v in zip(weights, values)), 3))

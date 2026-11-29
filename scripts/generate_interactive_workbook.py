@@ -36,6 +36,8 @@ BOOK_CELLS = (
     ("modalities", "modalities", "modalities", "workflow", "frontier", "frontier"),
 )
 PRACTICE_CELLS = {
+    "enterprise-ai-operating-model": ("brief", "enterprise", "governance", "delivery"),
+    "langsmith-observability-and-evals": ("operations", "evaluate", "evaluate", "governance"),
     "sparse-model-architectures": ("experts", "experts", "enterprise", "adapt"),
     "reasoning-efficient-inference": ("budgets", "reason", "budgets", "operations"),
     "decision-models-and-policies": ("decisions", "decisions", "evaluate", "governance"),

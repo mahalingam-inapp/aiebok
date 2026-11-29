@@ -27,6 +27,10 @@ The tool advertises an agenda lookup and a declared identifier field. It does no
 
 Inspect the declared input and validate the result against a known case. Discovery tells the client what exists. Application policy still determines which calls are permitted.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>MCP connection</li><li>Discover tool schema</li><li>Call the local fixture</li><li>Validate result</li></ol>
+
 ## How it works
 
 A caller reaches a tool through a negotiated protocol and a declared input schema. With stdio transport, protocol messages use standard output and diagnostic messages use standard error. The notebook starts a minimal local fixture that offers a read-only agenda lookup.

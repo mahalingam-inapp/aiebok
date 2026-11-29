@@ -53,15 +53,9 @@ Define a shared outcome and an explicit conflict-resolution rule. Let a reviewer
 !!! note "Enduring principle"
     More agents increase organizational complexity faster than raw capability.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Goal and state"] --> N1["Plan"]
-  N1["Plan"] --> N2["Act"]
-  N2["Act"] --> N3["Checkpoint"]
-  N3["Checkpoint"] --> N4["Stop or continue"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Shared objective</li><li>Delegate scoped tasks</li><li>Reconcile evidence</li><li>Commit through one owner</li></ol>
 
 ## Core concepts
 
@@ -128,17 +122,20 @@ Role isolation restricts each agent to tools and data matching its role, limitin
 Run this short Python demonstration of **multi-agent systems**. Identify the input, the decision or calculation, and the printed result.
 
 ```python
-CHAPTER = "8.5"
-print("chapter hook:", CHAPTER)
-workers = {"A": "fetch HR policy", "B": "fetch IT policy"}
-shared = []
-for w, task in workers.items():
-    shared.append({"worker": w, "result": f"evidence from {task}"})
-conflicts = len({r["result"][:10] for r in shared}) < len(shared)
-print({"evidence": shared, "conflict": conflicts})
-print("---")
-print("change one input above, predict output, re-run")
+def reconcile(reports):
+    values = {}
+    for source, field, value in reports:
+        values.setdefault((source, field), set()).add(value)
+    return {key: sorted(options) for key, options in values.items() if len(options) > 1}
+
+reports = [("leave-v2", "cap", 240), ("expenses-v1", "cap", 500)]
+assert not reconcile(reports)
+reports.append(("leave-v2", "cap", 300))
+assert reconcile(reports) == {("leave-v2", "cap"): [240, 300]}
+print("conflicts requiring review", reconcile(reports))
 ```
+
+**Read the result.** Reports on different source fields can disagree numerically without a conflict. The fixture flags only distinct values for the same source and field.
 
 Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
 
@@ -188,16 +185,21 @@ For a production design in **Agent Systems**, make the following explicit for **
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does shared mutable state create security risk?
+
+??? question "Diagnosis guidance"
+    One agent can overwrite another's conclusions.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover delegation or coordination | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | multi-agent systems is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | multi-agent systems is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in role isolation without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream delegation behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Study delegation, role boundaries, communication, shared state, consensus, conflict, security, and why many tasks do not need multiple agents. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Study delegation, role boundaries, communication, shared state, consensus, conflict, security, and why many tasks do not need multiple agents. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -225,7 +227,7 @@ Study delegation, role boundaries, communication, shared state, consensus, confl
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after coordination; authorization before any side effect or retrieval of restricted data; observability at the transition multi-agent systems introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after coordination; authorization before any side effect or retrieval of restricted data; observability at the transition multi-agent systems introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* More agents increase organizational complexity faster than raw capability.
 

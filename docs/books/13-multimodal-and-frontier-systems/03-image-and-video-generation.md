@@ -53,15 +53,9 @@ Record and disclose provenance at publication. Evaluate whether the reconstructi
 !!! note "Enduring principle"
     Generative quality includes controllability, consistency, provenance, safety, and workflow fit.
 
-## Mental model
+## Follow the mechanism
 
-```mermaid
-flowchart LR
-  N0["Multimodal input"] --> N1["Representation"]
-  N1["Representation"] --> N2["Fusion or action"]
-  N2["Fusion or action"] --> N3["Provenance"]
-  N3["Provenance"] --> N4["Evaluation"]
-```
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Media brief</li><li>Generate a candidate</li><li>Review constraints, rights and provenance</li></ol>
 
 ## Core concepts
 
@@ -186,16 +180,21 @@ For a production design in **Multimodal and Frontier Systems**, make the followi
 
 ## Failure clinic
 
+**Diagnosis exercise:** How does conditioning differ from post-hoc editing?
+
+??? question "Diagnosis guidance"
+    Conditioning constrains generation upfront.
+
 Reproduce failures at the chapter boundary—do not debug only final output.
 
 | Failure | Symptom | Likely cause | First response |
 |---|---|---|---|
 | **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover diffusion or conditioning | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | image and video generation is applied at the wrong layer or without fixing inputs | Trace the book visual and verify the transition this chapter owns |
+| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | image and video generation is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
 | **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in provenance without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
 | **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream diffusion behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
 
-Study diffusion, conditioning, latent representations, control, evaluation, provenance, copyright, and content safety. When triaging, preserve full inputs, retrieved evidence, tool traces, and model or index versions.
+Study diffusion, conditioning, latent representations, control, evaluation, provenance, copyright, and content safety. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
 
 ## Evolution lens
 
@@ -223,7 +222,7 @@ Study diffusion, conditioning, latent representations, control, evaluation, prov
     3. **Design a minimal experiment that tests the chapter's central claim.**
        *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
     4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after conditioning; authorization before any side effect or retrieval of restricted data; observability at the transition image and video generation introduces in the book visual.
+       *Proficient answer:* Validation belongs at the typed boundary after conditioning; authorization before any side effect or retrieval of restricted data; observability at the transition image and video generation introduces in the mechanism diagram.
     5. **State what would remain true if today's leading libraries and vendors disappeared.**
        *Proficient answer:* Generative quality includes controllability, consistency, provenance, safety, and workflow fit.
 

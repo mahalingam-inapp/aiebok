@@ -27,6 +27,10 @@ A station closure causes many near-identical equipment questions to arrive toget
 
 Inspect assignments at the batch boundary. Count overflow per expert, then rerun the behavior check when assignments are rerouted. A healthier histogram can still hide changed answers.
 
+## Follow the mechanism
+
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Batch expert preferences</li><li>Apply expert capacity</li><li>Count overflow and changed assignments</li></ol>
+
 ## How it works
 
 A batch can favor one expert even when the router looks balanced across a long evaluation. A fixed bucket can overflow. Dropping, delaying, and rerouting assignments have different effects on quality and latency. Training-time balancing losses or bias updates influence routing decisions. Serving-time expert replication and placement change where already-chosen expert work runs.
@@ -46,7 +50,7 @@ Six tokens choose expert 0 and two choose expert 1. With a capacity of four per 
 
 ## Follow the code
 
-Run this cell after the preceding cells in the course workbook. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
+[Download the workbook](../../assets/notebooks/sparse-model-architectures.ipynb){ download } and run the earlier cells before this one. Read the inputs and checks before running it. Use the practice below to change one assumption and compare the result.
 
 ```python
 def dispatch(preferences, expert_count, capacity, reroute=False):
