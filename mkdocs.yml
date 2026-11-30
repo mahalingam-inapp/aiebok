@@ -109,6 +109,7 @@ nav:
           - "AI Reliability & Release Engineer": getting-started/learning-paths/ai-reliability-release-engineer.md
           - "Model Architecture & Decision Systems Engineer": getting-started/learning-paths/model-architecture-decision-engineer.md
           - "Enterprise AI Enablement": getting-started/learning-paths/enterprise-ai-enablement.md
+          - "AI Workflow Delivery with Coding Agents and Visual Tools": getting-started/learning-paths/ai-workflow-delivery.md
   - Courses:
       - Course Catalog: courses/index.md
       - Casebook: casebook/index.md
@@ -161,6 +162,14 @@ nav:
               - "Compare economics and decide":
                   - "Cost per successful task": courses/model-selection-for-leaders/03-cost-per-successful-task.md
                   - "Make a bounded selection decision": courses/model-selection-for-leaders/04-make-a-bounded-selection-decision.md
+          - "Visual Workflow Automation":
+              - Overview: courses/visual-workflow-automation/index.md
+              - "Design and build the workflow":
+                  - "Define a workflow before choosing a tool": courses/visual-workflow-automation/01-define-a-workflow-before-choosing-a-tool.md
+                  - "Build and replay a visual workflow in n8n": courses/visual-workflow-automation/02-build-and-replay-a-visual-workflow-in-n8n.md
+              - "Translate and operate the workflow":
+                  - "Translate the same workflow to Zapier, Make, and Power Automate": courses/visual-workflow-automation/03-translate-the-same-workflow-to-zapier-make-and-power-automate.md
+                  - "Approve effects and recover from failed runs": courses/visual-workflow-automation/04-approve-effects-and-recover-from-failed-runs.md
       - Technical Project Practicums:
           - "Build and Evaluate a Model-Backed Application":
               - Overview: courses/model-backed-applications/index.md
@@ -282,6 +291,14 @@ nav:
               - "Evaluate and act on feedback":
                   - "Offline experiments and release decisions": courses/langsmith-observability-and-evals/03-offline-experiments-and-release-decisions.md
                   - "Online evaluation, annotation, and feedback": courses/langsmith-observability-and-evals/04-online-evaluation-annotation-and-feedback.md
+          - "Coding Agent Delivery Practicum":
+              - Overview: courses/coding-agent-delivery/index.md
+              - "Specify and review a bounded change":
+                  - "Turn acceptance cases into an agent implementation brief": courses/coding-agent-delivery/01-turn-acceptance-cases-into-an-agent-implementation-brief.md
+                  - "Use instructions, skills, and scoped tools": courses/coding-agent-delivery/02-use-instructions-skills-and-scoped-tools.md
+              - "Coordinate work and verify delivery":
+                  - "Delegate independent reviews and integrate one tested change": courses/coding-agent-delivery/03-delegate-independent-reviews-and-integrate-one-tested-change.md
+                  - "Compare traces, regression evidence, and rollback": courses/coding-agent-delivery/04-compare-traces-regression-evidence-and-rollback.md
       - Technical Courses:
           - "Foundations of Intelligence":
               - Overview: books/01-foundations-of-intelligence/index.md
@@ -428,7 +445,8 @@ nav:
                   - "How to Track the Frontier": books/13-multimodal-and-frontier-systems/06-how-to-track-the-frontier.md
   # curriculum:end
   - Practice:
-      - Lab Guide: labs/index.md
+      - Overview: labs/index.md
+      - Chapter Lab Catalog: labs/catalog.md
       - Hands-on Start: labs/start-here.md
       - Jupyter Notebooks: labs/notebooks/index.md
       - Interactive Workbook: labs/interactive-workbook.md
@@ -441,6 +459,12 @@ nav:
               - Cursor: guides/coding-agents/cursor.md
               - OpenCode: guides/coding-agents/opencode.md
               - Claude Code: guides/coding-agents/claude-code.md
+          - Visual Workflow Automation:
+              - Shared Fixture: guides/workflow-automation/index.md
+              - n8n: guides/workflow-automation/n8n.md
+              - Zapier: guides/workflow-automation/zapier.md
+              - Make: guides/workflow-automation/make.md
+              - Power Automate: guides/workflow-automation/power-automate.md
           - LangSmith Quickstart: guides/langsmith-enterprise-quickstart.md
           - UnderCover Claims Harness: guides/undercover-harness.md
   - Library:
@@ -450,6 +474,10 @@ nav:
       - Topic Index:
           - Lesson Catalog: lessons/index.md
       - Learning Cards: concept-decks/index.md
+      - Concept Deep Dives: concepts/index.md
+      - Editorial Audits:
+          - Lecture and Card Audit: editorial/textbook-audit.md
+          - Learning Path Coverage: editorial/learning-path-coverage.md
       - Patterns:
           - Pattern Library: patterns/index.md
       - Architectures:

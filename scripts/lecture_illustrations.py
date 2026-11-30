@@ -111,6 +111,18 @@ BOOK_MAPS = (
 )
 
 COURSE_MAPS = {
+    "visual-workflow-automation": (
+        "Synthetic event | Validate the contract | Choose reject, review, draft, or duplicate",
+        "Manual trigger | Run the ordered fixtures | Inspect n8n node outputs",
+        "Shared fixture | Map fields and filters | Compare dispositions across tools",
+        "Repeated or failed run | Check durable state | Confirm one effect or hand off",
+    ),
+    "coding-agent-delivery": (
+        "Reported behavior | Freeze acceptance cases | Write a bounded change brief",
+        "Repository rules and skill | Validate the fixture locally | Report exact results",
+        "Candidate revision | Review malformed and replay cases independently | Integrate one change",
+        "Candidate and frozen results | Verify each disposition | Hold or approve that revision",
+    ),
     "ai-literacy": (
         "Confirmed event | Identify rule, prediction or generation | Verify what would be published",
         "Fluent claim | Find the authoritative record | Keep only supported statements",

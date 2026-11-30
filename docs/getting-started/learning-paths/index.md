@@ -27,5 +27,6 @@ Choose a core path for your role or a specialist path for a specific project. Ea
 | [AI Reliability & Release Engineer](ai-reliability-release-engineer.md) | Advanced specialist · operations | Platform, ML operations, and reliability engineers operating model-backed features. |
 | [Model Architecture & Decision Systems Engineer](model-architecture-decision-engineer.md) | Advanced specialist · models and policies | ML, inference, and decision systems engineers working on model internals, serving choices, or decisions driven by predictions. |
 | [Enterprise AI Enablement](enterprise-ai-enablement.md) | Specialist · platform, governance and adoption | Engineering leads, platform teams, product sponsors, and enablement practitioners setting up AI delivery across teams. |
+| [AI Workflow Delivery with Coding Agents and Visual Tools](ai-workflow-delivery.md) | Specialist · no-code entry, technical extension | Operations builders, product teams, and software engineers who want to deliver and maintain a real workflow. |
 
 [Learning path coverage](../../editorial/learning-path-coverage.md) · [Textbook content audit](../../editorial/textbook-audit.md)

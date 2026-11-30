@@ -36,6 +36,7 @@ jobs:
       - run: python scripts/generate_learning_paths.py
       - run: python scripts/generate_interactive_workbook.py
       - run: node scripts/check_interactive_workbook.js
+      - run: node scripts/check_workflow_tools.js
       - run: python scripts/generate_site_stats.py
       - run: python scripts/learning_cards.py
       - run: python scripts/generate_spec_driven.py

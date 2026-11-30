@@ -1,6 +1,18 @@
 """Concrete input-to-result walkthroughs for decision-focused lectures."""
 
 TRACE_PAIRS = {
+    "visual-workflow-automation": (
+        ("HL-102 asks about access and is marked urgent.", "It has an allowed category and urgency. The result is review, where a person takes responsibility."),
+        ("HL-103 is first received with category billing, then as a corrected access request.", "Reject billing before reserving the ID. The corrected routine request produces a draft."),
+        ("Zapier stops the malformed request at a filter. A Make fallback route emits a result.", "Use explicit reject evidence if an operator needs to distinguish bad input from a missing run."),
+        ("A valid draft was created, but the sender did not receive confirmation.", "On retry, the destination resolves the existing result by request ID. If it cannot do so, send the uncertainty to the operator."),
+    ),
+    "coding-agent-delivery": (
+        ("Routine is expected to draft and urgent is expected to wait for review. The baseline drafts both.", "Write the urgent case as the change and preserve routine as a regression check."),
+        ("The fixture accepts fare as a string. A candidate receives the list ['fare'].", "Reject the invalid field. Running the same fixture across tools makes this check reproducible."),
+        ("One reviewer sees the rejected billing event and another sees the valid request repeated.", "Check that rejecting billing does not consume its ID and that the valid replay does not create a second draft."),
+        ("A candidate reports the first four of five results correctly.", "Hold the reviewed revision until the missing replay result is available. A partial report leaves duplication untested."),
+    ),
     "ai-literacy": (
         ("The office receives ‘North Wing closed. No reopening date yet.’",
          "A rule can flag the missing reopening date. A prediction can estimate call volume using past closures. A generator can draft an update from the confirmed note. Only the last step produces text for families, and a person checks it before sending."),

@@ -20,8 +20,8 @@ To publish, push to a GitHub repository, open **Settings → Pages**, and choose
 ## What is included
 
 <!-- site-stats:readme:start -->
-- 16 role-based learning paths, 34 courses, and 162 lectures
-- 28 downloadable course workbooks and 5 starter notebooks
+- 17 role-based learning paths, 36 courses, and 170 lectures
+- 29 downloadable course workbooks and 5 starter notebooks
 - 20 knowledge-area maps
 - 377 concepts in learning cards, 100 patterns, 25 architecture studios
 - 13 build guides · 26 cloud capability guides
@@ -51,6 +51,7 @@ python scripts/generate_spec_driven.py
 python scripts/validate_content.py
 python scripts/audit_book_coverage.py
 node scripts/check_interactive_workbook.js
+node scripts/check_workflow_tools.js
 mkdocs build --strict
 python scripts/audit_learning_cards.py
 ```

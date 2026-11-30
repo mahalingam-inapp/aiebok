@@ -1,6 +1,6 @@
 # Implement AIeBOK projects with coding agents
 
-Use the same change brief, tests, and review across four tools. Start with HarborLink, a local help desk, or apply the workflow to the lead-screening harness in the [Undercover case study](../undercover-harness.md).
+Take the [AI Workflow Delivery learning path](../../getting-started/learning-paths/ai-workflow-delivery.md) to work through the full sequence. Use the same change brief, tests, and review across four tools. Start with HarborLink, a local help desk, or apply the workflow to the claims harness in the [Undercover case study](../undercover-harness.md).
 
 | Tool | Start here | Project customization |
 | --- | --- | --- |
@@ -8,6 +8,10 @@ Use the same change brief, tests, and review across four tools. Start with Harbo
 | [Cursor](cursor.md) | Agent panel or `agent -p` | `.cursor/rules/`, `.cursor/commands/`, `.cursor/skills/`, `.cursor/agents/` |
 | [OpenCode](opencode.md) | `opencode` or `opencode run` | `AGENTS.md`, `.opencode/commands/`, `.opencode/skills/`, `.opencode/agents/` |
 | [Claude Code](claude-code.md) | `claude` or `claude -p` | `CLAUDE.md`, `.claude/skills/`, `.claude/agents/` |
+
+## Build the intake workflow
+
+Follow the [Coding Agent Delivery Practicum](../../courses/coding-agent-delivery/index.md). Give one agent the shared fixture and a bounded task: preserve the draft disposition for routine requests, send urgent requests to review, and reject invalid inputs before reserving an ID. Ask a separate reviewer to check the corrected and replay cases. Compare the results with the [visual implementation](../workflow-automation/index.md).
 
 ## First change
 

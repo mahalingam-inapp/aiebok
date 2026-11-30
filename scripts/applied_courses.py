@@ -1,5 +1,6 @@
 """Original project courses and their lecture material."""
 from course_types import Course, Lecture
+from workflow_tool_courses import CODING_DELIVERY_COURSE
 from enterprise_enablement_courses import ENTERPRISE_ENABLEMENT_COURSES
 from model_decision_courses import MODEL_DECISION_COURSES
 from specialist_courses import SPECIALIST_COURSES
@@ -214,3 +215,5 @@ APPLIED_COURSES = (
 
 
 APPLIED_COURSES += SPECIALIST_COURSES + MODEL_DECISION_COURSES + ENTERPRISE_ENABLEMENT_COURSES
+
+APPLIED_COURSES += (CODING_DELIVERY_COURSE,)

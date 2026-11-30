@@ -4,7 +4,15 @@
 
 Each row lists the goal, phased deliverables, and primary book track.
 
-Use the [coding-agent implementation guides](coding-agents/index.md) for Codex, Cursor, OpenCode, and Claude Code. The [UnderCover claims harness](undercover-harness.md) walks through a durable workflow and its eval gates.
+## Tool-guided practice
+
+- [Workflow Delivery learning path](../getting-started/learning-paths/ai-workflow-delivery.md) compares implementations using one intake contract.
+- [Coding-agent guides](coding-agents/index.md) cover Codex, Cursor, OpenCode, and Claude Code.
+- [Visual automation guides](workflow-automation/index.md) cover n8n, Zapier, Make, and Power Automate.
+- [LangSmith sandbox quickstart](langsmith-enterprise-quickstart.md) shows tracing and paired experiments.
+- [UnderCover claims harness](undercover-harness.md) demonstrates durable review and release gates.
+
+## Project catalog
 
 Expand a theme or use search (`/`) for a specific guide.
 

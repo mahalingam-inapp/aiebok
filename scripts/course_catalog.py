@@ -401,6 +401,15 @@ SPECIALIST_PATHS = (
         "Deliver a governed pilot with approved data access, ownership, trace and evaluation evidence, and a reviewable rollout and adoption plan.",
         "enterprise-ai-enablement-capstone.md",
     ),
+    LearningPath(
+        "ai-workflow-delivery", "AI Workflow Delivery with Coding Agents and Visual Tools",
+        "Specialist · no-code entry, technical extension",
+        "Operations builders, product teams, and software engineers who want to deliver and maintain a real workflow.",
+        "Start with the visual course. Continue with Python and Git for the coding-agent and harness courses. The capstone can be completed on a visual platform.",
+        ("visual-workflow-automation", "coding-agent-delivery", "supervised-coding-harness"),
+        "Build a reviewed intake workflow with a shared acceptance contract, a traceable handoff, and a replay check.",
+        "ai-workflow-delivery-capstone.md",
+    ),
 )
 
 PATHS += SPECIALIST_PATHS

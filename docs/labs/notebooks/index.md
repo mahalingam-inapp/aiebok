@@ -30,6 +30,7 @@ For a second end-to-end case, use the [UnderCover claims harness practicum](../.
 | [Decision Models, Optimization, and Feedback](../../courses/decision-models-and-policies/index.md) | [Download](../../assets/notebooks/decision-models-and-policies.ipynb){ download } |
 | [Enterprise AI Enablement and Operating Model](../../courses/enterprise-ai-operating-model/index.md) | [Download](../../assets/notebooks/enterprise-ai-operating-model.ipynb){ download } |
 | [LangSmith Observability and Evaluation](../../courses/langsmith-observability-and-evals/index.md) | [Download](../../assets/notebooks/langsmith-observability-and-evals.ipynb){ download } |
+| [Coding Agent Delivery Practicum](../../courses/coding-agent-delivery/index.md) | [Download](../../assets/notebooks/coding-agent-delivery.ipynb){ download } |
 
 ## Technical core workbooks
 

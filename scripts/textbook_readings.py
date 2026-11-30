@@ -560,3 +560,35 @@ Use the same cases, evaluator, and decision rule for both candidates. Record the
 An online rule can surface a pattern and send sampled runs for annotation. A reviewer can confirm facts, select a failure category, and approve a minimized reproduction. Capture the reason for promotion and keep personal or tenant-bound information out of portable fixtures. Use a separate development set if you tune against the reproduction. Re-run a frozen holdout and track recurrence on the next version.""",
     ),
 })
+
+
+READINGS.update({
+    "visual-workflow-automation": (
+        """### Give every route a visible outcome
+
+A valid event contains a nonempty request ID, an allowed category, and an allowed urgency. A reject is useful evidence about an invalid input. A duplicate records a repeated valid ID. Review means a person decides what happens next. A draft is an inspectable artifact with no external effect. Put these meanings in the acceptance table before choosing nodes or connectors. If you add an AI classifier later, verify its proposed category before routing and preserve a human route for uncertain results.""",
+        """### Inspect the flow with a manual trigger
+
+Run the five fixtures as one batch so the example can remember accepted IDs between items. Watch the malformed event and its corrected copy separately. If the malformed event creates a ledger entry, the correction gets wrongly rejected as a duplicate. A manual run makes the ordering reproducible. An execution log shows what entered each step and what left it. Once the transformation is correct, use a Switch and harmless sink steps to inspect each branch independently.""",
+        """### Treat tool differences as implementation details
+
+Translate the same vocabulary of trigger, validation, state, branch, and effect into each tool. A Zapier filter can stop a run, whereas a path can carry a reject disposition to an inspection step. Make route filters must avoid unintended overlaps. In Power Automate, a Compose action can expose the output of either branch without a connector write. Choose one platform to implement and compare it case by case. Record the setup, permissions, and history the operator would need during a failure.""",
+        """### Design for a lost response
+
+Many triggers or destinations can redeliver the same request. If checking an ID and writing a record are separate operations, two runs can both see an empty ledger. Batch-local memory lets you demonstrate the expected routing, but it resets across executions. For a real effect, reserve the key durably or use a destination that can treat multiple attempts as one operation. Record what happened before replying. When the outcome is uncertain, show that state to the named operator.""",
+    ),
+    "coding-agent-delivery": (
+        """### Describe what must stay true
+
+An agent needs enough context to reproduce a problem and review its own change. Point it to the contract, the allowed file scope, and a known failure. Ask it to preserve a passing case, report the exact check, and leave a small diff. A rejected event and a corrected event with the same ID protect a stronger invariant than a test that only asks whether a routine request succeeds.""",
+        """### Keep durable instructions and task instructions separate
+
+Use the repository's supported rule mechanism to record boundaries and build commands. Put a repeatable acceptance procedure in a short verification skill, then ask the agent to use it for this change. Codex, Cursor, OpenCode, and Claude Code organize these files differently. The procedure can remain the same. Actual permissive tool settings may extend beyond a prompt, so restrict available tools and use a sandbox for the exercise.""",
+        """### Assign different evidence to different reviewers
+
+Independent reviewers can read the same baseline and candidate without touching the patch. Give one the scope and validation check and another the duplicate behavior. Require both to report a concrete case and where it fails. An integrator owns the change. If two agents must write, split files or use separate worktrees and agree on the interface before comparing overlapping results.""",
+        """### Treat a missing result as a release failure
+
+A release record needs the same IDs and expected dispositions as the original contract. A summary that says five runs succeeded is weaker than the five actual outputs. Ask who approved the specific revision and what they ran. Keep a previous definition or commit and a manual route the next operator can reach. The notebook uses exact comparisons to show why dropping one result or accepting a second draft must block release.""",
+    ),
+})

@@ -1,0 +1,7 @@
+[
+  {"case": "routine", "event": {"id": "HL-101", "category": "fare", "urgency": "routine"}, "expected": "draft"},
+  {"case": "urgent", "event": {"id": "HL-102", "category": "access", "urgency": "urgent"}, "expected": "review"},
+  {"case": "malformed", "event": {"id": "HL-103", "category": "billing", "urgency": "routine"}, "expected": "reject"},
+  {"case": "corrected", "event": {"id": "HL-103", "category": "access", "urgency": "routine"}, "expected": "draft"},
+  {"case": "replay", "event": {"id": "HL-101", "category": "fare", "urgency": "routine"}, "expected": "duplicate"}
+]

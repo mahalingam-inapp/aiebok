@@ -36,6 +36,8 @@ BOOK_CELLS = (
     ("modalities", "modalities", "modalities", "workflow", "frontier", "frontier"),
 )
 PRACTICE_CELLS = {
+    "visual-workflow-automation": ("brief", "workflow", "delivery", "governance"),
+    "coding-agent-delivery": ("brief", "workflow", "workflow", "evaluate"),
     "enterprise-ai-operating-model": ("brief", "enterprise", "governance", "delivery"),
     "langsmith-observability-and-evals": ("operations", "evaluate", "evaluate", "governance"),
     "sparse-model-architectures": ("experts", "experts", "enterprise", "adapt"),

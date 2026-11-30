@@ -10,6 +10,7 @@ Each course groups self-contained lectures into sections and ends with a project
 - [Managing AI Delivery](managing-ai-delivery/index.md) — Assign ownership, review launch evidence, and decide when to pause or roll back an AI feature.
 - [Evaluating AI in Practice](evaluating-ai-in-practice/index.md) — Compare AI-assisted workflows with an evidence scorecard and a recorded keep, revise, or stop decision.
 - [Model Selection Decisions for Leaders](model-selection-for-leaders/index.md) — Use a shared candidate scorecard to make a model purchasing or rollout decision.
+- [Visual Workflow Automation](visual-workflow-automation/index.md) — Build and test a bounded intake workflow in n8n or Zapier and learn how to translate it to Make or Power Automate.
 
 ## Technical project practicums
 
@@ -28,6 +29,7 @@ Each course groups self-contained lectures into sections and ends with a project
 - [Decision Models, Optimization, and Feedback](decision-models-and-policies/index.md) — Turn predictions into constrained decisions, evaluate a contextual policy offline, and measure consequences before rollout.
 - [Enterprise AI Enablement and Operating Model](enterprise-ai-operating-model/index.md) — Set up a repeatable path from use-case intake to an owned, measurable production rollout.
 - [LangSmith Observability and Evaluation](langsmith-observability-and-evals/index.md) — Trace a model-backed workflow, build reproducible offline evaluations, and turn production feedback into a regression case.
+- [Coding Agent Delivery Practicum](coding-agent-delivery/index.md) — Use Codex, Cursor, OpenCode, or Claude Code to implement and review the same workflow contract.
 
 ## Technical courses
 

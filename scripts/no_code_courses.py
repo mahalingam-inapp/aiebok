@@ -1,6 +1,7 @@
 """Original lectures and practice for nontechnical and leadership learners."""
 from course_types import Course, Lecture
 from specialist_courses import LEADER_SELECTION
+from workflow_tool_courses import VISUAL_WORKFLOW_COURSE
 
 
 NO_CODE_COURSES = (
@@ -231,3 +232,5 @@ Finish with your decision, the allowed scope, the reviewer, and the evidence tha
 
 
 NO_CODE_COURSES += (LEADER_SELECTION,)
+
+NO_CODE_COURSES += (VISUAL_WORKFLOW_COURSE,)

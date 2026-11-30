@@ -26,3 +26,11 @@ These repositories are further-study references. The AIeBOK lectures, code, and 
 ## Scope of the practical coverage
 
 The required workbooks are reproducible with small, synthetic data. The local service teaches release and recovery mechanics. Managed-cloud infrastructure provisioning, multi-framework implementations, and foundation-model fine-tuning on accelerators remain deeper study. Use the core [training course](../books/11-training-serving-and-ai-operations/index.md), [enterprise architecture course](../books/12-cloud-and-enterprise-ai-architecture/index.md), and [multimodal course](../books/13-multimodal-and-frontier-systems/index.md) alongside the external project guides for those extensions.
+
+## Added specialist paths
+
+| Path | Completion evidence |
+| --- | --- |
+| [Model Architecture & Decision Systems Engineer](../getting-started/learning-paths/model-architecture-decision-engineer.md) | Compare expert routing and inference budgets, then defend a constrained decision policy on fixed cases. |
+| [Enterprise AI Enablement](../getting-started/learning-paths/enterprise-ai-enablement.md) | Review intake, access boundaries, LangSmith traces and evaluation, and a measurable rollout plan. |
+| [AI Workflow Delivery with Coding Agents and Visual Tools](../getting-started/learning-paths/ai-workflow-delivery.md) | Replay five shared intake fixtures in a visual flow or a reviewed coding-agent implementation, including a malformed event, its correction, and a duplicate. Record the revision and recovery owner. |

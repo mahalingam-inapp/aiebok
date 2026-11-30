@@ -1,8 +1,18 @@
-# Lab Guide
+# Practice
 
 **New?** Start with **[Hands-on start](start-here.md)** — five starter labs in order with book chapters and notebook links.
 
-Browse [course workbooks and Jupyter setup](notebooks/index.md), run the [HarborLink interactive workbook](interactive-workbook.md), or use the [lab catalog](catalog.md) for individual lecture scripts.
+## Choose an exercise
+
+| Goal | Where to start |
+| --- | --- |
+| Run a complete case in a browser | [HarborLink interactive workbook](interactive-workbook.md) |
+| Follow a lecture with executable Python | [Course workbooks and Jupyter setup](notebooks/index.md) · [Chapter lab catalog](catalog.md) · [Code samples](../code-samples/index.md) |
+| Build a project from a spec and evaluation | [Build guide catalog](../guides/index.md) · [UnderCover claims harness and notebook](../guides/undercover-harness.md) |
+| Compare coding agents and visual tools | [AI Workflow Delivery path](../getting-started/learning-paths/ai-workflow-delivery.md) · [Coding agent guides](../guides/coding-agents/index.md) · [Visual automation guides and fixtures](../guides/workflow-automation/index.md) |
+| Instrument or govern an AI rollout | [Enterprise AI Enablement](../getting-started/learning-paths/enterprise-ai-enablement.md) · [LangSmith quickstart](../guides/langsmith-enterprise-quickstart.md) |
+
+To look up a concept or design pattern, open the [Library](../reference/index.md).
 
 ## Starter labs (with notebooks)
 

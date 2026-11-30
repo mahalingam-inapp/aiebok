@@ -12,9 +12,9 @@ Start with **AI for Everyone** or **AI for Managers and Product Leaders** if you
 ## Publication at a glance
 
 <!-- site-stats:publication:start -->
-- 16 role-based learning paths
-- 34 courses · 162 lectures
-- 28 downloadable course workbooks · 5 starter notebooks
+- 17 role-based learning paths
+- 36 courses · 170 lectures
+- 29 downloadable course workbooks · 5 starter notebooks
 - 20 knowledge-area maps
 - 163 topic guides (120 knowledge-area + 43 supplemental)
 - 377 concepts in learning cards (43 featured deep-dives)
@@ -22,7 +22,7 @@ Start with **AI for Everyone** or **AI for Managers and Product Leaders** if you
 - 25 architecture studios
 - 13 build guides · 26 cloud capability guides
 - 83 labs (78 chapter + 5 starter) · 13 code samples
-- approximately 472,000 words of deployable learning content in `docs/`
+- approximately 480,000 words of deployable learning content in `docs/`
 <!-- site-stats:publication:end -->
 
 ## Explore the curriculum

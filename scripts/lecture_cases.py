@@ -870,3 +870,43 @@ CASES.update({
         ),
     ),
 })
+
+
+CASES.update({
+    "visual-workflow-automation": CourseCase(
+        "The same request on four automation platforms",
+        "HarborLink needs to send rider intake to the right internal queue. Its support team can use visual tools. They agree to learn with five synthetic cases before connecting any notifications or real destinations.",
+        (
+            Moment("Draw the decision before opening the editor",
+                   "The support team knows which queue handles urgent requests, but no one has written down what counts as valid.",
+                   "Agree on the required fields and possible dispositions first. Then any tool can run the same examples."),
+            Moment("Inspect the item, then follow the route",
+                   "An imported demo gives each synthetic event a disposition. The malformed event and its corrected copy share an ID.",
+                   "Inspect the outputs before adding a destination. Validation must finish before an ID can be reserved."),
+            Moment("A stopped run can be hard to distinguish from a lost event",
+                   "One platform stops at a filter and another shows a separate rejected route.",
+                   "Define whether a reject must be visible. Use a sandbox record or inspection output to preserve it without creating a draft."),
+            Moment("A retry arrives after the write has succeeded",
+                   "The receiving system creates a record, but the acknowledgment never reaches the sender.",
+                   "A repeated delivery should recover the result by stable ID. An operator handles the request when the destination cannot confirm its state."),
+        ),
+    ),
+    "coding-agent-delivery": CourseCase(
+        "One intake change, one reviewable patch",
+        "Nisha gives the coding team the same intake fixtures used by the visual team. They want to compare agent-assisted implementation styles without changing the acceptance contract or sending anything to a rider.",
+        (
+            Moment("Freeze the counterexample",
+                   "The current function drafts everything, including urgent access requests.",
+                   "Write down both the failure to fix and a routine case to preserve. Keep the baseline output beside the patched run."),
+            Moment("Make the skill a reproducible check",
+                   "A teammate's prompt asks for a fix and says only ‘make sure it works.’",
+                   "Name the local verifier and its expected outputs in a short skill. Use the same mechanism regardless of the editor or model."),
+            Moment("Have the reviewers ask different questions",
+                   "One reviewer checks type validation. Another checks repeated IDs and late corrections.",
+                   "Collect the smallest reproductions. Integrate one compatible change after both reviewers finish."),
+            Moment("Review the revision that actually ran",
+                   "A report says the candidate is ready but omits the fixture about a replay.",
+                   "Hold the change until every expected case is present. Tie the report to the exact revision and record the next owner."),
+        ),
+    ),
+})
