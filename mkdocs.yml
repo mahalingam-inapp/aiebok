@@ -74,11 +74,13 @@ extra_css:
   - assets/stylesheets/study-navigation.css
   - assets/stylesheets/learning-layout.css
   - assets/stylesheets/lecture-flow.css
+  - assets/stylesheets/learning-card-overlay.css
 
 extra_javascript:
   - assets/javascripts/external-links.js
   - assets/javascripts/study-navigation.js
   - assets/javascripts/learning-layout.js
+  - assets/javascripts/learning-card-overlay.js
 
 nav:
   - Home: index.md
