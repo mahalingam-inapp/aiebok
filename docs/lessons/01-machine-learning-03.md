@@ -4,7 +4,7 @@
 
 ## Objective
 
-Cluster a dataset, visualize it, and explain why clusters are not automatically meaningful categories.
+Use unlabeled data to discover structure, compress observations, and learn reusable representations.
 
 ## Read
 
@@ -18,18 +18,19 @@ Cluster a dataset, visualize it, and explain why clusters are not automatically 
 
 ## Exercise
 
-Apply the chapter insight: Structure found by an algorithm is a hypothesis to validate, not a fact.
+Run the term-vector example. Add another synthetic ticket to each group and compare dot products with and without a shared boilerplate term.
 
 ## Practice
 
-- Run [lab](../labs/0203-unsupervised-and-representation-learning.md)
+- [Run the matching lab](../labs/0203-unsupervised-and-representation-learning.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Two ticket vectors have dot product zero. What does that tell you about their coordinates?
+2. All tickets from one source cluster together. How could you test whether boilerplate drove the result?
+3. What would establish that a cluster is useful for routing?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. They are orthogonal if both are nonzero. In the bag-of-words fixture, they share no represented terms.
+    2. Remove source boilerplate, keep the tickets fixed, and compare assignments.
+    3. Check assignments against independently labeled destinations and compare with an existing routing rule.

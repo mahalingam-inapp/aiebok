@@ -4,7 +4,7 @@
 
 ## Objective
 
-Fine-tune a small model and evaluate held-out behavior.
+Understand supervised fine-tuning, LoRA, QLoRA, preference data, RLHF, DPO, distillation, and model merging.
 
 ## Read
 
@@ -18,18 +18,19 @@ Fine-tune a small model and evaluate held-out behavior.
 
 ## Exercise
 
-Apply the chapter insight: Adaptation trades generality and operational simplicity for targeted behavior.
+Create one example reference answer and one preferred/rejected pair for the same synthetic request. Explain which method would use each and define a held-out regression case.
 
 ## Practice
 
-- Run [lab](../labs/1102-post-training-methods.md)
+- [Run the matching lab](../labs/1102-post-training-methods.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. You have correct reference responses for many requests. Which training signal can use them directly?
+2. What extra data does preference training need?
+3. What should be checked before deploying either adapted model?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Supervised fine-tuning.
+    2. Pairs or rankings with documented preferences for the same input.
+    3. Evaluate the same held-out target tasks and unrelated capabilities for regression.

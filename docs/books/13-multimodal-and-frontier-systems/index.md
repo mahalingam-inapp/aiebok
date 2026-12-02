@@ -32,6 +32,9 @@ For a documented comparison, read [Who gets left out of a transcript?](../../cas
 
 Annotate one extracted document field with a page reference and one speech result with a time range.
 
+??? success "Compare your answer"
+    Use a page and region for the extracted table value and start and end times for the audio span. Include enough information for a reviewer to find each one.
+
 ### Generative media and bounded action
 
 - [03 · Image and Video Generation](03-image-and-video-generation.md){ .study-lecture data-lecture="03-image-and-video-generation.md" }
@@ -40,6 +43,9 @@ Annotate one extracted document field with a page reference and one speech resul
 **Checkpoint**
 
 Define one review gate for a generated asset and one approval condition for an irreversible action.
+
+??? success "Compare your answer"
+    A public asset needs an approved source and intended use. A state-changing interface action needs an approver who sees the exact target and effect.
 
 ### Emerging systems and evidence
 
@@ -50,19 +56,30 @@ Define one review gate for a generated asset and one approval condition for an i
 
 Write a falsifiable claim about a new capability and define the baseline and evidence needed.
 
+??? success "Compare your answer"
+    Choose a claim with units and a comparison, such as lower error at equal per-request budget. Freeze the input set and state which result would refute it.
+
 ## Notebook workshop
 
 Inspect provenance and the confidence gate on the bundled evidence. Propose a separate review rule for records where confidence is unavailable.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+Only evidence above the confidence threshold is emitted, and every output retains source, page, and modality. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/13-multimodal-provenance.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Build a multimodal document system and reproduce one frontier claim against a strong baseline.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the workbook's sample fields and confidence checks. Add a table value from the wrong row and a low-confidence transcript span. [Download the course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download }.
+
+### What to submit
+
+Submit an evidence table for document and audio outputs, a review gate, and a small evaluation of one claim using a baseline and a controlled change.
+
+### How to check your work
+
+Each accepted field has a page or time locator. An incorrectly sourced value and an ambiguous span go to review. State which conclusions come from fixtures and which still need a real benchmark.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Primary papers for the selected modality or frontier claim
 - Model and dataset cards for every reproduced system
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

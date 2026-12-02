@@ -4,7 +4,7 @@
 
 ## Objective
 
-Design a safe browser task with confirmation and recovery.
+Model perception–action loops, UI grounding, coordinate and semantic actions, recovery, permissions, and physical-world constraints.
 
 ## Read
 
@@ -18,18 +18,19 @@ Design a safe browser task with confirmation and recovery.
 
 ## Exercise
 
-Apply the chapter insight: Acting through interfaces adds uncertainty and irreversible side effects to ordinary agent loops.
+On a mock interface, specify a reversible preview and a state-changing confirmation. Show what information an approver sees and when an interrupted effect can be retried.
 
 ## Practice
 
-- Run [lab](../labs/1304-computer-use-and-embodied-action.md)
+- [Run the matching lab](../labs/1304-computer-use-and-embodied-action.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A confirmation screen moves after a UI redesign. Should a dry-run harness replay saved coordinates?
+2. What should happen before a synthetic confirmation would change state?
+3. How can recovery avoid repeating an already completed action?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. Resolve the intended control again using its label or structure and verify the page.
+    2. Show the target and proposed action, require explicit approval, and record the outcome.
+    3. Inspect the resulting state or use a durable idempotency key before retrying.

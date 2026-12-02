@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement a conversation summarizer and memory scoring policy.
+Separate transcript, session state, summaries, semantic memory, episodic memory, user preferences, and source-of-truth data.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement a conversation summarizer and memory scoring policy.
 
 ## Exercise
 
-Apply the chapter insight: Memory is selected state reconstructed for the next decision.
+Give the memory selector a newer stale summary and an authoritative database entry. Explain how the two records should be ranked, then test the policy for an unavailable authoritative source.
 
 ## Practice
 
-- Run [lab](../labs/0504-conversation-and-memory.md)
+- [Run the matching lab](../labs/0504-conversation-and-memory.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The current database record disagrees with a summary. Which is the authority in the example?
+2. What should happen if the database record is no longer available?
+3. What trace would help a reviewer explain why a memory was used?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The approved database record.
+    2. Mark the fact unverified and ask for confirmation if it controls a decision.
+    3. Record the selected source, date or version, and reason for selection, within the permitted retention policy.

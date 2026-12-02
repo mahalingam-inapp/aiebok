@@ -42,14 +42,6 @@ The parser separates ‘except for approved field work’ from the limit it qual
 
 Retain document hierarchy and provenance while chunking. Test retrieval of a paragraph containing both the limit and its exception, then confirm that the assembly step keeps them together.
 
-## Learning objectives
-
-- Explain why document ingestion matters using the chapter scenario, not abstract definitions alone.
-- Trace how **parsing** and **OCR** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to provenance.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Retrieval cannot recover content or permissions lost during ingestion.
 
@@ -58,8 +50,6 @@ Retain document hierarchy and provenance while chunking. Test retrieval of a par
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Source revision</li><li>Parse and chunk</li><li>Attach provenance and scope</li><li>Publish the index</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Parsing
 
@@ -103,8 +93,6 @@ Provenance for generated media records model, prompt, timestamp, and user for co
 
 ## Worked example
 
-**Book scenario:** An enterprise assistant must answer from authorized policies and cite the exact passages used.
-
 **Situation:** Policy PDFs include tables, footnotes, and permission labels; bad ingestion loses rows counsel needs for audits.
 
 **Baseline:** Plain-text dump of PDF—tables collapse, page numbers lost.
@@ -119,7 +107,7 @@ Provenance for generated media records model, prompt, timestamp, and user for co
 
 ## Follow the code
 
-Run this short Python demonstration of **document ingestion**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 manifest = {
@@ -135,108 +123,31 @@ user = {"groups": ["ALL-STAFF"]}
 print({"access": allowed(manifest["chunks"][0], user["groups"])})
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/06-hybrid-rag.py). Documents appearing high in both rankings receive the strongest reciprocal-rank-fusion scores.
-
 ## Engineering practice
 
-**Build:** Create an ingestion manifest and measure parse fidelity.
+Draw two versions of the same policy table. Give each indexed chunk a version, source, location, and effective access rule. Mark which records an unauthorized user may retrieve.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/06-knowledge-and-retrieval-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without parsing and record quality, latency, and failure cases.
-2. **Mechanism:** Add ocr while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when document ingestion earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Sketch source identifiers and chunk lineage for two versions of the same policy.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/06-knowledge-and-retrieval-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 6.2 — document ingestion:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0602.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 6.2](../../labs/0602-document-ingestion.md)
-
-
-## Architecture lens
-
-For a production design in **Knowledge and Retrieval Systems**, make the following explicit for **document ingestion**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns parsing versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the chunking boundary expose? |
-| **Evidence** | Which eval slices prove document ingestion meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the provenance boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would collapsed tables cause citation failures?
-
-??? question "Diagnosis guidance"
-    Answers cite wrong numeric entitlements from garbled rows.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover parsing or ocr | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | document ingestion is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in provenance without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream parsing behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Preserve provenance while parsing documents, OCR, tables, images, metadata, permissions, versions, and deletions. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of document ingestion without explicit parsing.
-- **Today:** Engineering teams implement document ingestion as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but provenance and governance constraints will still require explicit design.
-- **What survives:** Retrieval cannot recover content or permissions lost during ingestion.
+[Open lab 6.2](../../labs/0602-document-ingestion.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why cannot retrieval recover permissions lost during ingestion?
-2. How would collapsed tables cause citation failures?
-3. What ingestion baseline ignores provenance?
+1. Two policy revisions give different allowances. What does each indexed passage need to identify?
+2. A user can read the document title but cannot read its text. May that text enter the answer prompt?
+3. What test detects swapped table columns early?
 
 ??? question "Answer guidance"
-    Q1: ACLs must attach to chunks at index time. Q2: Answers cite wrong numeric entitlements from garbled rows. Q3: strip-all-metadata text dump.
+    1. The source document, version, and location within it.
+    2. No. Apply the effective passage or document scope before returning evidence.
+    3. Use a table with distinct known values and assert the extracted value stays associated with the correct row and column.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain parsing without jargon and give a counterexample.**
-       *Proficient answer:* parsing converts documents—pdf, html, docx—into clean text and structure for indexing. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare OCR with provenance using quality, cost, latency, and risk.**
-       *Proficient answer:* ocr extracts text from scanned images and photos, introducing recognition errors that propagate to chunks and answers; provenance for generated media records model, prompt, timestamp, and user for copyright and authenticity disputes. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after ocr; authorization before any side effect or retrieval of restricted data; observability at the transition document ingestion introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Retrieval cannot recover content or permissions lost during ingestion.
+**Diagnosis exercise:** A user can read the document title but cannot read its text. May that text enter the answer prompt?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Apply the effective passage or document scope before returning evidence.
 
 ## Evidence and further study
 

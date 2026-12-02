@@ -4,7 +4,7 @@
 
 ## Objective
 
-Build a normalization pipeline and test it on multilingual and adversarial text.
+Learn how collection, encoding, normalization, language detection, segmentation, privacy, and provenance shape every downstream model.
 
 ## Read
 
@@ -18,18 +18,19 @@ Build a normalization pipeline and test it on multilingual and adversarial text.
 
 ## Exercise
 
-Apply the chapter insight: Representation quality cannot recover information destroyed during ingestion.
+Run the normalization example with composed and decomposed café. Add a format character case. Store the original alongside the normalized form and record which changes are deliberate.
 
 ## Practice
 
-- Run [lab](../labs/0302-corpora-and-text-pipelines.md)
+- [Run the matching lab](../labs/0302-corpora-and-text-pipelines.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. One copy of café uses a combining accent. What does NFC do to the two spellings in the example?
+2. Why does the zero-width character in the PTO example survive?
+3. What would you store so another reader can reproduce what happened?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. It converts both canonically equivalent strings to the same form.
+    2. NFC composes equivalent Unicode sequences. Removing format characters requires a separate, deliberate policy.
+    3. Preserve the original text and record the normalization rule or version used for indexing.

@@ -16,13 +16,9 @@ Use for backfills, eval runs, and nightly summarization jobs.
 | Azure | Azure ML batch endpoints |
 | Google Cloud | Vertex batch prediction |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Interrupt a batch halfway and submit the same manifest again. Confirm that completed IDs are preserved, duplicate effects are prevented, and incomplete IDs are reported.
 
 ## Common pitfalls
 

@@ -34,7 +34,8 @@ Treat **Agent Loop** like a mini feature: write what "done" means before you tun
 
 ```bash
 cursor labs/04-agent-loop/
-python main.py && python -m pytest test_lab.py -q
+python labs/04-agent-loop/main.py
+python -m pytest labs/04-agent-loop/test_lab.py -q
 ```
 
 Full tooling walkthrough: [spec-driven workflow](../../docs/getting-started/spec-driven-workflow.md).

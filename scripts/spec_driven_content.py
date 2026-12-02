@@ -14,97 +14,21 @@ def _lab_slug(book_no: int, chapter_no: int, title: str) -> str:
     return f"{book_no:02d}{chapter_no:02d}-{_slug(title)}"[:48].strip("-")
 
 
-def _lab_acceptance_hint(book_no: int, chapter_no: int, title: str, practice: str) -> str:
-    spec_name = f"lab-{book_no:02d}{chapter_no:02d}"
-    return (
-        f"Before changing `main.py`, write **three acceptance cases** for *{title}* "
-        f"(normal, boundary, adversarial) in `specs/{spec_name}.yaml` or as pytest cases in `test_lab.py`. "
-        f"Goal: {practice.rstrip('.')}."
-    )
-
-
 def render_lab_spec_section(
-    book_no: int,
-    chapter_no: int,
-    title: str,
-    practice: str,
     *,
     extended: bool = False,
     for_docs: bool = False,
 ) -> str:
-    hint = _lab_acceptance_hint(book_no, chapter_no, title, practice)
     guide_link = (
         "../getting-started/spec-driven-workflow.md"
         if for_docs
         else "../../docs/getting-started/spec-driven-workflow.md"
     )
-    body = f"""## Spec-driven habit (every lab)
+    body = f"""## Turn the exercise into a test
 
-Specification-driven development means **executable acceptance before implementation**—the same discipline whether you use [OpenSpec](https://openspec.dev/) in the repo or [Cursor](https://cursor.com/) in the editor.
+Save the supplied result as a regression case. For the changed input, write down the exact output or decision your experiment should produce. The bundled test checks that the original program runs. Add an assertion for the new behavior before calling the variation complete.
 
-1. **Write cases first** — {hint}
-2. **Review the spec** — share `specs/` or your test list with a teammate or agent *before* large diffs.
-3. **Implement to green** — run `python main.py` and `pytest test_lab.py -q`; spec failures block "done".
-
-### Cursor (editor workflow)
-
-```bash
-# From repo root — open the lab folder with spec context
-cursor labs/{book_no:02d}{chapter_no:02d}-*/
-```
-
-In Cursor **Agent** or **Plan** mode, paste a spec-first prompt:
-
-```text
-Read specs/lab-{book_no:02d}{chapter_no:02d}.yaml (or test_lab.py cases).
-Do not change main.py until we agree the acceptance cases cover normal, boundary, and adversarial inputs.
-Then implement the smallest diff that makes pytest pass.
-```
-
-Optional project rules (`.cursor/rules/spec-driven-labs.mdc`):
-
-```markdown
----
-description: Spec-first lab workflow
-globs: labs/**
----
-- Read acceptance cases before editing main.py
-- Add a failing test before fixing behavior
-- Run: python -m pytest test_lab.py -q
-```
-
-### OpenSpec (repo workflow)
-
-```bash
-npm install -g @fission-ai/openspec@latest   # Node 20.19+
-cd your-project
-openspec init                              # creates openspec/specs/ + openspec/changes/
-```
-
-Propose a lab-scoped change (names vary slightly by assistant profile):
-
-```text
-/opsx:propose Add acceptance spec for lab {book_no}.{chapter_no} — {title}
-```
-
-Typical artifacts under `openspec/changes/<change-id>/`:
-
-```text
-proposal.md    # intent and scope
-tasks.md       # checkbox implementation list
-specs/         # ADDED/MODIFIED requirements (delta specs)
-design.md      # optional technical notes
-```
-
-Apply after review:
-
-```text
-/opsx:apply
-python -m pytest labs/{book_no:02d}{chapter_no:02d}-*/test_lab.py -q
-/opsx:archive
-```
-
-See the full [spec-driven workflow guide]({guide_link}) for copy-paste templates.
+For tool setup and a full example, see the [spec-driven workflow guide]({guide_link}).
 """
     if extended:
         body += """
@@ -141,7 +65,8 @@ Treat **{title}** like a mini feature: write what "done" means before you tune c
 
 ```bash
 cursor labs/{slug}/
-python main.py && python -m pytest test_lab.py -q
+python labs/{slug}/main.py
+python -m pytest labs/{slug}/test_lab.py -q
 ```
 
 Full tooling walkthrough: [spec-driven workflow](../../docs/getting-started/spec-driven-workflow.md).
@@ -169,18 +94,8 @@ Sync passing code into `main.py` before running pytest.
 def render_chapter_spec_section(book_no: int, chapter_no: int, title: str) -> str:
     if book_no == 9 and chapter_no == 2:
         return render_book9_spec_chapter_extra()
-    practice_hint = f"Book {book_no}.{chapter_no} — {title}"
     ls = _lab_slug(book_no, chapter_no, title)
-    return f"""## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing {practice_hint.lower()}:
-
-1. Draft cases in `test_lab.py` or `specs/lab-{book_no:02d}{chapter_no:02d}.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab {book_no}.{chapter_no}](../../labs/{ls}.md)
-"""
+    return f"[Open lab {book_no}.{chapter_no}](../../labs/{ls}.md) for the local commands and test scaffold."
 
 
 def render_book9_spec_chapter_extra() -> str:

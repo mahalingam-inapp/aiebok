@@ -1,7 +1,5 @@
 # Slices
 
-**Purpose:** Reference card for **slices** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Slices are subpopulations—language, tenant, risk tier—where aggregate metrics may hide failure.
@@ -10,24 +8,17 @@ Slices are subpopulations—language, tenant, risk tier—where aggregate metric
 
 95% overall accuracy can mask 60% on enterprise accounts.
 
+## Check your understanding
+
+Report metrics on three production slices with separate release thresholds.
+
 ## When to use
 
 Use before every release, model swap, prompt change, or retrieval index migration.
 
-## When not to use
+## Limits
 
 Skip aggregate-only metrics when slices or safety cases can hide regressions.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Report worst-slice performance, not aggregate alone.
-
-## Evidence of understanding
-
-Report metrics on three production slices with separate release thresholds.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Report metrics on three production slices with separate release thresholds.
 - Stale eval sets that no longer match user behavior
 - LLM judges drifting from human standards
 
-## Trade-offs
-
-No mechanism is universal. Compare slices against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare slices against a simpler baseline on normal, 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

@@ -1,17 +1,17 @@
 # Output Schema Repair
 
-## Context
+## Situation
 
-One repair attempt before failing structured output.
+A model returns a date as a list. The caller expects a string in a fixed format.
 
-## Solution
+## Apply the pattern
 
-Validate JSON; re-prompt with errors.
+Validate the schema. If a repair is permitted, pass back the specific validation error and allow a bounded number of retries.
 
-## Consequences
+## Trade-off
 
-Higher success rate. Extra latency.
+A repaired shape cannot establish a factual date. Check it independently against the source.
 
-## Do not use when
+## Check the result
 
-Free-form chat.
+The invalid input is never written. A valid typed result advances only if the separate source check passes.

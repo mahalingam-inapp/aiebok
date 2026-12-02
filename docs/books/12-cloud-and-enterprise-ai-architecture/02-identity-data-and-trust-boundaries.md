@@ -42,14 +42,6 @@ A shared policy index serves managers and contractors. A contractor’s result s
 
 Propagate caller, role, and source access into retrieval and testing. Check the same question for distinct roles and verify logs and caches keep the boundary too.
 
-## Learning objectives
-
-- Explain why identity, data, and trust boundaries matters using the chapter scenario, not abstract definitions alone.
-- Trace how **identity** and **authorization** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to audit.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     A model call does not suspend ordinary identity and data-security requirements.
 
@@ -58,8 +50,6 @@ Propagate caller, role, and source access into retrieval and testing. Check the 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Caller identity</li><li>Verify policy</li><li>Fetch only authorized evidence</li><li>Record access decision</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Identity
 
@@ -103,8 +93,6 @@ Audit logs record who accessed which models, documents, and tools with immutable
 
 ## Worked example
 
-**Book scenario:** An architect must implement the same governed AI capability on different cloud providers.
-
 **Situation:** Enterprise assistant crosses HR data, IT tickets, and manager identity—auditors ask who can see what at each hop.
 
 **Baseline:** Single shared API key to all backend services.
@@ -119,121 +107,39 @@ Audit logs record who accessed which models, documents, and tools with immutable
 
 ## Follow the code
 
-Run this short Python demonstration of **identity, data, and trust boundaries**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "12.2"
-print("chapter hook:", CHAPTER)
 boundaries = ["user->gateway", "gateway->retrieval", "tool->HR API"]
 for b in boundaries:
     print(b, "requires authZ check")
-print("inspect step", 1)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/12-cloud-capability-map.py). The logical architecture remains stable while provider-specific service names change.
 
 ## Engineering practice
 
-**Build:** Threat-model an enterprise assistant across trust boundaries.
+Draw Alice's permitted and denied query paths across two teams. Show where authentic identity is checked and where the source decision is enforced.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without identity and record quality, latency, and failure cases.
-2. **Mechanism:** Add authorization while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when identity, data, and trust boundaries earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Sketch the logical model, search, compute, and identity capabilities before picking services.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 12.2 — identity, data, and trust boundaries:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1202.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 12.2](../../labs/1202-identity-data-and-trust-boundaries.md)
-
-
-## Architecture lens
-
-For a production design in **Cloud and Enterprise AI Architecture**, make the following explicit for **identity, data, and trust boundaries**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns identity versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the multi-tenancy boundary expose? |
-| **Evidence** | Which eval slices prove identity, data, and trust boundaries meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the audit boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does tenancy differ from authentication?
-
-??? question "Diagnosis guidance"
-    AuthN proves identity; tenancy scopes data access.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover identity or authorization | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | identity, data, and trust boundaries is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in audit without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream identity behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Apply authentication, authorization, tenancy, secrets, encryption, residency, lineage, and audit to AI data flows. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of identity, data, and trust boundaries without explicit identity.
-- **Today:** Engineering teams implement identity, data, and trust boundaries as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but audit and governance constraints will still require explicit design.
-- **What survives:** A model call does not suspend ordinary identity and data-security requirements.
+[Open lab 12.2](../../labs/1202-identity-data-and-trust-boundaries.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why doesn't a model call suspend security requirements?
-2. How does tenancy differ from authentication?
-3. What trust baseline uses one global API key?
+1. Alice signs in successfully. Does that entitle her to view another team's policy?
+2. Where should tenancy filters get their team identifier?
+3. What should a cross-team test confirm?
 
 ??? question "Answer guidance"
-    Q1: Models do not enforce policy; services must. Q2: AuthN proves identity; tenancy scopes data access. Q3: Shared key with no per-user scopes.
+    1. No. Authentication establishes identity. Authorization checks access.
+    2. Derive it from server-verified identity and policy, not from free-form user input.
+    3. An authorized request returns its team's document and cannot see the other team's evidence.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain identity without jargon and give a counterexample.**
-       *Proficient answer:* identity establishes who users and services are—sso, service principals, workload identity—for ai data access. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare authorization with audit using quality, cost, latency, and risk.**
-       *Proficient answer:* authorization ensures retrieved and acted-upon data respects user permissions—not just authentication; audit logs record who accessed which models, documents, and tools with immutable retention for compliance. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after authorization; authorization before any side effect or retrieval of restricted data; observability at the transition identity, data, and trust boundaries introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* A model call does not suspend ordinary identity and data-security requirements.
+**Diagnosis exercise:** Where should tenancy filters get their team identifier?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Derive it from server-verified identity and policy, not from free-form user input.
 
 ## Evidence and further study
 

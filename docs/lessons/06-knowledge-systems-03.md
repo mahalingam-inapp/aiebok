@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement lexical and vector baselines and calculate recall@k.
+Compare lexical, dense, sparse, hybrid, filtered, multi-query, parent-child, and late-interaction retrieval.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement lexical and vector baselines and calculate recall@k.
 
 ## Exercise
 
-Apply the chapter insight: Retrieval is candidate selection under relevance and policy constraints.
+Run the ranking fixture on an exact match and a paraphrase. Record the expected source and top result. Add a miss and compute the new recall at one across the queries.
 
 ## Practice
 
-- Run [lab](../labs/0603-retrieval.md)
+- [Run the matching lab](../labs/0603-retrieval.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Why should exact policy-number queries be included alongside paraphrases?
+2. What does recall at one mean for a query with one expected source?
+3. How would you judge whether adding dense search helped?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The two query styles test different retrieval strengths.
+    2. It is one if the first result is the expected source, zero otherwise.
+    3. Compare lexical, dense, and combined rankings on the same labeled queries and compare each query type separately.

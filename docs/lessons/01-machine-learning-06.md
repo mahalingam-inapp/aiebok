@@ -4,7 +4,7 @@
 
 ## Objective
 
-Write a release checklist and a rollback plan for a prediction service.
+Connect data, experiments, models, releases, monitoring, drift, retraining, and retirement into an accountable lifecycle.
 
 ## Read
 
@@ -18,18 +18,19 @@ Write a release checklist and a rollback plan for a prediction service.
 
 ## Exercise
 
-Apply the chapter insight: A trained model is an artifact; value and risk emerge from its full operating system.
+Run the complete and incomplete records. Add a record with debt missing, then check the reported field. Explain why one bad request may call for a hold while a sudden rise in invalid records may justify rollback.
 
 ## Practice
 
-- Run [lab](../labs/0206-the-ml-lifecycle.md)
+- [Run the matching lab](../labs/0206-the-ml-lifecycle.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The candidate starts returning null income values after a schema change. What signal can you inspect before final labels arrive?
+2. The previous model is available but expects the old feature schema. What has to roll back with it?
+3. Which evidence would justify trying again?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Compare null rates and schema validation failures with the prior release.
+    2. Restore the compatible feature pipeline or deploy a verified adapter along with the model.
+    3. Replay representative requests end to end with the compatible versions and confirm the null spike is gone.

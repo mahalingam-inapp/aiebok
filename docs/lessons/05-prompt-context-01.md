@@ -4,7 +4,7 @@
 
 ## Objective
 
-Solve one task with weak and strong prompts and compare failures.
+Write clear tasks, roles, constraints, examples, delimiters, and success criteria while avoiding unnecessary prompt folklore.
 
 ## Read
 
@@ -18,18 +18,19 @@ Solve one task with weak and strong prompts and compare failures.
 
 ## Exercise
 
-Apply the chapter insight: A prompt is an interface specification for probabilistic behavior.
+Compare the two prompts on one answerable policy question and one question with no supporting source. Write the expected source or abstention before asking a model or simulating the response.
 
 ## Practice
 
-- Run [lab](../labs/0501-instructions-that-work.md)
+- [Run the matching lab](../labs/0501-instructions-that-work.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The long prompt contains an instruction to abstain. Does checking that phrase establish that the model obeys it?
+2. What missing-evidence example would you add?
+3. How would you isolate the effect of adding one example to the prompt?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. It only verifies that the instruction is present.
+    2. Ask about a policy absent from the supplied records and expect an explicit unknown or a handoff without an invented citation.
+    3. Run both prompt versions with the same model, settings, inputs, and scorer.

@@ -22,12 +22,14 @@ Adapt models with curated data.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Choosing Adaptation | Choose the smallest intervention at the correct system layer. | Apply without baseline or slice eval |
-| Post-Training Methods | Adaptation trades generality and operational simplicity for targeted behavior. | Apply without baseline or slice eval |
-| Dataset Engineering | Data design is model behavior design. | Apply without baseline or slice eval |
-| Inference Infrastructure | Inference performance is a queueing and memory problem as much as a model problem. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Choosing Adaptation | Choose the smallest intervention at the correct system layer. |
+| Post-Training Methods | Adaptation trades generality and operational simplicity for targeted behavior. |
+| Dataset Engineering | Data design is model behavior design. |
+| Inference Infrastructure | Inference performance is a queueing and memory problem as much as a model problem. |
+| Deployment and Routing | Deployment choices allocate control, cost, latency, and operational burden. |
+| LLMOps | Every production change needs evidence, observability, and a reversible release path. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Fine-tune and evaluate a small model.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Fine-tune and evaluate a small model. Start with the inputs, deliverables, and review criteria in the [course project](../books/11-training-serving-and-ai-operations/index.md#course-project). Use the parts of that project covered by this lesson sequence.

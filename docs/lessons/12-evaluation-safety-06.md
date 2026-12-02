@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create a lightweight governance operating model for a mid-size company.
+Define ownership, inventory, risk tiers, policies, approvals, audit evidence, incidents, exceptions, vendor review, and retirement.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create a lightweight governance operating model for a mid-size company.
 
 ## Exercise
 
-Apply the chapter insight: Governance should make safe delivery easier by clarifying authority, evidence, and escalation.
+Make a release record for a fictional revision. Remove the rollback plan from the evidence packet, then state who can review it and what the missing plan must prove.
 
 ## Practice
 
-- Run [lab](../labs/1006-governance-and-assurance.md)
+- [Run the matching lab](../labs/1006-governance-and-assurance.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A release packet has a model card and an evaluation report but no rollback plan. Does it meet the example rule?
+2. Why retain the model and configuration revisions with the approval?
+3. What should a reviewer document when declining approval?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. All three items are required in the fixture.
+    2. They identify the exact behavior reviewed and provide an audit trail.
+    3. Name the missing evidence, accountable owner, and conditions for another review.

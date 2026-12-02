@@ -34,7 +34,7 @@
 
 ## Why this chapter exists
 
-Distinguish memorization from generalization and training from inference. Understand data-generating processes, inductive bias, overfitting, underfitting, and distribution shift.
+Fit two predictors to three queue sizes, then compare their forecasts for larger queues. See how a change in staffing can disrupt a good fit.
 
 ## A new station breaks the naming shortcut
 
@@ -44,14 +44,12 @@ Hold out whole stations or newer periods. A random split can put near-duplicate 
 
 ## Learning objectives
 
-- Explain why learning and generalization matters using the chapter scenario, not abstract definitions alone.
-- Trace how **training** and **inference** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to distribution shift.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
+- Separate fitting from prediction.
+- Compare models on examples they have yet to see.
+- Explain how a staffing change could affect errors.
 
 !!! note "Enduring principle"
-    A system is useful when it performs under future conditions, not merely on its training examples.
+    Test predictions on cases that represent future conditions.
 
 ## Follow the mechanism
 
@@ -59,180 +57,129 @@ Hold out whole stations or newer periods. A random split can put near-duplicate 
 
 ## Core concepts
 
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
-
 ### Training
 
-Training fits model parameters to data by minimizing a loss over many examples. It defines what behavior the model is rewarded for and must be separated from inference in operations. See the [Training concept card](../../concepts/cards/training.md).
+Training uses examples to set parameters or store records. The lookup saves each observed queue length and duration. The line uses all three pairs to estimate one slope. They use the same examples and retain different kinds of information.
 
-**Example:** Fine-tuning a classifier on support tickets teaches phrasing patterns that inference-time prompts alone may not stabilize.
-
-**Evidence of understanding:** Log training loss, validation loss, and one task metric per epoch and stop when validation degrades.
+[Review Training](../../concepts/cards/training.md)
 
 ### Inference
 
-Inference applies a trained model to new inputs to produce predictions or generations. Serving latency, cost, and correctness are measured here—not during training. See the [Inference concept card](../../concepts/cards/inference.md).
+Inference uses what was learned to answer a new input. A queue of size four goes through both trained models without becoming training data. Keep predictions separate from outcomes until the wait time is measured.
 
-**Example:** A production chatbot runs inference on every user message; batching ten requests changes throughput but not the trained weights.
-
-**Evidence of understanding:** Measure p50 and p95 latency for single and batched requests at fixed concurrency.
+[Review Inference](../../concepts/cards/inference.md)
 
 ### Generalization
 
-Generalization is performance on unseen data drawn from the deployment distribution, not memorization of training examples. The central engineering question is whether the system will work next month on real users. See the [Generalization concept card](../../concepts/cards/generalization.md).
+Generalization means producing useful answers for examples the model did not see during training. Reserve whole shifts or stations if those are the conditions you plan to serve. Nearby reports from the same shift could otherwise appear on both sides of a split.
 
-**Example:** A memorizing model hits 100% on training tickets but fails on new product names never seen during training.
-
-**Evidence of understanding:** Compare train and held-out slice metrics and require held-out performance above a release threshold.
+[Review Generalization](../../concepts/cards/generalization.md)
 
 ### Bias And Variance
 
-Bias is systematic underfitting from overly simple models; variance is sensitivity to training noise from overly complex ones. Tuning trades these errors against compute and data volume. See the [Bias And Variance concept card](../../concepts/cards/bias-and-variance.md).
+A simple line can miss a genuine bend in the data, a form of bias. A flexible model can swing noticeably when one measurement changes, a form of variance. Try replacing the six-minute training observation with seven and compare how the fitted line and a lookup react at an unseen queue size.
 
-**Example:** A linear model underfits nonlinear fraud patterns (high bias); a huge tree overfits small samples (high variance).
-
-**Evidence of understanding:** Plot error versus model capacity and identify the knee where validation error stops improving.
+[Review Bias And Variance](../../concepts/cards/bias-and-variance.md)
 
 ### Distribution Shift
 
-Distribution shift occurs when deployment data differs from training data in language, demographics, seasonality, or product mix. Models degrade silently when shift is unmonitored. See the [Distribution Shift concept card](../../concepts/cards/distribution-shift.md).
+Distribution shift occurs when deployment changes the kinds of observations or the relationship you learned. If overnight staffing is lower, four queued cases could take 16 minutes instead of eight. Add labeled overnight cases to evaluation and check errors separately.
 
-**Example:** A model trained pre-acquisition fails on the acquired company's ticket vocabulary until retrained or augmented.
-
-**Evidence of understanding:** Monitor slice metrics weekly and alert when any slice drops more than five points from its baseline.
+[Review Distribution Shift](../../concepts/cards/distribution-shift.md)
 
 ## Worked example
 
-**Book scenario:** A support team must route incidents without mistaking fluent descriptions for reliable decisions.
+**Situation:** Priya estimates review time from the number of cases waiting.
 
-**Situation:** A pilot ML classifier labels incident severity from historical tickets, but performance collapses after a product rename changes customer vocabulary.
+**Baseline:** Memorize the training pairs and default to zero for an unseen queue size.
 
-**Baseline:** Memorize exact training phrases with a hash map—perfect on train, useless on deploy.
+**Application:** Fit a line through zero on three queue sizes. Compare both candidates on separate queue sizes four and five.
 
-**Application:** Train/validation split by time, fit models of increasing capacity (linear → bigram → small neural), plot train vs validation error, and document distribution shift when product codenames change.
+**Test cases:** Known queue size, new queue size, and a holdout with a staffing change.
 
-**Test cases:** (1) Normal: phrasing seen in training month. (2) Boundary: new product name with same failure semantics. (3) Adversarial: label noise—mis-tagged P3 tickets marked P1.
+**Measurement:** Compare training and held-out mean squared error.
 
-**Measurement:** Pre/post-rename F1, learning curves, and slice error on renamed-product tickets.
+**Design question:** What does a clean synthetic holdout tell you, and which change would still need testing?
 
-**Design question:** What evidence distinguishes overfitting from distribution shift on the rename slice?
+<figure class="lecture-figure" markdown="1">
+
+![Both models fit the three training points. At new queue sizes, the lookup returns zero and the fitted line continues to predict.](../../assets/illustrations/foundations-05.png)
+
+<figcaption>Both models fit the three training points. At new queue sizes, the lookup returns zero and the fitted line continues to predict.</figcaption>
+</figure>
+
+### Hold back the cases that matter
+
+Suppose a help desk sees one, two, and three cases in successive sample periods. The corresponding workload is two, four, and six minutes. A lookup table reproduces those answers exactly. A line of the form “minutes = slope × cases” also fits those three examples with slope 2.
+
+Give both models periods with four and five cases, withholding those periods during fitting. The lookup defaults to zero for an unseen key. The line returns eight and ten. On these synthetic points the line matches both outcomes. The lookup misses by eight and ten. Squaring those errors and averaging gives (64 + 100) ÷ 2 = 82 minutes squared.
+
+The fixture was built around a straight line and favors the linear model. A real service may slow down as the queue grows. Add a period with a different staffing level and examine the errors. Keep entire periods or stations separate when close variants would otherwise appear in both training and evaluation.
 
 ## Follow the code
 
-Run this short Python demonstration of **learning and generalization**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-data = [(1, 0), (2, 0), (3, 1), (4, 1), (5, 2)]
-def mse_line(m, b, pts):
-    return sum((m*x + b - y)**2 for x, y in pts) / len(pts)
-best = min(((m, b, mse_line(m, b, data)) for m in [0, 0.5, 1.0] for b in [0, 0.5]), key=lambda t: t[2])
-holdout = [(6, 1), (7, 1)]
-test_err = mse_line(best[0], best[1], holdout)
-print({"fit": best[:2], "train_mse": round(best[2], 3), "holdout_mse": round(test_err, 3)})
+train = [(1, 2), (2, 4), (3, 6)]
+held_out = [(4, 8), (5, 10)]
+
+known = dict(train)
+slope = sum(x * y for x, y in train) / sum(x * x for x, _ in train)
+
+def mse(predict, rows):
+    return sum((predict(x) - y) ** 2 for x, y in rows) / len(rows)
+
+lookup = lambda x: known.get(x, 0)
+line = lambda x: slope * x
+for name, model in [("lookup", lookup), ("line", line)]:
+    print(name, "train:", mse(model, train), "held out:", mse(model, held_out))
+assert mse(lookup, held_out) == 82
+assert mse(line, held_out) == 0
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/01-search-planning.py). A* should reach the same shortest path as breadth-first search while often expanding fewer states when the heuristic is informative.
 
 ## Engineering practice
 
-**Build:** Fit increasingly flexible models to a small noisy dataset and plot errors.
+Change the observed time at holdout queue size five from 10 to 15 minutes. Recompute the fitted line's holdout error.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without training and record quality, latency, and failure cases.
-2. **Mechanism:** Add inference while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when learning and generalization earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Assign separate costs to a wrong route and a human review. Specify when review becomes cheaper.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 1.5 — learning and generalization:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0105.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 1.5](../../labs/0105-learning-and-generalization.md)
-
-
-## Architecture lens
-
-For a production design in **Foundations of Intelligence**, make the following explicit for **learning and generalization**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns training versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the generalization boundary expose? |
-| **Evidence** | Which eval slices prove learning and generalization meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the distribution shift boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does a time-based split change your interpretation of validation error?
-
-??? question "Diagnosis guidance"
-    Random split hides temporal shift; time split surfaces rename failures.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover training or inference | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | learning and generalization is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in distribution shift without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream training behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Distinguish memorization from generalization and training from inference. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of learning and generalization without explicit training.
-- **Today:** Engineering teams implement learning and generalization as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but distribution shift and governance constraints will still require explicit design.
-- **What survives:** A system is useful when it performs under future conditions, not merely on its training examples.
+[Open lab 1.5](../../labs/0105-learning-and-generalization.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. What observable pattern indicates memorization rather than generalization on tickets?
-2. How does a time-based split change your interpretation of validation error?
-3. What is the minimal model family for a severity baseline?
+1. Which inputs were held out?
+2. Why did the lookup fail on them?
+3. What harder split would you try with real data?
 
 ??? question "Answer guidance"
-    Q1: Zero training error with high validation error on paraphrased tickets. Q2: Random split hides temporal shift; time split surfaces rename failures. Q3: Linear or logistic model on bag-of-words.
+    1. Queue sizes four and five.
+    2. They were never keys in the lookup.
+    3. Hold out a later period or an unseen station.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain training without jargon and give a counterexample.**
-       *Proficient answer:* training fits model parameters to data by minimizing a loss over many examples. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare inference with distribution shift using quality, cost, latency, and risk.**
-       *Proficient answer:* inference applies a trained model to new inputs to produce predictions or generations; distribution shift occurs when deployment data differs from training data in language, demographics, seasonality, or product mix. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after inference; authorization before any side effect or retrieval of restricted data; observability at the transition learning and generalization introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* A system is useful when it performs under future conditions, not merely on its training examples.
+**Diagnosis exercise:** Why did the lookup fail on them?
 
-## Self-assessment rubric
+??? question "Diagnosis guidance"
+    They were never keys in the lookup.
 
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+If training and holdout errors both look unusually low, check for repeated shifts in the two sets or features measured after review. If errors rise only overnight, compare staffing and queue sizes with those in the training set.
+
+## Architecture lens
+
+Record the time range, stations, and staffing used to fit the model. Keep an evaluation period outside that range, and record each prediction before its true review time becomes available.
+
+## Evolution lens
+
+A more flexible model can capture saturation when staff hit capacity. Fit it only after adding examples from busy shifts, and compare it with the line on a later shift. The holdout decides whether the added flexibility helped.
+
+## Mastery question
+
+Would a test restricted to queue sizes one through three tell you whether either model handles five?
+
+??? tip "Compare your answer"
+    It measures performance on familiar sizes. Add held-out periods spanning the larger queue sizes expected in service, then report errors separately for the busiest periods.
 
 ## Evidence and further study
 

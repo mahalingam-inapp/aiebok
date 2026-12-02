@@ -22,10 +22,4 @@ Compare cost/latency for three grounding strategies.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Use the same dated claim and source set for all options. Record which evidence each uses and distinguish estimated cost and latency from measured results.

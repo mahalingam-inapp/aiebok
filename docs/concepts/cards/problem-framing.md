@@ -1,32 +1,24 @@
 # Problem Framing
 
-**Purpose:** Reference card for **problem framing** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
-Problem framing defines the unit of prediction, target label, decision, population, and time boundary before choosing algorithms. Most ML failures are mis-specified problems, not wrong models.
+Problem framing defines the unit of prediction, target label, decision, population, and time boundary before choosing algorithms. A poorly specified target can make an otherwise accurate model useless for the intended decision.
 
 ## Example
 
-Predicting 'will this ticket reopen within 7 days' differs from 'summarize this ticket'—only the first is a measurable ML task.
+Predicting whether a ticket reopens within seven days uses a later yes-or-no label. Summarizing the ticket needs criteria such as whether it preserves the resolution and omits unsupported claims. Both can be evaluated once the outputs and criteria are defined.
+
+## Check your understanding
+
+Write the prediction unit, label definition, and decision rule; verify each is observable in production logs.
 
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Write the prediction unit, label definition, and decision rule; verify each is observable in production logs.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Write the prediction unit, label definition, and decision rule; verify each is o
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare problem framing against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare problem framing against a simpler baseline on
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

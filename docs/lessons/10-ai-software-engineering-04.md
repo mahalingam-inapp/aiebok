@@ -4,7 +4,7 @@
 
 ## Objective
 
-Derive a test pyramid from an AI system architecture.
+Combine unit, contract, integration, scenario, regression, adversarial, and human tests across deterministic and probabilistic components.
 
 ## Read
 
@@ -18,18 +18,19 @@ Derive a test pyramid from an AI system architecture.
 
 ## Exercise
 
-Apply the chapter insight: Test deterministic properties deterministically and probabilistic behavior statistically.
+Write an exact test for the output schema and a separate scenario test for a missing fact. Show which check catches a plausible unsupported answer.
 
 ## Practice
 
-- Run [lab](../labs/0904-testing-ai-systems.md)
+- [Run the matching lab](../labs/0904-testing-ai-systems.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. What test catches a parser accepting a required field of the wrong type?
+2. Which test reveals a fluent answer when the expected outcome is abstention?
+3. How should a release handle one failed critical case despite a high aggregate score?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Use an exact schema or contract assertion.
+    2. Replay an end-to-end case with missing evidence and score the response against the abstention rule.
+    3. Hold if critical cases must all pass, and record the failing case and the revision.

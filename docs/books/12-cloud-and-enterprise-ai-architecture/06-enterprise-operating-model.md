@@ -42,14 +42,6 @@ An upstream service goes down during a weekend. Both teams think the other team 
 
 Name who detects, who decides, and who verifies recovery for each dependency. Practice the handoff so a real outage does not become the first test of team ownership.
 
-## Learning objectives
-
-- Explain why enterprise operating model matters using the chapter scenario, not abstract definitions alone.
-- Trace how **team topology** and **service catalog** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to vendor management.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Architecture succeeds only when ownership, incentives, operations, and delivery practices align.
 
@@ -58,8 +50,6 @@ Name who detects, who decides, and who verifies recovery for each dependency. Pr
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Team proposal</li><li>Review data and authority</li><li>Operate a measured pilot</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Team Topology
 
@@ -103,8 +93,6 @@ Vendor management evaluates AI providers on security, compliance, cost, performa
 
 ## Worked example
 
-**Book scenario:** An architect must implement the same governed AI capability on different cloud providers.
-
 **Situation:** AI platform rollout fails because product teams bypass central services; leadership wants operating model clarity.
 
 **Baseline:** Ad hoc "AI champions" with no ownership or funding model.
@@ -119,121 +107,39 @@ Vendor management evaluates AI providers on security, compliance, cost, performa
 
 ## Follow the code
 
-Run this short Python demonstration of **enterprise operating model**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "12.6"
-print("chapter hook:", CHAPTER)
 RACI = {"platform": "operate gateway", "product": "own use-case evals", "governance": "tier approvals"}
 for role, duty in RACI.items():
     print(role, duty)
-print("inspect step", 1)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/12-cloud-capability-map.py). The logical architecture remains stable while provider-specific service names change.
 
 ## Engineering practice
 
-**Build:** Create a responsibility matrix and platform roadmap.
+Write a service catalog entry for the shared gateway. Name the owner for outages and the owner for evaluating a new team's use case.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without team topology and record quality, latency, and failure cases.
-2. **Mechanism:** Add service catalog while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when enterprise operating model earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Map the same design to Google Cloud and assign an owner for each operational control.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 12.6 — enterprise operating model:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1206.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 12.6](../../labs/1206-enterprise-operating-model.md)
-
-
-## Architecture lens
-
-For a production design in **Cloud and Enterprise AI Architecture**, make the following explicit for **enterprise operating model**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns team topology versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the slos boundary expose? |
-| **Evidence** | Which eval slices prove enterprise operating model meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the vendor management boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What belongs in a platform service catalog?
-
-??? question "Diagnosis guidance"
-    SLOs, APIs, support tier, cost model.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover team topology or service catalog | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | enterprise operating model is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in vendor management without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream team topology behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Define platform teams, product teams, centers of enablement, governance, service catalogs, SLOs, chargeback, vendor management, and adoption. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of enterprise operating model without explicit team topology.
-- **Today:** Engineering teams implement enterprise operating model as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but vendor management and governance constraints will still require explicit design.
-- **What survives:** Architecture succeeds only when ownership, incentives, operations, and delivery practices align.
+[Open lab 12.6](../../labs/1206-enterprise-operating-model.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why does architecture fail without operating model alignment?
-2. What belongs in a platform service catalog?
-3. What enterprise baseline is tools-only with no ownership?
+1. Who should own the shared gateway's availability in the example operating model?
+2. Who decides whether a team's output quality meets its use case?
+3. What would let a new team adopt the platform without guessing?
 
 ??? question "Answer guidance"
-    Q1: Unclear ownership → bypass, inconsistency, incidents. Q2: SLOs, APIs, support tier, cost model. Q3: Purchased licenses with no shared platform team.
+    1. The platform team.
+    2. The product team owns use-case evaluation, subject to required governance approval.
+    3. Publish access steps, responsibilities, support coverage, limits, costs, and an escalation contact.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain team topology without jargon and give a counterexample.**
-       *Proficient answer:* team topology assigns platform, product, and enabling teams for ai delivery with clear interaction modes. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare service catalog with vendor management using quality, cost, latency, and risk.**
-       *Proficient answer:* service catalog lists internal ai products—approved models, rag templates, tools—for self-service discovery; vendor management evaluates ai providers on security, compliance, cost, performance, and exit strategy. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after service catalog; authorization before any side effect or retrieval of restricted data; observability at the transition enterprise operating model introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Architecture succeeds only when ownership, incentives, operations, and delivery practices align.
+**Diagnosis exercise:** Who decides whether a team's output quality meets its use case?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    The product team owns use-case evaluation, subject to required governance approval.
 
 ## Evidence and further study
 

@@ -42,14 +42,6 @@ A model receives a long transcript but overlooks a brief correction two-thirds o
 
 Place a known correction at different positions and measure whether the answer uses it. Compare targeted retrieval with the longer window using the same corrections and authority decisions.
 
-## Learning objectives
-
-- Explain why long context, world models, and continual learning matters using the chapter scenario, not abstract definitions alone.
-- Trace how **long context** and **world models** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to test-time adaptation.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Frontier techniques should be decomposed into representation, memory, search, learning, and control claims.
 
@@ -58,8 +50,6 @@ Place a known correction at different positions and measure whether the answer u
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>History or environment state</li><li>Estimate a next state</li><li>Test recall, prediction or retention</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Long Context
 
@@ -103,8 +93,6 @@ Test-time adaptation updates model behavior during inference from recent inputs�
 
 ## Worked example
 
-**Book scenario:** A document system must combine tables, charts, and text without losing source provenance.
-
 **Situation:** Vendor claims 1M-token context replaces retrieval for policy assistant; architect must evaluate against strong baselines.
 
 **Baseline:** Accept vendor demo as proof—no controlled comparison.
@@ -119,121 +107,39 @@ Test-time adaptation updates model behavior during inference from recent inputs�
 
 ## Follow the code
 
-Run this short Python demonstration of **long context, world models, and continual learning**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "13.5"
-print("chapter hook:", CHAPTER)
 methods = {"long_context": 0.88, "rag": 0.91, "explicit_state": 0.89}
 cost = {"long_context": 9, "rag": 3, "explicit_state": 2}
 print({m: {"acc": methods[m], "cost": cost[m]} for m in methods})
-print("inspect step", 1)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/13-multimodal-provenance.py). Only evidence above the confidence threshold is emitted, and every output retains source, page, and modality.
 
 ## Engineering practice
 
-**Build:** Compare a frontier method with retrieval, explicit state, or fine-tuning baselines.
+Compare the workbook's fixture options on the same request. Add a restart requirement and identify which option exposes saved state for inspection.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without long context and record quality, latency, and failure cases.
-2. **Mechanism:** Add world models while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when long context, world models, and continual learning earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write a falsifiable claim about a new capability and define the baseline and evidence needed.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 13.5 — long context, world models, and continual learning:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1305.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 13.5](../../labs/1305-long-context-world-models-and-continual-lea.md)
-
-
-## Architecture lens
-
-For a production design in **Multimodal and Frontier Systems**, make the following explicit for **long context, world models, and continual learning**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns long context versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the continual learning boundary expose? |
-| **Evidence** | Which eval slices prove long context, world models, and continual learning meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the test-time adaptation boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** When might long context still lose to RAG?
-
-??? question "Diagnosis guidance"
-    Freshness, cost, needle depth, authorization per chunk.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover long context or world models | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | long context, world models, and continual learning is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in test-time adaptation without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream long context behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Examine active directions without mistaking larger demonstrations for solved engineering problems. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of long context, world models, and continual learning without explicit long context.
-- **Today:** Engineering teams implement long context, world models, and continual learning as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but test-time adaptation and governance constraints will still require explicit design.
-- **What survives:** Frontier techniques should be decomposed into representation, memory, search, learning, and control claims.
+[Open lab 13.5](../../labs/1305-long-context-world-models-and-continual-lea.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why decompose frontier claims into engineering components?
-2. When might long context still lose to RAG?
-3. What frontier baseline trusts demos?
+1. The fixture assigns retrieval quality 0.91 and long context 0.88. Does this establish which wins in production?
+2. Which workload might need explicit persistent state?
+3. What must a fresh-policy comparison hold fixed?
 
 ??? question "Answer guidance"
-    Q1: Separates hype from testable mechanisms. Q2: Freshness, cost, needle depth, authorization per chunk. Q3: Vendor keynote without reproduction.
+    1. No. The numbers illustrate trade-offs and need measurement on the intended workload.
+    2. Use persistent state for a workflow that must resume or inspect prior decisions across sessions.
+    3. Use the same authorized source revisions and requests, and compare accuracy, latency, and cost.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain long context without jargon and give a counterexample.**
-       *Proficient answer:* long context models attend to hundred-thousand-plus tokens in one window—reducing need for retrieval but not eliminating cost or lost-in-middle effects. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare world models with test-time adaptation using quality, cost, latency, and risk.**
-       *Proficient answer:* world models learn predictive representations of environments for planning or simulation—active research area with engineering gaps; test-time adaptation updates model behavior during inference from recent inputs—risky for stability without guardrails. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after world models; authorization before any side effect or retrieval of restricted data; observability at the transition long context, world models, and continual learning introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Frontier techniques should be decomposed into representation, memory, search, learning, and control claims.
+**Diagnosis exercise:** Which workload might need explicit persistent state?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Use persistent state for a workflow that must resume or inspect prior decisions across sessions.
 
 ## Evidence and further study
 

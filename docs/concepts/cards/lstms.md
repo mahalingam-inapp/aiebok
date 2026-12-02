@@ -1,7 +1,5 @@
 # Lstms
 
-**Purpose:** Reference card for **lstms** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 LSTMs add gating to RNNs to mitigate vanishing gradients and capture longer dependencies than plain RNNs. They dominated seq2seq before transformers but remain in some streaming pipelines.
@@ -10,23 +8,17 @@ LSTMs add gating to RNNs to mitigate vanishing gradients and capture longer depe
 
 LSTM encoders for time-series logs capture hourly patterns over days of context.
 
+## Check your understanding
+
+Compare validation loss at step 10k for LSTM versus transformer on identical data.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare validation loss at step 10k for LSTM versus transformer on identical data.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare validation loss at step 10k for LSTM versus transformer on identical dat
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare lstms against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare lstms against a simpler baseline on normal, b
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

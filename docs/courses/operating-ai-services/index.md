@@ -36,9 +36,15 @@ Python, HTTP, and evaluation basics. Familiarity with model-backed applications 
 
 ## Course project
 
+### Start here
+
+Start with the workbook's local service and route fixtures. Run one ordinary request and one that triggers a fallback. Record the revisions, output, and operator action. Label simulated canary values separately from measurements of your own service.
+
+### What to submit
+
 Ship a local service and a release packet with an architecture decision, version routing, a smoke test, measured canary evidence, a telemetry schema, and an operator runbook.
 
-**How to check your project**
+### How to check your work
 
 Demonstrate repeatable smoke requests, fallback under injected provider failure, a blocked canary, and a saved rollback decision. Describe how health checks, secrets, and telemetry would map to a selected hosting platform.
 

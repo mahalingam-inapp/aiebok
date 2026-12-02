@@ -34,9 +34,15 @@ Basic AI literacy. The workbook uses small Python examples of decisions a sponso
 
 ## Course project
 
+### Start here
+
+Use the department intake cases in the workbook. Walk one proposal through approval and return one to its owner. Name the specific missing evidence and who can authorize resubmission. Use the workbook's time and cost model to show how you would measure a pilot.
+
+### What to submit
+
 Design an intake and pilot plan for one departmental workflow. Submit a data boundary, named owners, controls, an adoption measure, and a cost model.
 
-**How to check your project**
+### How to check your work
 
 Show an eligible use case and one returned for review. Demonstrate the approved data route, a failed release gate, and a manual fallback owned by a named role.
 

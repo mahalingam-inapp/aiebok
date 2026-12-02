@@ -1,7 +1,5 @@
 # Autoencoders
 
-**Purpose:** Reference card for **autoencoders** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Autoencoders learn compressed representations by reconstructing inputs through a bottleneck layer. They support anomaly detection and pretraining when labels are scarce.
@@ -10,23 +8,17 @@ Autoencoders learn compressed representations by reconstructing inputs through a
 
 Reconstruction error spikes on malformed log lines that never appeared in training—useful for anomaly alerts.
 
+## Check your understanding
+
+Flag the top 1% reconstruction errors and measure precision of true anomalies among them.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Flag the top 1% reconstruction errors and measure precision of true anomalies among them.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Flag the top 1% reconstruction errors and measure precision of true anomalies am
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare autoencoders against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare autoencoders against a simpler baseline on no
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

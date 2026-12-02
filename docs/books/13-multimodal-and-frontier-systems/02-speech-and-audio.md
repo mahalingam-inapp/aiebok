@@ -42,14 +42,6 @@ The system transcribes the chair well but breaks down on remote participants who
 
 Slice by speaker and recording condition, and check whether meaning survived rather than only counting word errors. Keep a link to the source time range for a reviewer.
 
-## Learning objectives
-
-- Explain why speech and audio matters using the chapter scenario, not abstract definitions alone.
-- Trace how **speech recognition** and **diarization** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to voice safety.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Audio systems are temporal, identity-sensitive, and latency-constrained.
 
@@ -58,8 +50,6 @@ Slice by speaker and recording condition, and check whether meaning survived rat
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Audio segment</li><li>Transcribe and align</li><li>Inspect quality by speaker or condition</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Speech Recognition
 
@@ -103,8 +93,6 @@ Voice safety covers consent, voice cloning abuse, deepfake detection, and secure
 
 ## Worked example
 
-**Book scenario:** A document system must combine tables, charts, and text without losing source provenance.
-
 **Situation:** Onboarding includes live HR briefing recordings; system must transcript, diarize speakers, and flag low-confidence spans for review.
 
 **Baseline:** Batch ASR with no timestamps—cannot align to policy mentions.
@@ -119,11 +107,9 @@ Voice safety covers consent, voice cloning abuse, deepfake detection, and secure
 
 ## Follow the code
 
-Run this short Python demonstration of **speech and audio**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "13.2"
-print("chapter hook:", CHAPTER)
 segments = [
     {"start": 0.0, "end": 2.5, "speaker": "HR", "text": "welcome", "conf": 0.95},
     {"start": 2.5, "end": 4.0, "speaker": "?", "text": "mumbled", "conf": 0.55},
@@ -131,112 +117,33 @@ segments = [
 for s in segments:
     flag = s["conf"] < 0.75
     print(s, "review:", flag)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/13-multimodal-provenance.py). Only evidence above the confidence threshold is emitted, and every output retains source, page, and modality.
 
 ## Engineering practice
 
-**Build:** Build a transcript pipeline with timestamps and confidence handling.
+Transcribe or use a supplied short reference and mark a low-confidence span. Report word errors separately from speaker attribution errors.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without speech recognition and record quality, latency, and failure cases.
-2. **Mechanism:** Add diarization while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when speech and audio earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Annotate one extracted document field with a page reference and one speech result with a time range.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 13.2 — speech and audio:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1302.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 13.2](../../labs/1302-speech-and-audio.md)
-
-
-## Architecture lens
-
-For a production design in **Multimodal and Frontier Systems**, make the following explicit for **speech and audio**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns speech recognition versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the text-to-speech boundary expose? |
-| **Evidence** | Which eval slices prove speech and audio meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the voice safety boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How should low-confidence spans surface in UX?
-
-??? question "Diagnosis guidance"
-    Highlight for human verify before acting.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover speech recognition or diarization | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | speech and audio is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in voice safety without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream speech recognition behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Connect ASR, diarization, audio understanding, TTS, streaming, latency, consent, and voice safety. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of speech and audio without explicit speech recognition.
-- **Today:** Engineering teams implement speech and audio as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but voice safety and governance constraints will still require explicit design.
-- **What survives:** Audio systems are temporal, identity-sensitive, and latency-constrained.
+[Open lab 13.2](../../labs/1302-speech-and-audio.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why are audio systems latency- and identity-sensitive?
-2. How should low-confidence spans surface in UX?
-3. What speech baseline is batch-only with no diarization?
+1. Which span in the example goes to review, one at 0.95 or one at 0.55?
+2. What should be shown if a speaker's identity is unclear?
+3. What should a streaming evaluation record beyond word errors?
 
 ??? question "Answer guidance"
-    Q1: Real-time use needs streaming; speakers matter for attribution. Q2: Highlight for human verify before acting. Q3: Whole-file transcript paragraph.
+    1. The lower-confidence span at 0.55.
+    2. Show the timestamped words and mark the speaker unknown.
+    3. Record time to partial and final transcripts and track attribution errors separately.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain speech recognition without jargon and give a counterexample.**
-       *Proficient answer:* speech recognition (asr) transcribes audio to text with word error rate varying by accent, noise, and domain. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare diarization with voice safety using quality, cost, latency, and risk.**
-       *Proficient answer:* diarization labels who spoke when in multi-speaker audio—essential for meetings and support calls; voice safety covers consent, voice cloning abuse, deepfake detection, and secure storage of biometric voice data. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after diarization; authorization before any side effect or retrieval of restricted data; observability at the transition speech and audio introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Audio systems are temporal, identity-sensitive, and latency-constrained.
+**Diagnosis exercise:** What should be shown if a speaker's identity is unclear?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Show the timestamped words and mark the speaker unknown.
 
 ## Evidence and further study
 

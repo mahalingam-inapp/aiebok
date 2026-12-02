@@ -42,14 +42,6 @@ The historical priority field reflects which jobs a supervisor eventually expedi
 
 Choose an operational label such as whether verified conditions demand a same-day visit. Establish a rules baseline using information available at intake. Inspect a small sample with the maintenance team before deciding whether older labels can be reused.
 
-## Learning objectives
-
-- Explain why problems, data, and baselines matters using the chapter scenario, not abstract definitions alone.
-- Trace how **problem framing** and **features and labels** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to baselines.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Most model failures begin as problem or data-definition failures.
 
@@ -59,19 +51,17 @@ Choose an operational label such as whether verified conditions demand a same-da
 
 ## Core concepts
 
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
-
 ### Problem Framing
 
-Problem framing defines the unit of prediction, target label, decision, population, and time boundary before choosing algorithms. Most ML failures are mis-specified problems, not wrong models. See the [Problem Framing concept card](../../concepts/cards/problem-framing.md).
+Problem framing defines the unit of prediction, target label, decision, population, and time boundary before choosing algorithms. A poorly specified target can make an otherwise accurate model useless for the intended decision. See the [Problem Framing concept card](../../concepts/cards/problem-framing.md).
 
-**Example:** Predicting 'will this ticket reopen within 7 days' differs from 'summarize this ticket'—only the first is a measurable ML task.
+**Example:** Predicting whether a ticket reopens within seven days uses a later yes-or-no label. Summarizing the ticket needs criteria such as whether it preserves the resolution and omits unsupported claims. Both can be evaluated once the outputs and criteria are defined.
 
 **Evidence of understanding:** Write the prediction unit, label definition, and decision rule; verify each is observable in production logs.
 
 ### Features And Labels
 
-Features are inputs; labels are supervised targets—both must be available at the decision time you actually deploy. Leaking future information creates impressive offline metrics and production disasters. See the [Features And Labels concept card](../../concepts/cards/features-and-labels.md).
+Features are inputs available when a prediction is made. Labels are outcomes used for training and evaluation and can arrive later. A feature computed using a later outcome can make offline scores look better than real predictions. See the [Features And Labels concept card](../../concepts/cards/features-and-labels.md).
 
 **Example:** Using 'time to resolution' as a feature to predict escalation leaks the outcome into the input.
 
@@ -103,8 +93,6 @@ Baselines are simple reference methods—majority class, linear model, keyword r
 
 ## Worked example
 
-**Book scenario:** A lender needs a prediction service whose errors can be explained across customer groups.
-
 **Situation:** A lender needs a prediction service whose errors can be explained across customer groups. Product asks for "approve/deny" but data only has past committee decisions.
 
 **Baseline:** Predict majority class (approve) for every application—high accuracy, useless for risk.
@@ -119,7 +107,7 @@ Baselines are simple reference methods—majority class, linear model, keyword r
 
 ## Follow the code
 
-Run this short Python demonstration of **problems, data, and baselines**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 apps = [
@@ -133,108 +121,31 @@ acc = sum(pred == a["decision"] for a in apps) / len(apps)
 print({"majority_pred": pred, "accuracy": round(acc, 3)})
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/02-gradient-descent.py). Loss should decline while the learned line approaches the data-generating relationship y = 2x + 1.
-
 ## Engineering practice
 
-**Build:** Create a dataset split that respects time and entity boundaries.
+Draw a split for six synthetic tickets, two of which share an incident ID. Reserve the newest incident and show which features exist before a new ticket is routed.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without problem framing and record quality, latency, and failure cases.
-2. **Mechanism:** Add features and labels while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when problems, data, and baselines earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Define a prediction cutoff and a naive baseline. Identify a feature available only after the cutoff.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 2.1 — problems, data, and baselines:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0201.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 2.1](../../labs/0201-problems-data-and-baselines.md)
-
-
-## Architecture lens
-
-For a production design in **Machine Learning Systems**, make the following explicit for **problems, data, and baselines**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns problem framing versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the sampling boundary expose? |
-| **Evidence** | Which eval slices prove problems, data, and baselines meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the baselines boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would entity leakage differ from temporal leakage in metrics?
-
-??? question "Diagnosis guidance"
-    Entity leakage inflates all slices; temporal leakage shows val superiority on future-dated features.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover problem framing or features and labels | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | problems, data, and baselines is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in baselines without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream problem framing behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Frame an ML task before choosing an algorithm. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of problems, data, and baselines without explicit problem framing.
-- **Today:** Engineering teams implement problems, data, and baselines as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but baselines and governance constraints will still require explicit design.
-- **What survives:** Most model failures begin as problem or data-definition failures.
+[Open lab 2.1](../../labs/0201-problems-data-and-baselines.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. What problem remains if you optimize accuracy without defining the prediction unit?
-2. How would entity leakage differ from temporal leakage in metrics?
-3. What baseline must every lending model beat before release?
+1. Four of six tickets are routine. What accuracy does always predicting routine achieve?
+2. A feature records which team closed the ticket. Can you use it to predict the queue at intake?
+3. How should you split data if copies of a ticket share one incident ID?
 
 ??? question "Answer guidance"
-    Q1: Wrong granularity makes metrics non-actionable and hides cohort drift. Q2: Entity leakage inflates all slices; temporal leakage shows val superiority on future-dated features. Q3: Majority-class baseline with same split protocol.
+    1. Four out of six, or about 67%.
+    2. No. The closing team is recorded after the prediction.
+    3. Keep all copies of an incident together. Use later incidents to test performance on future traffic.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain problem framing without jargon and give a counterexample.**
-       *Proficient answer:* problem framing defines the unit of prediction, target label, decision, population, and time boundary before choosing algorithms. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare features and labels with baselines using quality, cost, latency, and risk.**
-       *Proficient answer:* features are inputs; labels are supervised targets—both must be available at the decision time you actually deploy; baselines are simple reference methods—majority class, linear model, keyword rules—that quantify what complexity must beat. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after features and labels; authorization before any side effect or retrieval of restricted data; observability at the transition problems, data, and baselines introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Most model failures begin as problem or data-definition failures.
+**Diagnosis exercise:** A feature records which team closed the ticket. Can you use it to predict the queue at intake?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. The closing team is recorded after the prediction.
 
 ## Evidence and further study
 

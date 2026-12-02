@@ -1,7 +1,5 @@
 # Corpora
 
-**Purpose:** Reference card for **corpora** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Corpora are curated text collections whose composition, licensing, and bias shape every downstream model. Provenance and consent determine legal and ethical use.
@@ -10,23 +8,17 @@ Corpora are curated text collections whose composition, licensing, and bias shap
 
 Training on public forums without filtering includes toxic threads that surface in generations.
 
+## Check your understanding
+
+Document source, license, date range, and language distribution in a corpus card.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Document source, license, date range, and language distribution in a corpus card.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Document source, license, date range, and language distribution in a corpus card
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare corpora against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare corpora against a simpler baseline on normal,
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

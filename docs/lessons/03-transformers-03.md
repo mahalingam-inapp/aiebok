@@ -4,7 +4,7 @@
 
 ## Objective
 
-Assemble one transformer block and test tensor shapes.
+Compose multi-head attention, feed-forward layers, residual paths, normalization, positional information, and masking.
 
 ## Read
 
@@ -18,18 +18,19 @@ Assemble one transformer block and test tensor shapes.
 
 ## Exercise
 
-Apply the chapter insight: Depth repeatedly mixes information and transforms representations.
+Sketch the sequence length and feature dimensions before and after splitting into heads. Repeat the shape calculation for width 12 and three heads.
 
 ## Practice
 
-- Run [lab](../labs/0403-the-transformer-block.md)
+- [Run the matching lab](../labs/0403-the-transformer-block.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A model has hidden width 8 split evenly into two attention heads. What is the width per head?
+2. What would a causal mask forbid at position 2?
+3. What would a residual connection preserve if its sublayer outputs all zeros?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Four.
+    2. Attention to later positions in that sequence.
+    3. It passes the input through the residual addition. A separate normalization layer can still change that result.

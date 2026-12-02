@@ -42,14 +42,6 @@ The neural model reads both description and channel. It quickly learns that phon
 
 Retraining can reduce loss by learning an unstable shortcut. Compare a model with and without the channel feature and test it during a shift in intake practice. Preserve the option to use channel for monitoring even if the predictor should ignore it.
 
-## Learning objectives
-
-- Explain why neural networks matters using the chapter scenario, not abstract definitions alone.
-- Trace how **neurons and layers** and **activations** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to optimizers.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Neural networks learn compositions of transformations; training adjusts those transformations to reduce loss.
 
@@ -58,8 +50,6 @@ Retraining can reduce loss by learning an unstable shortcut. Compare a model wit
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Input batch</li><li>Forward activations</li><li>Compute loss</li><li>Update weights with gradients</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Neurons And Layers
 
@@ -103,8 +93,6 @@ Optimizers like Adam, AdamW, and SGD with momentum adapt update rules beyond van
 
 ## Worked example
 
-**Book scenario:** A lender needs a prediction service whose errors can be explained across customer groups.
-
 **Situation:** A neural scorer must capture nonlinear interactions among debt, income, and employment length for the lender's API.
 
 **Baseline:** Single-layer logistic regression plateau on validation AUC.
@@ -119,7 +107,7 @@ Optimizers like Adam, AdamW, and SGD with momentum adapt update rules beyond van
 
 ## Follow the code
 
-Run this short Python demonstration of **neural networks**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 def relu(x):
@@ -132,108 +120,31 @@ grad_w2 = 2 * (y - 1.0) * hidden
 print({"hidden": round(hidden, 3), "y": round(y, 3), "grad_w2": round(grad_w2, 3)})
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/02-gradient-descent.py). Loss should decline while the learned line approaches the data-generating relationship y = 2x + 1.
-
 ## Engineering practice
 
-**Build:** Train a small network and inspect gradients and learning curves.
+Compute the displayed output-weight gradient by hand. Change the target in a copy of the fixture and predict the gradient's sign before running it.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without neurons and layers and record quality, latency, and failure cases.
-2. **Mechanism:** Add activations while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when neural networks earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Compare fitting a line with learning an intermediate representation. Name an input for which a line would be inadequate.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 2.4 — neural networks:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0204.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 2.4](../../labs/0204-neural-networks.md)
-
-
-## Architecture lens
-
-For a production design in **Machine Learning Systems**, make the following explicit for **neural networks**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns neurons and layers versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the backpropagation boundary expose? |
-| **Evidence** | Which eval slices prove neural networks meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the optimizers boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would a zero-input-column bug manifest in gradients?
-
-??? question "Diagnosis guidance"
-    Weights on dead feature stay near init.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover neurons and layers or activations | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | neural networks is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in optimizers without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream neurons and layers behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Build the mental model of layers, activations, losses, backpropagation, initialization, normalization, and optimization. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of neural networks without explicit neurons and layers.
-- **Today:** Engineering teams implement neural networks as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but optimizers and governance constraints will still require explicit design.
-- **What survives:** Neural networks learn compositions of transformations; training adjusts those transformations to reduce loss.
+[Open lab 2.4](../../labs/0204-neural-networks.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. What does a flat validation curve alongside falling training loss suggest?
-2. How would a zero-input-column bug manifest in gradients?
-3. What non-neural baseline must the MLP beat?
+1. In the demonstration, the hidden activation is 1.0 and the prediction is 1.3. What gradient does it report for the output weight?
+2. An input feature is zero in every training row. What contribution does it make to the first-layer weight gradients?
+3. What would expose a train–serve mismatch on that feature?
 
 ??? question "Answer guidance"
-    Q1: Overfitting—capacity exceeds data signal. Q2: Weights on dead feature stay near init. Q3: Same-data logistic regression.
+    1. 0.6 in the supplied fixture.
+    2. Its contribution is zero for the data loss. Weight decay may still change the weights.
+    3. Compare feature values and null rates on the same raw examples processed by training and serving.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain neurons and layers without jargon and give a counterexample.**
-       *Proficient answer:* neurons apply activations to weighted sums; layers stack these transforms into composable functions. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare activations with optimizers using quality, cost, latency, and risk.**
-       *Proficient answer:* activation functions introduce nonlinearity—relu, gelu, sigmoid—without which deep networks collapse to linear maps; optimizers like adam, adamw, and sgd with momentum adapt update rules beyond vanilla gradient descent. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after activations; authorization before any side effect or retrieval of restricted data; observability at the transition neural networks introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Neural networks learn compositions of transformations; training adjusts those transformations to reduce loss.
+**Diagnosis exercise:** An input feature is zero in every training row. What contribution does it make to the first-layer weight gradients?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Its contribution is zero for the data loss. Weight decay may still change the weights.
 
 ## Evidence and further study
 

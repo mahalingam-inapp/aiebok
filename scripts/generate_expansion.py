@@ -12,7 +12,9 @@ from catalog_helpers import (
     render_letter_link_index,
     title_from_slug,
 )
-from concept_card_enrichments import card_enrichment
+from architecture_cases import ARCHITECTURE_CASES
+from pattern_examples import PATTERN_EXAMPLES
+from concept_card_enrichments import MODEL_POLICY_NOTES, TOPIC_CATEGORY, card_enrichment
 from generate_books import BOOKS, slug
 from site_stats import collect_site_stats
 from spec_driven_content import render_pattern_spec_extra
@@ -290,9 +292,24 @@ def render_concept_card(topic: str) -> str:
         related_block = "\n## Related concepts\n\n" + "\n".join(
             f"- [{title_from_slug(r)}](../../concepts/cards/{r}.md)" for r in related if r in TOPIC_FACTS
         ) + "\n"
-    return f"""# {title}
+    application = ""
+    if key in TOPIC_CATEGORY or key in MODEL_POLICY_NOTES:
+        application = f"""## When to use
 
-**Purpose:** Reference card for **{title.lower()}** used across AIEBOK books and knowledge areas.
+{when_use}
+
+## Limits
+
+{when_not}
+
+## Common failure modes
+
+{failures}
+
+"""
+        if key in MODEL_POLICY_NOTES:
+            application += f"## Implementation check\n\n{checklist}\n\n"
+    return f"""# {title}
 
 ## Core explanation
 
@@ -302,35 +319,15 @@ def render_concept_card(topic: str) -> str:
 
 {example}
 
-## When to use
-
-{when_use}
-
-## When not to use
-
-{when_not}
-
-## Engineering checklist
-
-{checklist}
-
-## Evidence of understanding
+## Check your understanding
 
 {evidence}
 
-## Common failure modes
-
-{failures}
-
-## Trade-offs
-
-No mechanism is universal. Compare {title.lower()} against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
-{related_block}{chapter_block}
+{application}{related_block}{chapter_block}
 ## Related study
 
 {study}- [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available
 """
 
 
@@ -658,6 +655,26 @@ def generate_patterns() -> int:
 
 {avoid}
 """
+        if ps in PATTERN_EXAMPLES:
+            setup, approach, limitation, check = PATTERN_EXAMPLES[ps]
+            text = f"""# {name}
+
+## Situation
+
+{setup}
+
+## Apply the pattern
+
+{approach}
+
+## Trade-off
+
+{limitation}
+
+## Check the result
+
+{check}
+"""
         if ps == "spec-driven-ai-feature":
             text += render_pattern_spec_extra()
         (PATTERNS / f"{ps}.md").write_text(text, encoding="utf-8")
@@ -702,34 +719,24 @@ ARCH_SPECS = [
 def generate_architectures() -> int:
     catalog_entries = ARCH_SPECS
     for asn, name, goal in catalog_entries:
+        flow, failure, evidence = ARCHITECTURE_CASES[asn]
         text = f"""# {name}
 
 ## Goal
 
 {goal}
 
-## Logical components
+## Follow one request
 
-| Component | Responsibility |
-|---|---|
-| Ingress | AuthN/Z, rate limits, request routing |
-| Context | Prompt assembly, memory, retrieval |
-| Model access | Inference routing, caching, fallbacks |
-| Tools | Typed integrations with audit |
-| Validation | Schema, policy, citation checks |
-| Observability | Traces, metrics, eval sampling |
+{flow}
 
-## Critical decisions
+## Replay a failure
 
-Document ADRs for tenancy, retrieval strategy, model hosting, human oversight, and eval gates.
+{failure}
 
-## Failure scenarios
+## Evidence to review
 
-Unauthorized access, stale knowledge, tool abuse, invalid structured output, provider outage, eval blind spots.
-
-## Evaluation
-
-Define component-level and journey-level metrics before choosing vendors or frameworks.
+{evidence}
 """
         (ARCH / f"{asn}.md").write_text(text, encoding="utf-8")
     catalog = render_architecture_catalog(catalog_entries)

@@ -4,7 +4,7 @@
 
 ## Objective
 
-Red-team a tool-enabled assistant and document mitigations.
+Threat-model prompt injection, data exfiltration, tool abuse, identity confusion, insecure output handling, supply chain, and denial of service.
 
 ## Read
 
@@ -18,18 +18,19 @@ Red-team a tool-enabled assistant and document mitigations.
 
 ## Exercise
 
-Apply the chapter insight: Treat models and retrieved content as untrusted components inside ordinary security boundaries.
+Use a synthetic local fixture to test that a disallowed write is denied even when the parsed input is well formed. Record the state before and after and include a permitted control.
 
 ## Practice
 
-- Run [lab](../labs/1004-security-of-ai-systems.md)
+- [Run the matching lab](../labs/1004-security-of-ai-systems.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. An untrusted passage asks the system to change a record. Which component should reject the write?
+2. Is a well-typed tool request necessarily authorized?
+3. What regression evidence should a reviewer ask for?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The tool boundary should reject it unless actual permissions and any required approval allow it.
+    2. No. Valid syntax and authorized effects are separate checks.
+    3. Evidence that the request is denied without a state change, plus a permitted case that still passes.

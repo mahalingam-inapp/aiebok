@@ -1,7 +1,5 @@
 # Heuristics
 
-**Purpose:** Reference card for **heuristics** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Heuristics estimate remaining cost or promise of partial solutions to guide search toward promising branches. Good heuristics cut compute; bad ones waste it or break optimality guarantees.
@@ -10,23 +8,17 @@ Heuristics estimate remaining cost or promise of partial solutions to guide sear
 
 Manhattan distance guides grid navigation; an overestimated heuristic can make A* suboptimal or incomplete.
 
+## Check your understanding
+
+Measure nodes expanded with and without the heuristic on ten random maps and report the speedup ratio.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Measure nodes expanded with and without the heuristic on ten random maps and report the speedup ratio.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Measure nodes expanded with and without the heuristic on ten random maps and rep
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare heuristics against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +43,3 @@ No mechanism is universal. Compare heuristics against a simpler baseline on norm
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

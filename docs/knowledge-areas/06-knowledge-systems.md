@@ -22,12 +22,14 @@ Ground answers with retrievable evidence.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Knowledge Outside the Model | Put knowledge in the component best suited to update, govern, query, and verify it. | Apply without baseline or slice eval |
-| Document Ingestion | Retrieval cannot recover content or permissions lost during ingestion. | Apply without baseline or slice eval |
-| Retrieval | Retrieval is candidate selection under relevance and policy constraints. | Apply without baseline or slice eval |
-| Ranking and Context Selection | Every selected passage competes for limited attention; more context can reduce quality. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Knowledge Outside the Model | Put knowledge in the component best suited to update, govern, query, and verify it. |
+| Document Ingestion | Retrieval cannot recover content or permissions lost during ingestion. |
+| Retrieval | Retrieval is candidate selection under relevance and policy constraints. |
+| Ranking and Context Selection | Every selected passage competes for limited attention; more context can reduce quality. |
+| RAG Generation and Citations | A citation is useful only when it supports the nearby claim and resolves to source evidence. |
+| Advanced and Enterprise RAG | Advanced orchestration cannot compensate for weak data, retrieval, authorization, or evaluation. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Deliver hybrid RAG with citations and stage evals.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Deliver hybrid RAG with citations and stage evals. Start with the inputs, deliverables, and review criteria in the [course project](../books/06-knowledge-and-retrieval-systems/index.md#course-project). Use the parts of that project covered by this lesson sequence.

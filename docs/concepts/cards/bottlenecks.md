@@ -1,7 +1,5 @@
 # Bottlenecks
 
-**Purpose:** Reference card for **bottlenecks** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Information bottlenecks force compressive representations—fixed-size context vectors or limited bandwidth channels. They create trade-offs between memory and expressiveness.
@@ -10,23 +8,17 @@ Information bottlenecks force compressive representations—fixed-size context v
 
 Early seq2seq used a single context vector for entire sentences, losing detail on long inputs.
 
+## Check your understanding
+
+Compare output quality on 50-token versus 500-token inputs through a fixed bottleneck.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare output quality on 50-token versus 500-token inputs through a fixed bottleneck.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare output quality on 50-token versus 500-token inputs through a fixed bottl
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare bottlenecks against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare bottlenecks against a simpler baseline on nor
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

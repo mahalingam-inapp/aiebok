@@ -34,7 +34,8 @@ Treat **Eval Harness** like a mini feature: write what "done" means before you t
 
 ```bash
 cursor labs/05-eval-harness/
-python main.py && python -m pytest test_lab.py -q
+python labs/05-eval-harness/main.py
+python -m pytest labs/05-eval-harness/test_lab.py -q
 ```
 
 Full tooling walkthrough: [spec-driven workflow](../../docs/getting-started/spec-driven-workflow.md).

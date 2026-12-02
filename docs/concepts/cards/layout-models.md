@@ -1,7 +1,5 @@
 # Layout Models
 
-**Purpose:** Reference card for **layout models** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Layout models detect reading order, tables, figures, and headings in documents beyond raw OCR boxes.
@@ -10,23 +8,17 @@ Layout models detect reading order, tables, figures, and headings in documents b
 
 Invoice layout model separates line items table from footer terms for field extraction.
 
+## Check your understanding
+
+Evaluate field F1 with layout-aware parsing versus OCR-only on 50 document layouts.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Evaluate field F1 with layout-aware parsing versus OCR-only on 50 document layouts.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Evaluate field F1 with layout-aware parsing versus OCR-only on 50 document layou
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare layout models against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare layout models against a simpler baseline on n
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

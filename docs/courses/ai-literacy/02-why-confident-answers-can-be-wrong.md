@@ -42,17 +42,36 @@ Try another version of the exercise. The school moves only one class online. Whi
 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Fluent claim</li><li>Find the authoritative record</li><li>Keep only supported statements</li></ol>
 
+<figure class="lecture-figure" markdown="1">
+
+![The teacher confirms a 9 a.m. update. The draft changes the event to a reopening. The time stays the same, but the action a parent would take changes.](../../assets/illustrations/literacy-02.png)
+
+<figcaption>The teacher confirms a 9 a.m. update. The draft changes the event to a reopening. The time stays the same, but the action a parent would take changes.</figcaption>
+</figure>
+
 ## How it works
 
 Language models generate plausible continuations based on learned patterns and supplied context. A fluent answer can include unsupported facts, outdated details, or an invented source. A link or citation is useful only when it actually supports the claim.
 
-### Separate a claim from the wording around it
+### Make each factual promise answerable to a source
 
-A model can produce a likely continuation of a sentence without checking the world. If its input says there will be an update tomorrow, it may fill in the more familiar idea that the school reopens tomorrow. The same behavior helps it write smoothly in routine cases. Fluency therefore provides little evidence that a particular detail is true.
+Read this office note as if you were a parent: “North Wing is closed today. Next update tomorrow at 9 a.m.” It contains two assertions. The building is closed today, and an update is scheduled tomorrow. There is no reopening date.
 
-Underline what a reader might act on. Dates, locations, amounts, rules, and commitments are often more important than a stylistic problem. Compare each claim with the source and ask whether the source is both current and authoritative for that decision. A link should support the exact claim in the draft. A link to a general school page does not establish a reopening time.
+A draft says “North Wing will reopen tomorrow at 9 a.m.” It carries over the school name and the time correctly. The error is the event attached to that time. Underline **reopen** and ask which line authorizes it. An official website link is useful only if it supports the exact claim.
 
-When a source is incomplete, keep that gap visible. “We will share another update at 9 a.m.” tells families what to do without implying that classes resume at 9. Try looking for uncertainty that changed form: pending became confirmed, estimate became promise, or possibility became instruction. Those transformations often matter more than grammar.
+Make the check in three passes.
+
+1. Mark words that change someone's action: locations, dates, deadlines, guarantees, and instructions.
+2. For each material claim, find a current source that supports it. If two dated sources disagree, ask the person who owns the decision.
+3. Rewrite unsupported details as unknown or omit them. “We’ll share an update at 9 a.m.” keeps the confirmed promise.
+
+Suppose the head teacher later sends “North Wing reopens at noon tomorrow.” A reopening claim is now justified, but at noon. The earlier claim was unsupported when it was written and contradicted once the second message arrived.
+
+### What this looks like outside the classroom
+
+An Air Canada chatbot told a traveler they could request a bereavement fare after buying a ticket. The linked policy described a different procedure. The traveler bought the ticket, and a tribunal later awarded damages. In the school notice, the word to check is “reopen.” Here it is “after purchase.” In both cases, verifying the words that tell someone when to act would change what they do next.
+
+[Read the Air Canada case and tribunal account](../../casebook/bereavement-fares.md).
 
 ## Worked example
 
@@ -69,7 +88,7 @@ A tool says expenses must be filed within 45 days. The current dated policy says
 A generated meeting summary says a decision was unanimous. What would you check before reporting that detail?
 
 ??? success "Compare your answer"
-    Check the notes or recording for the actual votes. If the record is incomplete, report that the decision was recorded and omit the claim about unanimity.
+    Check the minutes, recording, or vote tally. Report only what the record establishes. If it records the decision but lacks the tally, give the decision and leave unanimity unconfirmed.
 
 ## Continue
 

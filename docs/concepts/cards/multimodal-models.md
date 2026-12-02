@@ -1,7 +1,5 @@
 # Multimodal Models
 
-**Purpose:** Reference card for **multimodal models** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Multimodal models ingest text, images, audio, or video in shared architectures for joint understanding or generation. Modality alignment and tokenization differ per input type.
@@ -10,23 +8,17 @@ Multimodal models ingest text, images, audio, or video in shared architectures f
 
 A vision-language model answers questions about chart images in earnings reports.
 
+## Check your understanding
+
+Evaluate field extraction accuracy on 50 document images with ground-truth labels.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Evaluate field extraction accuracy on 50 document images with ground-truth labels.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Evaluate field extraction accuracy on 50 document images with ground-truth label
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare multimodal models against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare multimodal models against a simpler baseline 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

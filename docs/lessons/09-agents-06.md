@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create an SLO and runbook for a day-long agent workflow.
+Design durable orchestration, queues, scheduling, leases, approvals, monitoring, incident response, and safe cancellation.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create an SLO and runbook for a day-long agent workflow.
 
 ## Exercise
 
-Apply the chapter insight: Long-running agents are distributed systems with probabilistic decision components.
+Draw the lease timeline for two simulated workers. Identify when takeover is allowed and demonstrate how the destination prevents a duplicate write.
 
 ## Practice
 
-- Run [lab](../labs/0806-operating-long-running-agents.md)
+- [Run the matching lab](../labs/0806-operating-long-running-agents.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A worker's lease expires while a request is still in flight. May a new worker take over?
+2. Why can takeover still produce two writes?
+3. How do you test recovery?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Yes, once the queue grants a new lease.
+    2. The original worker may still finish. The destination needs idempotency or must reject stale workers.
+    3. Interrupt a worker just after a simulated effect, then resume and confirm a single stored result.

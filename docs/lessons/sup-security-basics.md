@@ -18,14 +18,8 @@ Threat-model untrusted content and tools.
 
 ## Exercise
 
-Run three injection cases and document mitigations.
+Replay synthetic cases in a local fixture and document how the application enforces permissions.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Replay benign synthetic content that requests an action the caller cannot take. Show that the action is denied and the destination is unchanged. Also record a permitted case.

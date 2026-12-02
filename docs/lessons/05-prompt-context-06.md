@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create a prompt change report with before/after evals.
+Version prompts, trace context, cache safely, run regressions, compare variants, and monitor cost and quality.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create a prompt change report with before/after evals.
 
 ## Exercise
 
-Apply the chapter insight: Context changes are software changes and require evidence, review, and rollback.
+Record the versions and quality change in the rollback example. Change the candidate score, predict which decision changes, and identify the version you would restore.
 
 ## Practice
 
-- Run [lab](../labs/0506-prompt-and-context-operations.md)
+- [Run the matching lab](../labs/0506-prompt-and-context-operations.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Candidate v1.4 falls three points in the demonstration. What does the gate decide?
+2. Which request details would help isolate a context regression?
+3. What should rollback restore so the result can be compared with the old behavior?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The example chooses rollback.
+    2. Compare the versions and IDs of the assembled sections, with any permitted diagnostics.
+    3. Restore the tested prompt, assembly rules, and any paired model or index versions.

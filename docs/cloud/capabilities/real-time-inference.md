@@ -16,13 +16,9 @@ Use for interactive assistants and synchronous APIs.
 | Azure | Azure ML managed online endpoints, Azure OpenAI |
 | Google Cloud | Vertex online prediction, Cloud Run + GPU |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Measure queue delay, time to first token, and time to completion under steady and burst traffic. Record workload and configured concurrency alongside percentiles.
 
 ## Common pitfalls
 

@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create a decision table for ten adaptation scenarios.
+Diagnose whether a requirement needs prompting, retrieval, tools, fine-tuning, continued pretraining, or a different model.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create a decision table for ten adaptation scenarios.
 
 ## Exercise
 
-Apply the chapter insight: Choose the smallest intervention at the correct system layer.
+Classify a stale policy fact, inconsistent JSON format, and a current inventory count. Pick the smallest intervention and define how to test each result.
 
 ## Practice
 
-- Run [lab](../labs/1101-choosing-adaptation.md)
+- [Run the matching lab](../labs/1101-choosing-adaptation.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A policy changes weekly and responses must cite it. Which intervention should you try first?
+2. When is a prompt-only baseline appropriate?
+3. What evidence would justify trying supervised fine-tuning?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Use authorized retrieval against the current policy and verify citations.
+    2. When the facts are already available and the issue is response format, style, or task interpretation.
+    3. A repeatable held-out behavior gap after prompting, plus adequate examples and a regression suite.

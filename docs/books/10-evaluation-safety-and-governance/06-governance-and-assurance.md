@@ -42,14 +42,6 @@ The launch meeting authorizes a limited trial. A new manager cannot find which v
 
 Store the version, evidence, decision owner, allowed scope, and rollback conditions together. This is the record people need to investigate an outcome after the original reviewers have moved on.
 
-## Learning objectives
-
-- Explain why governance and assurance matters using the chapter scenario, not abstract definitions alone.
-- Trace how **AI inventory** and **risk tiers** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to incident response.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Governance should make safe delivery easier by clarifying authority, evidence, and escalation.
 
@@ -58,8 +50,6 @@ Store the version, evidence, decision owner, allowed scope, and rollback conditi
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Versioned changes and controls</li><li>Collect auditable evidence</li><li>Approve or hold</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Ai Inventory
 
@@ -103,8 +93,6 @@ Incident response defines detect, triage, mitigate, communicate, and postmortem 
 
 ## Worked example
 
-**Book scenario:** A high-impact assistant may pass average quality while failing a safety-critical user slice.
-
 **Situation:** Company scales to 40 AI features; audits ask who owns risk acceptance for the onboarding assistant.
 
 **Baseline:** Each team self-certifies with inconsistent evidence.
@@ -119,121 +107,40 @@ Incident response defines detect, triage, mitigate, communicate, and postmortem 
 
 ## Follow the code
 
-Run this short Python demonstration of **governance and assurance**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "10.6"
-print("chapter hook:", CHAPTER)
 tiers = {1: ["model card"], 2: ["model card", "eval report", "rollback plan"]}
 feature = "onboarding assistant"
 tier = 2
 print({"required": tiers[tier]})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/10-evaluation-slices.py). The release gate depends on both overall performance and perfect performance in the high-risk slice.
 
 ## Engineering practice
 
-**Build:** Create a lightweight governance operating model for a mid-size company.
+Make a release record for a fictional revision. Remove the rollback plan from the evidence packet, then state who can review it and what the missing plan must prove.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without ai inventory and record quality, latency, and failure cases.
-2. **Mechanism:** Add risk tiers while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when governance and assurance earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-State who may approve release and what evidence or failure blocks it.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 10.6 — governance and assurance:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1006.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 10.6](../../labs/1006-governance-and-assurance.md)
-
-
-## Architecture lens
-
-For a production design in **Evaluation, Safety, and Governance**, make the following explicit for **governance and assurance**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns ai inventory versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the model cards boundary expose? |
-| **Evidence** | Which eval slices prove governance and assurance meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the incident response boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What belongs in an AI inventory entry?
-
-??? question "Diagnosis guidance"
-    Owner, data, model, evals, risk tier, approvals.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover ai inventory or risk tiers | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | governance and assurance is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in incident response without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream ai inventory behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Define ownership, inventory, risk tiers, policies, approvals, audit evidence, incidents, exceptions, vendor review, and retirement. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of governance and assurance without explicit ai inventory.
-- **Today:** Engineering teams implement governance and assurance as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but incident response and governance constraints will still require explicit design.
-- **What survives:** Governance should make safe delivery easier by clarifying authority, evidence, and escalation.
+[Open lab 10.6](../../labs/1006-governance-and-assurance.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. How should governance make safe delivery easier?
-2. What belongs in an AI inventory entry?
-3. What governance baseline is ad hoc per project?
+1. A release packet has a model card and an evaluation report but no rollback plan. Does it meet the example rule?
+2. Why retain the model and configuration revisions with the approval?
+3. What should a reviewer document when declining approval?
 
 ??? question "Answer guidance"
-    Q1: Clear tiers, templates, and escalation reduce guesswork. Q2: Owner, data, model, evals, risk tier, approvals. Q3: No inventory, no standard evidence.
+    1. No. All three items are required in the fixture.
+    2. They identify the exact behavior reviewed and provide an audit trail.
+    3. Name the missing evidence, accountable owner, and conditions for another review.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain AI inventory without jargon and give a counterexample.**
-       *Proficient answer:* ai inventory catalogs models, datasets, prompts, and features with owners, risk tier, and dependencies. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare risk tiers with incident response using quality, cost, latency, and risk.**
-       *Proficient answer:* risk tiers classify ai systems by potential harm—low, medium, high—driving eval depth, approval path, and monitoring; incident response defines detect, triage, mitigate, communicate, and postmortem for ai failures—hallucination harm, data leak, outage. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after risk tiers; authorization before any side effect or retrieval of restricted data; observability at the transition governance and assurance introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Governance should make safe delivery easier by clarifying authority, evidence, and escalation.
+**Diagnosis exercise:** Why retain the model and configuration revisions with the approval?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    They identify the exact behavior reviewed and provide an audit trail.
 
 ## Evidence and further study
 

@@ -4,7 +4,7 @@
 
 ## Objective
 
-Write a one-page frontier assessment with confidence levels.
+Develop research literacy, evidence hierarchies, reproduction habits, forecasting, and a review cadence for a fast-moving field.
 
 ## Read
 
@@ -18,18 +18,19 @@ Write a one-page frontier assessment with confidence levels.
 
 ## Exercise
 
-Apply the chapter insight: The durable skill is evaluating claims and mapping new mechanisms to established principles.
+Choose a measurable claim, define a matched baseline, and record what would falsify it. Run a local comparison or mark your plan as awaiting measurement.
 
 ## Practice
 
-- Run [lab](../labs/1306-how-to-track-the-frontier.md)
+- [Run the matching lab](../labs/1306-how-to-track-the-frontier.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A vendor claims a framework is twice as fast. What test condition is missing?
+2. What would a component ablation reveal?
+3. What should your reproduction report if the result does not repeat?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Define the baseline, hardware, workload, concurrency, and what interval was timed.
+    2. It estimates the contribution of one changed component under fixed conditions.
+    3. Show your configuration, measured difference, and remaining setup differences that could explain it.

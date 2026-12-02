@@ -36,6 +36,7 @@ class Document(HTMLParser):
         self.ids = set()
         self.cards = []
         self.links = []
+        self.illustrations = []
         self.card = None
         self.code = False
         self.step = None
@@ -53,6 +54,8 @@ class Document(HTMLParser):
             self.links.append(attrs["href"])
             if self.card and "data-lecture-section" in attrs:
                 self.card.source = attrs["href"]
+        if tag == "img" and "assets/illustrations/" in attrs.get("src", ""):
+            self.illustrations.append((attrs["src"], attrs.get("alt", "")))
         if self.card:
             if tag == "code":
                 self.code = True
@@ -95,6 +98,7 @@ def resolve(path, href):
 def audit(site, flat=False):
     errors = []
     verified = 0
+    illustrated = 0
     directory_name = "concept-decks"
     concept_index = site / directory_name / "index.html"
     concept_links = {}
@@ -142,6 +146,15 @@ def audit(site, flat=False):
                     errors.append(f"{uri}: broken card-to-section link for {card.role}")
             elif card.role not in {"", "case"}:
                 errors.append(f"{uri}: missing section link for {card.role}")
+        if 'class="lecture-figure"' in sections.get("Worked example", "") + sections.get("Follow the mechanism", ""):
+            lecture_figures = [(resolve(lecture_path, src)[0], alt) for src, alt in lecture.illustrations]
+            card_figures = [(resolve(card_path, src)[0], alt) for src, alt in deck.illustrations]
+            if (len(lecture_figures) != 1 or lecture_figures != card_figures
+                    or len(roles.get("illustration", [])) != 1
+                    or not all(path.is_file() and alt.strip() for path, alt in lecture_figures)):
+                errors.append(f"{uri}: missing or mismatched illustrated card")
+            else:
+                illustrated += 1
         required = {"outcome", "case", "mechanism", "example", "practice"}
         core = uri.parts[0] == "books"
         required |= {"concept", "evaluation", "check", "failure"} if core else {"explanation", "reading"}
@@ -183,6 +196,8 @@ def audit(site, flat=False):
                     errors.append(f"{uri}: missing anchored concept card for {title}")
             for question in re.findall(r"^\d+\. (.+)$", sections["Knowledge check"], re.MULTILINE):
                 expect("check", question)
+            for answer in re.findall(r"^    \d+\. (.+)$", sections["Knowledge check"], re.MULTILINE):
+                expect("check", answer)
             diagnosis = re.search(r"^\*\*Diagnosis exercise:\*\* (.+)$", sections["Failure clinic"], re.MULTILINE)
             if diagnosis:
                 expect("failure", diagnosis[1])
@@ -206,7 +221,8 @@ def audit(site, flat=False):
         for error in errors:
             print(error)
         raise SystemExit(f"Learning card audit failed with {len(errors)} issue(s).")
-    print(f"Learning card audit passed for {verified} published lecture/card pairs and {len(concept_links)} concept links.")
+    print(f"Learning card audit passed for {verified} published lecture/card pairs, including {illustrated} "
+          f"with matching figures, and {len(concept_links)} concept links.")
 
 
 if __name__ == "__main__":

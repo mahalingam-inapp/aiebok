@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create a responsibility matrix and platform roadmap.
+Define platform teams, product teams, centers of enablement, governance, service catalogs, SLOs, chargeback, vendor management, and adoption.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create a responsibility matrix and platform roadmap.
 
 ## Exercise
 
-Apply the chapter insight: Architecture succeeds only when ownership, incentives, operations, and delivery practices align.
+Write a service catalog entry for the shared gateway. Name the owner for outages and the owner for evaluating a new team's use case.
 
 ## Practice
 
-- Run [lab](../labs/1206-enterprise-operating-model.md)
+- [Run the matching lab](../labs/1206-enterprise-operating-model.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Who should own the shared gateway's availability in the example operating model?
+2. Who decides whether a team's output quality meets its use case?
+3. What would let a new team adopt the platform without guessing?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The platform team.
+    2. The product team owns use-case evaluation, subject to required governance approval.
+    3. Publish access steps, responsibilities, support coverage, limits, costs, and an escalation contact.

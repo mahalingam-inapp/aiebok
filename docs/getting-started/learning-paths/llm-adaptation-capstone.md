@@ -5,7 +5,7 @@ Choose a small task with one predictable output convention and one case that dep
 ## Milestones
 
 1. Freeze the task, checkpoint or fixture, training examples, and held-out workload. Establish a base prompt and a retrieval-assisted baseline.
-2. Train a low-rank correction while preserving the base weights. Use a compatible open-weight checkpoint for the checkpoint experiment and report task behavior and held-out loss.
+2. Train a low-rank correction while preserving the base weights. For the optional checkpoint experiment, use a compatible open-weight model and report task behavior and held-out loss. The local fixture is enough for the required comparison.
 3. Measure compressed payload size, quality, and repeated latency on the same machine. Separate measured results from modeled serving costs and explain when you would revert.
 
 ## Rubric

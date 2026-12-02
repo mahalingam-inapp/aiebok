@@ -32,6 +32,9 @@ For a documented comparison, read [When a better-liked model got harder to trust
 
 Trace one attention query and identify which key contributes most to the weighted result.
 
+??? success "Compare your answer"
+    Multiply each value by its weight. The largest weight identifies the largest share of mixing, although the value magnitude also affects the result.
+
 ### Transformer blocks and training
 
 - [03 · The Transformer Block](03-the-transformer-block.md){ .study-lecture data-lecture="03-the-transformer-block.md" }
@@ -40,6 +43,9 @@ Trace one attention query and identify which key contributes most to the weighte
 **Checkpoint**
 
 Draw the path through attention and the feed-forward block. Mark where training computes a loss.
+
+??? success "Compare your answer"
+    Trace the input through attention with a residual path, then through the feed-forward layer with another residual path. The training loss is evaluated against the task output.
 
 ### Decoding and model selection
 
@@ -50,19 +56,30 @@ Draw the path through attention and the feed-forward block. Mark where training 
 
 Compare decoding distributions at two temperatures. Pick a model selection metric for repeatability.
 
+??? success "Compare your answer"
+    With fixed logits, lower temperature concentrates probability on the leading token. Re-run matched prompts and measure how often their verified outcome changes.
+
 ## Notebook workshop
 
 Keep logits fixed, vary temperature, and compare the probability of the leading token. Explain why selection still needs a task-level evaluation.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+The query-aligned value receives more attention, and lower temperature concentrates the sampling distribution. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/04-attention-sampling.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Implement a tiny transformer and create a vendor-neutral model selection report.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the attention and decoding cells. Start with two values 2 and 8 and weights 0.25 and 0.75. Use the workbook's fixed logits for decoding. [Download the course notebook](../../assets/notebooks/04-transformers-and-foundation-models.ipynb){ download }.
+
+### What to submit
+
+Submit a trace of one weighted sum with and without a mask, a temperature comparison, and a one-page memo for choosing a model on a stated task.
+
+### How to check your work
+
+Show 6.5 before masking and 2 after masking the second value. The colder distribution should assign more mass to the top logit. Distinguish those measured fixture results from task quality still to be evaluated.
 
 ## Suggested three-week schedule
 
@@ -70,23 +87,16 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Vaswani et al. — Attention Is All You Need
 - Devlin et al. — BERT
 - Brown et al. — Language Models are Few-Shot Learners
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

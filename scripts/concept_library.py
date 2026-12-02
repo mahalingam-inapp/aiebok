@@ -96,10 +96,16 @@ def render_concept(topic: str, role_idx: int, chapter_summary: str) -> str:
     )
 
 
+def render_concept_reading(topics: list[str], paragraphs: tuple[str, ...]) -> str:
+    blocks = []
+    for topic, paragraph in zip(topics, paragraphs, strict=True):
+        title = topic.title() if topic.islower() or " " in topic else topic
+        link = concept_link(topic)
+        reference = f"\n\n[Review {title}]({link})" if link else ""
+        blocks.append(f"### {title}\n\n{paragraph}{reference}")
+    return "\n\n".join(blocks)
+
+
 def render_core_concepts(topics: list[str], chapter_summary: str) -> str:
     blocks = [render_concept(topic, i, chapter_summary) for i, topic in enumerate(topics)]
-    return (
-        "The concepts form a system, not a vocabulary list. "
-        "Read each section below before attempting the practice exercise.\n\n"
-        + "\n\n".join(blocks)
-    )
+    return "\n\n".join(blocks)

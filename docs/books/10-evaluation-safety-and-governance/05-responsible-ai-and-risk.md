@@ -42,14 +42,6 @@ Two customer groups see the same response rate, but one group must contact suppo
 
 Track errors and correction burden per slice. Include an escalation route, collect representative cases, and assign ownership for decisions that a person can appeal.
 
-## Learning objectives
-
-- Explain why responsible ai and risk matters using the chapter scenario, not abstract definitions alone.
-- Trace how **fairness** and **privacy** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to impact assessment.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Responsible AI is a lifecycle of decisions and evidence, not a one-time checklist.
 
@@ -58,8 +50,6 @@ Track errors and correction burden per slice. Include an escalation route, colle
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Affected groups and outcomes</li><li>Compare risks by slice</li><li>Assign mitigation ownership</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Fairness
 
@@ -103,8 +93,6 @@ Impact assessment evaluates consequences of deploying AI on people, rights, and 
 
 ## Worked example
 
-**Book scenario:** A high-impact assistant may pass average quality while failing a safety-critical user slice.
-
 **Situation:** Assistant used for performance review summaries; HR worries about bias and privacy.
 
 **Baseline:** Ship feature with generic "be fair" prompt line.
@@ -119,11 +107,9 @@ Impact assessment evaluates consequences of deploying AI on people, rights, and 
 
 ## Follow the code
 
-Run this short Python demonstration of **responsible ai and risk**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "10.5"
-print("chapter hook:", CHAPTER)
 use_cases = [
     {"name": "grammar fix", "impact": "low"},
     {"name": "promotion recommendation", "impact": "high"},
@@ -131,112 +117,33 @@ use_cases = [
 for uc in use_cases:
     hitl = uc["impact"] == "high"
     print(uc["name"], "human_review:", hitl)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/10-evaluation-slices.py). The release gate depends on both overall performance and perfect performance in the high-risk slice.
 
 ## Engineering practice
 
-**Build:** Write an impact assessment for a consequential use case.
+Compare grammar assistance and a promotion recommendation. Name the affected person, what an erroneous output would change, and a way for someone to correct the evidence.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without fairness and record quality, latency, and failure cases.
-2. **Mechanism:** Add privacy while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when responsible ai and risk earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-State who may approve release and what evidence or failure blocks it.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 10.5 — responsible ai and risk:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1005.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 10.5](../../labs/1005-responsible-ai-and-risk.md)
-
-
-## Architecture lens
-
-For a production design in **Evaluation, Safety, and Governance**, make the following explicit for **responsible ai and risk**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns fairness versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the transparency boundary expose? |
-| **Evidence** | Which eval slices prove responsible ai and risk meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the impact assessment boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does transparency differ from marketing trust badges?
-
-??? question "Diagnosis guidance"
-    Transparency shows limits and data use; badges claim virtue without evidence.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover fairness or privacy | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | responsible ai and risk is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in impact assessment without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream fairness behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Assess bias, privacy, transparency, human impact, misuse, accessibility, high-impact decisions, and safe failure. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of responsible ai and risk without explicit fairness.
-- **Today:** Engineering teams implement responsible ai and risk as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but impact assessment and governance constraints will still require explicit design.
-- **What survives:** Responsible AI is a lifecycle of decisions and evidence, not a one-time checklist.
+[Open lab 10.5](../../labs/1005-responsible-ai-and-risk.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is responsible AI a lifecycle not a checklist?
-2. How does transparency differ from marketing trust badges?
-3. What RAI baseline is a one-time legal sign-off?
+1. Why do a grammar correction and a promotion recommendation need different review?
+2. What should a reviewer have to contest a consequential recommendation?
+3. What change warrants repeating the risk evaluation?
 
 ??? question "Answer guidance"
-    Q1: Risks evolve with data, users, and integrations. Q2: Transparency shows limits and data use; badges claim virtue without evidence. Q3: Checkbox at launch with no monitoring.
+    1. The recommendation can affect a person's opportunities and needs stronger review.
+    2. The source evidence, policy, ability to correct factual errors, and a clear escalation route.
+    3. Reevaluate when the affected population, decision use, or inputs change materially.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain fairness without jargon and give a counterexample.**
-       *Proficient answer:* fairness examines disparate performance or harm across demographic or regional groups. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare privacy with impact assessment using quality, cost, latency, and risk.**
-       *Proficient answer:* privacy limits collection, retention, and exposure of personal data in training, logs, and outputs; impact assessment evaluates consequences of deploying ai on people, rights, and society before high-risk launch. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after privacy; authorization before any side effect or retrieval of restricted data; observability at the transition responsible ai and risk introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Responsible AI is a lifecycle of decisions and evidence, not a one-time checklist.
+**Diagnosis exercise:** What should a reviewer have to contest a consequential recommendation?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    The source evidence, policy, ability to correct factual errors, and a clear escalation route.
 
 ## Evidence and further study
 

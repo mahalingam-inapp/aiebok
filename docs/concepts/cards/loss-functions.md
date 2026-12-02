@@ -1,7 +1,5 @@
 # Loss Functions
 
-**Purpose:** Reference card for **loss functions** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Loss functions score how wrong predictions are and drive optimization—cross-entropy for classes, MSE for regression, custom losses for ranking. The loss encodes what the system is punished for.
@@ -10,23 +8,17 @@ Loss functions score how wrong predictions are and drive optimization—cross-en
 
 Using focal loss down-weights easy negatives so a rare-defect detector trains on hard examples.
 
+## Check your understanding
+
+Train with two losses on the same data and compare which aligns with the business metric.
+
 ## When to use
 
 Use when behavior must change systematically across many examples and prompts alone cannot reach quality or format targets.
 
-## When not to use
+## Limits
 
 Skip when RAG, better prompts, or routing fix the gap with less regression risk.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Train with two losses on the same data and compare which aligns with the business metric.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Train with two losses on the same data and compare which aligns with the busines
 - Catastrophic forgetting of general capabilities
 - Train-serve skew from preprocessing differences
 
-## Trade-offs
-
-No mechanism is universal. Compare loss functions against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare loss functions against a simpler baseline on 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

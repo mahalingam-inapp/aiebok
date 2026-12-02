@@ -4,25 +4,14 @@
 
 Streaming ASR/TTS with safety and latency SLOs.
 
-## Logical components
+## Follow one request
 
-| Component | Responsibility |
-|---|---|
-| Ingress | AuthN/Z, rate limits, request routing |
-| Context | Prompt assembly, memory, retrieval |
-| Model access | Inference routing, caching, fallbacks |
-| Tools | Typed integrations with audit |
-| Validation | Schema, policy, citation checks |
-| Observability | Traces, metrics, eval sampling |
+Receive streaming audio → emit partial transcripts → verify final words and speaker → route or reply.
 
-## Critical decisions
+## Replay a failure
 
-Document ADRs for tenancy, retrieval strategy, model hosting, human oversight, and eval gates.
+A low-confidence segment contains a date needed for the next action.
 
-## Failure scenarios
+## Evidence to review
 
-Unauthorized access, stale knowledge, tool abuse, invalid structured output, provider outage, eval blind spots.
-
-## Evaluation
-
-Define component-level and journey-level metrics before choosing vendors or frameworks.
+The system confirms the date with the user or hands off. Track recognition errors and latency separately.

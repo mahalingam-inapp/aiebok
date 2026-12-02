@@ -42,14 +42,6 @@ The primary candidate times out during payroll. Its fallback uses the same overl
 
 Test a degraded mode that can run under different constraints, even if it only creates a review task. Verify that the user sees the status and knows who owns the next action.
 
-## Learning objectives
-
-- Explain why deployment and routing matters using the chapter scenario, not abstract definitions alone.
-- Trace how **containers** and **autoscaling** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to resilience.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Deployment choices allocate control, cost, latency, and operational burden.
 
@@ -58,8 +50,6 @@ Test a degraded mode that can run under different constraints, even if it only c
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Request and service limits</li><li>Route to an eligible backend</li><li>Validate response or fall back</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Containers
 
@@ -103,8 +93,6 @@ Resilience designs for partial failure—retries, circuit breakers, multi-region
 
 ## Worked example
 
-**Book scenario:** A service must route requests across models while controlling cost and retaining rollback.
-
 **Situation:** Team chooses between hosted API and self-hosted Kubernetes for inference with rollback requirements.
 
 **Baseline:** Direct latest-model endpoint in production code.
@@ -119,121 +107,40 @@ Resilience designs for partial failure—retries, circuit breakers, multi-region
 
 ## Follow the code
 
-Run this short Python demonstration of **deployment and routing**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "11.5"
-print("chapter hook:", CHAPTER)
 options = {"hosted": {"control": 2, "cost": 3}, "self": {"control": 5, "cost": 4}}
 need = "data residency strict"
 choice = "self" if "residency" in need else "hosted"
 print({"choice": choice, **options[choice]})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/11-model-router.py). Low-risk simple work routes to the cheaper model; high-risk work routes to the higher-quality model.
 
 ## Engineering practice
 
-**Build:** Write a deployment ADR comparing hosted and self-hosted inference.
+Write two routes for a synthetic request. Mark the hosted route prohibited for one data class and test that it cannot be selected even when it is cheaper.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without containers and record quality, latency, and failure cases.
-2. **Mechanism:** Add autoscaling while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when deployment and routing earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Compare routing choices and write a rollback trigger in terms of latency and quality.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 11.5 — deployment and routing:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1105.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 11.5](../../labs/1105-deployment-and-routing.md)
-
-
-## Architecture lens
-
-For a production design in **Training, Serving, and AI Operations**, make the following explicit for **deployment and routing**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns containers versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the model routing boundary expose? |
-| **Evidence** | Which eval slices prove deployment and routing meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the resilience boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** When are fallbacks mandatory?
-
-??? question "Diagnosis guidance"
-    Any production user-facing path with SLA needs fallback model/route.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover containers or autoscaling | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | deployment and routing is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in resilience without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream containers behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Design containers, serverless endpoints, Kubernetes, autoscaling, routing, fallbacks, regional placement, and disaster recovery. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of deployment and routing without explicit containers.
-- **Today:** Engineering teams implement deployment and routing as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but resilience and governance constraints will still require explicit design.
-- **What survives:** Deployment choices allocate control, cost, latency, and operational burden.
+[Open lab 11.5](../../labs/1105-deployment-and-routing.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. How do deployment choices allocate control and cost?
-2. When are fallbacks mandatory?
-3. What deployment baseline has no ADR?
+1. The hosted route is unavailable. What must be true before sending the same request to a fallback?
+2. When would a manual route be acceptable?
+3. How would you verify a rollback?
 
 ??? question "Answer guidance"
-    Q1: Hosted trades control for speed; self-host inverts. Q2: Any production user-facing path with SLA needs fallback model/route. Q3: First vendor picked ad hoc.
+    1. The fallback must satisfy the request's data, authorization, and minimum quality rules.
+    2. When the workflow can wait and an accountable reviewer can provide service within the allowed time.
+    3. Pin the earlier revision and replay a known request through the actual release path.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain containers without jargon and give a counterexample.**
-       *Proficient answer:* containers package model servers with dependencies for reproducible deployment across environments. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare autoscaling with resilience using quality, cost, latency, and risk.**
-       *Proficient answer:* autoscaling adjusts inference replica count based on cpu, gpu utilization, or queue depth; resilience designs for partial failure—retries, circuit breakers, multi-region—without total service loss. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after autoscaling; authorization before any side effect or retrieval of restricted data; observability at the transition deployment and routing introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Deployment choices allocate control, cost, latency, and operational burden.
+**Diagnosis exercise:** When would a manual route be acceptable?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    When the workflow can wait and an accountable reviewer can provide service within the allowed time.
 
 ## Evidence and further study
 

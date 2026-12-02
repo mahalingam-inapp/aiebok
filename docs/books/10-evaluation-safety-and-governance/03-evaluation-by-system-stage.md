@@ -42,14 +42,6 @@ An eligibility exception is correctly fetched but discarded during context assem
 
 Measure retrieval, assembly, and final output separately. A trace that names the selected evidence can identify the broken stage. Freeze the failing example so a later prompt change cannot conceal the regression.
 
-## Learning objectives
-
-- Explain why evaluation by system stage matters using the chapter scenario, not abstract definitions alone.
-- Trace how **component evals** and **retrieval metrics** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to end-to-end evals.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Stage-specific evaluation makes failures diagnosable and improvements attributable.
 
@@ -58,8 +50,6 @@ Measure retrieval, assembly, and final output separately. A trace that names the
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Retrieval, generation and validation</li><li>Score each stage</li><li>Locate the first failure</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Component Evals
 
@@ -103,8 +93,6 @@ End-to-end evals measure full pipeline outcomes on realistic inputs including la
 
 ## Worked example
 
-**Book scenario:** A high-impact assistant may pass average quality while failing a safety-critical user slice.
-
 **Situation:** RAG assistant fails in production; team argues whether retrieval, generation, or tools caused it.
 
 **Baseline:** End-to-end thumbs-up/down only.
@@ -119,7 +107,7 @@ End-to-end evals measure full pipeline outcomes on realistic inputs including la
 
 ## Follow the code
 
-Run this short Python demonstration of **evaluation by system stage**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 cases = [
@@ -135,108 +123,31 @@ print("first failing stage per case", location)
 
 **Read the result.** Look for the first failed check within each request. A low average score at one stage does not establish that it caused a different request's failure.
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/10-evaluation-slices.py). The release gate depends on both overall performance and perfect performance in the high-risk slice.
-
 ## Engineering practice
 
-**Build:** Build a failure attribution matrix for a RAG system.
+Add a case with correct retrieval and an invalid response shape. Show the first failing stage, then compare that diagnosis with an overall pass count.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without component evals and record quality, latency, and failure cases.
-2. **Mechanism:** Add retrieval metrics while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when evaluation by system stage earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write separate checks for retrieving evidence and for using it correctly in the final response.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 10.3 — evaluation by system stage:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1003.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 10.3](../../labs/1003-evaluation-by-system-stage.md)
-
-
-## Architecture lens
-
-For a production design in **Evaluation, Safety, and Governance**, make the following explicit for **evaluation by system stage**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns component evals versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the faithfulness boundary expose? |
-| **Evidence** | Which eval slices prove evaluation by system stage meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the end-to-end evals boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does failure attribution guide fixes?
-
-??? question "Diagnosis guidance"
-    Low retrieval recall → fix index before tuning prompts.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover component evals or retrieval metrics | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | evaluation by system stage is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in end-to-end evals without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream component evals behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Evaluate ingestion, retrieval, generation, tools, agents, UX, latency, cost, and business outcomes separately and together. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of evaluation by system stage without explicit component evals.
-- **Today:** Engineering teams implement evaluation by system stage as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but end-to-end evals and governance constraints will still require explicit design.
-- **What survives:** Stage-specific evaluation makes failures diagnosable and improvements attributable.
+[Open lab 10.3](../../labs/1003-evaluation-by-system-stage.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why evaluate stages separately and together?
-2. How does failure attribution guide fixes?
-3. What baseline evaluates end-to-end only?
+1. A correct source is absent from the top results. Which stage failed first?
+2. The source is present but the final answer misstates its number. Where do you investigate next?
+3. Why keep a full journey check alongside both stage checks?
 
 ??? question "Answer guidance"
-    Q1: Isolates fixable boundaries vs interaction bugs. Q2: Low retrieval recall → fix index before tuning prompts. Q3: Single user satisfaction score.
+    1. Retrieval, assuming the source was available and authorized.
+    2. Check grounding and citation verification against the exact returned passage.
+    3. Interactions can fail even when isolated components pass.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain component evals without jargon and give a counterexample.**
-       *Proficient answer:* component evals test retrieval, generation, tools, and ux stages independently before end-to-end runs. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare retrieval metrics with end-to-end evals using quality, cost, latency, and risk.**
-       *Proficient answer:* retrieval metrics—recall@k, mrr, ndcg—measure candidate set quality before generation sees it; end-to-end evals measure full pipeline outcomes on realistic inputs including latency and cost. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after retrieval metrics; authorization before any side effect or retrieval of restricted data; observability at the transition evaluation by system stage introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Stage-specific evaluation makes failures diagnosable and improvements attributable.
+**Diagnosis exercise:** The source is present but the final answer misstates its number. Where do you investigate next?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Check grounding and citation verification against the exact returned passage.
 
 ## Evidence and further study
 

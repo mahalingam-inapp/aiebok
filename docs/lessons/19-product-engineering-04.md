@@ -4,7 +4,7 @@
 
 ## Objective
 
-Write executable examples before implementation.
+Translate intent into functional, prompt, tool, agent, data, safety, and evaluation specifications with acceptance criteria.
 
 ## Read
 
@@ -18,18 +18,19 @@ Write executable examples before implementation.
 
 ## Exercise
 
-Apply the chapter insight: Specifications align humans and agents around observable outcomes and constraints.
+Add a missing-evidence acceptance example to the workbook. Show a permissive implementation failing it and a conservative implementation passing it.
 
 ## Practice
 
-- Run [lab](../labs/0902-specification-driven-development.md)
+- [Run the matching lab](../labs/0902-specification-driven-development.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A requirement says to refuse approvals without evidence. What sample would make it testable?
+2. Where do accepted input types and permission rules belong?
+3. How would you tell the test is capable of failing?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Provide a request with missing supporting records and expect a review outcome with no write.
+    2. In the validated tool or API contract and its enforcement.
+    3. Run it against an intentionally incorrect implementation that approves the unsupported request.

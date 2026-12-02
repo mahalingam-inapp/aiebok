@@ -1,7 +1,5 @@
 # Baselines
 
-**Purpose:** Reference card for **baselines** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Baselines are simple reference methods—majority class, linear model, keyword rules—that quantify what complexity must beat. Without them, teams cannot justify neural networks or LLMs.
@@ -10,23 +8,17 @@ Baselines are simple reference methods—majority class, linear model, keyword r
 
 A TF–IDF logistic regression baseline on ticket routing sets the bar before trying embeddings.
 
+## Check your understanding
+
+Report baseline and candidate metrics on identical splits; require statistically meaningful uplift for release.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Report baseline and candidate metrics on identical splits; require statistically meaningful uplift for release.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Report baseline and candidate metrics on identical splits; require statistically
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare baselines against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare baselines against a simpler baseline on norma
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

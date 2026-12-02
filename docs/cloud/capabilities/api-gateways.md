@@ -16,13 +16,9 @@ Use when many clients hit shared model/retrieval backends.
 | Azure | API Management, Application Gateway |
 | Google Cloud | Apigee, Cloud Endpoints |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Send the same request with valid, expired, and insufficient credentials. Confirm each outcome and test how overload is reported to the caller.
 
 ## Common pitfalls
 

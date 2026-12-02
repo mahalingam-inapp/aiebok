@@ -42,14 +42,6 @@ A developer can draft a change in ten minutes, yet code sits three days awaiting
 
 Observe elapsed time from request to accepted change. If the constraint is review capacity, reduce diff size or automate evidence collection before paying to increase code output.
 
-## Learning objectives
-
-- Explain why discovering the right problem matters using the chapter scenario, not abstract definitions alone.
-- Trace how **user research** and **jobs-to-be-done** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to success metrics.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Optimize the human outcome, not the amount of AI in the product.
 
@@ -58,8 +50,6 @@ Observe elapsed time from request to accepted change. If the constraint is revie
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>User workflow and friction</li><li>Define measurable improvement</li><li>Test a scoped pilot</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### User Research
 
@@ -103,8 +93,6 @@ Success metrics tie releases to user-valued outcomes—task success, time saved,
 
 ## Worked example
 
-**Book scenario:** A product team must convert a vague AI feature request into testable release evidence.
-
 **Situation:** A product team must convert a vague AI feature request into testable release evidence. Sales promised "AI onboarding assistant" without defining success.
 
 **Baseline:** Build chat UI immediately—demo impresses but no measurable workflow improvement.
@@ -119,11 +107,9 @@ Success metrics tie releases to user-valued outcomes—task success, time saved,
 
 ## Follow the code
 
-Run this short Python demonstration of **discovering the right problem**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "9.1"
-print("chapter hook:", CHAPTER)
 brief = {
     "job": "get employee productive day 1",
     "baseline_hours": 6.5,
@@ -131,112 +117,33 @@ brief = {
     "non_ai": "checklist app with human verifier",
 }
 print(brief)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/09-spec-driven-development.py). Both executable acceptance examples pass; changing the abstention behavior should fail the second case.
 
 ## Engineering practice
 
-**Build:** Write a problem brief with a non-AI alternative.
+Draw the existing onboarding process and identify where the delay occurs. Compare a checklist and an assistant using time to verified access and missed approvals.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without user research and record quality, latency, and failure cases.
-2. **Mechanism:** Add jobs-to-be-done while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when discovering the right problem earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write a baseline workflow and one measurable acceptance case before adding a model.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 9.1 — discovering the right problem:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0901.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 9.1](../../labs/0901-discovering-the-right-problem.md)
-
-
-## Architecture lens
-
-For a production design in **AI Software and Product Engineering**, make the following explicit for **discovering the right problem**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns user research versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the baseline workflow boundary expose? |
-| **Evidence** | Which eval slices prove discovering the right problem meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the success metrics boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do gameable metrics create false success?
-
-??? question "Diagnosis guidance"
-    Metric improves while compliance worsens.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover user research or jobs-to-be-done | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | discovering the right problem is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in success metrics without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream user research behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Identify user jobs, workflow constraints, baseline performance, capability fit, failure cost, and measurable value before building. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of discovering the right problem without explicit user research.
-- **Today:** Engineering teams implement discovering the right problem as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but success metrics and governance constraints will still require explicit design.
-- **What survives:** Optimize the human outcome, not the amount of AI in the product.
+[Open lab 9.1](../../labs/0901-discovering-the-right-problem.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why optimize human outcome rather than amount of AI?
-2. How do gameable metrics create false success?
-3. What discovery baseline skips user research?
+1. New hires wait 6.5 hours for onboarding. What else do you need to establish before building?
+2. What would you measure for a checklist with a human verifier?
+3. What guardrail distinguishes faster onboarding from missing checks?
 
 ??? question "Answer guidance"
-    Q1: AI is a means; value is workflow improvement. Q2: Metric improves while compliance worsens. Q3: Build because LLMs exist.
+    1. Identify the delayed step, who owns it, and what causes the wait.
+    2. Time to productive access, including the verifier's work.
+    3. Count required approvals or provisioning checks that are missing at completion.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain user research without jargon and give a counterexample.**
-       *Proficient answer:* user research observes real workflows, pain points, and workarounds before proposing ai features. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare jobs-to-be-done with success metrics using quality, cost, latency, and risk.**
-       *Proficient answer:* jobs-to-be-done frames what users hire a product to accomplish, not which technology it uses; success metrics tie releases to user-valued outcomes—task success, time saved, revenue—not model perplexity alone. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after jobs-to-be-done; authorization before any side effect or retrieval of restricted data; observability at the transition discovering the right problem introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Optimize the human outcome, not the amount of AI in the product.
+**Diagnosis exercise:** What would you measure for a checklist with a human verifier?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Time to productive access, including the verifier's work.
 
 ## Evidence and further study
 

@@ -1,7 +1,5 @@
 # Seq2seq
 
-**Purpose:** Reference card for **seq2seq** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Sequence-to-sequence models map input sequences to output sequences via encoderâ€“decoder architectures. They underpin translation, summarization, and tool-output generation patterns.
@@ -10,23 +8,17 @@ Sequence-to-sequence models map input sequences to output sequences via encoderâ
 
 An encoder compresses ticket text; a decoder generates structured JSON fields.
 
+## Check your understanding
+
+Evaluate BLEU or field-level F1 on a held-out seq2seq task with beam search.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Evaluate BLEU or field-level F1 on a held-out seq2seq task with beam search.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Evaluate BLEU or field-level F1 on a held-out seq2seq task with beam search.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare seq2seq against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare seq2seq against a simpler baseline on normal,
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

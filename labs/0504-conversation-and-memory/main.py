@@ -1,11 +1,16 @@
 """Lab 5.4: Conversation and Memory"""
 
 memories = [
-    {"text": "Approved WFH stipend", "score": 0.9, "source": "db"},
-    {"text": "User likes concise answers", "score": 0.4, "source": "summary"},
+    {"topic": "stipend", "value": "approved", "source": "db", "day": 3},
+    {"topic": "stipend", "value": "pending", "source": "summary", "day": 4},
 ]
-query = "WFH stipend approval"
-def relevance(m, q):
-    return m["score"] * (1 if any(w in m["text"].lower() for w in q.lower().split()) else 0.2)
-ranked = sorted(memories, key=lambda m: -relevance(m, query))
-print("selected:", ranked[0])
+
+def verified_stipend(records):
+    authoritative = [r for r in records if r["topic"] == "stipend" and r["source"] == "db"]
+    latest = max(authoritative, key=lambda record: record["day"], default=None)
+    return latest["value"] if latest else "unverified"
+
+assert verified_stipend(memories) == "approved"
+assert verified_stipend(memories[1:]) == "unverified"
+print("Both records:", verified_stipend(memories))
+print("Summary only:", verified_stipend(memories[1:]))

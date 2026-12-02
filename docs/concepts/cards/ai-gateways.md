@@ -1,7 +1,5 @@
 # Ai Gateways
 
-**Purpose:** Reference card for **ai gateways** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 AI gateways centralize model access with auth, rate limits, logging, routing, and policy enforcement for enterprise teams.
@@ -10,23 +8,17 @@ AI gateways centralize model access with auth, rate limits, logging, routing, an
 
 All Bedrock and OpenAI calls flow through gateway applying PII scrub and budget caps.
 
+## Check your understanding
+
+Block direct model endpoint access; verify 100% traffic appears in gateway logs.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Block direct model endpoint access; verify 100% traffic appears in gateway logs.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Block direct model endpoint access; verify 100% traffic appears in gateway logs.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare ai gateways against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare ai gateways against a simpler baseline on nor
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

@@ -31,17 +31,28 @@ Rewriting confirmed information can save time because Amal can compare the draft
 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Confirmed event</li><li>Identify rule, prediction or generation</li><li>Verify what would be published</li></ol>
 
+<figure class="lecture-figure" markdown="1">
+
+![One school closure produces three jobs. The rule emits a flag, the predictor estimates demand, and the generator writes text a person still has to check.](../../assets/illustrations/literacy-01.png)
+
+<figcaption>One school closure produces three jobs. The rule emits a flag, the predictor estimates demand, and the generator writes text a person still has to check.</figcaption>
+</figure>
+
 ## How it works
 
 A rule applies a condition someone specified. A predictive model estimates a label or value from patterns. A generative model produces content, such as text or an image, from a request and the information it receives. Several of these can coexist in one workflow.
 
-### Start with the operation the tool performs
+### Follow one closure report through three tools
 
-Imagine three buttons in a school office. One sends a closure notice to every parent on a list. Another estimates how many calls the office might receive. A third drafts an answer to a parent’s question. The first follows a rule, the second estimates an unknown quantity, and the third generates text. All three can be useful in one workflow, but each can fail in a different way.
+At 8:20, the school office has one confirmed fact. North Wing is closed today. The head teacher has yet to confirm a reopening date. Amal wants to send a notice and decide how many people should answer calls. Those are two different jobs, and a third job is making sure the notice is complete.
 
-A rule works only as well as the condition and data it receives. A prediction needs examples or measurements that have some relation to the future. A generated draft may sound right even when the tool had no access to the fact it describes. Classify the job before choosing the tool so you know what to check.
+A **rule** runs a condition someone wrote. Set a rule that shows “Reopening date missing” if the date field is blank. On today's record it raises the flag. On tomorrow's record, if a date is present, it stays quiet. This rule has no opinion about when the building might reopen.
 
-When a school worker uses a model to simplify a confirmed notice, the original notice remains the evidence. Compare the dates and instructions in both versions. If the job changes to estimating when a repair will finish, a draft about the repair cannot stand in for a prediction from the facilities team. In your own workflow, name the source, the operation, and the person who ultimately makes the decision.
+A **prediction** estimates an unknown from examples. Suppose comparable closures previously produced 18, 24, and 30 calls in the first hour. Their average, 24, is a starting estimate for staffing. Amal can schedule help using it and still record how many calls come in. A bigger closure or a different communication channel could make that estimate poor.
+
+A **generator** produces text. Give it the confirmed closure and ask for two sentences for parents. It might draft “North Wing is closed today. We’ll share the reopening date when we have it.” Amal compares both sentences with the head teacher's note before sending.
+
+Draw a line from each output to the person who uses it. The flag goes to the editor, the estimate goes to the person staffing the phones, and the checked notice goes to parents. If the generator adds a date, compare it to the source before anyone acts on it.
 
 ## Worked example
 

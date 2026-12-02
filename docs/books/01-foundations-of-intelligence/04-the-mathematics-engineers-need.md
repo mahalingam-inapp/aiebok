@@ -34,7 +34,7 @@
 
 ## Why this chapter exists
 
-Develop intuition for vectors, matrices, probability, distributions, statistics, entropy, gradients, and optimization without turning the book into a mathematics degree.
+Compare three document vectors to the same query. Calculate which scores depend on a vector's length, then use small examples to connect the math to engineering decisions.
 
 ## An average that hides thirty minutes
 
@@ -55,14 +55,12 @@ Five cases are enough to see the trade-off, and far too few to estimate the wors
 
 ## Learning objectives
 
-- Explain why the mathematics engineers need matters using the chapter scenario, not abstract definitions alone.
-- Trace how **vectors** and **matrix transformations** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to gradient descent.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
+- Compute dot product and cosine by hand.
+- Explain what changes when a vector is scaled.
+- Choose how to handle a vector with no direction.
 
 !!! note "Enduring principle"
-    Mathematics is a compact language for relationships, uncertainty, and change.
+    Choose a similarity measure that responds to the properties your task cares about.
 
 ## Follow the mechanism
 
@@ -70,192 +68,133 @@ Five cases are enough to see the trade-off, and far too few to estimate the wors
 
 ## Core concepts
 
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
-
 ### Vectors
 
-Vectors represent objects as numeric arrays so similarity, direction, and composition become computable. They underpin embeddings, attention, and most modern ML pipelines. See the [Vectors concept card](../../concepts/cards/vectors.md).
+A vector is an ordered list of numbers. In the example, (2, 1) records two units of lift-related evidence and one of station-related evidence. Coordinates have to use the same order across the query and candidates for their comparisons to make sense.
 
-**Example:** Representing users and items as vectors lets recommendation score candidates with a dot product in milliseconds.
-
-**Evidence of understanding:** Compute dot products for three pairs and verify ordering matches your semantic expectations.
+[Review Vectors](../../concepts/cards/vectors.md)
 
 ### Matrix Transformations
 
-Matrix transformations apply linear maps that rotate, scale, or project vector spaces—core to neural layers and attention projections. Understanding them clarifies why depth composes operations. See the [Matrix Transformations concept card](../../concepts/cards/matrix-transformations.md).
+A matrix applies a linear transformation to a vector. The diagonal matrix with entries 2 and 1 doubles the first coordinate and leaves the second alone, taking (2, 1) to (4, 1). That is one way to give lift terms greater influence before comparing records.
 
-**Example:** An embedding layer is a matrix multiply that maps one-hot token indices into dense vectors.
-
-**Evidence of understanding:** Multiply a 2×2 matrix by three vectors and confirm the output spans the expected subspace.
+[Review Matrix Transformations](../../concepts/cards/matrix-transformations.md)
 
 ### Probability
 
-Probability quantifies uncertainty over outcomes, enabling expectations, risk calculations, and principled decisions under incomplete information. ML outputs are almost always distributions, not certainties. See the [Probability concept card](../../concepts/cards/probability.md).
+A probability measures uncertainty on a scale from zero to one. If a well-tested predictor assigns about 0.8 to a group of similar reports, roughly eight out of ten should prove positive. Check that claim on a new group before treating the score as a probability.
 
-**Example:** A fraud scorer outputs P(fraud); finance uses that probability with loss asymmetries, not a raw boolean.
-
-**Evidence of understanding:** Convert three model scores to expected cost given asymmetric false-positive and false-negative penalties.
+[Review Probability](../../concepts/cards/probability.md)
 
 ### Entropy
 
-Entropy measures uncertainty or information content in a distribution—high when outcomes are evenly spread, low when one dominates. It guides feature selection, decision trees, and regularization. See the [Entropy concept card](../../concepts/cards/entropy.md).
+Entropy measures how spread out a probability distribution is. In bits, a 50–50 split between two queues has entropy 1. A 100–0 split has entropy 0. This measures the spread in the assigned probabilities and leaves the question of whether they are accurate to evaluation.
 
-**Example:** A classifier with 95% softmax mass on one class is low-entropy and cheap to trust for routing; a flat distribution signals ambiguity worth escalating.
-
-**Evidence of understanding:** Compute entropy for a sharp and a flat softmax vector and tie each to an operational action.
+[Review Entropy](../../concepts/cards/entropy.md)
 
 ### Gradient Descent
 
-Gradient descent adjusts parameters in the direction that most reduces loss, using gradients computed from training examples. It is the workhorse optimizer behind most neural network training. See the [Gradient Descent concept card](../../concepts/cards/gradient-descent.md).
+A gradient gives the local direction of steepest increase in a differentiable loss. For loss (w − 2)² and w = 4, the derivative is 4. Subtract a quarter of that derivative to get w = 3. The loss falls from 4 to 1. The step size determines how far the update moves.
 
-**Example:** One SGD step on linear regression moves weights toward the line minimizing squared error on the mini-batch.
-
-**Evidence of understanding:** Hand-compute one update for noisy y = 2x + 1 data and confirm loss decreases on that batch.
+[Review Gradient Descent](../../concepts/cards/gradient-descent.md)
 
 ## Worked example
 
-**Book scenario:** A support team must route incidents without mistaking fluent descriptions for reliable decisions.
+**Situation:** A query and three candidate documents are represented by two-dimensional vectors.
 
-**Situation:** Engineers want to cluster incident descriptions by semantic similarity to detect duplicate outages flooding the inbox.
+**Baseline:** Rank by dot product, which reflects direction and scale.
 
-**Baseline:** Jaccard similarity over raw word sets without normalization.
+**Application:** Compute cosine by dividing by both lengths. Then double the first candidate and compare both scores before and after scaling.
 
-**Application:** L2-normalize TF vectors, compute cosine similarity, apply softmax over candidate duplicates, and walk one gradient step on a tiny linear scorer trained to predict human duplicate labels.
+**Test cases:** Aligned, orthogonal, zero, and differently scaled vectors.
 
-**Test cases:** (1) Normal: "DB replica lag" vs "database replication delay." (2) Boundary: identical tokens, different negation ("not a duplicate"). (3) Adversarial: padded boilerplate text inflating dot products.
+**Measurement:** Check hand calculations and handle a missing direction explicitly.
 
-**Measurement:** Duplicate-detection F1, cosine distribution histogram, and calibration of similarity thresholds.
+**Design question:** When might a larger dot product be caused by length rather than alignment?
 
-**Design question:** When does cosine similarity on unnormalized vectors systematically rank the wrong ticket pair highest?
+<figure class="lecture-figure" markdown="1">
+
+![Follow each arrow from the origin. C is twice Q and has cosine 1. A is closer in direction to Q than B.](../../assets/illustrations/foundations-04.png)
+
+<figcaption>Follow each arrow from the origin. C is twice Q and has cosine 1. A is closer in direction to Q than B.</figcaption>
+</figure>
+
+### Do the multiplication before using a library
+
+Represent a query as Q = (2, 1). Compare it with A = (2, 0) and B = (0, 2). The first coordinate can stand for lift-related terms and the second for station-related terms in this toy representation.
+
+To compute the **dot product**, multiply corresponding coordinates and add. Q with A gives 2 × 2 + 1 × 0 = 4. Q with B gives 2 × 0 + 1 × 2 = 2. Now compare Q with C = (4, 2). The dot product is 10. C has a larger magnitude, so the score also reflects its scale.
+
+For **cosine similarity**, divide the dot product by the two vector lengths. A scores about 0.894 and B about 0.447. C points in exactly the same direction as Q, so its cosine is 1. Multiplying C by two doubles the dot product and leaves the cosine at 1. A zero vector has no direction, so the code returns an explicit missing result.
+
+Similarity suggests where to look next. The correctness and permitted use of a retrieved source still have to be checked independently.
 
 ## Follow the code
 
-Run this short Python demonstration of **the mathematics engineers need**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-import math
+from math import hypot
 
-def cosine(u, v):
-    if len(u) != len(v):
-        raise ValueError("vectors must have the same dimension")
-    norm = math.hypot(*u) * math.hypot(*v)
-    return sum(x * y for x, y in zip(u, v)) / norm if norm else None
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b, strict=True))
 
-def softmax(xs):
-    weights = [math.exp(x - max(xs)) for x in xs]
-    return [weight / sum(weights) for weight in weights]
+def cosine(a, b):
+    numerator = dot(a, b)
+    lengths = hypot(*a) * hypot(*b)
+    return numerator / lengths if lengths else None
 
-a, b = [3.0, 0.0, 1.0], [2.0, 0.0, 2.0]
-scores = [cosine(a, b), cosine(a, a)]
-assert cosine(a, [0.0] * len(a)) is None
-print([round(score, 3) for score in scores])
-print([round(weight, 3) for weight in softmax(scores)])
+query = (2, 1)
+for name, v in {"A": (2, 0), "B": (0, 2), "C": (4, 2)}.items():
+    print(name, "dot:", dot(query, v), "cosine:", round(cosine(query, v), 3))
+assert cosine(query, (0, 0)) is None
+assert abs(cosine(query, (4, 2)) - 1) < 1e-12
 ```
 
-**Read the result.** The identical-vector score is 1 and the other score is about 0.894. A zero vector or an incompatible dimension needs explicit handling before normalization.
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/01-search-planning.py). A* should reach the same shortest path as breadth-first search while often expanding fewer states when the heuristic is informative.
+**Read the result.** The printed cosines for A, B, and C are approximately 0.894, 0.447, and 1. The zero vector returns no similarity.
 
 ## Engineering practice
 
-**Build:** Compute dot products, cosine similarity, softmax, and one gradient update by hand.
+Double vector A while holding Q fixed. Calculate dot product and cosine, then confirm both in Python.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without vectors and record quality, latency, and failure cases.
-2. **Mechanism:** Add matrix transformations while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when the mathematics engineers need earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Trace BFS and A* on the same grid. Record both path length and states expanded.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 1.4 — the mathematics engineers need:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0104.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 1.4](../../labs/0104-the-mathematics-engineers-need.md)
-
-
-## Architecture lens
-
-For a production design in **Foundations of Intelligence**, make the following explicit for **the mathematics engineers need**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns vectors versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the probability boundary expose? |
-| **Evidence** | Which eval slices prove the mathematics engineers need meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the gradient descent boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What failure looks like when softmax is applied to unscaled logits in duplicate detection?
-
-??? question "Diagnosis guidance"
-    One pair dominates probability mass despite moderate cosine.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover vectors or matrix transformations | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the mathematics engineers need is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in gradient descent without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream vectors behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Develop intuition for vectors, matrices, probability, distributions, statistics, entropy, gradients, and optimization without turning the book into a mathematics degree. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of the mathematics engineers need without explicit vectors.
-- **Today:** Engineering teams implement the mathematics engineers need as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but gradient descent and governance constraints will still require explicit design.
-- **What survives:** Mathematics is a compact language for relationships, uncertainty, and change.
+[Open lab 1.4](../../labs/0104-the-mathematics-engineers-need.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why normalize vectors before comparing incident embeddings?
-2. What failure looks like when softmax is applied to unscaled logits in duplicate detection?
-3. What baseline similarity should cosine beat on the duplicate task?
+1. Calculate the dot product of Q = (2, 1) and A = (2, 0).
+2. What happens to cosine when A is doubled?
+3. What happens for a zero vector?
 
 ??? question "Answer guidance"
-    Q1: Unnormalized vectors overweight frequent boilerplate tokens. Q2: One pair dominates probability mass despite moderate cosine. Q3: Jaccard or raw dot product without normalization.
+    1. 4.
+    2. The direction stays the same, so the cosine is unchanged.
+    3. There is no direction, so return a missing similarity.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain vectors without jargon and give a counterexample.**
-       *Proficient answer:* vectors represent objects as numeric arrays so similarity, direction, and composition become computable. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare matrix transformations with gradient descent using quality, cost, latency, and risk.**
-       *Proficient answer:* matrix transformations apply linear maps that rotate, scale, or project vector spaces—core to neural layers and attention projections; gradient descent adjusts parameters in the direction that most reduces loss, using gradients computed from training examples. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after matrix transformations; authorization before any side effect or retrieval of restricted data; observability at the transition the mathematics engineers need introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Mathematics is a compact language for relationships, uncertainty, and change.
+**Diagnosis exercise:** What happens to cosine when A is doubled?
 
-## Self-assessment rubric
+??? question "Diagnosis guidance"
+    The direction stays the same, so the cosine is unchanged.
 
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+Create a pair whose directions match and whose lengths differ. If cosine changes after scaling, check whether both lengths were included in the denominator. If the query has no terms in the feature set, handle the missing direction before sorting.
+
+## Architecture lens
+
+Version the feature order and scoring method together. If one component emits lift counts first and another reads station counts first, the arithmetic still works and produces a misleading ranking.
+
+## Evolution lens
+
+A learned embedding can replace the toy coordinates with a vector discovered from data. The same scoring question remains. Compare candidate rankings on actual queries before changing the scoring method or representation.
+
+## Mastery question
+
+When could you prefer dot product to cosine?
+
+??? tip "Compare your answer"
+    Use dot product if vector magnitude conveys a signal that should influence ranking. Compare a short, highly focused document with a longer, well-supported one and check which score favors the result your reviewers want.
 
 ## Evidence and further study
 

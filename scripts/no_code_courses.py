@@ -25,7 +25,7 @@ NO_CODE_COURSES = (
                     "Language models generate plausible continuations based on learned patterns and supplied context. A fluent answer can include unsupported facts, outdated details, or an invented source. A link or citation is useful only when it actually supports the claim.",
                     "A tool says expenses must be filed within 45 days. The current dated policy says 30 days. Reading the policy resolves the discrepancy.",
                     "A generated meeting summary says a decision was unanimous. What would you check before reporting that detail?",
-                    "Check the notes or recording for the actual votes. If the record is incomplete, report that the decision was recorded and omit the claim about unanimity.",
+                    "Check the minutes, recording, or vote tally. Report only what the record establishes. If it records the decision but lacks the tally, give the decision and leave unanimity unconfirmed.",
                 ),
             )),
             ("Decide when to trust the output", (

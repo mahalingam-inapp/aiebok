@@ -4,7 +4,7 @@
 
 ## Objective
 
-Train an n-gram model and inspect where local context fails.
+Understand n-grams, recurrent networks, LSTMs, encoder–decoder models, bottlenecks, and why long-range dependencies and serial computation were difficult.
 
 ## Read
 
@@ -18,18 +18,19 @@ Train an n-gram model and inspect where local context fails.
 
 ## Exercise
 
-Apply the chapter insight: Architectures evolve in response to information-flow and optimization bottlenecks.
+List the candidates returned from the bigram example. Construct two prefixes with the same final token but different required next tokens and show why a bigram cannot distinguish them.
 
 ## Practice
 
-- Run [lab](../labs/0401-sequence-models-before-transformers.md)
+- [Run the matching lab](../labs/0401-sequence-models-before-transformers.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A bigram model conditions on one previous token. Can it distinguish two different histories ending in the same token?
+2. Why might a recurrent model still struggle to use a fact from much earlier in a long ticket?
+3. How would you compare the models on that limitation?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. It assigns both histories the same next-token distribution.
+    2. Its hidden state must carry that information across many updates. Early details can be lost.
+    3. Evaluate on the same held-out cases where the answer depends on an early fact and control for corpus and final context.

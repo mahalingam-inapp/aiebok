@@ -22,12 +22,14 @@ Design bounded autonomous loops.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Agent or Workflow? | Use the least autonomy that handles the uncertainty in the task. | Apply without baseline or slice eval |
-| The Agent Loop | An agent loop without explicit state and stopping rules is an unreliable retry loop. | Apply without baseline or slice eval |
-| Agent Memory and Recovery | Continuity requires durable state and recoverable effects, not merely longer context. | Apply without baseline or slice eval |
-| Agent Patterns | Patterns trade flexibility for additional state, calls, latency, and failure surfaces. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Agent or Workflow? | Use the least autonomy that handles the uncertainty in the task. |
+| The Agent Loop | An agent loop without explicit state and stopping rules is an unreliable retry loop. |
+| Agent Memory and Recovery | Continuity requires durable state and recoverable effects, not merely longer context. |
+| Agent Patterns | Patterns trade flexibility for additional state, calls, latency, and failure surfaces. |
+| Multi-Agent Systems | More agents increase organizational complexity faster than raw capability. |
+| Operating Long-Running Agents | Long-running agents are distributed systems with probabilistic decision components. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Ship a checkpointed agent with eval traces.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Ship a checkpointed agent with eval traces. Start with the inputs, deliverables, and review criteria in the [course project](../books/08-agent-systems/index.md#course-project). Use the parts of that project covered by this lesson sequence.

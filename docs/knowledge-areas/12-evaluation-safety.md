@@ -22,12 +22,14 @@ Measure and constrain behavior.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Evaluation as Requirements | Evaluation is executable requirements for uncertain behavior. | Apply without baseline or slice eval |
-| Metrics and Human Judgment | Every metric encodes a theory of quality; validate that theory against real decisions. | Apply without baseline or slice eval |
-| Evaluation by System Stage | Stage-specific evaluation makes failures diagnosable and improvements attributable. | Apply without baseline or slice eval |
-| Security of AI Systems | Treat models and retrieved content as untrusted components inside ordinary security bounda | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Evaluation as Requirements | Evaluation is executable requirements for uncertain behavior. |
+| Metrics and Human Judgment | Every metric encodes a theory of quality; validate that theory against real decisions. |
+| Evaluation by System Stage | Stage-specific evaluation makes failures diagnosable and improvements attributable. |
+| Security of AI Systems | Treat models and retrieved content as untrusted components inside ordinary security boundaries. |
+| Responsible AI and Risk | Responsible AI is a lifecycle of decisions and evidence, not a one-time checklist. |
+| Governance and Assurance | Governance should make safe delivery easier by clarifying authority, evidence, and escalation. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Build eval and red-team package for release gates.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Build eval and red-team package for release gates. Start with the inputs, deliverables, and review criteria in the [course project](../books/10-evaluation-safety-and-governance/index.md#course-project). Use the parts of that project covered by this lesson sequence.

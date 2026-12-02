@@ -34,7 +34,7 @@
 
 ## Why this chapter exists
 
-Trace the path from symbolic rules and expert systems to statistical learning, deep learning, foundation models, and agents. Each era solved different problems and retained useful ideas.
+Compare a keyword rule with a rule that uses a verified passenger status. See where a learned model could help and what its output would need to establish.
 
 ## Keep the rule the dispatcher can defend
 
@@ -44,14 +44,12 @@ A hard rule is appropriate for the verified emergency because the consequence is
 
 ## Learning objectives
 
-- Explain why from symbols to statistics matters using the chapter scenario, not abstract definitions alone.
-- Trace how **symbolic AI** and **expert systems** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to deep learning.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
+- Compare keyword and verified-status rules on the same reports.
+- Handle an unknown status explicitly.
+- Identify which decisions need a verified fact.
 
 !!! note "Enduring principle"
-    New paradigms usually absorb rather than erase earlier engineering techniques.
+    Separate the evidence you can establish from the action you take on it.
 
 ## Follow the mechanism
 
@@ -59,187 +57,128 @@ A hard rule is appropriate for the verified emergency because the consequence is
 
 ## Core concepts
 
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
-
 ### Symbolic Ai
 
-Symbolic AI represents knowledge as explicit rules, facts, and logical relations rather than learned weights. It remains valuable when constraints are crisp, auditable, and change infrequently. See the [Symbolic Ai concept card](../../concepts/cards/symbolic-ai.md).
+In symbolic AI, software manipulates explicit objects such as a station, a lift, or a verified status. A rule can say 'send a trapped passenger report to priority.' When the rule fires, someone can inspect the facts that triggered it.
 
-**Example:** A tax-credit eligibility checker can encode statutory thresholds as rules that always produce the same answer for the same inputs.
-
-**Evidence of understanding:** Compare rule coverage against a held-out set of edge cases and report precision on legally ambiguous scenarios.
+[Review Symbolic Ai](../../concepts/cards/symbolic-ai.md)
 
 ### Expert Systems
 
-Expert systems capture domain heuristics in if-then rules curated by specialists, often with explanation traces. They trade flexibility for transparency and predictable behavior in narrow domains. See the [Expert Systems concept card](../../concepts/cards/expert-systems.md).
+An expert system packages a set of rules that reflect a domain specialist's judgment. A transit team can write rules for emergency and routine reports. It must also agree which rule wins if several apply and what to do when no rule applies.
 
-**Example:** A manufacturing diagnostic system asks sequential sensor questions and explains which rule fired when recommending a shutdown.
-
-**Evidence of understanding:** Audit ten decisions and verify each cites the rule chain that produced the recommendation.
+[Review Expert Systems](../../concepts/cards/expert-systems.md)
 
 ### Knowledge Representation
 
-Knowledge representation chooses how facts, relations, and uncertainty are stored—graphs, frames, schemas, or vectors. The representation determines what queries and updates are cheap or hard. See the [Knowledge Representation concept card](../../concepts/cards/knowledge-representation.md).
+How you store a fact changes the decisions you can make. A boolean with a default of false merges 'confirmed no passenger trapped' with 'we have yet to check.' Giving unknown its own state keeps those two cases distinct.
 
-**Example:** Modeling product compatibility as a graph makes 'works-with' queries fast; flattening to text loses compositional structure.
-
-**Evidence of understanding:** Run three query types on the same facts in two representations and compare answer latency and correctness.
+[Review Knowledge Representation](../../concepts/cards/knowledge-representation.md)
 
 ### Statistical Learning
 
-Statistical learning infers patterns from data with explicit assumptions about noise, independence, and generalization. It replaced brittle hand rules where variability and scale made manual encoding impractical. See the [Statistical Learning concept card](../../concepts/cards/statistical-learning.md).
+Where rules for interpreting prose become hard to list, learn a scoring function from labeled examples. An extractor can learn that 'can't get out of the lift' is evidence of a trapped passenger. Compare it on held-out reports before letting that estimate influence a queue.
 
-**Example:** Spam filtering learned from labeled inboxes outperforms keyword lists when attackers vary phrasing continuously.
-
-**Evidence of understanding:** Report train versus validation error and show the simplest model that meets the decision threshold.
+[Review Statistical Learning](../../concepts/cards/statistical-learning.md)
 
 ### Deep Learning
 
-Deep learning stacks differentiable layers that learn hierarchical features from raw inputs. It excels when hand-crafted features are incomplete but demands data, compute, and careful evaluation. See the [Deep Learning concept card](../../concepts/cards/deep-learning.md).
+Deep learning composes many trainable transformations to make representations useful for a task. A language model can account for the words around 'urgent.' A dispatcher still needs measured error rates and a policy for deciding what happens after a model makes a mistake.
 
-**Example:** Vision models learn edge and shape detectors automatically where manual feature design for every object class is infeasible.
-
-**Evidence of understanding:** Compare a linear baseline to a small network on the same split and justify the added complexity with slice metrics.
+[Review Deep Learning](../../concepts/cards/deep-learning.md)
 
 ## Worked example
 
-**Book scenario:** A support team must route incidents without mistaking fluent descriptions for reliable decisions.
+**Situation:** One rider asks an urgent schedule question and another reports a trapped passenger.
 
-**Situation:** The same support team tried a brittle rule engine: IF body CONTAINS "urgent" THEN P1. Marketing emails now preempt real outages.
+**Baseline:** Send any report with the word urgent to priority.
 
-**Baseline:** Hand-maintained regular expressions over ticket text with no learning loop.
+**Application:** Use a separately verified passenger status. A true value goes to priority, false goes to routine, and unknown goes to review.
 
-**Application:** Run the rule engine on historical tickets, log brittleness points, then overlay frequency statistics on token co-occurrence with confirmed P1 labels—showing where symbols help (exact SKU codes) and where statistics help (paraphrased outages).
+**Test cases:** A routine message with urgent, an emergency without it, and a report with unknown status.
 
-**Test cases:** (1) Normal: exact match "URGENT: payment gateway offline." (2) Boundary: "urgent feature request" vs "urgent—revenue stop." (3) Adversarial: attacker marks newsletter as URGENT.
+**Measurement:** Compare the computed queue against the dispatcher’s queue for each case.
 
-**Measurement:** Compare rule-only precision/recall against a bag-of-words logistic baseline on a frozen 500-ticket set; tabulate false P1 cost.
+**Design question:** Who establishes passenger status, and what should happen before it is verified?
 
-**Design question:** For which incident classes should you keep symbolic rules in production even after adding statistical models?
+<figure class="lecture-figure" markdown="1">
+
+![The keyword rule is wrong on both examples. The verified passenger field changes the decision, provided someone can establish that field reliably.](../../assets/illustrations/foundations-02.png)
+
+<figcaption>The keyword rule is wrong on both examples. The verified passenger field changes the decision, provided someone can establish that field reliably.</figcaption>
+</figure>
+
+### Compare two rules on the same reports
+
+The old rule sends anything containing “urgent” straight to the priority queue. A rider uses the word to ask about a future schedule. Another rider writes “Passenger trapped in lift” without using it. The first request gets priority and the second waits.
+
+Now give the dispatcher an explicit field called passenger_trapped. This fixture assumes a person or a reliable source has established it. If true, select priority. If false, use routine. If the value is unknown, ask a person to check. Unknown needs its own state in the data.
+
+The first rule consumes words that can be written for many reasons. The second consumes a fact that needs a trustworthy source. A learned classifier could estimate the fact from a message, but that estimate would need testing on examples it didn't train on. Evaluate extraction separately from the rule that turns it into an action.
 
 ## Follow the code
 
-Run this short Python demonstration of **from symbols to statistics**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-RULES = [("urgent", "P1"), ("question", "P3")]
-tickets = [
-    "URGENT: payment gateway offline",
-    "urgent feature request for dashboard",
-    "question about invoice format",
-]
-def rule_route(text):
-    lower = text.lower()
-    for kw, sev in RULES:
-        if kw in lower:
-            return sev
-    return "P2"
-for t in tickets:
-    print({"ticket": t[:40], "route": rule_route(t)})
+def keyword_route(text):
+    return "priority" if "urgent" in text.lower() else "routine"
+
+def verified_route(passenger_trapped):
+    if passenger_trapped is None:
+        return "review"
+    return "priority" if passenger_trapped else "routine"
+
+cases = [("Urgent schedule question", False),
+         ("Passenger trapped in lift", True),
+         ("Lift stopped; status unknown", None)]
+for text, passenger_trapped in cases:
+    print(text, keyword_route(text), verified_route(passenger_trapped))
+assert verified_route(None) == "review"
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/01-search-planning.py). A* should reach the same shortest path as breadth-first search while often expanding fewer states when the heuristic is informative.
 
 ## Engineering practice
 
-**Build:** Implement a tiny rule engine and document where it becomes brittle.
+Add a report with unknown passenger status. Predict its queue and explain who verifies it before dispatch.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without symbolic ai and record quality, latency, and failure cases.
-2. **Mechanism:** Add expert systems while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when from symbols to statistics earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write a support-routing goal and identify an example where a fixed keyword rule misroutes a request.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 1.2 — from symbols to statistics:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0102.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 1.2](../../labs/0102-from-symbols-to-statistics.md)
-
-
-## Architecture lens
-
-For a production design in **Foundations of Intelligence**, make the following explicit for **from symbols to statistics**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns symbolic ai versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the knowledge representation boundary expose? |
-| **Evidence** | Which eval slices prove from symbols to statistics meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the deep learning boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What symptom would indicate the team jumped to deep learning too early?
-
-??? question "Diagnosis guidance"
-    Small labeled set still dominated by regex false positives yet team deploys a large model without slice metrics.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover symbolic ai or expert systems | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | from symbols to statistics is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in deep learning without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream symbolic ai behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Trace the path from symbolic rules and expert systems to statistical learning, deep learning, foundation models, and agents. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of from symbols to statistics without explicit symbolic ai.
-- **Today:** Engineering teams implement from symbols to statistics as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but deep learning and governance constraints will still require explicit design.
-- **What survives:** New paradigms usually absorb rather than erase earlier engineering techniques.
+[Open lab 1.2](../../labs/0102-from-symbols-to-statistics.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Where did symbolic AI help in the incident router, and where did it become brittle?
-2. What symptom would indicate the team jumped to deep learning too early?
-3. What simpler statistical baseline should precede any neural approach?
+1. What field controls the second rule?
+2. What happens when the field is unknown?
+3. How do you test a learned replacement fairly?
 
 ??? question "Answer guidance"
-    Q1: Symbols help for exact policy codes; brittleness appears when paraphrases bypass keywords. Q2: Small labeled set still dominated by regex false positives yet team deploys a large model without slice metrics. Q3: Logistic regression on TF–IDF with the same 500-ticket eval.
+    1. Verified passenger status.
+    2. Send it to a person for review.
+    3. Evaluate on held-out reports and measure field extraction and final routing separately.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain symbolic AI without jargon and give a counterexample.**
-       *Proficient answer:* symbolic ai represents knowledge as explicit rules, facts, and logical relations rather than learned weights. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare expert systems with deep learning using quality, cost, latency, and risk.**
-       *Proficient answer:* expert systems capture domain heuristics in if-then rules curated by specialists, often with explanation traces; deep learning stacks differentiable layers that learn hierarchical features from raw inputs. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after expert systems; authorization before any side effect or retrieval of restricted data; observability at the transition from symbols to statistics introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* New paradigms usually absorb rather than erase earlier engineering techniques.
+**Diagnosis exercise:** What happens when the field is unknown?
 
-## Self-assessment rubric
+??? question "Diagnosis guidance"
+    Send it to a person for review.
 
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+Log the status that actually reached the rule. If an unknown report went to the ordinary queue, check whether a form, database default, or extractor silently turned unknown into false.
+
+## Architecture lens
+
+Store passenger status as true, false, or unknown and attach the source and time of the verification. Put the queue rule in its own function so you can test it without evaluating a model or reading a live report.
+
+## Evolution lens
+
+A learned model can propose passenger status from new phrasings. A deterministic rule can still govern which actions follow. Keep the checks separate so you know whether a bad route came from reading the report or applying dispatch policy.
+
+## Mastery question
+
+Two components disagree on status. What would you show a reviewer?
+
+??? tip "Compare your answer"
+    Show the original report, both proposed statuses, and any timestamped verification. Let the reviewer resolve the disagreement and record the confirmed status so future tests can reproduce the case.
 
 ## Evidence and further study
 

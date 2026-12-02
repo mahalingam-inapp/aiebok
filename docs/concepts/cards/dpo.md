@@ -1,7 +1,5 @@
 # Dpo
 
-**Purpose:** Reference card for **dpo** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Direct Preference Optimization aligns models from pairwise preferences without explicit reward model training.
@@ -10,23 +8,17 @@ Direct Preference Optimization aligns models from pairwise preferences without e
 
 Prefer concise accurate answers over verbose wrong ones via DPO preference pairs.
 
+## Check your understanding
+
+Win-rate versus base model on preference eval set ≥ target before deploy.
+
 ## When to use
 
 Use when behavior must change systematically across many examples and prompts alone cannot reach quality or format targets.
 
-## When not to use
+## Limits
 
 Skip when RAG, better prompts, or routing fix the gap with less regression risk.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Win-rate versus base model on preference eval set ≥ target before deploy.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Win-rate versus base model on preference eval set ≥ target before deploy.
 - Catastrophic forgetting of general capabilities
 - Train-serve skew from preprocessing differences
 
-## Trade-offs
-
-No mechanism is universal. Compare dpo against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare dpo against a simpler baseline on normal, bou
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

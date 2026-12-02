@@ -36,9 +36,15 @@ Python, JSON, and the foundations of tool calling and agent state.
 
 ## Course project
 
+### Start here
+
+Use the synthetic agenda fixture and local tool contract. Replay a valid request, an invalid value, and an interruption after approval. Count final records after restart and identify the event that proves which approval was used.
+
+### What to submit
+
 Build a supervised agenda-review workflow using an MCP-compatible local tool. Show validated calls, approval, a process restart, and no duplicate effect.
 
-**How to check your project**
+### How to check your work
 
 Capture a tool discovery transcript, a denied tool call, a human approval, and a replay from reopened state. Document which guarantees depend on the local transaction.
 

@@ -32,9 +32,15 @@ No AI account or technical background needed.
 
 ## Course project
 
+### Start here
+
+Use the North Wing notice or a similarly low-risk task. Write down three confirmed facts and one unknown, make a short draft or sketch it by hand, and check which parts need a person before anyone acts.
+
+### What to submit
+
 Make a one-page AI-use checklist for a task you encounter at work or at home.
 
-**How to check your project**
+### How to check your work
 
 Include the task, a simpler alternative, one fact to verify, and a reason to stop or ask a person.
 

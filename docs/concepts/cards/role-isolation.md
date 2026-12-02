@@ -1,7 +1,5 @@
 # Role Isolation
 
-**Purpose:** Reference card for **role isolation** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Role isolation restricts each agent to tools and data matching its role, limiting blast radius of compromise or error.
@@ -10,23 +8,17 @@ Role isolation restricts each agent to tools and data matching its role, limitin
 
 Billing agent cannot access HR records even if prompt requests it.
 
+## Check your understanding
+
+Attempt cross-role tool access in tests and expect hard denial.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Attempt cross-role tool access in tests and expect hard denial.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Attempt cross-role tool access in tests and expect hard denial.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare role isolation against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare role isolation against a simpler baseline on 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

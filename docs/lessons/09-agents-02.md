@@ -4,7 +4,7 @@
 
 ## Objective
 
-Extend the included agent loop with failures and checkpointing.
+Connect goal, state, planning, action, observation, reflection, and termination into a bounded state machine.
 
 ## Read
 
@@ -18,18 +18,19 @@ Extend the included agent loop with failures and checkpointing.
 
 ## Exercise
 
-Apply the chapter insight: An agent loop without explicit state and stopping rules is an unreliable retry loop.
+Run the loop with its original budget and then with a smaller budget. Make the completion status distinguish goal reached from budget spent.
 
 ## Practice
 
-- Run [lab](../labs/0802-the-agent-loop.md)
+- [Run the matching lab](../labs/0802-the-agent-loop.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The loop has budget three. May it take a fourth action after three failures?
+2. A tool denies an action because approval is missing. When is retry appropriate?
+3. Which fields let an operator distinguish success from budget exhaustion?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. End with a resource-limit result and a fallback.
+    2. Only when the missing approval has been supplied and verified.
+    3. Record the goal status, the number of attempts, and a distinct termination reason.

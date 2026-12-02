@@ -4,7 +4,7 @@
 
 ## Objective
 
-Compare a frontier method with retrieval, explicit state, or fine-tuning baselines.
+Examine active directions without mistaking larger demonstrations for solved engineering problems.
 
 ## Read
 
@@ -18,18 +18,19 @@ Compare a frontier method with retrieval, explicit state, or fine-tuning baselin
 
 ## Exercise
 
-Apply the chapter insight: Frontier techniques should be decomposed into representation, memory, search, learning, and control claims.
+Compare the workbook's fixture options on the same request. Add a restart requirement and identify which option exposes saved state for inspection.
 
 ## Practice
 
-- Run [lab](../labs/1305-long-context-world-models-and-continual-lea.md)
+- [Run the matching lab](../labs/1305-long-context-world-models-and-continual-lea.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The fixture assigns retrieval quality 0.91 and long context 0.88. Does this establish which wins in production?
+2. Which workload might need explicit persistent state?
+3. What must a fresh-policy comparison hold fixed?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The numbers illustrate trade-offs and need measurement on the intended workload.
+    2. Use persistent state for a workflow that must resume or inspect prior decisions across sessions.
+    3. Use the same authorized source revisions and requests, and compare accuracy, latency, and cost.

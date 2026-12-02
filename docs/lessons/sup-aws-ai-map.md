@@ -18,14 +18,8 @@ Translate capabilities to AWS services.
 
 ## Exercise
 
-Map one architecture to AWS SKUs.
+Map one architecture to AWS services and identify the access checks.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Use the chapter's Bedrock, OpenSearch, compute, and IAM mapping. Show which service identity retrieves data and where document access is enforced.

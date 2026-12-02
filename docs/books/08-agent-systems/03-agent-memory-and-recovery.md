@@ -42,14 +42,6 @@ An approval arrived before the worker restarted. The schedule proposal and its a
 
 Persist the reviewed proposal, the decision, and the next valid transition. Exercise restart separately from replay so the team can check both continuity and duplicate prevention.
 
-## Learning objectives
-
-- Explain why agent memory and recovery matters using the chapter scenario, not abstract definitions alone.
-- Trace how **checkpoints** and **episodic memory** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to idempotency.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Continuity requires durable state and recoverable effects, not merely longer context.
 
@@ -58,8 +50,6 @@ Persist the reviewed proposal, the decision, and the next valid transition. Exer
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Interrupted step</li><li>Load checkpoint</li><li>Check completed effects</li><li>Resume safely</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Checkpoints
 
@@ -103,138 +93,76 @@ Idempotent tools produce the same effect when called repeatedly with the same id
 
 ## Worked example
 
-**Book scenario:** A multi-step task may pause for hours and must resume without repeating side effects.
+**Situation:** A worker records that a laptop has been assigned, then stops before saving the completed checkpoint.
 
-**Situation:** Onboarding pauses overnight for manager approval; the agent must resume without recreating accounts or double-charging hardware orders.
+**Baseline:** On restart, repeat every action whose checkpoint says incomplete.
 
-**Baseline:** Store only chat transcript—restart loses progress and repeats writes.
+**Application:** Save a stable request ID before acting. On restart, query the destination under that ID and reuse the result rather than writing a second record.
 
-**Application:** Persist checkpoints after each idempotent-safe step, durable episodic log, compensation actions for partial failures, resume from last committed checkpoint.
+**Test cases:** First execution, restart after the destination write, and replay after completion.
 
-**Test cases:** (1) Normal: resume after clean pause. (2) Boundary: crash after non-idempotent step before checkpoint. (3) Adversarial: duplicate resume messages from two workers.
+**Measurement:** Count destination records and validate the returned result. In this single-worker fixture all replays use one record.
 
-**Measurement:** Duplicate side-effect count, time-to-resume, checkpoint integrity checks.
-
-**Design question:** Which steps require idempotency keys before they can be checkpointed safely?
+**Design question:** What guarantee would the destination need if two workers could resume concurrently?
 
 ## Follow the code
 
-Run this short Python demonstration of **agent memory and recovery**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-checkpoints = []
-state = {"step": "assign_laptop", "order_id": None}
-def save(state):
-    checkpoints.append(dict(state))
-def resume():
-    return checkpoints[-1] if checkpoints else None
-save({"step": "create_account", "done": True})
-state = resume()
-print("resume_at:", state)
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+
+def apply_once(destination, request_id, value):
+    if destination.exists():
+        results = json.loads(destination.read_text())
+    else:
+        results = {}
+    if request_id not in results:
+        results[request_id] = value
+        destination.write_text(json.dumps(results))
+    return results[request_id]
+
+with TemporaryDirectory() as folder:
+    output = Path(folder) / "orders.json"
+    checkpoint = Path(folder) / "checkpoint.json"
+    checkpoint.write_text(json.dumps({"request_id": "req-1", "done": False}))
+    apply_once(output, "req-1", "laptop assigned")
+    # Simulate interruption before the checkpoint is marked done.
+    restored = json.loads(checkpoint.read_text())
+    assert not restored["done"]
+    result = apply_once(output, restored["request_id"], "laptop assigned")
+    assert len(json.loads(output.read_text())) == 1
+    print("Restored result:", result)
+# The file fixture assumes one worker and no interruption during a file write.
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/08-agent-state-machine.py). The state machine pauses at approval, resumes after approval, and terminates within the attempt budget.
 
 ## Engineering practice
 
-**Build:** Persist and resume an interrupted multi-step run.
+Copy the example checkpoint and simulate a crash after a successful write. Replay using a stable request key and record how many destination records exist.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/08-agent-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without checkpoints and record quality, latency, and failure cases.
-2. **Mechanism:** Add episodic memory while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when agent memory and recovery earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Record what must survive a restart so an approved action is handled once.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/08-agent-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 8.3 — agent memory and recovery:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0803.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 8.3](../../labs/0803-agent-memory-and-recovery.md)
-
-
-## Architecture lens
-
-For a production design in **Agent Systems**, make the following explicit for **agent memory and recovery**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns checkpoints versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the recovery boundary expose? |
-| **Evidence** | Which eval slices prove agent memory and recovery meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the idempotency boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does compensation differ from retry?
-
-??? question "Diagnosis guidance"
-    Compensation undoes partial effects; retry may duplicate them.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover checkpoints or episodic memory | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | agent memory and recovery is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in idempotency without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream checkpoints behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Manage working state, episodic history, durable checkpoints, resumability, compensation, and idempotent tools. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of agent memory and recovery without explicit checkpoints.
-- **Today:** Engineering teams implement agent memory and recovery as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but idempotency and governance constraints will still require explicit design.
-- **What survives:** Continuity requires durable state and recoverable effects, not merely longer context.
+[Open lab 8.3](../../labs/0803-agent-memory-and-recovery.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is continuity more than longer context?
-2. How does compensation differ from retry?
-3. What recovery baseline relies on transcript only?
+1. A job crashes after a request was sent. Does an unmarked checkpoint prove the request had no effect?
+2. How can the worker resume without issuing a second effect?
+3. When might an explicit compensating action be needed?
 
 ??? question "Answer guidance"
-    Q1: Durable state survives restarts; context windows do not. Q2: Compensation undoes partial effects; retry may duplicate them. Q3: Re-prompt model with chat history only.
+    1. No. The destination may already have completed it.
+    2. Query the destination or reuse a durable idempotency key.
+    3. When a completed step must be reversed after a later failure and reversal is safe and authorized.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain checkpoints without jargon and give a counterexample.**
-       *Proficient answer:* checkpoints persist durable agent state so interrupted runs resume without repeating side effects. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare episodic memory with idempotency using quality, cost, latency, and risk.**
-       *Proficient answer:* episodic memory stores past run trajectories—what was tried, what failed—for future reference within or across sessions; idempotent tools produce the same effect when called repeatedly with the same idempotency key. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after episodic memory; authorization before any side effect or retrieval of restricted data; observability at the transition agent memory and recovery introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Continuity requires durable state and recoverable effects, not merely longer context.
+**Diagnosis exercise:** How can the worker resume without issuing a second effect?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Query the destination or reuse a durable idempotency key.
 
 ## Evidence and further study
 

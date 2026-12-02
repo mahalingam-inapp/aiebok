@@ -1,7 +1,5 @@
 # Routing
 
-**Purpose:** Reference card for **routing** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Routing directs requests to models, tools, or strategies by task type, risk, or budget. Routers encode product policy about cheap versus capable paths.
@@ -10,23 +8,17 @@ Routing directs requests to models, tools, or strategies by task type, risk, or 
 
 Simple FAQs route to small model; compliance questions route to audited large model.
 
+## Check your understanding
+
+Log routing decisions and compare quality and cost versus always-large baseline.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Log routing decisions and compare quality and cost versus always-large baseline.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Log routing decisions and compare quality and cost versus always-large baseline.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare routing against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +43,3 @@ No mechanism is universal. Compare routing against a simpler baseline on normal,
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

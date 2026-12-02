@@ -1,7 +1,5 @@
 # Token Budgeting
 
-**Purpose:** Reference card for **token budgeting** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Token budgeting allocates fixed slices of the context window to system, history, evidence, and completion. Explicit budgets prevent silent truncation of critical sections.
@@ -10,23 +8,17 @@ Token budgeting allocates fixed slices of the context window to system, history,
 
 Reserving 500 tokens for output ensures answers are not cut mid-sentence when evidence fills the window.
 
+## Check your understanding
+
+Log per-section token usage and alert when system prompt exceeds 10% of window.
+
 ## When to use
 
 Use when optimizing latency, cost, or throughput of generation and serving paths.
 
-## When not to use
+## Limits
 
 Skip micro-optimizations before measuring end-to-end SLOs and quality slices.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Log per-section token usage and alert when system prompt exceeds 10% of window.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Log per-section token usage and alert when system prompt exceeds 10% of window.
 - Sampling settings that look fluent but fail eval slices
 - Batching that violates latency SLOs
 
-## Trade-offs
-
-No mechanism is universal. Compare token budgeting against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare token budgeting against a simpler baseline on
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

@@ -34,9 +34,15 @@ Python dictionaries and functions, plus a model-backed workflow or an equivalent
 
 ## Course project
 
+### Start here
+
+Use the local trace and dataset fixtures before trying a hosted project. Replay a wrong source, a correct abstention, and an unreviewed feedback item. Show which fields reach the trace and which case blocks release.
+
+### What to submit
+
 Deliver a trace tree, a versioned evaluation dataset, a comparison with critical-slice gating, and a reviewer loop for operational feedback.
 
-**How to check your project**
+### How to check your work
 
 Show how the same request can fail during retrieval, response validation, or the final policy check. Keep private content out of the exported trace and require human review when promoting a sampled case.
 

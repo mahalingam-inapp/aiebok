@@ -1,7 +1,5 @@
 # Checkpoints
 
-**Purpose:** Reference card for **checkpoints** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Checkpoints persist durable agent state so interrupted runs resume without repeating side effects.
@@ -10,24 +8,17 @@ Checkpoints persist durable agent state so interrupted runs resume without repea
 
 After approval gate, checkpoint stores pending payment until human approves, then continues.
 
+## Check your understanding
+
+Kill run mid-loop, restore checkpoint, verify idempotent tools are not duplicated.
+
 ## When to use
 
 Use when tasks require multi-step decisions, tool use, or recovery across variable inputs.
 
-## When not to use
+## Limits
 
 Skip when a deterministic workflow with fixed steps is clearer and safer.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Bound steps, cost, tools, and human approval for side effects.
-
-## Evidence of understanding
-
-Kill run mid-loop, restore checkpoint, verify idempotent tools are not duplicated.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Kill run mid-loop, restore checkpoint, verify idempotent tools are not duplicate
 - Tool calls with excessive privilege
 - Lost state after partial failures
 
-## Trade-offs
-
-No mechanism is universal. Compare checkpoints against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -55,4 +43,3 @@ No mechanism is universal. Compare checkpoints against a simpler baseline on nor
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

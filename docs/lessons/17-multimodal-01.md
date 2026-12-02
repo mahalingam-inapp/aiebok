@@ -4,7 +4,7 @@
 
 ## Objective
 
-Extract fields from documents and evaluate field and page-level accuracy.
+Understand image representations, vision-language models, OCR, layout, tables, charts, spatial relationships, and provenance.
 
 ## Read
 
@@ -18,18 +18,19 @@ Extract fields from documents and evaluate field and page-level accuracy.
 
 ## Exercise
 
-Apply the chapter insight: Preserve spatial structure and provenance when converting visual documents into model context.
+Use a synthetic two-row table and extract one amount with a page and region. Add a wrong-row fixture and show how a reviewer detects it.
 
 ## Practice
 
-- Run [lab](../labs/1301-vision-and-document-intelligence.md)
+- [Run the matching lab](../labs/1301-vision-and-document-intelligence.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. An OCR transcript includes 75 and 45 from adjacent table rows. What additional information distinguishes them?
+2. Why preserve page and bounding information in an extracted record?
+3. What should the pipeline do with a low-confidence amount?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Preserve row, column, and associated field labels.
+    2. A reviewer can locate the original evidence and detect layout errors.
+    3. Route it for review and include the source location without silently asserting the value.

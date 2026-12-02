@@ -1,7 +1,5 @@
 # Re Indexing
 
-**Purpose:** Reference card for **re indexing** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Re-indexing rebuilds search indexes after embedding model or chunking changes. It is a data migration with downtime, cost, and quality validation requirements.
@@ -10,24 +8,17 @@ Re-indexing rebuilds search indexes after embedding model or chunking changes. I
 
 Switching embedding models requires dual-running indexes until recall parity is proven.
 
+## Check your understanding
+
+Compare recall@10 old versus new index on the same eval set before cutover.
+
 ## When to use
 
 Use when answers must cite private or changing documents, identifiers and paraphrases both appear in queries, or model parametric knowledge is insufficient.
 
-## When not to use
+## Limits
 
 Skip when a deterministic query, small fixed FAQ, or fine-tuned behavior already meets requirements with lower ops cost.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Version embedding model, index, and preprocessing together.
-
-## Evidence of understanding
-
-Compare recall@10 old versus new index on the same eval set before cutover.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Compare recall@10 old versus new index on the same eval set before cutover.
 - Stale index after document or embedding model change
 - Cross-tenant leakage when metadata filters are missing
 
-## Trade-offs
-
-No mechanism is universal. Compare re indexing against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare re indexing against a simpler baseline on nor
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

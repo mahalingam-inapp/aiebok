@@ -36,9 +36,15 @@ Python, basic probability, and familiarity with held-out evaluation. See Machine
 
 ## Course project
 
+### Start here
+
+Use the synthetic service requests in the workbook. Freeze the split before training and include a missed case from the high-cost cohort. Record false alarms and misses at two thresholds and save enough configuration to reproduce both.
+
+### What to submit
+
 Deliver an experiment report and a saved classifier artifact for routing synthetic service requests. Compare a majority baseline with a trained model, inspect missed cases by slice, and justify an operating threshold.
 
-**How to check your project**
+### How to check your work
 
 Demonstrate group-disjoint splits, fit the model only on train, pick the threshold on validation, and report the untouched test results. Include false positives, abstentions, an artifact round trip, and a regression gate.
 

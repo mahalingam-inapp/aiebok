@@ -1,32 +1,24 @@
 # A
 
-**Purpose:** Reference card for **a** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
-A* expands the lowest estimated total-cost node first, combining path cost g(n) with heuristic h(n) toward the goal. With an admissible heuristic it finds optimal paths while often expanding fewer nodes than BFS.
+A* expands the pending state with the smallest sum of distance traveled and estimated distance to the goal. A consistent heuristic supports settling each state once. With an admissible but inconsistent heuristic, allow cheaper paths to reopen states to preserve optimality.
 
 ## Example
 
-In a grid maze, A* with Manhattan distance typically expands fewer cells than BFS while returning the same shortest path.
+On the workbook grid, Manhattan distance helps A* expand 16 cells compared with 18 for BFS. Both take seven moves, and the tied shortest routes differ.
+
+## Check your understanding
+
+Compare expanded node counts for BFS and A* on identical inputs and verify equal path cost.
 
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare expanded node counts for BFS and A* on identical inputs and verify equal path cost.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare expanded node counts for BFS and A* on identical inputs and verify equal
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare a against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare a against a simpler baseline on normal, bound
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

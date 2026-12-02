@@ -1,7 +1,5 @@
 # Ablations
 
-**Purpose:** Reference card for **ablations** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Ablations remove components to measure contribution—essential for judging which mechanism drives reported gains.
@@ -10,24 +8,17 @@ Ablations remove components to measure contribution—essential for judging whic
 
 Paper claims graph RAG helps; ablation removing graph should show drop if claim holds.
 
+## Check your understanding
+
+Require ablation table or run own component removal on reproduction attempt.
+
 ## When to use
 
 Use before every release, model swap, prompt change, or retrieval index migration.
 
-## When not to use
+## Limits
 
 Skip aggregate-only metrics when slices or safety cases can hide regressions.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Report worst-slice performance, not aggregate alone.
-
-## Evidence of understanding
-
-Require ablation table or run own component removal on reproduction attempt.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Require ablation table or run own component removal on reproduction attempt.
 - Stale eval sets that no longer match user behavior
 - LLM judges drifting from human standards
 
-## Trade-offs
-
-No mechanism is universal. Compare ablations against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare ablations against a simpler baseline on norma
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

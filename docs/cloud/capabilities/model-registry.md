@@ -16,13 +16,9 @@ Use when multiple teams deploy models and rollback must be auditable.
 | Azure | Azure ML registry, ACR |
 | Google Cloud | Vertex Model Registry, Artifact Registry |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Try to promote an artifact without its approval record. Verify the gate holds, then restore a known revision and record the data, configuration, and evaluation identifiers.
 
 ## Common pitfalls
 

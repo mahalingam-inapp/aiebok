@@ -1,7 +1,5 @@
 # Roles
 
-**Purpose:** Reference card for **roles** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Roles—system, user, assistant, tool—label message provenance and expected behavior in chat APIs. Misassigned roles confuse models about who said what.
@@ -10,23 +8,17 @@ Roles—system, user, assistant, tool—label message provenance and expected be
 
 Putting user text in the system role can unintentionally elevate it to trusted policy.
 
+## Check your understanding
+
+Swap roles on ten prompts and measure compliance change on a fixed eval set.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Swap roles on ten prompts and measure compliance change on a fixed eval set.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Swap roles on ten prompts and measure compliance change on a fixed eval set.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare roles against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare roles against a simpler baseline on normal, b
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

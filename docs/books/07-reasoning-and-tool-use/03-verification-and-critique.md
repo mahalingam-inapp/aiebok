@@ -42,14 +42,6 @@ A model proposes that a permit requirement has been met. Asking the same model i
 
 Verify against a rule or a separate evidence source. Keep proposal and verification outcomes separate, and make one test where fluent wording accompanies missing proof.
 
-## Learning objectives
-
-- Explain why verification and critique matters using the chapter scenario, not abstract definitions alone.
-- Trace how **verifiers** and **critique** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to tests.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Verification should exploit signals different from those used to generate the answer.
 
@@ -58,8 +50,6 @@ Verify against a rule or a separate evidence source. Keep proposal and verificat
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Proposed answer or plan</li><li>Verify constraints independently</li><li>Accept, revise, or abstain</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Verifiers
 
@@ -103,8 +93,6 @@ Tests provide executable specifications for tools, plans, and outputs in reasoni
 
 ## Worked example
 
-**Book scenario:** A research workflow must plan, call tools, and reject unsupported conclusions.
-
 **Situation:** The workflow generates three draft answers; one sounds best but cites nonexistent sections.
 
 **Baseline:** Pick the most fluent candidate by model self-rank.
@@ -119,7 +107,7 @@ Tests provide executable specifications for tools, plans, and outputs in reasoni
 
 ## Follow the code
 
-Run this short Python demonstration of **verification and critique**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 candidates = [
@@ -132,108 +120,31 @@ def select(cands):
 print("selected:", select(candidates))
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/07-planner-verifier.py). Only the plan containing every required step in dependency order should pass verification.
-
 ## Engineering practice
 
-**Build:** Generate several candidates and select with an independent verifier.
+Add a third candidate with a high quality score but an unsupported citation. Confirm that the verifier excludes it before sorting by quality.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without verifiers and record quality, latency, and failure cases.
-2. **Mechanism:** Add critique while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when verification and critique earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Pass a complete plan and then swap two dependent steps. Compare the verifier's decisions.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 7.3 — verification and critique:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0703.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 7.3](../../labs/0703-verification-and-critique.md)
-
-
-## Architecture lens
-
-For a production design in **Reasoning and Tool Use**, make the following explicit for **verification and critique**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns verifiers versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the self-consistency boundary expose? |
-| **Evidence** | Which eval slices prove verification and critique meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the tests boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** When does self-consistency fail?
-
-??? question "Diagnosis guidance"
-    All samples share same hallucination mode.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover verifiers or critique | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | verification and critique is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in tests without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream verifiers behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Use deterministic checks, tests, rubrics, critics, self-consistency, best-of-N, and external evidence. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of verification and critique without explicit verifiers.
-- **Today:** Engineering teams implement verification and critique as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but tests and governance constraints will still require explicit design.
-- **What survives:** Verification should exploit signals different from those used to generate the answer.
+[Open lab 7.3](../../labs/0703-verification-and-critique.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why should verification differ from generation signals?
-2. When does self-consistency fail?
-3. What baseline picks first candidate?
+1. A fluent candidate scores 0.9 but cites the wrong passage. A 0.7 candidate cites the right passage. What should a hard citation gate do?
+2. Why are three repeated copies of the same unsupported claim weak evidence?
+3. What must a verifier see to test the citation?
 
 ??? question "Answer guidance"
-    Q1: Generator optimizes fluency; verifier checks external criteria. Q2: All samples share same hallucination mode. Q3: Single pass with no independent checks.
+    1. Reject the 0.9 candidate. The 0.7 candidate is eligible if it passes the remaining checks.
+    2. Agreement does not add independent evidence when the same mistake recurs.
+    3. The claim, a precise reference, and the actual source text or a trusted evaluation label.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain verifiers without jargon and give a counterexample.**
-       *Proficient answer:* verifiers check candidate outputs with independent logic—unit tests, schemas, calculators—not the same model that generated them. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare critique with tests using quality, cost, latency, and risk.**
-       *Proficient answer:* critique models or rubrics evaluate drafts and suggest fixes before finalization; tests provide executable specifications for tools, plans, and outputs in reasoning pipelines. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after critique; authorization before any side effect or retrieval of restricted data; observability at the transition verification and critique introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Verification should exploit signals different from those used to generate the answer.
+**Diagnosis exercise:** Why are three repeated copies of the same unsupported claim weak evidence?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Agreement does not add independent evidence when the same mistake recurs.
 
 ## Evidence and further study
 

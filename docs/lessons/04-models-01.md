@@ -4,7 +4,7 @@
 
 ## Objective
 
-Estimate compute and data requirements for a tiny language model.
+Study autoregressive, masked, and sequence-to-sequence objectives; data mixtures; scaling; checkpoints; and mixture-of-experts.
 
 ## Read
 
@@ -18,18 +18,19 @@ Estimate compute and data requirements for a tiny language model.
 
 ## Exercise
 
-Apply the chapter insight: Pretraining compresses statistical regularities into parameters; it does not create a fact database.
+Use the demo's token and batch assumptions to estimate updates for a corpus twice as large. Mark which assumptions would break if many rows were duplicated.
 
 ## Practice
 
-- Run [lab](../labs/0404-training-foundation-models.md)
+- [Run the matching lab](../labs/0404-training-foundation-models.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A training corpus contains ten million rows but half are duplicate templates. Which figure would you report alongside the raw count?
+2. Can a training objective alone guarantee the answer cites today's policy?
+3. What should a fair comparison against retrieval hold fixed?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Report unique or near-duplicate statistics and how the groups were detected.
+    2. No. Verify against the current authoritative source and test whether the claim is supported.
+    3. Use the same dated questions, expected answers, and evaluation rules.

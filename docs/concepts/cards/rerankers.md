@@ -1,7 +1,5 @@
 # Rerankers
 
-**Purpose:** Reference card for **rerankers** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Rerankers rescore top-k candidates with cross-attention models more accurate than bi-encoders alone. They add latency proportional to candidates rescored.
@@ -10,24 +8,17 @@ Rerankers rescore top-k candidates with cross-attention models more accurate tha
 
 Cross-encoder reranking top-50 BM25 hits improves precision@5 for policy QA.
 
+## Check your understanding
+
+Measure nDCG@5 and p95 latency with reranker on versus off at k=50.
+
 ## When to use
 
 Use when answers must cite private or changing documents, identifiers and paraphrases both appear in queries, or model parametric knowledge is insufficient.
 
-## When not to use
+## Limits
 
 Skip when a deterministic query, small fixed FAQ, or fine-tuned behavior already meets requirements with lower ops cost.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Version embedding model, index, and preprocessing together.
-
-## Evidence of understanding
-
-Measure nDCG@5 and p95 latency with reranker on versus off at k=50.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Measure nDCG@5 and p95 latency with reranker on versus off at k=50.
 - Stale index after document or embedding model change
 - Cross-tenant leakage when metadata filters are missing
 
-## Trade-offs
-
-No mechanism is universal. Compare rerankers against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare rerankers against a simpler baseline on norma
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

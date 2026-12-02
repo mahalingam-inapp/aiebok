@@ -4,7 +4,7 @@
 
 ## Objective
 
-Model the same task as a workflow and as an agent, then compare.
+Define agents by goal-directed action selection in a loop and contrast them with deterministic workflows and single tool calls.
 
 ## Read
 
@@ -18,18 +18,19 @@ Model the same task as a workflow and as an agent, then compare.
 
 ## Exercise
 
-Apply the chapter insight: Use the least autonomy that handles the uncertainty in the task.
+Write a state table for the example workflow with a pause branch for a failed service. Give one concrete observation that would require changing the plan after recovery.
 
 ## Practice
 
-- Run [lab](../labs/0801-agent-or-workflow.md)
+- [Run the matching lab](../labs/0801-agent-or-workflow.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. An onboarding workflow has three known steps. Where would you start?
+2. A required account service is down. What does a useful pause record?
+3. What justifies adding dynamic planning?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Start with a fixed workflow and explicit branches.
+    2. The next step, what succeeded, and who may resume it.
+    3. Evidence that valid cases require changing the order or choosing among tools beyond the scripted branches.

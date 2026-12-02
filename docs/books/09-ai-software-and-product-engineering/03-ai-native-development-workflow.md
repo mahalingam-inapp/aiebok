@@ -42,14 +42,6 @@ The assistant proposes rewriting a scheduler and several unrelated files. The ch
 
 Use small proposals with a scoped diff, tests, and assumptions. Read the diff before expansion and ask for a separate change when behavior outside the agreed task would move.
 
-## Learning objectives
-
-- Explain why ai-native development workflow matters using the chapter scenario, not abstract definitions alone.
-- Trace how **repo instructions** and **skills** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to code review.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     AI accelerates change production, making specification and verification more important.
 
@@ -58,8 +50,6 @@ Use small proposals with a scoped diff, tests, and assumptions. Read the diff be
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Repository and change brief</li><li>Propose a bounded patch</li><li>Run checks and review the diff</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Repo Instructions
 
@@ -103,8 +93,6 @@ Code review evaluates correctness, security, and maintainability of changes—in
 
 ## Worked example
 
-**Book scenario:** A product team must convert a vague AI feature request into testable release evidence.
-
 **Situation:** Team uses AI coding agents to implement onboarding; velocity rises but review burden spikes.
 
 **Baseline:** Ad-hoc prompting in IDE with no repo instructions or test gates.
@@ -119,121 +107,40 @@ Code review evaluates correctness, security, and maintainability of changes—in
 
 ## Follow the code
 
-Run this short Python demonstration of **ai-native development workflow**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "9.3"
-print("chapter hook:", CHAPTER)
 REPO_RULES = ["run tests before commit", "use internal SDK docs", "no new deps without ADR"]
 task = "add checkpoint resume"
 checklist = [rule for rule in REPO_RULES]
 print({"task": task, "agent_checklist": checklist})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/09-spec-driven-development.py). Both executable acceptance examples pass; changing the abstention behavior should fail the second case.
 
 ## Engineering practice
 
-**Build:** Run a bounded repository task with two assistants and compare review burden.
+Write a brief for a synthetic checkpoint bug. Include the file boundary, failing replay, allowed changes, and expected evidence from the review.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without repo instructions and record quality, latency, and failure cases.
-2. **Mechanism:** Add skills while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when ai-native development workflow earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Turn a rejection behavior into a test that fails for a plausible but incorrect answer.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 9.3 — ai-native development workflow:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0903.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 9.3](../../labs/0903-ai-native-development-workflow.md)
-
-
-## Architecture lens
-
-For a production design in **AI Software and Product Engineering**, make the following explicit for **ai-native development workflow**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns repo instructions versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the context files boundary expose? |
-| **Evidence** | Which eval slices prove ai-native development workflow meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the code review boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do skills differ from generic repo rules?
-
-??? question "Diagnosis guidance"
-    Skills encode repeatable multi-step domain procedures.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover repo instructions or skills | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | ai-native development workflow is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in code review without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream repo instructions behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Organize repositories, instructions, skills, context files, branches, reviews, tests, and coding-agent collaboration. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of ai-native development workflow without explicit repo instructions.
-- **Today:** Engineering teams implement ai-native development workflow as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but code review and governance constraints will still require explicit design.
-- **What survives:** AI accelerates change production, making specification and verification more important.
+[Open lab 9.3](../../labs/0903-ai-native-development-workflow.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why does AI acceleration increase need for verification?
-2. How do skills differ from generic repo rules?
-3. What workflow baseline lacks repo instructions?
+1. A repository rule says run tests. What else would a resume-verification skill need?
+2. Why examine the diff even if the coding assistant reports success?
+3. What local case should a checkpoint change replay?
 
 ??? question "Answer guidance"
-    Q1: More code volume without spec/tests increases escape defects. Q2: Skills encode repeatable multi-step domain procedures. Q3: Blank repo with default Copilot only.
+    1. Define the shutdown point, commands, expected state, and duplicate-effect check.
+    2. The test run may omit a case and the patch may include unintended changes.
+    3. Simulate interruption after a completed step, resume from persisted state, and verify the result appears once.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain repo instructions without jargon and give a counterexample.**
-       *Proficient answer:* repo instructions—agents. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare skills with code review using quality, cost, latency, and risk.**
-       *Proficient answer:* skills package reusable agent capabilities—prompts, scripts, checklists—for specific tasks in cursor and similar tools; code review evaluates correctness, security, and maintainability of changes—including agent-written code. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after skills; authorization before any side effect or retrieval of restricted data; observability at the transition ai-native development workflow introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* AI accelerates change production, making specification and verification more important.
+**Diagnosis exercise:** Why examine the diff even if the coding assistant reports success?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    The test run may omit a case and the patch may include unintended changes.
 
 ## Evidence and further study
 

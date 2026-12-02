@@ -1,7 +1,5 @@
 # Repo Instructions
 
-**Purpose:** Reference card for **repo instructions** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Repo instructions—AGENTS.md, CONTRIBUTING—orient coding agents to build, test, and review conventions. They reduce wrong-file edits and skipped tests.
@@ -10,23 +8,17 @@ Repo instructions—AGENTS.md, CONTRIBUTING—orient coding agents to build, tes
 
 Instructions specify pytest command, lint rules, and forbidden directories.
 
+## Check your understanding
+
+Run agent on sample task and measure review comments tied to instruction violations.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Run agent on sample task and measure review comments tied to instruction violations.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Run agent on sample task and measure review comments tied to instruction violati
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare repo instructions against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare repo instructions against a simpler baseline 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

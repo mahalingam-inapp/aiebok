@@ -22,12 +22,14 @@ Build vocabulary for intelligence, search, learning, and decisions.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| What Intelligence Means | Intelligence is system behavior under goals and constraints, not a property inferred from  | Apply without baseline or slice eval |
-| From Symbols to Statistics | New paradigms usually absorb rather than erase earlier engineering techniques. | Apply without baseline or slice eval |
-| Search, Planning, and Decisions | Reasoning can be viewed as controlled search over possible states or candidate solutions. | Apply without baseline or slice eval |
-| The Mathematics Engineers Need | Mathematics is a compact language for relationships, uncertainty, and change. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| What Intelligence Means | Judge a system by the actions it takes under the information and constraints it has. |
+| From Symbols to Statistics | Separate the evidence you can establish from the action you take on it. |
+| Search, Planning, and Decisions | An optimal route depends on which moves are allowed and what the search measures. |
+| The Mathematics Engineers Need | Choose a similarity measure that responds to the properties your task cares about. |
+| Learning and Generalization | Test predictions on cases that represent future conditions. |
+| Engineering with Uncertainty | Set the action policy using the consequences of errors and the capacity to review cases. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Compare rule, search, and learned solvers on one bounded task.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Compare rule, search, and learned solvers on one bounded task. Start with the inputs, deliverables, and review criteria in the [course project](../books/01-foundations-of-intelligence/index.md#course-project). Use the parts of that project covered by this lesson sequence.

@@ -42,14 +42,6 @@ The new screen suggests a confident schedule but hides the reason a shift cannot
 
 Expose uncertain or rejected suggestions with their reason and permit editing in place. Measure recovery time and successful corrections in the pilot, not only whether people turned the feature on.
 
-## Learning objectives
-
-- Explain why human-centered ai ux matters using the chapter scenario, not abstract definitions alone.
-- Trace how **uncertainty UX** and **citations** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to accessibility.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Trust grows from control, evidence, and recoverability—not from confident prose.
 
@@ -58,8 +50,6 @@ Expose uncertain or rejected suggestions with their reason and permit editing in
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Uncertain output</li><li>Show evidence and a next action</li><li>Capture correction or handoff</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Uncertainty Ux
 
@@ -103,8 +93,6 @@ Accessibility ensures AI features work with screen readers, keyboard navigation,
 
 ## Worked example
 
-**Book scenario:** A product team must convert a vague AI feature request into testable release evidence.
-
 **Situation:** New hires trust the assistant's confident tone; a wrong access grant is hard to undo.
 
 **Baseline:** Chat bubble streams answer with no preview or undo.
@@ -119,121 +107,39 @@ Accessibility ensures AI features work with screen readers, keyboard navigation,
 
 ## Follow the code
 
-Run this short Python demonstration of **human-centered ai ux**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "9.5"
-print("chapter hook:", CHAPTER)
 risk = "high"
 ux = {"preview": True, "approval": risk == "high", "undo_sec": 30 if risk == "high" else 0}
 print(ux)
-print("inspect step", 1)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/09-spec-driven-development.py). Both executable acceptance examples pass; changing the abstention behavior should fail the second case.
 
 ## Engineering practice
 
-**Build:** Prototype a high-risk action flow with preview and approval.
+Sketch a confirmation panel for one proposed change. Show its exact target and source, a cancel path, and either undo or a clear explanation that the effect is permanent.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without uncertainty ux and record quality, latency, and failure cases.
-2. **Mechanism:** Add citations while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when human-centered ai ux earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Name a user-facing fallback and a guardrail metric for a pilot.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 9.5 — human-centered ai ux:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0905.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 9.5](../../labs/0905-human-centered-ai-ux.md)
-
-
-## Architecture lens
-
-For a production design in **AI Software and Product Engineering**, make the following explicit for **human-centered ai ux**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns uncertainty ux versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the correction boundary expose? |
-| **Evidence** | Which eval slices prove human-centered ai ux meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the accessibility boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How should citations appear in high-risk flows?
-
-??? question "Diagnosis guidance"
-    Inline evidence beside action buttons, not footnotes after confirm.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover uncertainty ux or citations | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | human-centered ai ux is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in accessibility without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream uncertainty ux behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Design uncertainty, citations, previews, correction, undo, approval, feedback, accessibility, and graceful failure. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of human-centered ai ux without explicit uncertainty ux.
-- **Today:** Engineering teams implement human-centered ai ux as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but accessibility and governance constraints will still require explicit design.
-- **What survives:** Trust grows from control, evidence, and recoverability—not from confident prose.
+[Open lab 9.5](../../labs/0905-human-centered-ai-ux.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why does trust come from control and recoverability?
-2. How should citations appear in high-risk flows?
-3. What UX baseline maximizes fluent prose only?
+1. A user is about to approve a generated record. Where should they see supporting evidence?
+2. If the action cannot be undone, what should the interface expose before confirmation?
+3. What could a usability test record?
 
 ??? question "Answer guidance"
-    Q1: Users trust systems they can verify and reverse. Q2: Inline evidence beside action buttons, not footnotes after confirm. Q3: Streaming confident text with one-click accept.
+    1. Place it next to the claim and approval decision.
+    2. The precise effect, target, and relevant uncertainty. Offer review or cancel before applying it.
+    3. Whether users catch a plausible error and can reverse or stop the action without help.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain uncertainty UX without jargon and give a counterexample.**
-       *Proficient answer:* uncertainty ux communicates confidence, limits, and alternatives so users calibrate trust. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare citations with accessibility using quality, cost, latency, and risk.**
-       *Proficient answer:* citations link ui claims to source passages users can verify; accessibility ensures ai features work with screen readers, keyboard navigation, and assistive tech—not only visual chat uis. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after citations; authorization before any side effect or retrieval of restricted data; observability at the transition human-centered ai ux introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Trust grows from control, evidence, and recoverability—not from confident prose.
+**Diagnosis exercise:** If the action cannot be undone, what should the interface expose before confirmation?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    The precise effect, target, and relevant uncertainty. Offer review or cancel before applying it.
 
 ## Evidence and further study
 

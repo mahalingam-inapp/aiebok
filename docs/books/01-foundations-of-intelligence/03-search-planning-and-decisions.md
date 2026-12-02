@@ -34,7 +34,7 @@
 
 ## Why this chapter exists
 
-See classical search as an explicit form of reasoning. Learn how state, actions, transition models, costs, heuristics, and stopping rules turn a vague goal into an algorithm.
+Draw a station as a graph. Calculate the fastest route and see how a locked gate changes the answer.
 
 ## Draw the station before choosing a route
 
@@ -44,203 +44,159 @@ Represent gates and locks as constraints in the state graph. If a route search r
 
 ## Learning objectives
 
-- Explain why search, planning, and decisions matters using the chapter scenario, not abstract definitions alone.
-- Trace how **state spaces** and **breadth-first search** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to planning.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
+- Draw a weighted graph with one blocked edge.
+- Distinguish the fewest moves from the fewest minutes.
+- Trace the queue used by Dijkstra's algorithm.
 
 !!! note "Enduring principle"
-    Reasoning can be viewed as controlled search over possible states or candidate solutions.
+    An optimal route depends on which moves are allowed and what the search measures.
 
 ## Follow the mechanism
 
-<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Start state</li><li>Expand legal neighbors</li><li>Track visited states</li><li>Return path or no route</li></ol>
+<ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Entrance</li><li>Remove the locked gate</li><li>Expand by lowest known cost</li><li>Return the fastest allowed route</li></ol>
 
 ## Core concepts
 
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
-
 ### State Spaces
 
-A state space enumerates all configurations a system can occupy plus the actions that move between them. Explicit state models make search, planning, and verification tractable. See the [State Spaces concept card](../../concepts/cards/state-spaces.md).
+Write down the locations and moves the planner can represent. With a fixed station snapshot, one state is the rider's current location. A walkable corridor connects that state to another and has a travel time. If the rider's access changes the allowed moves, include it in the search input.
 
-**Example:** Warehouse robots represent position and load status as state; illegal moves (overweight pickup) are edges you never traverse.
-
-**Evidence of understanding:** List states, actions, and goal conditions for one task and confirm every action has a defined transition.
+[Review State Spaces](../../concepts/cards/state-spaces.md)
 
 ### Breadth-First Search
 
-Breadth-first search expands nodes level by level, guaranteeing shortest path in unweighted graphs. It is the baseline for optimal reachability before adding heuristics. See the [Breadth-First Search concept card](../../concepts/cards/breadth-first-search.md).
+Breadth-first search uses a first-in, first-out queue. It visits all places one edge away, then places two edges away, and so on. That gives the fewest edges. In this station, edges take different amounts of time, so the first two-edge route can lose to a three-edge route.
 
-**Example:** In a grid maze, BFS finds the minimum-step route from start to exit by exploring all distance-1 cells before distance-2.
-
-**Evidence of understanding:** Run BFS on a fixed maze and verify path length equals the known shortest distance.
+[Review Breadth-First Search](../../concepts/cards/breadth-first-search.md)
 
 ### A*
 
-A* expands the lowest estimated total-cost node first, combining path cost g(n) with heuristic h(n) toward the goal. With an admissible heuristic it finds optimal paths while often expanding fewer nodes than BFS. See the [A* concept card](../../concepts/cards/a.md).
+A* orders a candidate by minutes already paid plus an estimate of minutes still needed. Set the estimate to zero and the cost ordering reduces to Dijkstra's. A graph search that uses a consistent estimate can treat a node as settled when it first removes it from the queue.
 
-**Example:** In a grid maze, A* with Manhattan distance typically expands fewer cells than BFS while returning the same shortest path.
-
-**Evidence of understanding:** Compare expanded node counts for BFS and A* on identical inputs and verify equal path cost.
+[Review A*](../../concepts/cards/a.md)
 
 ### Heuristics
 
-Heuristics estimate remaining cost or promise of partial solutions to guide search toward promising branches. Good heuristics cut compute; bad ones waste it or break optimality guarantees. See the [Heuristics concept card](../../concepts/cards/heuristics.md).
+For shortest-path search, a useful heuristic is a lower bound on the remaining cost. Straight-line distance divided by a credible upper bound on walking speed can give such a bound under the right assumptions. A guess of five minutes where a shortcut takes two can push the true shortest route behind a more expensive one.
 
-**Example:** Manhattan distance guides grid navigation; an overestimated heuristic can make A* suboptimal or incomplete.
-
-**Evidence of understanding:** Measure nodes expanded with and without the heuristic on ten random maps and report the speedup ratio.
+[Review Heuristics](../../concepts/cards/heuristics.md)
 
 ### Planning
 
-Planning sequences actions to reach a goal given a model of state transitions, costs, and constraints. It separates deliberation from execution so plans can be validated before side effects occur. See the [Planning concept card](../../concepts/cards/planning.md).
+A route is a plan whose actions each have a precondition. Entering Gate requires it to be open. Check those preconditions against a current snapshot before telling the rider to move. When a closure changes the snapshot, recompute from the rider's current location.
 
-**Example:** A deployment planner orders database migration before code rollout because the transition model forbids incompatible schema states.
-
-**Evidence of understanding:** Produce a plan, simulate it against the transition model, and flag any action that violates preconditions.
+[Review Planning](../../concepts/cards/planning.md)
 
 ## Worked example
 
-**Book scenario:** A support team must route incidents without mistaking fluent descriptions for reliable decisions.
+**Situation:** A rider is at Entrance. The Gate route is locked after midnight.
 
-**Situation:** Overnight, three dependent services fail in sequence; the router must find a valid escalation path under on-call availability constraints.
+**Baseline:** Choose the route with the fewest open edges.
 
-**Baseline:** Greedy "pick highest severity keyword" with no search over dependency order.
+**Application:** Search the same permitted graph by total minutes. Ramp–Passage remains open and costs 10 minutes compared with Detour’s 12.
 
-**Application:** Model on-call slots as a graph: states are (open_incidents, assigned_engineer), actions are assign/defer/escalate, costs are SLA minutes. Run BFS for shortest escalation chain, then A* with heuristic = estimated SLA breach time.
+**Test cases:** Gate open, Gate locked, and all routes closed.
 
-**Test cases:** (1) Normal: single P1 with one qualified on-call. (2) Boundary: P1 when primary on-call is busy but secondary exists. (3) Adversarial: circular dependency declarations causing infinite defer loops.
+**Measurement:** Report chosen path, hop count, minutes, and whether any edge was locked.
 
-**Measurement:** Path length, expanded nodes (BFS vs A*), and SLA minutes saved vs greedy on synthetic graphs.
+**Design question:** Why would an implementation that minimizes hops choose the slower route after midnight?
 
-**Design question:** What stopping rule prevents the search from exploring defer loops while still finding a valid escalation?
+<figure class="lecture-figure" markdown="1">
+
+![Gate takes 6 minutes when open. After it closes, Ramp–Passage takes 10 minutes and the two-edge Detour takes 12.](../../assets/illustrations/foundations-03.png)
+
+<figcaption>Gate takes 6 minutes when open. After it closes, Ramp–Passage takes 10 minutes and the two-edge Detour takes 12.</figcaption>
+</figure>
+
+### Walk the map before running the search
+
+Stand at Entrance and list the routes. Through Gate takes 4 + 2 = 6 minutes. Through Ramp and Passage takes 3 + 4 + 3 = 10 minutes. Through Detour takes 5 + 7 = 12 minutes. Each place is a node and each walkable connection is an edge with a cost in minutes.
+
+When Gate is locked, remove that route from the allowed graph before comparing distances. Two routes remain. A search that minimizes edges prefers Detour, which has two. The ramp route has three edges and is two minutes faster. Breadth-first search minimizes the number of edges. That also minimizes total cost when all edges have the same cost.
+
+The example orders candidates by cost already paid. This is Dijkstra's method. Keep the best known cost for each location. When the cheapest pending location is the destination, that cost is final because further extensions have nonnegative cost. A* also uses an estimate of remaining cost.
+
+Run the closed-gate case by hand. The first candidates are Ramp at 3 minutes and Detour at 5. Visiting Ramp adds Passage at 7. Visiting Detour adds Lift at 12. When Passage is visited, it offers a better cost for Lift, 10. Lift at 10 is now the cheapest candidate, so the search can stop.
 
 ## Follow the code
 
-Run this short Python demonstration of **search, planning, and decisions**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-GRAPH = {"start": ["oncall_a", "oncall_b"], "oncall_a": ["lead"], "oncall_b": ["lead"], "lead": []}
-GOAL = "lead"
-def bfs(start, goal):
-    queue = [(start, [start])]
-    seen = {start}
+from heapq import heappop, heappush
+
+def shortest(graph, start, goal):
+    queue = [(0, (start,))]
+    best = {start: 0}
     while queue:
-        node, path = queue.pop(0)
-        if node == goal:
-            return path
-        for nxt in GRAPH.get(node, []):
-            if nxt not in seen:
-                seen.add(nxt)
-                queue.append((nxt, path + [nxt]))
+        minutes, path = heappop(queue)
+        place = path[-1]
+        if minutes != best[place]:
+            continue
+        if place == goal:
+            return minutes, path
+        for step, cost in graph.get(place, ()):
+            candidate = minutes + cost
+            if step not in best or candidate < best[step]:
+                best[step] = candidate
+                heappush(queue, (candidate, (*path, step)))
     return None
-print("escalation path:", bfs("start", GOAL))
+
+graph = {
+    "Entrance": [("Gate", 4), ("Ramp", 3), ("Detour", 5)],
+    "Gate": [("Lift", 2)], "Ramp": [("Passage", 4)],
+    "Passage": [("Lift", 3)], "Detour": [("Lift", 7)],
+}
+assert shortest(graph, "Entrance", "Lift") == (6, ("Entrance", "Gate", "Lift"))
+closed = {**graph, "Entrance": [edge for edge in graph["Entrance"] if edge[0] != "Gate"]}
+result = shortest(closed, "Entrance", "Lift")
+assert result == (10, ("Entrance", "Ramp", "Passage", "Lift"))
+assert shortest({}, "Entrance", "Lift") is None
+print("Gate closed:", result)
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/01-search-planning.py). A* should reach the same shortest path as breadth-first search while often expanding fewer states when the heuristic is informative.
 
 ## Engineering practice
 
-**Build:** Implement breadth-first search and A* on the same maze.
+Keep the gate locked and lower the Detour travel time to 9 minutes. Predict and check the chosen route. Compare hop count with travel time.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without state spaces and record quality, latency, and failure cases.
-2. **Mechanism:** Add breadth-first search while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when search, planning, and decisions earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Trace BFS and A* on the same grid. Record both path length and states expanded.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 1.3 — search, planning, and decisions:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0103.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 1.3](../../labs/0103-search-planning-and-decisions.md)
-
-
-## Architecture lens
-
-For a production design in **Foundations of Intelligence**, make the following explicit for **search, planning, and decisions**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns state spaces versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the a* boundary expose? |
-| **Evidence** | Which eval slices prove search, planning, and decisions meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the planning boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would you detect a bad heuristic in A* for routing?
-
-??? question "Diagnosis guidance"
-    A* expands as many nodes as BFS or returns suboptimal paths.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover state spaces or breadth-first search | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | search, planning, and decisions is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in planning without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream state spaces behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-See classical search as an explicit form of reasoning. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of search, planning, and decisions without explicit state spaces.
-- **Today:** Engineering teams implement search, planning, and decisions as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but planning and governance constraints will still require explicit design.
-- **What survives:** Reasoning can be viewed as controlled search over possible states or candidate solutions.
+[Open lab 1.3](../../labs/0103-search-planning-and-decisions.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is explicit state representation necessary for incident escalation?
-2. How would you detect a bad heuristic in A* for routing?
-3. What non-search baseline should you beat before claiming planning adds value?
+1. Which route wins when the gate is locked and minutes are the objective?
+2. Why does the shortest-hop route differ?
+3. What result should a disconnected graph return?
 
 ??? question "Answer guidance"
-    Q1: Without state you cannot represent busy on-call or deferred tickets—greedy picks repeat failed assignments. Q2: A* expands as many nodes as BFS or returns suboptimal paths. Q3: Fixed playbook order regardless of availability graph.
+    1. Ramp–Passage, at 10 minutes.
+    2. Detour has fewer edges but a larger total cost.
+    3. No route, so the caller can seek an alternative.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain state spaces without jargon and give a counterexample.**
-       *Proficient answer:* a state space enumerates all configurations a system can occupy plus the actions that move between them. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare breadth-first search with planning using quality, cost, latency, and risk.**
-       *Proficient answer:* breadth-first search expands nodes level by level, guaranteeing shortest path in unweighted graphs; planning sequences actions to reach a goal given a model of state transitions, costs, and constraints. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after breadth-first search; authorization before any side effect or retrieval of restricted data; observability at the transition search, planning, and decisions introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Reasoning can be viewed as controlled search over possible states or candidate solutions.
+**Diagnosis exercise:** Why does the shortest-hop route differ?
 
-## Self-assessment rubric
+??? question "Diagnosis guidance"
+    Detour has fewer edges but a larger total cost.
 
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+If the result crosses Gate after midnight, inspect the graph actually passed into the search. Test the same request under two closure states before changing the algorithm. If the route is open but slower, check that the priority queue orders by accumulated minutes.
+
+## Architecture lens
+
+Store the station graph separately from the closure feed. Construct a graph of allowed moves from both sources for each request. Return the route, travel time, and snapshot time, or give the dispatcher a specific no-route result.
+
+## Evolution lens
+
+The demo plans on a fixed snapshot. If crossing times change during the trip, the search needs to represent when an edge is reached or recompute after new observations. Begin with a fresh snapshot and check whether that is adequate for the station.
+
+## Mastery question
+
+Suppose the ramp becomes unavailable at 00:05. What happens to a route issued at 00:04?
+
+??? tip "Compare your answer"
+    Check when the rider will reach the ramp and what information was available at planning time. On this map, the open detour takes 12 minutes. Replan from the rider's actual location if they have already started.
 
 ## Evidence and further study
 

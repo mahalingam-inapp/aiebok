@@ -42,14 +42,6 @@ A form release changes how the unit number is encoded. The model keeps scoring r
 
 Monitor the output contract and the completed handoff, not just model uptime. Tie training data, model, and form versions together. Give a named operator a reversible route to the queue staff already know.
 
-## Learning objectives
-
-- Explain why the ml lifecycle matters using the chapter scenario, not abstract definitions alone.
-- Trace how **experiment tracking** and **model registry** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to monitoring.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     A trained model is an artifact; value and risk emerge from its full operating system.
 
@@ -58,8 +50,6 @@ Monitor the output contract and the completed handoff, not just model uptime. Ti
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Versioned data and model</li><li>Validate and deploy</li><li>Observe drift</li><li>Roll back or retrain</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Experiment Tracking
 
@@ -103,8 +93,6 @@ Monitoring observes live inputs, outputs, latency, errors, and business metrics 
 
 ## Worked example
 
-**Book scenario:** A lender needs a prediction service whose errors can be explained across customer groups.
-
 **Situation:** The prediction service moves to production; six months later income verification vendor changes JSON schema silently.
 
 **Baseline:** Deploy model once with no monitoring—silent feature nulling.
@@ -119,123 +107,52 @@ Monitoring observes live inputs, outputs, latency, errors, and business metrics 
 
 ## Follow the code
 
-Run this short Python demonstration of **the ml lifecycle**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "2.6"
-print("chapter hook:", CHAPTER)
-registry = {"model_v3": {"features": ["income", "debt"]}}
-live = {"income": None, "debt": 1200}
-def validate(row, schema):
-    return [f for f in schema["features"] if row.get(f) is None]
-issues = validate(live, registry["model_v3"])
-print({"issues": issues, "action": "rollback" if issues else "serve"})
-print("---")
-print("change one input above, predict output, re-run")
+required = {"income", "debt"}
+
+def check_required(row):
+    return sorted(field for field in required if row.get(field) is None)
+
+records = [
+    {"income": 42000, "debt": 1200},
+    {"income": None, "debt": 1200},
+]
+for record in records:
+    missing = check_required(record)
+    print({"missing": missing, "action": "hold request" if missing else "serve"})
+assert check_required(records[0]) == []
+assert check_required(records[1]) == ["income"]
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/02-gradient-descent.py). Loss should decline while the learned line approaches the data-generating relationship y = 2x + 1.
+**Read the result.** The first request passes the required-field check and the second is held. A release rollback needs evidence of a broader regression, such as a rise in invalid features after a rollout.
 
 ## Engineering practice
 
-**Build:** Write a release checklist and a rollback plan for a prediction service.
+Run the complete and incomplete records. Add a record with debt missing, then check the reported field. Explain why one bad request may call for a hold while a sudden rise in invalid records may justify rollback.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without experiment tracking and record quality, latency, and failure cases.
-2. **Mechanism:** Add model registry while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when the ml lifecycle earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Define a holdout slice and a rollback trigger. Explain which metric would detect the failure first.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 2.6 — the ml lifecycle:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0206.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 2.6](../../labs/0206-the-ml-lifecycle.md)
-
-
-## Architecture lens
-
-For a production design in **Machine Learning Systems**, make the following explicit for **the ml lifecycle**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns experiment tracking versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the data validation boundary expose? |
-| **Evidence** | Which eval slices prove the ml lifecycle meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the monitoring boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does schema drift appear before label drift?
-
-??? question "Diagnosis guidance"
-    Feature null rates spike while labels lag weeks.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover experiment tracking or model registry | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | the ml lifecycle is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in monitoring without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream experiment tracking behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Connect data, experiments, models, releases, monitoring, drift, retraining, and retirement into an accountable lifecycle. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of the ml lifecycle without explicit experiment tracking.
-- **Today:** Engineering teams implement the ml lifecycle as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but monitoring and governance constraints will still require explicit design.
-- **What survives:** A trained model is an artifact; value and risk emerge from its full operating system.
+[Open lab 2.6](../../labs/0206-the-ml-lifecycle.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. What is the difference between a model artifact and its operating system?
-2. How does schema drift appear before label drift?
-3. What release process lacks rollback evidence?
+1. The candidate starts returning null income values after a schema change. What signal can you inspect before final labels arrive?
+2. The previous model is available but expects the old feature schema. What has to roll back with it?
+3. Which evidence would justify trying again?
 
 ??? question "Answer guidance"
-    Q1: Artifact is weights; operating system includes pipes, monitors, policy. Q2: Feature null rates spike while labels lag weeks. Q3: Direct promote without registry pin or canary.
+    1. Compare null rates and schema validation failures with the prior release.
+    2. Restore the compatible feature pipeline or deploy a verified adapter along with the model.
+    3. Replay representative requests end to end with the compatible versions and confirm the null spike is gone.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain experiment tracking without jargon and give a counterexample.**
-       *Proficient answer:* experiment tracking logs hyperparameters, data versions, metrics, and artifacts for every training run. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare model registry with monitoring using quality, cost, latency, and risk.**
-       *Proficient answer:* a model registry stores versioned models with stage labels—staging, production, archived—and metadata for audit; monitoring observes live inputs, outputs, latency, errors, and business metrics continuously. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after model registry; authorization before any side effect or retrieval of restricted data; observability at the transition the ml lifecycle introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* A trained model is an artifact; value and risk emerge from its full operating system.
+**Diagnosis exercise:** The previous model is available but expects the old feature schema. What has to roll back with it?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Restore the compatible feature pipeline or deploy a verified adapter along with the model.
 
 ## Evidence and further study
 

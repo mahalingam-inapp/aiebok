@@ -1,17 +1,17 @@
 # Confidence Calibration
 
-## Context
+## Situation
 
-Map scores to calibrated probabilities.
+Among 100 labeled cases scored near 0.7, only 50 prove positive.
 
-## Solution
+## Apply the pattern
 
-Isotonic regression on held-out set.
+Group predictions from a held-out workload into score ranges and compare the mean score with the observed event frequency.
 
-## Consequences
+## Trade-off
 
-Better thresholds. Data needs.
+Calibration depends on the population and sample size. Ranking quality can stay high while probabilities become unreliable.
 
-## Do not use when
+## Check the result
 
-Ordinal scores enough.
+A report includes the 0.7 expected rate, the 0.5 observed rate, and the bin size. Reevaluate after changing the population.

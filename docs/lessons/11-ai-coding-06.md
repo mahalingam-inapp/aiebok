@@ -4,7 +4,7 @@
 
 ## Objective
 
-Write a problem brief with a non-AI alternative.
+Identify user jobs, workflow constraints, baseline performance, capability fit, failure cost, and measurable value before building.
 
 ## Read
 
@@ -18,18 +18,19 @@ Write a problem brief with a non-AI alternative.
 
 ## Exercise
 
-Apply the chapter insight: Optimize the human outcome, not the amount of AI in the product.
+Draw the existing onboarding process and identify where the delay occurs. Compare a checklist and an assistant using time to verified access and missed approvals.
 
 ## Practice
 
-- Run [lab](../labs/0901-discovering-the-right-problem.md)
+- [Run the matching lab](../labs/0901-discovering-the-right-problem.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. New hires wait 6.5 hours for onboarding. What else do you need to establish before building?
+2. What would you measure for a checklist with a human verifier?
+3. What guardrail distinguishes faster onboarding from missing checks?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Identify the delayed step, who owns it, and what causes the wait.
+    2. Time to productive access, including the verifier's work.
+    3. Count required approvals or provisioning checks that are missing at completion.

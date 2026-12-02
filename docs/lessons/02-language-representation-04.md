@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement TF–IDF and compare it with the included vector lab.
+Move from one-hot vectors, n-grams, TF–IDF, and BM25 to learned dense representations.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement TF–IDF and compare it with the included vector lab.
 
 ## Exercise
 
-Apply the chapter insight: Different representations preserve different relationships; no representation is universally best.
+Add a third document containing the rare term to the toy corpus. Compare its weight before and after. Keep raw term count in the comparison.
 
 ## Practice
 
-- Run [lab](../labs/0304-from-sparse-features-to-embeddings.md)
+- [Run the matching lab](../labs/0304-from-sparse-features-to-embeddings.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. In the toy score, allowance is 3.405 and deadlines is 1.0. Which term has more weight?
+2. A query uses a synonym absent from the source. What happens to a pure term-overlap score for that term?
+3. Which additional test would guard against losing exact identifiers when adding dense retrieval?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Allowance.
+    2. That term contributes no exact overlap.
+    3. Add queries containing exact policy or ticket IDs and compare top-rank correctness against the lexical baseline.

@@ -3,9 +3,11 @@ import json
 from pathlib import Path
 
 from applied_courses import APPLIED_COURSES
+from course_projects import PROJECT_INPUTS
 from course_types import Course, Lecture
 from course_catalog import PATHS, SPECIALIST_PATHS, TECHNICAL_COURSES
 from generate_books import BOOKS, chapter_filename, course_slug, slug
+from intro_lectures import lecture_figure
 from lecture_illustrations import mechanism, render_mechanism
 from lecture_cases import CASES, course_case_intro, lecture_case
 from no_code_courses import NO_CODE_COURSES
@@ -57,6 +59,9 @@ def write_course(course: Course) -> None:
             number += 1
             moment = lecture_case(course.slug, number)
             visual = render_mechanism(mechanism(course.slug, number))
+            illustration = lecture_figure(course.slug, number).strip()
+            if illustration:
+                visual += f"\n\n{illustration}"
             progress = lecture_progress(course.slug, filename, section, number, len(titles))
             navigation = directions(numbered_titles, number)
             jump = lecture_outline(groups, filename)
@@ -146,9 +151,15 @@ def write_course(course: Course) -> None:
 {outline_text}
 {workbook_section}## Course project
 
+### Start here
+
+{PROJECT_INPUTS[course.slug]}
+
+### What to submit
+
 {course.project}
 
-**How to check your project**
+### How to check your work
 
 {course.standard}{resources}
 

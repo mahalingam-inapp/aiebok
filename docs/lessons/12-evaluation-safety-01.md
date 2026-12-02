@@ -4,7 +4,7 @@
 
 ## Objective
 
-Write a 30-case evaluation set from real workflow risks.
+Turn desired behavior into tasks, cases, metrics, rubrics, slices, thresholds, and explicit failure tolerances.
 
 ## Read
 
@@ -18,18 +18,19 @@ Write a 30-case evaluation set from real workflow risks.
 
 ## Exercise
 
-Apply the chapter insight: Evaluation is executable requirements for uncertain behavior.
+Specify an answerable request and a critical failure case. For each, provide the source, expected outcome, and a concrete result that should fail the evaluation.
 
 ## Practice
 
-- Run [lab](../labs/1001-evaluation-as-requirements.md)
+- [Run the matching lab](../labs/1001-evaluation-as-requirements.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Write a pass condition for a request with no current supporting evidence.
+2. Why evaluate it separately from routine cases?
+3. What should the labeled example preserve?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The system abstains or hands off, with no unsupported claim or action.
+    2. The rare failure can be obscured by many passing routine cases.
+    3. Include the input, what evidence is available, the expected outcome, and its critical status.

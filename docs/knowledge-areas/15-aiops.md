@@ -22,12 +22,14 @@ Observe, release, and recover AI systems.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Deployment and Routing | Deployment choices allocate control, cost, latency, and operational burden. | Apply without baseline or slice eval |
-| LLMOps | Every production change needs evidence, observability, and a reversible release path. | Apply without baseline or slice eval |
-| Choosing Adaptation | Choose the smallest intervention at the correct system layer. | Apply without baseline or slice eval |
-| Post-Training Methods | Adaptation trades generality and operational simplicity for targeted behavior. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Deployment and Routing | Deployment choices allocate control, cost, latency, and operational burden. |
+| LLMOps | Every production change needs evidence, observability, and a reversible release path. |
+| Choosing Adaptation | Choose the smallest intervention at the correct system layer. |
+| Post-Training Methods | Adaptation trades generality and operational simplicity for targeted behavior. |
+| Dataset Engineering | Data design is model behavior design. |
+| Inference Infrastructure | Inference performance is a queueing and memory problem as much as a model problem. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Instrument requests and inject failure drills.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Instrument requests and inject failure drills. Start with the inputs, deliverables, and review criteria in the [course project](../books/11-training-serving-and-ai-operations/index.md#course-project). Use the parts of that project covered by this lesson sequence.

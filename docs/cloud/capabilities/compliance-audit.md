@@ -16,13 +16,9 @@ Use in regulated industries deploying copilots.
 | Azure | Activity logs, Purview |
 | Google Cloud | Audit logs, Assured Workloads |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Trace one approved action back to its actor, revision, and policy decision. Show who may read the evidence and how long it is kept.
 
 ## Common pitfalls
 

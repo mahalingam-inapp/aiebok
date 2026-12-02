@@ -1,7 +1,5 @@
 # Qlora
 
-**Purpose:** Reference card for **qlora** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 QLoRA combines quantization of base weights with LoRA adapters for fine-tuning on consumer GPUs.
@@ -10,23 +8,17 @@ QLoRA combines quantization of base weights with LoRA adapters for fine-tuning o
 
 Fine-tune 13B on single 24GB card using 4-bit base plus LoRA adapters.
 
+## Check your understanding
+
+Document quantization config and compare quality versus full-precision LoRA baseline.
+
 ## When to use
 
 Use when behavior must change systematically across many examples and prompts alone cannot reach quality or format targets.
 
-## When not to use
+## Limits
 
 Skip when RAG, better prompts, or routing fix the gap with less regression risk.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Document quantization config and compare quality versus full-precision LoRA baseline.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Document quantization config and compare quality versus full-precision LoRA base
 - Catastrophic forgetting of general capabilities
 - Train-serve skew from preprocessing differences
 
-## Trade-offs
-
-No mechanism is universal. Compare qlora against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare qlora against a simpler baseline on normal, b
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

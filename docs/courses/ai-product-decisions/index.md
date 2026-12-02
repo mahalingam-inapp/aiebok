@@ -32,9 +32,15 @@ AI Literacy or equivalent. No coding required.
 
 ## Course project
 
+### Start here
+
+Use the benefits-form case or name a repeated workflow of your own. Record how users complete it today, propose a limited change, then write the decision you would make if a guardrail failed despite time savings.
+
+### What to submit
+
 Write a proposal for a two-week pilot of an AI feature or workflow.
 
-**How to check your project**
+### How to check your work
 
 State the problem and baseline, compare alternatives, define a success metric and guardrail, and name the reviewer.
 

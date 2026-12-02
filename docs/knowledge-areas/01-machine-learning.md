@@ -22,12 +22,14 @@ Train, validate, and operate predictive systems.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Problems, Data, and Baselines | Most model failures begin as problem or data-definition failures. | Apply without baseline or slice eval |
-| Supervised Learning | The best model is the simplest one that meets the real decision requirement. | Apply without baseline or slice eval |
-| Unsupervised and Representation Learning | Structure found by an algorithm is a hypothesis to validate, not a fact. | Apply without baseline or slice eval |
-| Neural Networks | Neural networks learn compositions of transformations; training adjusts those transformati | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Problems, Data, and Baselines | Most model failures begin as problem or data-definition failures. |
+| Supervised Learning | The best model is the simplest one that meets the real decision requirement. |
+| Unsupervised and Representation Learning | Structure found by an algorithm is a hypothesis to validate, not a fact. |
+| Neural Networks | Neural networks learn compositions of transformations; training adjusts those transformations to reduce loss. |
+| Evaluation and Error Analysis | An aggregate metric can hide the exact population where a system is unsafe or useless. |
+| The ML Lifecycle | A trained model is an artifact; value and risk emerge from its full operating system. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Ship a prediction service with error analysis and monitoring.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Ship a prediction service with error analysis and monitoring. Start with the inputs, deliverables, and review criteria in the [course project](../books/02-machine-learning-systems/index.md#course-project). Use the parts of that project covered by this lesson sequence.

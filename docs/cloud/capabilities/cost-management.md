@@ -16,13 +16,9 @@ Use when token spend is tied to product features.
 | Azure | Cost Management + tags, reservations |
 | Google Cloud | Billing budgets, CUDs, label-based chargeback |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Calculate total inference, retry, and review cost per verified task. Attribute duplicate charges or a change in workload to the correct service or team.
 
 ## Common pitfalls
 

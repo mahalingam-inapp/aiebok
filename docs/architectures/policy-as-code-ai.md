@@ -4,25 +4,14 @@
 
 Automated policy checks on prompts, tools, and outputs.
 
-## Logical components
+## Follow one request
 
-| Component | Responsibility |
-|---|---|
-| Ingress | AuthN/Z, rate limits, request routing |
-| Context | Prompt assembly, memory, retrieval |
-| Model access | Inference routing, caching, fallbacks |
-| Tools | Typed integrations with audit |
-| Validation | Schema, policy, citation checks |
-| Observability | Traces, metrics, eval sampling |
+Resolve the requested effect and user scope → evaluate a versioned policy → allow, deny, or request review.
 
-## Critical decisions
+## Replay a failure
 
-Document ADRs for tenancy, retrieval strategy, model hosting, human oversight, and eval gates.
+The policy service receives missing context or a policy revision it cannot load.
 
-## Failure scenarios
+## Evidence to review
 
-Unauthorized access, stale knowledge, tool abuse, invalid structured output, provider outage, eval blind spots.
-
-## Evaluation
-
-Define component-level and journey-level metrics before choosing vendors or frameworks.
+A protected effect remains blocked and the event records the rule version or a controlled policy error.

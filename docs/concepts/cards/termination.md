@@ -1,7 +1,5 @@
 # Termination
 
-**Purpose:** Reference card for **termination** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Termination criteria stop search, agent loops, or generation when goals are met, budgets exhausted, or progress stalls. Without them, systems loop indefinitely.
@@ -10,23 +8,17 @@ Termination criteria stop search, agent loops, or generation when goals are met,
 
 Stop after five tool calls, success, or three consecutive no-progress iterations.
 
+## Check your understanding
+
+Verify 100% of test runs halt within max_steps and document stop reason distribution.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Verify 100% of test runs halt within max_steps and document stop reason distribution.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Verify 100% of test runs halt within max_steps and document stop reason distribu
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare termination against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +43,3 @@ No mechanism is universal. Compare termination against a simpler baseline on nor
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

@@ -1,7 +1,5 @@
 # Plan Act Observe
 
-**Purpose:** Reference card for **plan act observe** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Plan–act–observe separates choosing the next action, executing it, and recording observations that update state.
@@ -10,24 +8,17 @@ Plan–act–observe separates choosing the next action, executing it, and recor
 
 Agent plans 'create draft', executes, observes 'draft id=7', then plans verification instead of repeating creation.
 
+## Check your understanding
+
+Log each cycle and show observations change subsequent plans, not identical repeats.
+
 ## When to use
 
 Use when tasks require multi-step decisions, tool use, or recovery across variable inputs.
 
-## When not to use
+## Limits
 
 Skip when a deterministic workflow with fixed steps is clearer and safer.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Bound steps, cost, tools, and human approval for side effects.
-
-## Evidence of understanding
-
-Log each cycle and show observations change subsequent plans, not identical repeats.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Log each cycle and show observations change subsequent plans, not identical repe
 - Tool calls with excessive privilege
 - Lost state after partial failures
 
-## Trade-offs
-
-No mechanism is universal. Compare plan act observe against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare plan act observe against a simpler baseline o
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

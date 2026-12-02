@@ -1,7 +1,5 @@
 # Function Calling
 
-**Purpose:** Reference card for **function calling** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Function calling lets models emit structured invocations with typed arguments that runtime code validates and executes.
@@ -10,23 +8,17 @@ Function calling lets models emit structured invocations with typed arguments th
 
 Searching internal docs via a read-only tool returns live titles instead of hallucinated links.
 
+## Check your understanding
+
+Fuzz tool arguments and confirm unauthorized calls fail before side effects.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Fuzz tool arguments and confirm unauthorized calls fail before side effects.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Fuzz tool arguments and confirm unauthorized calls fail before side effects.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare function calling against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare function calling against a simpler baseline o
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

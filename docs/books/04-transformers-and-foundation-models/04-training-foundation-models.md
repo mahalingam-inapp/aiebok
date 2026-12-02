@@ -42,14 +42,6 @@ The transcript collection contains meeting minutes and near-duplicate action-ite
 
 Split by meeting series before creating windows, then deduplicate across splits. Keep evaluation examples from unseen teams and newer recordings. Otherwise a pretraining or fine-tuning comparison can reward memorization of workflow artifacts.
 
-## Learning objectives
-
-- Explain why training foundation models matters using the chapter scenario, not abstract definitions alone.
-- Trace how **pretraining objectives** and **data mixtures** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to mixture of experts.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Pretraining compresses statistical regularities into parameters; it does not create a fact database.
 
@@ -58,8 +50,6 @@ Split by meeting series before creating windows, then deduplicate across splits.
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Training corpus</li><li>Build prediction targets</li><li>Update model</li><li>Check clean held-out data</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Pretraining Objectives
 
@@ -103,8 +93,6 @@ A sparse mixture-of-experts layer routes each token to a subset of expert feed-f
 
 ## Worked example
 
-**Book scenario:** A team must explain why decoding settings change model output and latency.
-
 **Situation:** Leadership asks for compute and data estimates to pretrain a tiny domain language model on internal policies without mistaking pretraining for a fact database.
 
 **Baseline:** Assume memorizing all policies guarantees correct answers at inference.
@@ -119,122 +107,41 @@ A sparse mixture-of-experts layer routes each token to a subset of expert feed-f
 
 ## Follow the code
 
-Run this short Python demonstration of **training foundation models**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "4.4"
-print("chapter hook:", CHAPTER)
 tokens, params, epochs, batch = 10_000_000, 50_000_000, 1, 32
 steps = tokens // (batch * 512)
 ratio = tokens / params
 print({"train_steps_approx": steps, "tokens_per_param": round(ratio, 2)})
 print("note: pretrain learns distributions, not a queryable policy DB")
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/04-attention-sampling.py). The query-aligned value receives more attention, and lower temperature concentrates the sampling distribution.
 
 ## Engineering practice
 
-**Build:** Estimate compute and data requirements for a tiny language model.
+Use the demo's token and batch assumptions to estimate updates for a corpus twice as large. Mark which assumptions would break if many rows were duplicated.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/04-transformers-and-foundation-models.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without pretraining objectives and record quality, latency, and failure cases.
-2. **Mechanism:** Add data mixtures while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when training foundation models earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Draw the path through attention and the feed-forward block. Mark where training computes a loss.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/04-transformers-and-foundation-models.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 4.4 — training foundation models:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0404.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 4.4](../../labs/0404-training-foundation-models.md)
-
-
-## Architecture lens
-
-For a production design in **Transformers and Foundation Models**, make the following explicit for **training foundation models**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns pretraining objectives versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the scaling laws boundary expose? |
-| **Evidence** | Which eval slices prove training foundation models meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the mixture of experts boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does template duplication distort scaling estimates?
-
-??? question "Diagnosis guidance"
-    Effective tokens << raw tokens—inflated capacity estimates.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover pretraining objectives or data mixtures | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | training foundation models is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in mixture of experts without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream pretraining objectives behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Study autoregressive, masked, and sequence-to-sequence objectives; data mixtures; scaling; checkpoints; and mixture-of-experts. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of training foundation models without explicit pretraining objectives.
-- **Today:** Engineering teams implement training foundation models as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but mixture of experts and governance constraints will still require explicit design.
-- **What survives:** Pretraining compresses statistical regularities into parameters; it does not create a fact database.
+[Open lab 4.4](../../labs/0404-training-foundation-models.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why does pretraining not create a reliable fact database?
-2. How does template duplication distort scaling estimates?
-3. What baseline uses retrieval instead of pretraining for policy facts?
+1. A training corpus contains ten million rows but half are duplicate templates. Which figure would you report alongside the raw count?
+2. Can a training objective alone guarantee the answer cites today's policy?
+3. What should a fair comparison against retrieval hold fixed?
 
 ??? question "Answer guidance"
-    Q1: Models interpolate and hallucinate; facts need grounding mechanisms. Q2: Effective tokens << raw tokens—inflated capacity estimates. Q3: RAG over authoritative policy index with same QA eval.
+    1. Report unique or near-duplicate statistics and how the groups were detected.
+    2. No. Verify against the current authoritative source and test whether the claim is supported.
+    3. Use the same dated questions, expected answers, and evaluation rules.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain pretraining objectives without jargon and give a counterexample.**
-       *Proficient answer:* pretraining objectives define self-supervised targets—causal lm, masked lm, denoising—that shape what models learn from raw text. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare data mixtures with mixture of experts using quality, cost, latency, and risk.**
-       *Proficient answer:* data mixtures blend corpora—web, code, books, dialog—at tuned ratios during pretraining; a sparse mixture-of-experts layer routes each token to a subset of expert feed-forward networks and combines their outputs. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after data mixtures; authorization before any side effect or retrieval of restricted data; observability at the transition training foundation models introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Pretraining compresses statistical regularities into parameters; it does not create a fact database.
+**Diagnosis exercise:** Can a training objective alone guarantee the answer cites today's policy?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Verify against the current authoritative source and test whether the claim is supported.
 
 ## Evidence and further study
 

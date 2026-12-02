@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement a small local MCP server and test a hostile client request.
+Understand clients, servers, tools, resources, prompts, discovery, transport, authentication, and protocol security.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement a small local MCP server and test a hostile client request.
 
 ## Exercise
 
-Apply the chapter insight: Protocols standardize capability exchange; they do not remove authorization or trust decisions.
+For a mock MCP resource, record its schema, show one allowed read and one denied read, and identify where scope is derived from authenticated identity.
 
 ## Practice
 
-- Run [lab](../labs/0705-mcp-and-integration-protocols.md)
+- [Run the matching lab](../labs/0705-mcp-and-integration-protocols.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. An MCP server advertises a tool. Can any caller invoke it based on discovery alone?
+2. Where does the decision about a user's allowed resources belong?
+3. What would a safe integration test assert?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. Advertisement describes a capability.
+    2. Enforce authorization at the service or resource boundary using the authenticated identity and trusted policy.
+    3. An allowed call succeeds and the same valid input from an unauthorized caller returns no protected data.

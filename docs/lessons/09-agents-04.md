@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement two patterns and measure coordination overhead.
+Apply planner–executor, supervisor–worker, reviewer, evaluator–optimizer, routing, and human-approval patterns.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement two patterns and measure coordination overhead.
 
 ## Exercise
 
-Apply the chapter insight: Patterns trade flexibility for additional state, calls, latency, and failure surfaces.
+Compare one workflow with a supervisor and two readers for the same small task. List calls, expected handoffs, and how both approaches check the same final fact.
 
 ## Practice
 
-- Run [lab](../labs/0804-agent-patterns.md)
+- [Run the matching lab](../labs/0804-agent-patterns.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A supervisor delegates retrieval to two workers. What should each worker return?
+2. How would an independent reviewer check a critical claim?
+3. Which simpler design should the supervisor pattern be compared with?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. A scoped result with source IDs and an explicit failure status.
+    2. Consult the original authorized evidence and validate the claim against a stated rule.
+    3. One workflow using parallel read-only tools and the same final verification.

@@ -1,17 +1,17 @@
 # Online Canary
 
-## Context
+## Situation
 
-Route small traffic fraction to candidate version.
+A new revision handles a small cohort. Its overall latency is acceptable but it fails on long requests.
 
-## Solution
+## Apply the pattern
 
-Compare live metrics with guardrails.
+Assign the cohort in trusted routing, record the version served, and inspect the predeclared time and quality limits by cohort.
 
-## Consequences
+## Trade-off
 
-Real-world validation. User impact if guardrails fail.
+Small samples can be noisy. Decide how much coverage is required and who can roll back before expanding.
 
-## Do not use when
+## Check the result
 
-Pre-production only testing.
+The long-request failure triggers the stated gate. After rollback, the same request reaches the earlier revision and passes its smoke test.

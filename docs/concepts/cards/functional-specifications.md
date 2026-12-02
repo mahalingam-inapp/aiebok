@@ -1,7 +1,5 @@
 # Functional Specifications
 
-**Purpose:** Reference card for **functional specifications** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Functional specifications describe observable system behavior—inputs, outputs, errors—for builders and testers. They precede implementation and model choice.
@@ -10,23 +8,17 @@ Functional specifications describe observable system behavior—inputs, outputs,
 
 Spec states: given valid invoice PDF, return JSON with vendor, total, date or structured error code.
 
+## Check your understanding
+
+Write acceptance examples as executable tests before coding.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Write acceptance examples as executable tests before coding.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Write acceptance examples as executable tests before coding.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare functional specifications against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare functional specifications against a simpler b
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

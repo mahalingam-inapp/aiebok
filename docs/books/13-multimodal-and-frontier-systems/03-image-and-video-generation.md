@@ -42,14 +42,6 @@ The team creates a period-style reconstruction for a public exhibit. A reader mi
 
 Record and disclose provenance at publication. Evaluate whether the reconstruction supports the intended explanation and whether labeling remains visible when the image is shared or cropped.
 
-## Learning objectives
-
-- Explain why image and video generation matters using the chapter scenario, not abstract definitions alone.
-- Trace how **diffusion** and **conditioning** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to provenance.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Generative quality includes controllability, consistency, provenance, safety, and workflow fit.
 
@@ -58,8 +50,6 @@ Record and disclose provenance at publication. Evaluate whether the reconstructi
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Media brief</li><li>Generate a candidate</li><li>Review constraints, rights and provenance</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Diffusion
 
@@ -103,8 +93,6 @@ Provenance for generated media records model, prompt, timestamp, and user for co
 
 ## Worked example
 
-**Book scenario:** A document system must combine tables, charts, and text without losing source provenance.
-
 **Situation:** Marketing wants AI-generated onboarding welcome videos; brand and legal need controllable, traceable assets.
 
 **Baseline:** Generate clips from prompt only—inconsistent characters and no provenance.
@@ -119,121 +107,40 @@ Provenance for generated media records model, prompt, timestamp, and user for co
 
 ## Follow the code
 
-Run this short Python demonstration of **image and video generation**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "13.3"
-print("chapter hook:", CHAPTER)
 rubric = {"brand_match": 0.9, "safety": 1.0, "provenance": 1.0, "aesthetic": 0.85}
 gates = {"safety": 1.0, "provenance": 1.0}
 release = all(rubric[k] >= gates[k] for k in gates)
 print({"release": release, "scores": rubric})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/13-multimodal-provenance.py). Only evidence above the confidence threshold is emitted, and every output retains source, page, and modality.
 
 ## Engineering practice
 
-**Build:** Design an evaluation rubric for generated campaign assets.
+Score one synthetic generated asset on brand, safety, and provenance. Change the rights status and show whether the same asset can still be released.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without diffusion and record quality, latency, and failure cases.
-2. **Mechanism:** Add conditioning while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when image and video generation earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Define one review gate for a generated asset and one approval condition for an irreversible action.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 13.3 — image and video generation:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1303.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 13.3](../../labs/1303-image-and-video-generation.md)
-
-
-## Architecture lens
-
-For a production design in **Multimodal and Frontier Systems**, make the following explicit for **image and video generation**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns diffusion versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the latent space boundary expose? |
-| **Evidence** | Which eval slices prove image and video generation meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the provenance boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does conditioning differ from post-hoc editing?
-
-??? question "Diagnosis guidance"
-    Conditioning constrains generation upfront.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover diffusion or conditioning | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | image and video generation is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in provenance without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream diffusion behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Study diffusion, conditioning, latent representations, control, evaluation, provenance, copyright, and content safety. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of image and video generation without explicit diffusion.
-- **Today:** Engineering teams implement image and video generation as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but provenance and governance constraints will still require explicit design.
-- **What survives:** Generative quality includes controllability, consistency, provenance, safety, and workflow fit.
+[Open lab 13.3](../../labs/1303-image-and-video-generation.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why does generative quality include provenance and safety?
-2. How does conditioning differ from post-hoc editing?
-3. What generation baseline evaluates prettiness only?
+1. A generated graphic meets its brand target and fails source-rights review. Is it ready to publish?
+2. What evidence belongs with an approved version?
+3. How would you distinguish a failed conditioning request from a later edit?
 
 ??? question "Answer guidance"
-    Q1: Legal and trust require traceability and misuse controls. Q2: Conditioning constrains generation upfront. Q3: Human likes clip with no metadata policy.
+    1. No. Treat source-rights review as a release requirement.
+    2. Record asset source, model and settings where permitted, reviewer, and distribution permission.
+    3. Compare the original generation inputs and output before reviewing the recorded edit history.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain diffusion without jargon and give a counterexample.**
-       *Proficient answer:* diffusion models generate images by iterative denoising from noise, conditioning on text or layout. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare conditioning with provenance using quality, cost, latency, and risk.**
-       *Proficient answer:* conditioning steers generation with extra inputs—text, masks, controlnet edges, brand assets; provenance for generated media records model, prompt, timestamp, and user for copyright and authenticity disputes. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after conditioning; authorization before any side effect or retrieval of restricted data; observability at the transition image and video generation introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Generative quality includes controllability, consistency, provenance, safety, and workflow fit.
+**Diagnosis exercise:** What evidence belongs with an approved version?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Record asset source, model and settings where permitted, reviewer, and distribution permission.
 
 ## Evidence and further study
 

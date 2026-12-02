@@ -16,13 +16,9 @@ Use when retrieval quality depends on a maintained embedding model lifecycle.
 | Azure | Azure OpenAI embeddings, Azure AI Foundry |
 | Google Cloud | Vertex text embedding models |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Encode the same marked records with the old and new versions. Compare the expected source ranks and rebuild a compatible index before switching the query encoder.
 
 ## Common pitfalls
 

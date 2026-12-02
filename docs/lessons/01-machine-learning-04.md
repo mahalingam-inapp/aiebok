@@ -4,7 +4,7 @@
 
 ## Objective
 
-Train a small network and inspect gradients and learning curves.
+Build the mental model of layers, activations, losses, backpropagation, initialization, normalization, and optimization.
 
 ## Read
 
@@ -18,18 +18,19 @@ Train a small network and inspect gradients and learning curves.
 
 ## Exercise
 
-Apply the chapter insight: Neural networks learn compositions of transformations; training adjusts those transformations to reduce loss.
+Compute the displayed output-weight gradient by hand. Change the target in a copy of the fixture and predict the gradient's sign before running it.
 
 ## Practice
 
-- Run [lab](../labs/0204-neural-networks.md)
+- [Run the matching lab](../labs/0204-neural-networks.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. In the demonstration, the hidden activation is 1.0 and the prediction is 1.3. What gradient does it report for the output weight?
+2. An input feature is zero in every training row. What contribution does it make to the first-layer weight gradients?
+3. What would expose a train–serve mismatch on that feature?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. 0.6 in the supplied fixture.
+    2. Its contribution is zero for the data loss. Weight decay may still change the weights.
+    3. Compare feature values and null rates on the same raw examples processed by training and serving.

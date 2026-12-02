@@ -1,17 +1,17 @@
 # Grounded Refusal
 
-## Context
+## Situation
 
-Refuse when retrieval confidence is low.
+The only current policy passage is restricted, and a superseded public passage appears relevant.
 
-## Solution
+## Apply the pattern
 
-Threshold on retrieval score; templated refusal.
+Select authorized, effective passages before drafting. If no allowed evidence supports the answer, return a concise abstention with a handoff.
 
-## Consequences
+## Trade-off
 
-Reduces hallucination. Lower answer rate.
+Overly strict rules can suppress answerable cases. Measure abstentions on clearly answerable and unsupported examples separately.
 
-## Do not use when
+## Check the result
 
-Creative writing tasks.
+The response discloses neither the restricted passage nor the retired answer and offers a permitted next step.

@@ -4,25 +4,14 @@
 
 A/B infra with guardrails for AI features.
 
-## Logical components
+## Follow one request
 
-| Component | Responsibility |
-|---|---|
-| Ingress | AuthN/Z, rate limits, request routing |
-| Context | Prompt assembly, memory, retrieval |
-| Model access | Inference routing, caching, fallbacks |
-| Tools | Typed integrations with audit |
-| Validation | Schema, policy, citation checks |
-| Observability | Traces, metrics, eval sampling |
+Assign eligible users → record task outcomes and review effort → check guardrails → decide whether to expand.
 
-## Critical decisions
+## Replay a failure
 
-Document ADRs for tenancy, retrieval strategy, model hosting, human oversight, and eval gates.
+A candidate saves time by skipping a mandatory approval.
 
-## Failure scenarios
+## Evidence to review
 
-Unauthorized access, stale knowledge, tool abuse, invalid structured output, provider outage, eval blind spots.
-
-## Evaluation
-
-Define component-level and journey-level metrics before choosing vendors or frameworks.
+The approval guardrail blocks expansion and the report includes the human work moved elsewhere.

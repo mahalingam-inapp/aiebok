@@ -4,7 +4,7 @@
 
 ## Objective
 
-Map the enterprise RAG design to AWS and estimate managed-service trade-offs.
+Map foundation models, ML lifecycle, retrieval, serverless compute, containers, workflow, identity, storage, and monitoring to AWS services.
 
 ## Read
 
@@ -18,18 +18,19 @@ Map the enterprise RAG design to AWS and estimate managed-service trade-offs.
 
 ## Exercise
 
-Apply the chapter insight: Start with logical capabilities; use managed services where their constraints match the system.
+Use the example AWS mapping for a synthetic policy assistant. Add a test for which runtime identity can read which record. Keep deployment optional.
 
 ## Practice
 
-- Run [lab](../labs/1203-aws-managed-ai.md)
+- [Run the matching lab](../labs/1203-aws-managed-ai.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. In the example mapping, which AWS service supplies model access and which supplies search?
+2. Does creating an OpenSearch index automatically enforce document permissions?
+3. What deployment evidence would verify the mapped design?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Bedrock supplies model access and OpenSearch supplies search.
+    2. No. Configure and test the application and search authorization path.
+    3. Replay allowed and denied requests with the actual runtime identity and verify the configured region.

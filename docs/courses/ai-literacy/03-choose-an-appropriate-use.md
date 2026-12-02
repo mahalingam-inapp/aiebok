@@ -31,17 +31,26 @@ Begin with a reversible drafting task and arrange a competent review of names, d
 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Candidate tasks</li><li>Compare consequence and reversibility</li><li>Select a reviewed pilot</li></ol>
 
+<figure class="lecture-figure" markdown="1">
+
+![Both tasks can take five minutes to review. A corrected agenda is easy to replace. A payment can be harder to reverse.](../../assets/illustrations/literacy-03.png)
+
+<figcaption>Both tasks can take five minutes to review. A corrected agenda is easy to replace. A payment can be harder to reverse.</figcaption>
+</figure>
+
 ## How it works
 
 Consider the consequences of a wrong answer, how quickly someone can catch it, and whether it can be reversed. Low-stakes drafting can be a good trial when a reviewer understands the source material. Decisions affecting people, money, or safety call for tighter controls and a clear owner.
 
-### Decide how expensive a mistake would be
+### Compare the consequence of the same five-minute mistake
 
-One way to choose a first use is to ask how quickly you would notice a mistake, whether you could undo it, and who would bear the cost. An internal draft is usually easy to inspect before sending. An eligibility decision sent directly to a student can be hard to reverse and can affect what help they receive.
+Imagine a staff agenda and a reimbursement approval. Both take five minutes to review. The agenda lists the wrong room. You can check the booking and replace the document before staff use it. An incorrect approval could pay out money before anyone sees the error. Editing the text afterward would leave the payment to recover.
 
-Match the review to the effect. A volunteer may ask a tool for three alternate phrasings of a known announcement and then select the clearest. A school employee deciding an accommodation needs access to the applicable policy, any case-specific evidence, and someone with authority. A likely-sounding suggestion does not change any of those requirements.
+Ask three questions about a proposed first use. **Who can notice an error?** A colleague with the confirmed room can review the agenda. **What does the error cause?** In one case someone heads to the wrong room. In the other, a system transfers money. **Can the action be reversed?** Editing a draft is straightforward. Recovering a payment may require investigation and approval.
 
-A useful test is to pretend the tool is wrong once. Describe how the person affected would find out, correct the record, and reach the right owner. If the answer is unclear or the action is hard to undo, first narrow the task to preparation or drafting. Revisit automation only when the process can handle the consequences of failure.
+Turn that comparison into a pilot. Give the tool a confirmed booking and ask it to draft an agenda. Keep the draft unpublished. Compare room, time, and audience before sending it. If the booking is missing, let the event owner settle the question.
+
+The same drafting idea can sometimes help in a higher-impact workflow. A tool could organize reimbursement documents or flag an incomplete entry for a person to check. Keep the authorized payment decision with the people and rules already responsible for it.
 
 ## Worked example
 

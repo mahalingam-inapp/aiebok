@@ -25,7 +25,7 @@ TECHNICAL_COURSES = (
         ("Write a support-routing goal and identify an example where a fixed keyword rule misroutes a request.",
          "Trace BFS and A* on the same grid. Record both path length and states expanded.",
          "Assign separate costs to a wrong route and a human review. Specify when review becomes cheaper."),
-        "Cover the route with a blocked cell and compare the path returned by each search. Record when the heuristic saves work.",
+        "Run both searches on the supplied grid. Compare their path lengths and the number of expanded states. To extend the exercise, add a wall outside the start and goal and check whether the two returned lengths still agree.",
         """
 bfs_path, bfs_expanded = bfs()
 astar_path, astar_expanded = astar()

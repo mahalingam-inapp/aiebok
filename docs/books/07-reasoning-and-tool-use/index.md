@@ -32,6 +32,9 @@ For a documented comparison, read [Why GitHub paused queued work](../../casebook
 
 Specify the goal, allowed actions, and stop condition for a small research workflow.
 
+??? success "Compare your answer"
+    For a policy comparison, allow reading and validating dated records, then compare. Stop on both verified records or when the deadline leaves the evidence unresolved.
+
 ### Verification and tool contracts
 
 - [03 · Verification and Critique](03-verification-and-critique.md){ .study-lecture data-lecture="03-verification-and-critique.md" }
@@ -40,6 +43,9 @@ Specify the goal, allowed actions, and stop condition for a small research workf
 **Checkpoint**
 
 Pass a complete plan and then swap two dependent steps. Compare the verifier's decisions.
+
+??? success "Compare your answer"
+    The complete plan passes only when the prerequisites precede dependent steps. The verifier should reject an otherwise complete plan with the order reversed.
 
 ### Integrations and reasoning cost
 
@@ -50,19 +56,30 @@ Pass a complete plan and then swap two dependent steps. Compare the verifier's d
 
 List the minimum tool fields and estimate the budget for one verification retry.
 
+??? success "Compare your answer"
+    For a read-only search, require a query and a verified caller scope. Set a deadline per attempt and count both initial and retry costs against the total.
+
 ## Notebook workshop
 
 Construct a plan that contains every step but places the final review too early. Compare it with the valid plan.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+Only the plan containing every required step in dependency order should pass verification. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/07-planner-verifier.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Build a research workflow with a planner, typed tools, evidence store, verifier, and bounded recovery.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the workbook planner and verifier. Provide two dated snippets, one missing-source case, and one plan with steps out of order. [Download the course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download }.
+
+### What to submit
+
+Submit a bounded research workflow that records its plan, tool results, evidence IDs, and final verified answer or unresolved status.
+
+### How to check your work
+
+The valid plan completes, the misordered plan is rejected, and the missing-source case ends within the declared call budget without an unsupported answer.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Yao et al. — ReAct
 - Primary protocol specifications for the tool interfaces studied
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

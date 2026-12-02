@@ -1,7 +1,5 @@
 # Speech Recognition
 
-**Purpose:** Reference card for **speech recognition** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Speech recognition (ASR) transcribes audio to text with word error rate varying by accent, noise, and domain.
@@ -10,23 +8,17 @@ Speech recognition (ASR) transcribes audio to text with word error rate varying 
 
 Call center ASR feeds ticket summary pipeline with custom vocabulary for product names.
 
+## Check your understanding
+
+Report WER on held-out audio including noisy and accented slices.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Report WER on held-out audio including noisy and accented slices.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Report WER on held-out audio including noisy and accented slices.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare speech recognition against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare speech recognition against a simpler baseline
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

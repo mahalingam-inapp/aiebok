@@ -1,7 +1,5 @@
 # Data Curation
 
-**Purpose:** Reference card for **data curation** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Data curation selects, cleans, and balances training examples for quality over quantity. Garbage data teaches garbage behavior.
@@ -10,23 +8,17 @@ Data curation selects, cleans, and balances training examples for quality over q
 
 Removing toxic and duplicate examples improves fine-tune safety more than doubling raw size.
 
+## Check your understanding
+
+Document inclusion rules and manual audit sample of 100 rows pre-training.
+
 ## When to use
 
 Use when behavior must change systematically across many examples and prompts alone cannot reach quality or format targets.
 
-## When not to use
+## Limits
 
 Skip when RAG, better prompts, or routing fix the gap with less regression risk.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Document inclusion rules and manual audit sample of 100 rows pre-training.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Document inclusion rules and manual audit sample of 100 rows pre-training.
 - Catastrophic forgetting of general capabilities
 - Train-serve skew from preprocessing differences
 
-## Trade-offs
-
-No mechanism is universal. Compare data curation against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare data curation against a simpler baseline on n
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

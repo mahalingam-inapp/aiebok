@@ -1,7 +1,5 @@
 # Human Evaluation
 
-**Purpose:** Reference card for **human evaluation** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Human evaluation labels outputs quality when automation cannot capture nuance or safety. Design for rater training, agreement, and throughput.
@@ -10,24 +8,17 @@ Human evaluation labels outputs quality when automation cannot capture nuance or
 
 Lawyers label contract summaries for legal accuracy on 50 cases monthly.
 
+## Check your understanding
+
+Track inter-rater agreement and adjudicate disagreements with gold committee.
+
 ## When to use
 
 Use before every release, model swap, prompt change, or retrieval index migration.
 
-## When not to use
+## Limits
 
 Skip aggregate-only metrics when slices or safety cases can hide regressions.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Report worst-slice performance, not aggregate alone.
-
-## Evidence of understanding
-
-Track inter-rater agreement and adjudicate disagreements with gold committee.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Track inter-rater agreement and adjudicate disagreements with gold committee.
 - Stale eval sets that no longer match user behavior
 - LLM judges drifting from human standards
 
-## Trade-offs
-
-No mechanism is universal. Compare human evaluation against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare human evaluation against a simpler baseline o
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

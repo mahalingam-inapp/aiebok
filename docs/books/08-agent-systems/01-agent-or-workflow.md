@@ -42,14 +42,6 @@ The notice period and shift duration are fixed. Finding candidates is ambiguous 
 
 Use a fixed workflow for constraints and approval. Bound a model-assisted step to interpreting availability and suggesting candidates. Test each transition without requiring a model call.
 
-## Learning objectives
-
-- Explain why agent or workflow? matters using the chapter scenario, not abstract definitions alone.
-- Trace how **agency** and **workflows** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to control.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Use the least autonomy that handles the uncertainty in the task.
 
@@ -58,8 +50,6 @@ Use a fixed workflow for constraints and approval. Bound a model-assisted step t
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Bounded request</li><li>Compare fixed steps and replanning</li><li>Choose the simplest adequate control</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Agency
 
@@ -103,8 +93,6 @@ Control mechanisms—approvals, rate limits, tool allowlists— constrain agent 
 
 ## Worked example
 
-**Book scenario:** A multi-step task may pause for hours and must resume without repeating side effects.
-
 **Situation:** A multi-step task may pause for hours and must resume without repeating side effects. Product wants an "agent" for employee onboarding; ops wants predictable workflows.
 
 **Baseline:** Hard-coded workflow with 12 steps—breaks when vendor API response order changes.
@@ -119,7 +107,7 @@ Control mechanisms—approvals, rate limits, tool allowlists— constrain agent 
 
 ## Follow the code
 
-Run this short Python demonstration of **agent or workflow?**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 WORKFLOW = ["create_account", "assign_laptop", "grant_access"]
@@ -135,108 +123,31 @@ print("workflow:", run(WORKFLOW, fail_at=1))
 print("agent can resume:", AGENT["replans"])
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/08-agent-state-machine.py). The state machine pauses at approval, resumes after approval, and terminates within the attempt budget.
-
 ## Engineering practice
 
-**Build:** Model the same task as a workflow and as an agent, then compare.
+Write a state table for the example workflow with a pause branch for a failed service. Give one concrete observation that would require changing the plan after recovery.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/08-agent-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without agency and record quality, latency, and failure cases.
-2. **Mechanism:** Add workflows while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when agent or workflow? earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Identify where a fixed workflow is sufficient. Write an invariant for a bounded loop.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/08-agent-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 8.1 — agent or workflow?:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0801.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 8.1](../../labs/0801-agent-or-workflow.md)
-
-
-## Architecture lens
-
-For a production design in **Agent Systems**, make the following explicit for **agent or workflow?**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns agency versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the state machines boundary expose? |
-| **Evidence** | Which eval slices prove agent or workflow? meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the control boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** When is autonomy unnecessary cost?
-
-??? question "Diagnosis guidance"
-    Fully deterministic tasks with stable APIs.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover agency or workflows | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | agent or workflow? is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in control without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream agency behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Define agents by goal-directed action selection in a loop and contrast them with deterministic workflows and single tool calls. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of agent or workflow? without explicit agency.
-- **Today:** Engineering teams implement agent or workflow? as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but control and governance constraints will still require explicit design.
-- **What survives:** Use the least autonomy that handles the uncertainty in the task.
+[Open lab 8.1](../../labs/0801-agent-or-workflow.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. How do agents differ from workflows in handling unexpected observations?
-2. When is autonomy unnecessary cost?
-3. What baseline uses fixed scripts only?
+1. An onboarding workflow has three known steps. Where would you start?
+2. A required account service is down. What does a useful pause record?
+3. What justifies adding dynamic planning?
 
 ??? question "Answer guidance"
-    Q1: Agents replan; workflows need predefined branches. Q2: Fully deterministic tasks with stable APIs. Q3: Static DAG with no replanning.
+    1. Start with a fixed workflow and explicit branches.
+    2. The next step, what succeeded, and who may resume it.
+    3. Evidence that valid cases require changing the order or choosing among tools beyond the scripted branches.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain agency without jargon and give a counterexample.**
-       *Proficient answer:* agency is goal-directed action selection in a loop—observe, decide, act—rather than a single model call. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare workflows with control using quality, cost, latency, and risk.**
-       *Proficient answer:* workflows are deterministic orchestrations with predefined steps, branches, and error handlers; control mechanisms—approvals, rate limits, tool allowlists— constrain agent behavior within safe envelopes. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after workflows; authorization before any side effect or retrieval of restricted data; observability at the transition agent or workflow? introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Use the least autonomy that handles the uncertainty in the task.
+**Diagnosis exercise:** A required account service is down. What does a useful pause record?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    The next step, what succeeded, and who may resume it.
 
 ## Evidence and further study
 

@@ -1,7 +1,5 @@
 # Service Catalog
 
-**Purpose:** Reference card for **service catalog** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Service catalog lists internal AI products—approved models, RAG templates, tools—for self-service discovery.
@@ -10,23 +8,17 @@ Service catalog lists internal AI products—approved models, RAG templates, too
 
 Developer portal shows tier-2 chatbot template with cost estimate and onboarding steps.
 
+## Check your understanding
+
+Track catalog entry usage and time from discovery to first successful API call.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Track catalog entry usage and time from discovery to first successful API call.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Track catalog entry usage and time from discovery to first successful API call.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare service catalog against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare service catalog against a simpler baseline on
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

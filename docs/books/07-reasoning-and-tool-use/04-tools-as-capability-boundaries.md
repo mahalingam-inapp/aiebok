@@ -42,14 +42,6 @@ The clerk’s assistant should be able to retrieve a parcel record but only a hu
 
 Make read and write separate tools with independent authorizations. Confirm the caller and target record at the service boundary. Verify the behavior with clerks who can read but lack filing authority.
 
-## Learning objectives
-
-- Explain why tools as capability boundaries matters using the chapter scenario, not abstract definitions alone.
-- Trace how **function calling** and **tool schemas** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to permissions.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Probabilistic intent must cross a deterministic, authorized boundary before effects occur.
 
@@ -58,8 +50,6 @@ Make read and write separate tools with independent authorizations. Confirm the 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Proposed tool call</li><li>Check capability and arguments</li><li>Execute only the scoped action</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Function Calling
 
@@ -103,8 +93,6 @@ Permissions bind tools and data access to authenticated identities and roles. Mo
 
 ## Worked example
 
-**Book scenario:** A research workflow must plan, call tools, and reject unsupported conclusions.
-
 **Situation:** The research assistant calls external APIs; probabilistic tool arguments must not cause unauthorized writes.
 
 **Baseline:** Pass raw model JSON directly to HTTP client.
@@ -119,7 +107,7 @@ Permissions bind tools and data access to authenticated identities and roles. Mo
 
 ## Follow the code
 
-Run this short Python demonstration of **tools as capability boundaries**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 def search_tool(query: str) -> dict:
@@ -137,108 +125,31 @@ for q in ["budget policy", "", 123]:
 
 **Read the result.** A non-string stays a non-string until validation rejects it. Converting it to a string before the check would hide the invalid input.
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/07-planner-verifier.py). Only the plan containing every required step in dependency order should pass verification.
-
 ## Engineering practice
 
-**Build:** Wrap a read-only API as a typed tool and fuzz its arguments.
+Replay the read-only search tool with a valid string, a blank string, and a list. Record where shape validation rejects a case and describe the separate access check.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without function calling and record quality, latency, and failure cases.
-2. **Mechanism:** Add tool schemas while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when tools as capability boundaries earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Pass a complete plan and then swap two dependent steps. Compare the verifier's decisions.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 7.4 — tools as capability boundaries:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0704.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 7.4](../../labs/0704-tools-as-capability-boundaries.md)
-
-
-## Architecture lens
-
-For a production design in **Reasoning and Tool Use**, make the following explicit for **tools as capability boundaries**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns function calling versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the idempotency boundary expose? |
-| **Evidence** | Which eval slices prove tools as capability boundaries meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the permissions boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do timeouts protect the agent loop?
-
-??? question "Diagnosis guidance"
-    Hung tools exhaust step budget.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover function calling or tool schemas | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | tools as capability boundaries is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in permissions without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream function calling behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Design typed tools, schemas, descriptions, errors, timeouts, idempotency, permissions, and audit records. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of tools as capability boundaries without explicit function calling.
-- **Today:** Engineering teams implement tools as capability boundaries as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but permissions and governance constraints will still require explicit design.
-- **What survives:** Probabilistic intent must cross a deterministic, authorized boundary before effects occur.
+[Open lab 7.4](../../labs/0704-tools-as-capability-boundaries.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why are typed tool boundaries required?
-2. How do timeouts protect the agent loop?
-3. What baseline calls APIs with unvalidated model output?
+1. The search tool needs a nonempty query string. What should happen to a blank or missing value?
+2. If the query is valid but the user lacks access, does passing validation allow the call?
+3. How do you prevent a stalled tool from consuming the entire workflow deadline?
 
 ??? question "Answer guidance"
-    Q1: Effects need authorization and schema enforcement. Q2: Hung tools exhaust step budget. Q3: Direct exec of model-produced shell/HTTP.
+    1. Return a validation error before searching.
+    2. No. Validate input shape and enforce the permission separately.
+    3. Set a per-call timeout and a total deadline. Return a bounded failure or handoff when the budget is exhausted.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain function calling without jargon and give a counterexample.**
-       *Proficient answer:* function calling lets models emit structured invocations with typed arguments that runtime code validates and executes. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare tool schemas with permissions using quality, cost, latency, and risk.**
-       *Proficient answer:* tool schemas define parameter names, types, required fields, and descriptions models use to construct calls; permissions bind tools and data access to authenticated identities and roles. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after tool schemas; authorization before any side effect or retrieval of restricted data; observability at the transition tools as capability boundaries introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Probabilistic intent must cross a deterministic, authorized boundary before effects occur.
+**Diagnosis exercise:** If the query is valid but the user lacks access, does passing validation allow the call?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Validate input shape and enforce the permission separately.
 
 ## Evidence and further study
 

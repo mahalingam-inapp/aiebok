@@ -22,12 +22,14 @@ Apply search, planning, and verification at inference.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Reasoning as Search | Additional inference helps when the task benefits from exploring and rejecting alternative | Apply without baseline or slice eval |
-| Planning | Plans are hypotheses about action sequences and must be updated by observations. | Apply without baseline or slice eval |
-| Verification and Critique | Verification should exploit signals different from those used to generate the answer. | Apply without baseline or slice eval |
-| Tools as Capability Boundaries | Probabilistic intent must cross a deterministic, authorized boundary before effects occur. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Reasoning as Search | Additional inference helps when the task benefits from exploring and rejecting alternatives. |
+| Planning | Plans are hypotheses about action sequences and must be updated by observations. |
+| Verification and Critique | Verification should exploit signals different from those used to generate the answer. |
+| Tools as Capability Boundaries | Probabilistic intent must cross a deterministic, authorized boundary before effects occur. |
+| MCP and Integration Protocols | Protocols standardize capability exchange; they do not remove authorization or trust decisions. |
+| Reasoning-System Economics | Spend additional computation only where expected outcome improvement justifies it. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Build planner–tool–verifier workflow.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Build planner–tool–verifier workflow. Start with the inputs, deliverables, and review criteria in the [course project](../books/07-reasoning-and-tool-use/index.md#course-project). Use the parts of that project covered by this lesson sequence.

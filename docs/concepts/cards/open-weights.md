@@ -1,7 +1,5 @@
 # Open Weights
 
-**Purpose:** Reference card for **open weights** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Open-weights models publish parameters for local deployment, fine-tuning, and inspection—versus API-only access. They shift control, compliance, and operational burden to your team.
@@ -10,23 +8,17 @@ Open-weights models publish parameters for local deployment, fine-tuning, and in
 
 Self-hosting Llama enables air-gapped inference but requires GPU ops and security patching.
 
+## Check your understanding
+
+Document license terms, hardware requirements, and eval parity versus API baseline before adoption.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Document license terms, hardware requirements, and eval parity versus API baseline before adoption.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Document license terms, hardware requirements, and eval parity versus API baseli
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare open weights against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare open weights against a simpler baseline on no
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

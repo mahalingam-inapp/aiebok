@@ -42,14 +42,6 @@ One embedding service falls behind during a reindex. Field staff could still use
 
 Tie each managed dependency to a service boundary and test a reduced-capability path. Compare recovery and observability as part of platform selection, alongside cost and ease of provisioning.
 
-## Learning objectives
-
-- Explain why aws managed ai matters using the chapter scenario, not abstract definitions alone.
-- Trace how **Amazon Bedrock** and **SageMaker** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to cloudwatch and iam.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Start with logical capabilities; use managed services where their constraints match the system.
 
@@ -58,8 +50,6 @@ Tie each managed dependency to a service boundary and test a reduced-capability 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>AWS workload</li><li>Scope a workload IAM role</li><li>Connect Bedrock and approved evidence</li><li>Verify telemetry and recovery</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Amazon Bedrock
 
@@ -103,8 +93,6 @@ CloudWatch and IAM deliver AWS monitoring, alerting, and access control for AI w
 
 ## Worked example
 
-**Book scenario:** An architect must implement the same governed AI capability on different cloud providers.
-
 **Situation:** Organization standardizes on AWS; team maps enterprise RAG design to Bedrock, OpenSearch, Lambda/EKS, IAM, CloudWatch.
 
 **Baseline:** Lift-and-shift generic diagram with wrong service couplings.
@@ -119,121 +107,39 @@ CloudWatch and IAM deliver AWS monitoring, alerting, and access control for AI w
 
 ## Follow the code
 
-Run this short Python demonstration of **aws managed ai**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "12.3"
-print("chapter hook:", CHAPTER)
 mapping = {"models": "Bedrock", "search": "OpenSearch", "compute": "Lambda/EKS", "identity": "IAM"}
 for cap, svc in mapping.items():
     print(f"{cap} -> {svc}")
-print("inspect step", 1)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/12-cloud-capability-map.py). The logical architecture remains stable while provider-specific service names change.
 
 ## Engineering practice
 
-**Build:** Map the enterprise RAG design to AWS and estimate managed-service trade-offs.
+Use the example AWS mapping for a synthetic policy assistant. Add a test for which runtime identity can read which record. Keep deployment optional.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without amazon bedrock and record quality, latency, and failure cases.
-2. **Mechanism:** Add sagemaker while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when aws managed ai earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Compare the AWS and Azure mapping. Identify which identity and data controls require verification.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 12.3 — aws managed ai:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1203.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 12.3](../../labs/1203-aws-managed-ai.md)
-
-
-## Architecture lens
-
-For a production design in **Cloud and Enterprise AI Architecture**, make the following explicit for **aws managed ai**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns amazon bedrock versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the opensearch boundary expose? |
-| **Evidence** | Which eval slices prove aws managed ai meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the cloudwatch and iam boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What trade do managed services impose?
-
-??? question "Diagnosis guidance"
-    Less ops, more coupling and constraint.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover amazon bedrock or sagemaker | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | aws managed ai is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in cloudwatch and iam without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream amazon bedrock behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Map foundation models, ML lifecycle, retrieval, serverless compute, containers, workflow, identity, storage, and monitoring to AWS services. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of aws managed ai without explicit amazon bedrock.
-- **Today:** Engineering teams implement aws managed ai as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but cloudwatch and iam and governance constraints will still require explicit design.
-- **What survives:** Start with logical capabilities; use managed services where their constraints match the system.
+[Open lab 12.3](../../labs/1203-aws-managed-ai.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why start from logical design before naming AWS products?
-2. What trade do managed services impose?
-3. What cloud baseline copies tutorial architecture unchanged?
+1. In the example mapping, which AWS service supplies model access and which supplies search?
+2. Does creating an OpenSearch index automatically enforce document permissions?
+3. What deployment evidence would verify the mapped design?
 
 ??? question "Answer guidance"
-    Q1: Prevents forcing problems into familiar services. Q2: Less ops, more coupling and constraint. Q3: Default serverless RAG blog with no ACL model.
+    1. Bedrock supplies model access and OpenSearch supplies search.
+    2. No. Configure and test the application and search authorization path.
+    3. Replay allowed and denied requests with the actual runtime identity and verify the configured region.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain Amazon Bedrock without jargon and give a counterexample.**
-       *Proficient answer:* amazon bedrock provides managed access to foundation models from multiple providers via unified aws apis with iam integration and private networking. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare SageMaker with CloudWatch and IAM using quality, cost, latency, and risk.**
-       *Proficient answer:* amazon sagemaker covers ml training, tuning, hosting, and monitoring for custom and foundation models on aws; cloudwatch and iam deliver aws monitoring, alerting, and access control for ai workloads—metrics, logs, roles, policies. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after sagemaker; authorization before any side effect or retrieval of restricted data; observability at the transition aws managed ai introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Start with logical capabilities; use managed services where their constraints match the system.
+**Diagnosis exercise:** Does creating an OpenSearch index automatically enforce document permissions?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Configure and test the application and search authorization path.
 
 ## Evidence and further study
 

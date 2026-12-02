@@ -1,17 +1,17 @@
 # Quality Tier Routing
 
-## Context
+## Situation
 
-Premium vs standard model tiers.
+The service handles routine drafts and policy advice. Only one route has met the minimum quality checks for policy advice.
 
-## Solution
+## Apply the pattern
 
-Route by subscription or risk.
+Filter routes by task eligibility and minimum quality before comparing cost. Define a fallback for cases where no route qualifies.
 
-## Consequences
+## Trade-off
 
-Cost control. Perceived unfairness.
+Routing may reduce cost and create uneven service quality. Measure failure rates by workload and affected group.
 
-## Do not use when
+## Check the result
 
-Flat tier product.
+Require the same policy-advice gate for all users. A cheaper tier that fails it cannot serve that task.

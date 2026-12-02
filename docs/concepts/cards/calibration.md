@@ -1,7 +1,5 @@
 # Calibration
 
-**Purpose:** Reference card for **calibration** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Calibration means predicted probabilities align with observed frequencies—70% confidence should be right about 70% of the time. Uncalibrated scores mislead threshold and cost decisions.
@@ -10,24 +8,17 @@ Calibration means predicted probabilities align with observed frequencies—70% 
 
 A medical triage model with miscalibrated probabilities causes undertriage when 0.9 confidence actually means 0.6 accuracy.
 
+## Check your understanding
+
+Plot a reliability diagram and report expected calibration error before setting production thresholds.
+
 ## When to use
 
 Use before every release, model swap, prompt change, or retrieval index migration.
 
-## When not to use
+## Limits
 
 Skip aggregate-only metrics when slices or safety cases can hide regressions.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Report worst-slice performance, not aggregate alone.
-
-## Evidence of understanding
-
-Plot a reliability diagram and report expected calibration error before setting production thresholds.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Plot a reliability diagram and report expected calibration error before setting 
 - Stale eval sets that no longer match user behavior
 - LLM judges drifting from human standards
 
-## Trade-offs
-
-No mechanism is universal. Compare calibration against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -55,4 +43,3 @@ No mechanism is universal. Compare calibration against a simpler baseline on nor
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

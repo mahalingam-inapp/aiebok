@@ -42,14 +42,6 @@ The team reports 30 assistant-generated changes. Twenty were abandoned or rewrit
 
 Include failed attempts and rework in the comparison. Use realistic tasks that cover experience levels and task sizes, then measure accepted changes per reviewer hour and defects discovered after merge.
 
-## Learning objectives
-
-- Explain why experiments, adoption, and value matters using the chapter scenario, not abstract definitions alone.
-- Trace how **A/B testing** and **task success** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to build versus buy.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     A technically impressive feature is not successful until it improves a valued workflow.
 
@@ -58,8 +50,6 @@ Include failed attempts and rework in the comparison. Use realistic tasks that c
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Eligible cohort</li><li>Observe verified use and effort</li><li>Decide whether to expand</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### A/B Testing
 
@@ -103,8 +93,6 @@ Build versus buy weighs custom AI development against vendor APIs and platforms 
 
 ## Worked example
 
-**Book scenario:** A product team must convert a vague AI feature request into testable release evidence.
-
 **Situation:** Leadership asks whether the onboarding assistant improved time-to-productive or merely added AI chrome.
 
 **Baseline:** Launch to 100% users with no measurement plan.
@@ -119,122 +107,49 @@ Build versus buy weighs custom AI development against vendor APIs and platforms 
 
 ## Follow the code
 
-Run this short Python demonstration of **experiments, adoption, and value**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "9.6"
-print("chapter hook:", CHAPTER)
-metrics = {"time_saved": 0.15, "compliance_errors": 0.02, "slice_EU_success": -0.05}
-gates = {"compliance_errors_max": 0.01, "slice_min_success": 0.0}
-blocked = metrics["compliance_errors"] > gates["compliance_errors_max"]
-blocked |= metrics["slice_EU_success"] < gates["slice_min_success"]
-print({"blocked": blocked, "reason": "compliance or slice harm"})
-print("---")
-print("change one input above, predict output, re-run")
+def release(metrics):
+    reasons = []
+    if metrics["missed_approval_rate"] > 0.01:
+        reasons.append("approval errors")
+    if metrics["pilot_group_success_delta"] < 0:
+        reasons.append("pilot group regressed")
+    return {"blocked": bool(reasons), "reasons": reasons}
+
+candidate = {"time_saved": 0.15, "missed_approval_rate": 0.02,
+             "pilot_group_success_delta": -0.05}
+assert release(candidate)["blocked"]
+assert not release({**candidate, "missed_approval_rate": 0, "pilot_group_success_delta": 0})["blocked"]
+print(release(candidate))
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/09-spec-driven-development.py). Both executable acceptance examples pass; changing the abstention behavior should fail the second case.
 
 ## Engineering practice
 
-**Build:** Design a rollout with guardrails and decision thresholds.
+Begin with 15% time savings. Run the release gate with one clean result and one with a missed approval rate above the allowed limit. Record the decision and explain whether your time estimate includes review.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without a/b testing and record quality, latency, and failure cases.
-2. **Mechanism:** Add task success while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when experiments, adoption, and value earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Name a user-facing fallback and a guardrail metric for a pilot.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 9.6 — experiments, adoption, and value:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0906.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 9.6](../../labs/0906-experiments-adoption-and-value.md)
-
-
-## Architecture lens
-
-For a production design in **AI Software and Product Engineering**, make the following explicit for **experiments, adoption, and value**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns a/b testing versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the adoption boundary expose? |
-| **Evidence** | Which eval slices prove experiments, adoption, and value meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the build versus buy boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How can faster completion indicate harm?
-
-??? question "Diagnosis guidance"
-    Users skip safety steps—time down, errors up.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover a/b testing or task success | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | experiments, adoption, and value is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in build versus buy without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream a/b testing behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Measure task success, time, correction effort, retention, adoption, cost, risk, and ROI through staged experiments. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of experiments, adoption, and value without explicit a/b testing.
-- **Today:** Engineering teams implement experiments, adoption, and value as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but build versus buy and governance constraints will still require explicit design.
-- **What survives:** A technically impressive feature is not successful until it improves a valued workflow.
+[Open lab 9.6](../../labs/0906-experiments-adoption-and-value.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is impressive tech not successful until workflow value improves?
-2. How can faster completion indicate harm?
-3. What rollout baseline skips guardrails?
+1. Median task time falls but missed approvals rise. Does the pilot meet a no-missed-approvals guardrail?
+2. What comparison exposes whether review time simply moved to a different team?
+3. Which result would support a limited expansion?
 
 ??? question "Answer guidance"
-    Q1: Value is measured in user outcomes and risk, not features. Q2: Users skip safety steps—time down, errors up. Q3: Big-bang release with vanity metrics only.
+    1. No. The guardrail blocks expansion.
+    2. Include verification, rework, and handoff time for all participating roles.
+    3. Show verified gains within the tested workload while every required guardrail passes.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain A/B testing without jargon and give a counterexample.**
-       *Proficient answer:* a/b testing compares product variants on live users with ethical guardrails and pre-registered metrics. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare task success with build versus buy using quality, cost, latency, and risk.**
-       *Proficient answer:* task success measures whether users completed their intended job with acceptable quality—not click-through on ai features; build versus buy weighs custom ai development against vendor apis and platforms on control, cost, and time-to-value. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after task success; authorization before any side effect or retrieval of restricted data; observability at the transition experiments, adoption, and value introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* A technically impressive feature is not successful until it improves a valued workflow.
+**Diagnosis exercise:** What comparison exposes whether review time simply moved to a different team?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Include verification, rework, and handoff time for all participating roles.
 
 ## Evidence and further study
 

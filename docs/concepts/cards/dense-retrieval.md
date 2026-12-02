@@ -1,7 +1,5 @@
 # Dense Retrieval
 
-**Purpose:** Reference card for **dense retrieval** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Dense retrieval embeds queries and documents into the same vector space and returns nearest neighbors by similarity.
@@ -10,24 +8,17 @@ Dense retrieval embeds queries and documents into the same vector space and retu
 
 A query about 'application unavailable' retrieves 'service is down' without lexical overlap.
 
+## Check your understanding
+
+Build a 30-query eval with paraphrases and hard negatives; report recall@5 and MRR.
+
 ## When to use
 
 Use when answers must cite private or changing documents, identifiers and paraphrases both appear in queries, or model parametric knowledge is insufficient.
 
-## When not to use
+## Limits
 
 Skip when a deterministic query, small fixed FAQ, or fine-tuned behavior already meets requirements with lower ops cost.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Version embedding model, index, and preprocessing together.
-
-## Evidence of understanding
-
-Build a 30-query eval with paraphrases and hard negatives; report recall@5 and MRR.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Build a 30-query eval with paraphrases and hard negatives; report recall@5 and M
 - Stale index after document or embedding model change
 - Cross-tenant leakage when metadata filters are missing
 
-## Trade-offs
-
-No mechanism is universal. Compare dense retrieval against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare dense retrieval against a simpler baseline on
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

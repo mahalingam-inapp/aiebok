@@ -4,7 +4,7 @@
 
 ## Objective
 
-Threat-model an enterprise assistant across trust boundaries.
+Apply authentication, authorization, tenancy, secrets, encryption, residency, lineage, and audit to AI data flows.
 
 ## Read
 
@@ -18,18 +18,19 @@ Threat-model an enterprise assistant across trust boundaries.
 
 ## Exercise
 
-Apply the chapter insight: A model call does not suspend ordinary identity and data-security requirements.
+Draw Alice's permitted and denied query paths across two teams. Show where authentic identity is checked and where the source decision is enforced.
 
 ## Practice
 
-- Run [lab](../labs/1202-identity-data-and-trust-boundaries.md)
+- [Run the matching lab](../labs/1202-identity-data-and-trust-boundaries.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Alice signs in successfully. Does that entitle her to view another team's policy?
+2. Where should tenancy filters get their team identifier?
+3. What should a cross-team test confirm?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. Authentication establishes identity. Authorization checks access.
+    2. Derive it from server-verified identity and policy, not from free-form user input.
+    3. An authorized request returns its team's document and cannot see the other team's evidence.

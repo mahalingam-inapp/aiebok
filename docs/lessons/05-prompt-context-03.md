@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement a context builder with explicit section budgets.
+Assemble instructions, user input, state, evidence, tools, and examples under priority and token constraints.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement a context builder with explicit section budgets.
 
 ## Exercise
 
-Apply the chapter insight: Context is a scarce, ordered working set—not a dumping ground.
+Run the packer twice. Change the budget enough to remove one optional passage, then go below the minimum required size. Record the retained IDs or the failure result.
 
 ## Practice
 
-- Run [lab](../labs/0503-context-construction.md)
+- [Run the matching lab](../labs/0503-context-construction.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The required sections alone exceed the budget. What does the packer in the lesson return?
+2. Why should the source text be counted using the deployed tokenizer before sizing production context?
+3. What should stay fixed when comparing two packing strategies?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. It returns no valid packed result. A caller can shorten the request or hand off.
+    2. Token counts vary by model and settings, and serialization adds overhead.
+    3. Use the same budget, required fields, evidence set, and expected decisions.

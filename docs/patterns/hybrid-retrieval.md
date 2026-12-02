@@ -1,17 +1,17 @@
 # Hybrid Retrieval
 
-## Context
+## Situation
 
-Combine lexical and dense retrievers when queries mix identifiers and paraphrases.
+A policy is known by both its identifier LEAVE-12 and the description 'carry unused days into next year'.
 
-## Solution
+## Apply the pattern
 
-Use reciprocal rank fusion or learned reranking after dual retrieval.
+Run lexical and dense search against the same authorized revision set. Merge results, then check the top candidates and their sources.
 
-## Consequences
+## Trade-off
 
-Better recall across query types. Extra latency, index complexity, tuning burden.
+Adding a channel can improve recall and introduce irrelevant candidates. Compare it with both individual channels on the same labels.
 
-## Do not use when
+## Check the result
 
-Single-method retrieval suffices for uniform query distribution.
+Record the top result for the exact ID and the paraphrase. Show which method retrieved the labeled source for each.

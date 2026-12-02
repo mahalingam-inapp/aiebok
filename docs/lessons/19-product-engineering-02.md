@@ -4,7 +4,7 @@
 
 ## Objective
 
-Prototype a high-risk action flow with preview and approval.
+Design uncertainty, citations, previews, correction, undo, approval, feedback, accessibility, and graceful failure.
 
 ## Read
 
@@ -18,18 +18,19 @@ Prototype a high-risk action flow with preview and approval.
 
 ## Exercise
 
-Apply the chapter insight: Trust grows from control, evidence, and recoverability—not from confident prose.
+Sketch a confirmation panel for one proposed change. Show its exact target and source, a cancel path, and either undo or a clear explanation that the effect is permanent.
 
 ## Practice
 
-- Run [lab](../labs/0905-human-centered-ai-ux.md)
+- [Run the matching lab](../labs/0905-human-centered-ai-ux.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A user is about to approve a generated record. Where should they see supporting evidence?
+2. If the action cannot be undone, what should the interface expose before confirmation?
+3. What could a usability test record?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Place it next to the claim and approval decision.
+    2. The precise effect, target, and relevant uncertainty. Offer review or cancel before applying it.
+    3. Whether users catch a plausible error and can reverse or stop the action without help.

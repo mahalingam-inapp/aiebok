@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement breadth-first search and A* on the same maze.
+Draw a station as a graph. Calculate the fastest route and see how a locked gate changes the answer.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement breadth-first search and A* on the same maze.
 
 ## Exercise
 
-Apply the chapter insight: Reasoning can be viewed as controlled search over possible states or candidate solutions.
+Keep the gate locked and lower the Detour travel time to 9 minutes. Predict and check the chosen route. Compare hop count with travel time.
 
 ## Practice
 
-- Run [lab](../labs/0103-search-planning-and-decisions.md)
+- [Run the matching lab](../labs/0103-search-planning-and-decisions.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Which route wins when the gate is locked and minutes are the objective?
+2. Why does the shortest-hop route differ?
+3. What result should a disconnected graph return?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Ramp–Passage, at 10 minutes.
+    2. Detour has fewer edges but a larger total cost.
+    3. No route, so the caller can seek an alternative.

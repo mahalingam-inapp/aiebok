@@ -36,9 +36,15 @@ Python, JSON, and familiarity with a model-backed application and product discov
 
 ## Course project
 
+### Start here
+
+Use the facilities intake case and local adapter. Replay one valid request, its duplicate, and one malformed request. Show where the manual workflow takes over and what the customer can verify from the retained evidence.
+
+### What to submit
+
 Deliver a pilot for a simulated facilities team. Include the workflow baseline, an adapter, a replay-safe intake path, acceptance evidence, and a handoff.
 
-**How to check your project**
+### How to check your work
 
 Show an accepted request, unverifiable evidence, a temporary dependency failure, and a replay. Record the scope, pilot owner, stop rule, and what the customer needs to operate it.
 

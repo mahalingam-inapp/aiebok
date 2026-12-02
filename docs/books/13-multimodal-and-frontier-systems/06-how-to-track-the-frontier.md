@@ -42,14 +42,6 @@ A new model wins a public image benchmark and fails on faded handwritten entries
 
 Add a small labeled set from the actual archive with a process for checking errors and coverage. Record format, model version, and what reviewers had to correct before deciding which workflow to deploy.
 
-## Learning objectives
-
-- Explain why how to track the frontier matters using the chapter scenario, not abstract definitions alone.
-- Trace how **primary sources** and **benchmarks** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to technology forecasting.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     The durable skill is evaluating claims and mapping new mechanisms to established principles.
 
@@ -58,8 +50,6 @@ Add a small labeled set from the actual archive with a process for checking erro
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Technology claim</li><li>Identify measurement conditions</li><li>Reproduce a useful slice before adoption</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Primary Sources
 
@@ -103,8 +93,6 @@ Technology forecasting estimates when emerging capabilities become production-re
 
 ## Worked example
 
-**Book scenario:** A document system must combine tables, charts, and text without losing source provenance.
-
 **Situation:** Leadership overwhelmed by weekly AI announcements; needs durable process to assess claims affecting onboarding roadmap.
 
 **Baseline:** Adopt every trending technique immediately.
@@ -119,7 +107,7 @@ Technology forecasting estimates when emerging capabilities become production-re
 
 ## Follow the code
 
-Run this short Python demonstration of **how to track the frontier**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 assessment = {
@@ -132,108 +120,31 @@ action = "monitor" if assessment["confidence"] == "low" else "pilot"
 print({"action": action, **assessment})
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/13-multimodal-provenance.py). Only evidence above the confidence threshold is emitted, and every output retains source, page, and modality.
-
 ## Engineering practice
 
-**Build:** Write a one-page frontier assessment with confidence levels.
+Choose a measurable claim, define a matched baseline, and record what would falsify it. Run a local comparison or mark your plan as awaiting measurement.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without primary sources and record quality, latency, and failure cases.
-2. **Mechanism:** Add benchmarks while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when how to track the frontier earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write a falsifiable claim about a new capability and define the baseline and evidence needed.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 13.6 — how to track the frontier:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1306.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 13.6](../../labs/1306-how-to-track-the-frontier.md)
-
-
-## Architecture lens
-
-For a production design in **Multimodal and Frontier Systems**, make the following explicit for **how to track the frontier**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns primary sources versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the ablations boundary expose? |
-| **Evidence** | Which eval slices prove how to track the frontier meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the technology forecasting boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do ablations strengthen evidence?
-
-??? question "Diagnosis guidance"
-    Show which component drives gains—not just headline number.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover primary sources or benchmarks | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | how to track the frontier is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in technology forecasting without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream primary sources behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Develop research literacy, evidence hierarchies, reproduction habits, forecasting, and a review cadence for a fast-moving field. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of how to track the frontier without explicit primary sources.
-- **Today:** Engineering teams implement how to track the frontier as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but technology forecasting and governance constraints will still require explicit design.
-- **What survives:** The durable skill is evaluating claims and mapping new mechanisms to established principles.
+[Open lab 13.6](../../labs/1306-how-to-track-the-frontier.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. What durable skill survives rapid AI change?
-2. How do ablations strengthen evidence?
-3. What tracking baseline follows hype cycles?
+1. A vendor claims a framework is twice as fast. What test condition is missing?
+2. What would a component ablation reveal?
+3. What should your reproduction report if the result does not repeat?
 
 ??? question "Answer guidance"
-    Q1: Evaluating claims and mapping to principles. Q2: Show which component drives gains—not just headline number. Q3: Rewrite stack every launch week.
+    1. Define the baseline, hardware, workload, concurrency, and what interval was timed.
+    2. It estimates the contribution of one changed component under fixed conditions.
+    3. Show your configuration, measured difference, and remaining setup differences that could explain it.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain primary sources without jargon and give a counterexample.**
-       *Proficient answer:* primary sources are original papers, specs, and official docs—not summaries or hype threads—for technical claims. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare benchmarks with technology forecasting using quality, cost, latency, and risk.**
-       *Proficient answer:* benchmarks standardize task comparisons—mmlu, humaneval, beir—but may not reflect your production distribution; technology forecasting estimates when emerging capabilities become production-ready using evidence tiers and uncertainty bounds. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after benchmarks; authorization before any side effect or retrieval of restricted data; observability at the transition how to track the frontier introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* The durable skill is evaluating claims and mapping new mechanisms to established principles.
+**Diagnosis exercise:** What would a component ablation reveal?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    It estimates the contribution of one changed component under fixed conditions.
 
 ## Evidence and further study
 

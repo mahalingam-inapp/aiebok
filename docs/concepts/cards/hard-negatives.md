@@ -1,7 +1,5 @@
 # Hard Negatives
 
-**Purpose:** Reference card for **hard negatives** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Hard negatives are plausible but incorrect passages that confuse retrievers—essential for training and evaluation realism. Easy negatives inflate metrics.
@@ -10,23 +8,17 @@ Hard negatives are plausible but incorrect passages that confuse retrievers—es
 
 A chunk about vacation policy is a hard negative for a sick-leave query sharing HR vocabulary.
 
+## Check your understanding
+
+Include at least three hard negatives per query in eval sets and report recall drop versus easy-only sets.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Include at least three hard negatives per query in eval sets and report recall drop versus easy-only sets.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Include at least three hard negatives per query in eval sets and report recall d
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare hard negatives against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare hard negatives against a simpler baseline on 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

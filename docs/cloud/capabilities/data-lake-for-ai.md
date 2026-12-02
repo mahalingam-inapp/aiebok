@@ -16,13 +16,9 @@ Use when datasets are large and shared across teams.
 | Azure | ADLS Gen2 + Unity catalog patterns |
 | Google Cloud | GCS + BigQuery external tables |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Register a dated source and one derived dataset. Record who can read them and show how lineage identifies both when a record must be removed.
 
 ## Common pitfalls
 

@@ -1,12 +1,14 @@
 """Lab 1.6: Engineering with Uncertainty"""
 
-scores = [0.92, 0.61, 0.48, 0.33]
-COST = {"fp": 200, "fn": 50000}
-def observed_cost(threshold):
-    decisions = [s >= threshold for s in scores]
-    truth = [True, True, False, False]
-    fp = sum(d and not t for d, t in zip(decisions, truth))
-    fn = sum(not d and t for d, t in zip(decisions, truth))
-    return fp * COST["fp"] + fn * COST["fn"]
-for t in [0.5, 0.6, 0.7, 0.8]:
-    print(f"threshold={t} observed_cost={observed_cost(t)}")
+reports = [(0.92, True), (0.61, True), (0.48, False), (0.33, False)]
+
+def count_cost(threshold):
+    unnecessary = sum(score >= threshold and not urgent for score, urgent in reports)
+    missed = sum(score < threshold and urgent for score, urgent in reports)
+    return unnecessary, missed, 2 * unnecessary + 20 * missed
+
+for threshold in (0.30, 0.50, 0.70, 0.95):
+    print(threshold, count_cost(threshold))
+assert count_cost(0.30) == (2, 0, 4)
+assert count_cost(0.50) == (0, 0, 0)
+assert count_cost(0.70) == (0, 1, 20)

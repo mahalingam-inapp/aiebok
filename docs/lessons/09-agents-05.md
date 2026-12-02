@@ -4,7 +4,7 @@
 
 ## Objective
 
-Split a research task across workers and compare with one-agent parallel tools.
+Study delegation, role boundaries, communication, shared state, consensus, conflict, security, and why many tasks do not need multiple agents.
 
 ## Read
 
@@ -18,18 +18,19 @@ Split a research task across workers and compare with one-agent parallel tools.
 
 ## Exercise
 
-Apply the chapter insight: More agents increase organizational complexity faster than raw capability.
+Replay the two conflicting policy caps. Add the version and source of each value, and return a review result when there is no controlling source.
 
 ## Practice
 
-- Run [lab](../labs/0805-multi-agent-systems.md)
+- [Run the matching lab](../labs/0805-multi-agent-systems.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Two workers report 240 and 300 for one policy cap. Should the aggregator average them?
+2. What information makes the disagreement resolvable?
+3. What should the system do while the conflict is unresolved?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The numbers are competing factual claims.
+    2. Record the source version, extracted passage, and worker identity for each.
+    3. Withhold the action and send the evidence to review.

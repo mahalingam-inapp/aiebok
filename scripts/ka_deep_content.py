@@ -73,9 +73,9 @@ def render_ka_page(spec: tuple[str, str, str, int, str, list[str], list[int]]) -
         )
 
     mechanisms = []
-    for ch_no in lesson_indices[:4]:
+    for ch_no in lesson_indices:
         ch = book["chapters"][ch_no - 1]
-        mechanisms.append(f"| {ch[0]} | {ch[4][:90]} | Apply without baseline or slice eval |")
+        mechanisms.append(f"| {ch[0]} | {ch[4]} |")
 
     mech_table = "\n".join(mechanisms)
 
@@ -98,8 +98,8 @@ def render_ka_page(spec: tuple[str, str, str, int, str, list[str], list[int]]) -
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
+| Lecture | Engineering idea |
+|---|---|
 {mech_table}
 
 ## Core topics
@@ -119,11 +119,7 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-{project}
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+{project} Start with the inputs, deliverables, and review criteria in the [course project](../books/{book_slug}/index.md#course-project). Use the parts of that project covered by this lesson sequence.
 """
 
 

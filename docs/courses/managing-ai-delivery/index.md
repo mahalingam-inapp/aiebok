@@ -32,9 +32,15 @@ AI Product Decisions or equivalent. No coding required.
 
 ## Course project
 
+### Start here
+
+Use the meeting-summary pilot. Write a launch note and simulate a summary being shared with the wrong audience. Record who pauses the pilot, what manual process resumes, and what evidence permits a restart.
+
+### What to submit
+
 Prepare a launch decision for a pilot and practice responding to one simulated incident.
 
-**How to check your project**
+### How to check your work
 
 Name an owner, affected groups, approval evidence, pause criteria, and rollback or fallback procedure.
 

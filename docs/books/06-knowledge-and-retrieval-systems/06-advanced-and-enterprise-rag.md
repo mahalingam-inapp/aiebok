@@ -42,14 +42,6 @@ A finance-only reviewer note explains an exception. A regular employee should se
 
 Apply access controls before retrieval or context assembly and maintain separate verification cases per role. Review caches, indexing refresh, and logs because an answer can be correct while evidence crosses an audience boundary.
 
-## Learning objectives
-
-- Explain why advanced and enterprise rag matters using the chapter scenario, not abstract definitions alone.
-- Trace how **Graph RAG** and **multi-hop retrieval** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to freshness.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Advanced orchestration cannot compensate for weak data, retrieval, authorization, or evaluation.
 
@@ -58,8 +50,6 @@ Apply access controls before retrieval or context assembly and maintain separate
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Trusted identity and current policy</li><li>Enforce scope at query time</li><li>Trace access and retrieval</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Graph Rag
 
@@ -103,8 +93,6 @@ Freshness policies define acceptable document age, re-ingest cadence, and TTL fo
 
 ## Worked example
 
-**Book scenario:** An enterprise assistant must answer from authorized policies and cite the exact passages used.
-
 **Situation:** Enterprise RAG must support multi-hop questions, tenant isolation, and adaptive retrieval while staying within cost caps.
 
 **Baseline:** Single-pass retrieve-then-generate for every query—expensive on simple lookups.
@@ -119,11 +107,9 @@ Freshness policies define acceptable document age, re-ingest cadence, and TTL fo
 
 ## Follow the code
 
-Run this short Python demonstration of **advanced and enterprise rag**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "6.6"
-print("chapter hook:", CHAPTER)
 routes = {"simple": {"hops": 1, "cost": 1}, "multi": {"hops": 3, "cost": 4}}
 def adaptive(query):
     return "multi" if "and also" in query or "depending on" in query else "simple"
@@ -131,112 +117,33 @@ queries = ["PTO cap?", "PTO cap and carryover depending on tenure"]
 for q in queries:
     r = adaptive(q)
     print({"query": q, "route": r, "cost_units": routes[r]["cost"]})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/06-hybrid-rag.py). Documents appearing high in both rankings receive the strongest reciprocal-rank-fusion scores.
 
 ## Engineering practice
 
-**Build:** Complete the enterprise RAG architecture studio and threat model.
+Use the single-limit and tenure-dependent questions from the demo. Compare the chosen route and cost and specify a case where the cheap route should hand off.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/06-knowledge-and-retrieval-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without graph rag and record quality, latency, and failure cases.
-2. **Mechanism:** Add multi-hop retrieval while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when advanced and enterprise rag earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Define pass cases for authorized evidence, no relevant evidence, and a citation to the wrong passage.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/06-knowledge-and-retrieval-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 6.6 — advanced and enterprise rag:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0606.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 6.6](../../labs/0606-advanced-and-enterprise-rag.md)
-
-
-## Architecture lens
-
-For a production design in **Knowledge and Retrieval Systems**, make the following explicit for **advanced and enterprise rag**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns graph rag versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the adaptive rag boundary expose? |
-| **Evidence** | Which eval slices prove advanced and enterprise rag meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the freshness boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** When is adaptive retrieval worth the routing complexity?
-
-??? question "Diagnosis guidance"
-    When simple queries dominate and multi-hop slice is small but costly.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover graph rag or multi-hop retrieval | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | advanced and enterprise rag is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in freshness without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream graph rag behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Study graph, multi-hop, adaptive, and agentic retrieval together with tenancy, freshness, security, resilience, and cost. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of advanced and enterprise rag without explicit graph rag.
-- **Today:** Engineering teams implement advanced and enterprise rag as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but freshness and governance constraints will still require explicit design.
-- **What survives:** Advanced orchestration cannot compensate for weak data, retrieval, authorization, or evaluation.
+[Open lab 6.6](../../labs/0606-advanced-and-enterprise-rag.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why cannot orchestration compensate for weak authorization or data?
-2. When is adaptive retrieval worth the routing complexity?
-3. What baseline always runs Graph RAG?
+1. A policy question needs both a tenure rule and a carryover limit. Why might the simple path fail?
+2. Which comparison would justify routing just those questions to the more expensive path?
+3. What condition must both paths enforce before generation?
 
 ??? question "Answer guidance"
-    Q1: Bad ACLs, missing docs, or broken ingestion need foundational fixes. Q2: When simple queries dominate and multi-hop slice is small but costly. Q3: Maximum pipeline for every query regardless of complexity.
+    1. One retrieved passage may supply only one of the two facts.
+    2. Check both paths on the same single-source and multi-source questions, measuring answer support and extra cost.
+    3. Use only evidence the requester is authorized to see.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain Graph RAG without jargon and give a counterexample.**
-       *Proficient answer:* graph rag combines knowledge graphs with retrieval so multi-hop relations traverse explicit edges. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare multi-hop retrieval with freshness using quality, cost, latency, and risk.**
-       *Proficient answer:* multi-hop retrieval gathers evidence across sequential lookups when no single passage contains the answer; freshness policies define acceptable document age, re-ingest cadence, and ttl for cached answers. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after multi-hop retrieval; authorization before any side effect or retrieval of restricted data; observability at the transition advanced and enterprise rag introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Advanced orchestration cannot compensate for weak data, retrieval, authorization, or evaluation.
+**Diagnosis exercise:** Which comparison would justify routing just those questions to the more expensive path?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Check both paths on the same single-source and multi-source questions, measuring answer support and extra cost.
 
 ## Evidence and further study
 

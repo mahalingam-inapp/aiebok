@@ -34,9 +34,15 @@ Basic language-model decoding, held-out evaluation, and Python.
 
 ## Course project
 
+### Start here
+
+Reuse the same easy and hard cases for the single-pass, expensive, and cascade routes. Count both attempts for escalated requests. Show a verifier rejection that ends in a bounded fallback.
+
+### What to submit
+
 Deliver a paired inference evaluation with a default, an escalation policy, and a bounded fallback.
 
-**How to check your project**
+### How to check your work
 
 Report quality, p95 latency, cost per verified success, and the escalation rate separately. Keep model and serving configurations versioned.
 

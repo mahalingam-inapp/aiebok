@@ -1,7 +1,5 @@
 # Lora
 
-**Purpose:** Reference card for **lora** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 LoRA fine-tunes low-rank adapter matrices in attention layers, reducing trainable parameters versus full fine-tuning.
@@ -10,23 +8,17 @@ LoRA fine-tunes low-rank adapter matrices in attention layers, reducing trainabl
 
 7B model with LoRA learns domain tone on one GPU while base weights stay frozen.
 
+## Check your understanding
+
+Report eval uplift, training cost, and adapter version at inference.
+
 ## When to use
 
 Use when behavior must change systematically across many examples and prompts alone cannot reach quality or format targets.
 
-## When not to use
+## Limits
 
 Skip when RAG, better prompts, or routing fix the gap with less regression risk.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Report eval uplift, training cost, and adapter version at inference.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Report eval uplift, training cost, and adapter version at inference.
 - Catastrophic forgetting of general capabilities
 - Train-serve skew from preprocessing differences
 
-## Trade-offs
-
-No mechanism is universal. Compare lora against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare lora against a simpler baseline on normal, bo
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

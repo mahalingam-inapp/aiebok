@@ -1,36 +1,9 @@
 """Extended readings for no-code and applied courses, in lecture order."""
 
+from intro_lectures import LITERACY_READINGS
+
 READINGS = {
-    "ai-literacy": (
-        """### Start with the operation the tool performs
-
-Imagine three buttons in a school office. One sends a closure notice to every parent on a list. Another estimates how many calls the office might receive. A third drafts an answer to a parent’s question. The first follows a rule, the second estimates an unknown quantity, and the third generates text. All three can be useful in one workflow, but each can fail in a different way.
-
-A rule works only as well as the condition and data it receives. A prediction needs examples or measurements that have some relation to the future. A generated draft may sound right even when the tool had no access to the fact it describes. Classify the job before choosing the tool so you know what to check.
-
-When a school worker uses a model to simplify a confirmed notice, the original notice remains the evidence. Compare the dates and instructions in both versions. If the job changes to estimating when a repair will finish, a draft about the repair cannot stand in for a prediction from the facilities team. In your own workflow, name the source, the operation, and the person who ultimately makes the decision.""",
-        """### Separate a claim from the wording around it
-
-A model can produce a likely continuation of a sentence without checking the world. If its input says there will be an update tomorrow, it may fill in the more familiar idea that the school reopens tomorrow. The same behavior helps it write smoothly in routine cases. Fluency therefore provides little evidence that a particular detail is true.
-
-Underline what a reader might act on. Dates, locations, amounts, rules, and commitments are often more important than a stylistic problem. Compare each claim with the source and ask whether the source is both current and authoritative for that decision. A link should support the exact claim in the draft. A link to a general school page does not establish a reopening time.
-
-When a source is incomplete, keep that gap visible. “We will share another update at 9 a.m.” tells families what to do without implying that classes resume at 9. Try looking for uncertainty that changed form: pending became confirmed, estimate became promise, or possibility became instruction. Those transformations often matter more than grammar.""",
-        """### Decide how expensive a mistake would be
-
-One way to choose a first use is to ask how quickly you would notice a mistake, whether you could undo it, and who would bear the cost. An internal draft is usually easy to inspect before sending. An eligibility decision sent directly to a student can be hard to reverse and can affect what help they receive.
-
-Match the review to the effect. A volunteer may ask a tool for three alternate phrasings of a known announcement and then select the clearest. A school employee deciding an accommodation needs access to the applicable policy, any case-specific evidence, and someone with authority. A likely-sounding suggestion does not change any of those requirements.
-
-A useful test is to pretend the tool is wrong once. Describe how the person affected would find out, correct the record, and reach the right owner. If the answer is unclear or the action is hard to undo, first narrow the task to preparation or drafting. Revisit automation only when the process can handle the consequences of failure.""",
-        """### Minimize the data before you think about the prompt
-
-Start with a copy of the task description, then list the facts the tool actually needs. For a closure announcement, the date, building, and audience category are enough. A spreadsheet with family names, email addresses, accessibility needs, and pickup arrangements adds exposure without improving the public draft.
-
-Removing names is only one step. A unique combination of class, date, and event can still point to a specific child. A substitute example is often easier to verify: write a fictitious situation with the same form and no real personal details, then adapt the output privately. Follow your organization’s rules for which tools can handle which classes of information.
-
-Checking the input and checking the output are separate jobs. An approved input might still produce a draft with inappropriate inferred details. Before sharing it, read it as the intended audience would and ask whether it reveals anything they do not need to know. Assign that check to a person, rather than relying on a line in the prompt.""",
-    ),
+    "ai-literacy": LITERACY_READINGS,
     "using-ai-at-work": (
         """### A brief has a purpose and an acceptance test
 

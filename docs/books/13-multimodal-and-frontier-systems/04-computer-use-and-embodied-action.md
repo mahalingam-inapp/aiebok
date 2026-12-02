@@ -42,14 +42,6 @@ An experimental tool proposes editing an archive entry after spotting an apparen
 
 Make inspection read-only by default. Put the proposed change and supporting evidence in front of an authorized reviewer. Check recoverability and expected state before applying an approved edit.
 
-## Learning objectives
-
-- Explain why computer use and embodied action matters using the chapter scenario, not abstract definitions alone.
-- Trace how **computer use** and **visual grounding** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to robotics interfaces.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Acting through interfaces adds uncertainty and irreversible side effects to ordinary agent loops.
 
@@ -58,8 +50,6 @@ Make inspection read-only by default. Put the proposed change and supporting evi
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Observed state</li><li>Propose an interface action</li><li>Validate against allowed scope</li><li>Verify outcome</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Computer Use
 
@@ -103,8 +93,6 @@ Robotics interfaces connect AI planners to sensors and actuators with safety int
 
 ## Worked example
 
-**Book scenario:** A document system must combine tables, charts, and text without losing source provenance.
-
 **Situation:** Prototype automates browser-based benefits enrollment; wrong click is hard to reverse.
 
 **Baseline:** Agent clicks immediately from model coordinates—misclicks enroll wrong plan.
@@ -119,11 +107,9 @@ Robotics interfaces connect AI planners to sensors and actuators with safety int
 
 ## Follow the code
 
-Run this short Python demonstration of **computer use and embodied action**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "13.4"
-print("chapter hook:", CHAPTER)
 actions = [
     {"type": "click_semantic", "target": "Submit enrollment", "risk": "high"},
     {"type": "click_xy", "x": 120, "y": 400, "risk": "high"},
@@ -131,112 +117,33 @@ actions = [
 for a in actions:
     needs_confirm = a["risk"] == "high"
     print(a["type"], "confirm:", needs_confirm)
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/13-multimodal-provenance.py). Only evidence above the confidence threshold is emitted, and every output retains source, page, and modality.
 
 ## Engineering practice
 
-**Build:** Design a safe browser task with confirmation and recovery.
+On a mock interface, specify a reversible preview and a state-changing confirmation. Show what information an approver sees and when an interrupted effect can be retried.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without computer use and record quality, latency, and failure cases.
-2. **Mechanism:** Add visual grounding while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when computer use and embodied action earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Define one review gate for a generated asset and one approval condition for an irreversible action.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/13-multimodal-and-frontier-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 13.4 — computer use and embodied action:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1304.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 13.4](../../labs/1304-computer-use-and-embodied-action.md)
-
-
-## Architecture lens
-
-For a production design in **Multimodal and Frontier Systems**, make the following explicit for **computer use and embodied action**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns computer use versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the action spaces boundary expose? |
-| **Evidence** | Which eval slices prove computer use and embodied action meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the robotics interfaces boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does recovery work when UI layout shifts?
-
-??? question "Diagnosis guidance"
-    Re-ground elements, rewind to last checkpoint.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover computer use or visual grounding | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | computer use and embodied action is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in robotics interfaces without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream computer use behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Model perception–action loops, UI grounding, coordinate and semantic actions, recovery, permissions, and physical-world constraints. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of computer use and embodied action without explicit computer use.
-- **Today:** Engineering teams implement computer use and embodied action as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but robotics interfaces and governance constraints will still require explicit design.
-- **What survives:** Acting through interfaces adds uncertainty and irreversible side effects to ordinary agent loops.
+[Open lab 13.4](../../labs/1304-computer-use-and-embodied-action.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why do interface actions add irreversible risk?
-2. How does recovery work when UI layout shifts?
-3. What computer-use baseline clicks without confirmation?
+1. A confirmation screen moves after a UI redesign. Should a dry-run harness replay saved coordinates?
+2. What should happen before a synthetic confirmation would change state?
+3. How can recovery avoid repeating an already completed action?
 
 ??? question "Answer guidance"
-    Q1: UI actions change real account state. Q2: Re-ground elements, rewind to last checkpoint. Q3: Raw coordinate agent on production HR portal.
+    1. No. Resolve the intended control again using its label or structure and verify the page.
+    2. Show the target and proposed action, require explicit approval, and record the outcome.
+    3. Inspect the resulting state or use a durable idempotency key before retrying.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain computer use without jargon and give a counterexample.**
-       *Proficient answer:* computer use agents perceive screens and emit mouse/keyboard actions to complete software tasks. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare visual grounding with robotics interfaces using quality, cost, latency, and risk.**
-       *Proficient answer:* visual grounding links language to regions or objects in images—pointing, bounding boxes, ui elements; robotics interfaces connect ai planners to sensors and actuators with safety interlocks and real-time constraints. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after visual grounding; authorization before any side effect or retrieval of restricted data; observability at the transition computer use and embodied action introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Acting through interfaces adds uncertainty and irreversible side effects to ordinary agent loops.
+**Diagnosis exercise:** What should happen before a synthetic confirmation would change state?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Show the target and proposed action, require explicit approval, and record the outcome.
 
 ## Evidence and further study
 

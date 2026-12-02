@@ -4,25 +4,14 @@
 
 Bounded agents with tools, checkpoints, and approval gates.
 
-## Logical components
+## Follow one request
 
-| Component | Responsibility |
-|---|---|
-| Ingress | AuthN/Z, rate limits, request routing |
-| Context | Prompt assembly, memory, retrieval |
-| Model access | Inference routing, caching, fallbacks |
-| Tools | Typed integrations with audit |
-| Validation | Schema, policy, citation checks |
-| Observability | Traces, metrics, eval sampling |
+Accept a bounded goal → persist a plan → check approval → run a permitted tool → record its result.
 
-## Critical decisions
+## Replay a failure
 
-Document ADRs for tenancy, retrieval strategy, model hosting, human oversight, and eval gates.
+A worker restarts just after the tool applies an effect.
 
-## Failure scenarios
+## Evidence to review
 
-Unauthorized access, stale knowledge, tool abuse, invalid structured output, provider outage, eval blind spots.
-
-## Evaluation
-
-Define component-level and journey-level metrics before choosing vendors or frameworks.
+The stored state resumes the same step, and a stable request key yields exactly one destination record.

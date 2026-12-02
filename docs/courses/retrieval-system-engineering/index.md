@@ -36,9 +36,15 @@ Python, embedding similarity, and basic information retrieval and RAG.
 
 ## Course project
 
+### Start here
+
+Use the policy fixture and its version identifiers. Replay an exact query, a paraphrase, a superseded source, and a question with no usable passage. Record separate ranking results and the final cited passage or abstention.
+
+### What to submit
+
 Deliver a policy-search pipeline with versioned ingestion, separate lexical and dense retrieval, reranking, and a cited response or abstention.
 
-**How to check your project**
+### How to check your work
 
 On labeled queries, report recall and first-relevant-rank results for three configurations. Detect a stale revision, a restricted passage, and a proposed citation outside the retrieved set.
 

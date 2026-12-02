@@ -1,7 +1,5 @@
 # Identity
 
-**Purpose:** Reference card for **identity** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Identity establishes who users and services are—SSO, service principals, workload identity—for AI data access.
@@ -10,23 +8,17 @@ Identity establishes who users and services are—SSO, service principals, workl
 
 Employee SSO identity flows to retrieval filters and audit logs on every query.
 
+## Check your understanding
+
+Verify deprovisioned user loses model and index access within one hour.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Verify deprovisioned user loses model and index access within one hour.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Verify deprovisioned user loses model and index access within one hour.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare identity against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare identity against a simpler baseline on normal
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

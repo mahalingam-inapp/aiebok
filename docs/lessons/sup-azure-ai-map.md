@@ -18,14 +18,8 @@ Translate capabilities to Azure services.
 
 ## Exercise
 
-Map one architecture to Azure SKUs.
+Map one architecture to Azure services and identify the access checks.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Map model access, search, runtime, and identity separately. Say where the trusted Entra group claim becomes a document access filter.

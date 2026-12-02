@@ -1,7 +1,5 @@
 # Context Traces
 
-**Purpose:** Reference card for **context traces** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Context traces log the assembled prompt sections, token counts, and sources for debugging and compliance. They make probabilistic failures reproducible.
@@ -10,23 +8,17 @@ Context traces log the assembled prompt sections, token counts, and sources for 
 
 Replaying a failed answer with its trace shows whether retrieval or ranking dropped the key passage.
 
+## Check your understanding
+
+Sample 1% of requests with full traces retained for 30 days minimum.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Sample 1% of requests with full traces retained for 30 days minimum.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Sample 1% of requests with full traces retained for 30 days minimum.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare context traces against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare context traces against a simpler baseline on 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

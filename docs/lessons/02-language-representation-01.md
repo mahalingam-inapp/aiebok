@@ -4,7 +4,7 @@
 
 ## Objective
 
-Annotate ten ambiguous requests with possible interpretations and missing context.
+Explore ambiguity, reference, syntax, semantics, pragmatics, intent, and the dependence of meaning on context and shared knowledge.
 
 ## Read
 
@@ -18,18 +18,19 @@ Annotate ten ambiguous requests with possible interpretations and missing contex
 
 ## Exercise
 
-Apply the chapter insight: Language is not a string-processing problem; it is communication under context and assumptions.
+Write two interpretations for “Can I roll PTO?” and one clarification request. Add an exact policy-ID query and a paraphrase with the same expected source.
 
 ## Practice
 
-- Run [lab](../labs/0301-why-language-is-hard.md)
+- [Run the matching lab](../labs/0301-why-language-is-hard.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A search box receives “Can I roll PTO?” What information is the user likely seeking?
+2. A new employee does not know what “PTO” means. Is the missing information a grammatical problem?
+3. What two queries would you keep in a test set for the same policy?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Whether unused paid time off can carry over.
+    2. No. The terms lack shared organizational context.
+    3. Use both “PTO rollover” and “What happens to unused vacation days next year?” with the same expected source.

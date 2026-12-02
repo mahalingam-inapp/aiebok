@@ -1,15 +1,20 @@
 """Generate starter notebooks and downloadable technical course workbooks."""
 from __future__ import annotations
 
+from base64 import b64encode
 import json
 from pathlib import Path
 
 from applied_courses import APPLIED_COURSES
-from chapter_catalog import get_knowledge_check, get_worked_example
+from chapter_catalog import get_worked_example
+from chapter_enrichments import check_parts
 from course_catalog import TECHNICAL_COURSES
+from course_checkpoints import CHECKPOINT_GUIDANCE
+from course_projects import PROJECT_INPUTS, TECHNICAL_PROJECTS
 from generate_books import BOOKS, SAMPLE_FILES, WORKED_SCENARIOS, course_slug
 from generate_expansion import lab_slug
 from generate_maturity_content import STARTER_LABS
+from intro_lectures import FOUNDATIONS_CONCEPTS, FOUNDATIONS_WALKTHROUGHS, figure
 from lab_notebook_templates import BUILDERS, _code, _md, cells_for
 from lecture_cases import CASES, lecture_case
 from practicum_code import lecture_cells
@@ -66,7 +71,9 @@ def write_course_notebooks() -> None:
         ]
         case = CASES[number]
         cells.append(_md(f"## Practice case · {case.title}\n\n{case.opening}\n\nThe workplace scenario is fictional."))
-        for section, (title, check) in enumerate(zip(course.sections, course.checks, strict=True)):
+        for section, (title, check, guidance) in enumerate(
+            zip(course.sections, course.checks, CHECKPOINT_GUIDANCE[number - 1], strict=True)
+        ):
             cells.append(_md(f"## {title}"))
             start = section * 2
             for lecture, chapter in enumerate(book["chapters"][start:start + 2], start + 1):
@@ -76,26 +83,46 @@ def write_course_notebooks() -> None:
                     "\n\n".join((f"**{topic}**", *get_topic_entry(topic)[:2]))
                     for topic in topics
                 )
+                walkthrough = ""
+                if number == 1:
+                    concepts = "\n\n".join(
+                        f"**{topic}**\n\n{paragraph}"
+                        for topic, paragraph in zip(topics, FOUNDATIONS_CONCEPTS[lecture - 1], strict=True)
+                    )
+                    walkthrough = f"\n\n{FOUNDATIONS_WALKTHROUGHS[lecture - 1].replace('### ', '##### ', 1)}"
                 example = get_worked_example(number, lecture, title, summary, topics, WORKED_SCENARIOS[number - 1])
-                question, diagnosis, baseline, answer = get_knowledge_check(number, lecture, topics)
+                checks = check_parts(number, lecture, topics)
+                questions = "\n".join(f"{index}. {question}" for index, (question, _) in enumerate(checks, 1))
+                answers = "\n".join(f"{index}. {answer}" for index, (_, answer) in enumerate(checks, 1))
+                figure_cell = []
+                if illustration := figure(number, lecture):
+                    filename, caption = illustration
+                    image = ROOT / "docs" / "assets" / "illustrations" / filename
+                    cell = _md(f"![{caption}](attachment:{filename})\n\n{caption}")
+                    cell["attachments"] = {filename: {"image/png": b64encode(image.read_bytes()).decode("ascii")}}
+                    figure_cell.append(cell)
                 cells.extend([
                     _md(
                         f"### Lecture {lecture:02d} · {title}\n\n{summary}\n\n"
                         f"{lecture_case(number, lecture, level=4)}\n\n"
                         f"#### Read the mechanism\n\n{concepts}\n\n"
-                        f"#### Worked example\n\n{example}\n\n"
+                        f"#### Worked example\n\n{example}{walkthrough}\n\n"
                         f"**Predict before running.** {principle} Identify the input you would hold fixed and the observation that would change your decision."
                     ),
+                    *figure_cell,
                     _code(lab.read_text(encoding="utf-8")),
                     _md(
                         f"#### Interpret and apply\n\n{practice}\n\n"
                         "Change one input, record the prediction before running again, and compare with the unchanged output. "
                         "If a result disappoints, record which intermediate stage first diverged.\n\n"
-                        f"1. {question}\n2. {diagnosis}\n3. {baseline}\n\n"
-                        f"<details><summary>Check your reasoning</summary>\n\n{answer}\n\n</details>"
+                        f"{questions}\n\n"
+                        f"<details><summary>Check your reasoning</summary>\n\n{answers}\n\n</details>"
                     ),
                 ])
-            cells.append(_md(f"**Section checkpoint.** {check}"))
+            cells.append(_md(
+                f"**Section checkpoint.** {check}\n\n"
+                f"<details><summary>Compare your answer</summary>\n\n{guidance}\n\n</details>"
+            ))
 
         implementation = (ROOT / "docs" / "code-samples" / sample).read_text(encoding="utf-8").splitlines()
         # CLI examples use an exit status to signal failure. Let a notebook report an assertion instead.
@@ -114,12 +141,11 @@ def write_course_notebooks() -> None:
                 _md(f"## Applied exercise for Lecture {exercise.lecture:02d} — {exercise.title}\n\n{exercise.instructions}"),
                 _code(exercise.code.strip()),
             ])
-        cells.extend([
-            _md(
-                f"## Course project\n\n{book['project']}\n\n"
-                "Keep your baseline, results, and one failure case so someone else can review the decision you made."
-            ),
-        ])
+        inputs, deliverable, review = TECHNICAL_PROJECTS[number - 1]
+        cells.append(_md(
+            f"## Course project\n\n### Start here\n\n{inputs}\n\n"
+            f"### What to submit\n\n{deliverable}\n\n### How to check your work\n\n{review}"
+        ))
         write_ipynb(COURSE_NOTEBOOKS / f"{slug}.ipynb", cells)
 
 
@@ -151,7 +177,10 @@ def write_practicum_notebooks() -> None:
                     _code(examples[number - 1]),
                     _md(f"**Compare your result**\n\n{lecture.answer}"),
                 ])
-        cells.append(_md(f"## Course project\n\n{course.project}\n\n{course.standard}"))
+        cells.append(_md(
+            f"## Course project\n\n### Start here\n\n{PROJECT_INPUTS[course.slug]}\n\n"
+            f"### What to submit\n\n{course.project}\n\n### How to check your work\n\n{course.standard}"
+        ))
         write_ipynb(COURSE_NOTEBOOKS / f"{course.slug}.ipynb", cells)
 
 

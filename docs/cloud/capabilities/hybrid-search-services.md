@@ -16,13 +16,9 @@ Use for enterprise document search with identifiers and paraphrases.
 | Azure | Azure AI Search semantic ranker + BM25 |
 | Google Cloud | Vertex AI Search |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Run an exact identifier and a paraphrase against the same corpus. Compare lexical, dense, and combined rankings. Record which revision each result points to.
 
 ## Common pitfalls
 

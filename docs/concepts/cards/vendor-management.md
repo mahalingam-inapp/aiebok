@@ -1,7 +1,5 @@
 # Vendor Management
 
-**Purpose:** Reference card for **vendor management** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Vendor management evaluates AI providers on security, compliance, cost, performance, and exit strategy.
@@ -10,23 +8,17 @@ Vendor management evaluates AI providers on security, compliance, cost, performa
 
 Annual review of OpenAI/Azure/Bedrock DPAs, data retention, and failover plan.
 
+## Check your understanding
+
+Maintain vendor scorecard with exit migration test date documented.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Maintain vendor scorecard with exit migration test date documented.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Maintain vendor scorecard with exit migration test date documented.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare vendor management against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare vendor management against a simpler baseline 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

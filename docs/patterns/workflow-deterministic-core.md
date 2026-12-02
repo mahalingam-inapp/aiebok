@@ -1,17 +1,17 @@
 # Deterministic Workflow Core
 
-## Context
+## Situation
 
-Keep billing/auth deterministic; LLM at edges.
+An assistant can summarize an expense claim. An approved finance workflow owns the payment.
 
-## Solution
+## Apply the pattern
 
-Orchestrator code owns critical path.
+Use the model to draft the summary. Keep access checks, reconciliation, approval, and payment in ordinary application code.
 
-## Consequences
+## Trade-off
 
-Safety. Less 'agent magic'.
+The contract takes effort to implement, but it makes failure cases replayable and the payment policy inspectable.
 
-## Do not use when
+## Check the result
 
-Fully exploratory chat.
+A fluent draft that requests payment has no effect unless the established approval and amount checks pass.

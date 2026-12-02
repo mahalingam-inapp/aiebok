@@ -1,7 +1,5 @@
 # Timeouts
 
-**Purpose:** Reference card for **timeouts** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Timeouts cap how long tools or model calls may run before cancellation. They prevent hung workflows from blocking resources indefinitely.
@@ -10,23 +8,17 @@ Timeouts cap how long tools or model calls may run before cancellation. They pre
 
 A 30-second web search timeout returns partial results instead of freezing the agent.
 
+## Check your understanding
+
+Inject slow tool responses and verify cancellation within configured timeout ± slack.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Inject slow tool responses and verify cancellation within configured timeout ± slack.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Inject slow tool responses and verify cancellation within configured timeout ± 
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare timeouts against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare timeouts against a simpler baseline on normal
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

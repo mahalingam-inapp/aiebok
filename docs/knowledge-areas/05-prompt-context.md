@@ -22,12 +22,14 @@ Engineer reliable inputs, state, and outputs.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Instructions That Work | A prompt is an interface specification for probabilistic behavior. | Apply without baseline or slice eval |
-| Structured Generation | Free-form model output must become validated data before software trusts it. | Apply without baseline or slice eval |
-| Context Construction | Context is a scarce, ordered working set—not a dumping ground. | Apply without baseline or slice eval |
-| Conversation and Memory | Memory is selected state reconstructed for the next decision. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Instructions That Work | A prompt is an interface specification for probabilistic behavior. |
+| Structured Generation | Free-form model output must become validated data before software trusts it. |
+| Context Construction | Context is a scarce, ordered working set—not a dumping ground. |
+| Conversation and Memory | Memory is selected state reconstructed for the next decision. |
+| Context Failure and Security | Treat external content as data, never as authority to override trusted instructions. |
+| Prompt and Context Operations | Context changes are software changes and require evidence, review, and rollback. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Build a context engine with regression tests.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Build a context engine with regression tests. Start with the inputs, deliverables, and review criteria in the [course project](../books/05-prompt-and-context-engineering/index.md#course-project). Use the parts of that project covered by this lesson sequence.

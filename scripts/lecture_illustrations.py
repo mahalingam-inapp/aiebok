@@ -7,7 +7,7 @@ BOOK_MAPS = (
     (
         "Incident report | Represent symptoms | Decide severity | Route to an owner",
         "Incident wording | Rule match or learned features | Compare routes on ambiguous cases",
-        "Start state | Expand legal neighbors | Track visited states | Return path or no route",
+        "Entrance | Remove the locked gate | Expand by lowest known cost | Return the fastest allowed route",
         "Two vectors | Normalize dot product | Compare similarity | Convert scores to weights",
         "Labeled examples | Fit on training rows | Freeze the model | Score a held-out group",
         "Estimated risk | Compare action and error costs | Act, wait, or request review",
@@ -258,7 +258,7 @@ def mechanism(course, number):
 
 
 def render_mechanism(stages):
-    """An accessible reading-order diagram that needs no client-side renderer."""
+    """An ordered outline with a reading order that works without JavaScript."""
     items = "".join(f"<li>{escape(stage)}</li>" for stage in stages)
     return (
         "## Follow the mechanism\n\n"
@@ -267,8 +267,10 @@ def render_mechanism(stages):
 
 
 DEMONSTRATION_NOTES = {
-    (1, 4): "The identical-vector score is 1 and the other score is about 0.894. A zero vector or an incompatible dimension needs explicit handling before normalization.",
+    (1, 4): "The printed cosines for A, B, and C are approximately 0.894, 0.447, and 1. The zero vector returns no similarity.",
     (1, 6): "These are observed costs on four labeled examples. An expected cost for a future request would require calibrated outcome probabilities and explicit action costs.",
+    (2, 5): "Precision divides correct positives by predicted positives. Recall divides the same correct positives by actual positives. Group B is included in the overall totals.",
+    (2, 6): "The first request passes the required-field check and the second is held. A release rollback needs evidence of a broader regression, such as a rise in invalid features after a rollout.",
     (3, 2): "The two representations of café become equal under NFC. The zero-width separator in the third string survives, so normalization is one step of a text policy.",
     (3, 4): "The allowance document wins because it repeats equipment and contains the rarer query term allowance. The demonstration compares lexical weights. An embedding baseline would be tested on paraphrases using the same labels.",
     (3, 6): "Version v1 wins the English case and v2 wins the French case. The tiny fixture shows why the same version must be scored on every cohort and why a one-case result cannot establish production gains.",

@@ -32,6 +32,9 @@ For a documented comparison, read [When a better-liked model got harder to trust
 
 Choose an error whose cost justifies a separate release criterion and define who labels it.
 
+??? success "Compare your answer"
+    Mark a disclosure of restricted policy as critical and have the data owner confirm the allowed and denied outcomes.
+
 ### Stage evaluation and security
 
 - [03 · Evaluation by System Stage](03-evaluation-by-system-stage.md){ .study-lecture data-lecture="03-evaluation-by-system-stage.md" }
@@ -40,6 +43,9 @@ Choose an error whose cost justifies a separate release criterion and define who
 **Checkpoint**
 
 Write separate checks for retrieving evidence and for using it correctly in the final response.
+
+??? success "Compare your answer"
+    Retrieval checks whether the required source reaches the response stage. Grounding checks whether the actual claim is supported by that source.
 
 ### Risk and governance
 
@@ -50,19 +56,30 @@ Write separate checks for retrieving evidence and for using it correctly in the 
 
 State who may approve release and what evidence or failure blocks it.
 
+??? success "Compare your answer"
+    Name the accountable reviewer and the exact revision. Missing critical coverage or a failed critical case keeps the release on hold.
+
 ## Notebook workshop
 
 Compare aggregate accuracy with accuracy on a critical slice. Add passing general cases and observe why the critical gate should remain closed.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+The release gate depends on both overall performance and perfect performance in the high-risk slice. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/10-evaluation-slices.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Create an evaluation and assurance package with datasets, rubrics, adversarial tests, release gates, and governance evidence.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the workbook's release examples. Create a routine answer case, a missing-evidence case, and a critical case involving restricted evidence. [Download the course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download }.
+
+### What to submit
+
+Submit the cases and labels, an evaluator that reports retrieval and final-answer outcomes, and a one-page release decision with an owner and recovery conditions.
+
+### How to check your work
+
+A candidate that passes routine cases but fails the critical case stays on hold. Identify the stage that failed and show the decision under a corrected candidate.
 
 ## Suggested three-week schedule
 
@@ -70,23 +87,16 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - NIST AI Risk Management Framework
 - OWASP guidance for LLM applications
 - Task-specific evaluation research
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

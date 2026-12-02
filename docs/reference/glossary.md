@@ -5,7 +5,7 @@ Alphabetical definitions for **377** AIEBOK catalog terms. See [concept cards](.
 Expand a letter group or use search (`/`).
 
 ??? abstract "A (34)"
-    - **A:** A* expands the lowest estimated total-cost node first, combining path cost g(n) with heuristic h(n) toward the goal.
+    - **A:** A* expands the pending state with the smallest sum of distance traveled and estimated distance to the goal.
     - **A B Testing:** A/B testing compares product variants on live users with ethical guardrails and pre-registered metrics.
     - **A B Tests:** A/B tests compare prompt or context variants on live traffic with guardrail metrics.
     - **Ablations:** Ablations remove components to measure contribution—essential for judging which mechanism drives reported gains.
@@ -158,7 +158,7 @@ Expand a letter group or use search (`/`).
     - **Faithfulness:** Faithfulness checks that generated statements are entailed by retrieved evidence, not hallucinated additions.
     - **Fallbacks:** Fallbacks switch to alternate models, cached answers, or human handoff when primary path fails.
     - **Feasibility:** Feasibility assesses whether data, latency, risk, and model capability can meet requirements—not whether a demo works once.
-    - **Features And Labels:** Features are inputs; labels are supervised targets—both must be available at the decision time you actually deploy.
+    - **Features And Labels:** Features are inputs available when a prediction is made.
     - **Feedback:** Feedback closes the loop: outcomes from actions update beliefs, models, or policies for subsequent decisions.
     - **Few Shot Examples:** Few-shot examples demonstrate desired input–output patterns inside the prompt.
     - **Fine Tuning:** Fine-tuning adapts pretrained weights with supervised or preference data when prompts and RAG cannot stabilize behavior.
@@ -373,7 +373,7 @@ Expand a letter group or use search (`/`).
     - **Task Success:** Task success measures whether users completed their intended job with acceptable quality—not click-through on AI features.
     - **Team Topology:** Team topology assigns platform, product, and enabling teams for AI delivery with clear interaction modes.
     - **Technology Forecasting:** Technology forecasting estimates when emerging capabilities become production-ready using evidence tiers and uncertainty bounds.
-    - **Temperature:** Temperature scales logits before softmax—lower sharpens the distribution (more deterministic), higher flattens it (more random).
+    - **Temperature:** Divide logits by a positive temperature before softmax.
     - **Termination:** Termination criteria stop search, agent loops, or generation when goals are met, budgets exhausted, or progress stalls.
     - **Test Time Adaptation:** Test-time adaptation updates model behavior during inference from recent inputs—risky for stability without guardrails.
     - **Test Time Compute:** Test-time compute spends extra inference—search, sampling, verification—at query time to improve accuracy.

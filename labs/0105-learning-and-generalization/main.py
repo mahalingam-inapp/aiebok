@@ -1,9 +1,17 @@
 """Lab 1.5: Learning and Generalization"""
 
-data = [(1, 0), (2, 0), (3, 1), (4, 1), (5, 2)]
-def mse_line(m, b, pts):
-    return sum((m*x + b - y)**2 for x, y in pts) / len(pts)
-best = min(((m, b, mse_line(m, b, data)) for m in [0, 0.5, 1.0] for b in [0, 0.5]), key=lambda t: t[2])
-holdout = [(6, 1), (7, 1)]
-test_err = mse_line(best[0], best[1], holdout)
-print({"fit": best[:2], "train_mse": round(best[2], 3), "holdout_mse": round(test_err, 3)})
+train = [(1, 2), (2, 4), (3, 6)]
+held_out = [(4, 8), (5, 10)]
+
+known = dict(train)
+slope = sum(x * y for x, y in train) / sum(x * x for x, _ in train)
+
+def mse(predict, rows):
+    return sum((predict(x) - y) ** 2 for x, y in rows) / len(rows)
+
+lookup = lambda x: known.get(x, 0)
+line = lambda x: slope * x
+for name, model in [("lookup", lookup), ("line", line)]:
+    print(name, "train:", mse(model, train), "held out:", mse(model, held_out))
+assert mse(lookup, held_out) == 82
+assert mse(line, held_out) == 0

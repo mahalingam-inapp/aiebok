@@ -1,7 +1,5 @@
 # Robotics Interfaces
 
-**Purpose:** Reference card for **robotics interfaces** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Robotics interfaces connect AI planners to sensors and actuators with safety interlocks and real-time constraints.
@@ -10,23 +8,17 @@ Robotics interfaces connect AI planners to sensors and actuators with safety int
 
 Warehouse robot API accepts move commands only within geofenced zones with E-stop.
 
+## Check your understanding
+
+Simulate estop latency and command rejection outside safety envelope.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Simulate estop latency and command rejection outside safety envelope.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Simulate estop latency and command rejection outside safety envelope.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare robotics interfaces against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare robotics interfaces against a simpler baselin
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

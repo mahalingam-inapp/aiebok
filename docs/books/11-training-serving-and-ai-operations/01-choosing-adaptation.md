@@ -42,14 +42,6 @@ The assistant skips a required approval field and also gives an outdated contrac
 
 A structured constraint or adaptation can improve the recurring format. The current amount belongs in versioned retrieval. Test the two behaviors separately to avoid paying to retrain the model whenever a contract changes.
 
-## Learning objectives
-
-- Explain why choosing adaptation matters using the chapter scenario, not abstract definitions alone.
-- Trace how **behavior versus knowledge** and **prompting** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to model selection.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Choose the smallest intervention at the correct system layer.
 
@@ -58,8 +50,6 @@ A structured constraint or adaptation can improve the recurring format. The curr
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Current task-quality gap</li><li>Compare prompting, retrieval and tuning</li><li>Choose the measurable change</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Behavior Versus Knowledge
 
@@ -103,8 +93,6 @@ Model selection matches capabilities, cost, latency, license, and risk to task r
 
 ## Worked example
 
-**Book scenario:** A service must route requests across models while controlling cost and retaining rollback.
-
 **Situation:** A service must route requests across models while controlling cost and retaining rollback. Team debates prompt vs RAG vs fine-tune for tone compliance.
 
 **Baseline:** Fine-tune immediately for every behavioral tweak.
@@ -119,11 +107,9 @@ Model selection matches capabilities, cost, latency, license, and risk to task r
 
 ## Follow the code
 
-Run this short Python demonstration of **choosing adaptation**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "11.1"
-print("chapter hook:", CHAPTER)
 scenarios = [
     ("new policy fact", "RAG"),
     ("consistent tone", "prompt/SFT"),
@@ -131,112 +117,33 @@ scenarios = [
 ]
 for need, fix in scenarios:
     print({"need": need, "intervention": fix})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/11-model-router.py). Low-risk simple work routes to the cheaper model; high-risk work routes to the higher-quality model.
 
 ## Engineering practice
 
-**Build:** Create a decision table for ten adaptation scenarios.
+Classify a stale policy fact, inconsistent JSON format, and a current inventory count. Pick the smallest intervention and define how to test each result.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without behavior versus knowledge and record quality, latency, and failure cases.
-2. **Mechanism:** Add prompting while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when choosing adaptation earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Specify a behavior where prompt changes are a reasonable baseline before considering an adapter.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 11.1 — choosing adaptation:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1101.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 11.1](../../labs/1101-choosing-adaptation.md)
-
-
-## Architecture lens
-
-For a production design in **Training, Serving, and AI Operations**, make the following explicit for **choosing adaptation**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns behavior versus knowledge versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the rag boundary expose? |
-| **Evidence** | Which eval slices prove choosing adaptation meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the model selection boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** When does RAG beat fine-tuning for knowledge?
-
-??? question "Diagnosis guidance"
-    Facts change frequently and need citations.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover behavior versus knowledge or prompting | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | choosing adaptation is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in model selection without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream behavior versus knowledge behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Diagnose whether a requirement needs prompting, retrieval, tools, fine-tuning, continued pretraining, or a different model. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of choosing adaptation without explicit behavior versus knowledge.
-- **Today:** Engineering teams implement choosing adaptation as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but model selection and governance constraints will still require explicit design.
-- **What survives:** Choose the smallest intervention at the correct system layer.
+[Open lab 11.1](../../labs/1101-choosing-adaptation.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why choose smallest intervention at correct layer?
-2. When does RAG beat fine-tuning for knowledge?
-3. What adaptation baseline always retrains?
+1. A policy changes weekly and responses must cite it. Which intervention should you try first?
+2. When is a prompt-only baseline appropriate?
+3. What evidence would justify trying supervised fine-tuning?
 
 ??? question "Answer guidance"
-    Q1: Avoids unnecessary cost and rigidity. Q2: Facts change frequently and need citations. Q3: Full fine-tune for every FAQ update.
+    1. Use authorized retrieval against the current policy and verify citations.
+    2. When the facts are already available and the issue is response format, style, or task interpretation.
+    3. A repeatable held-out behavior gap after prompting, plus adequate examples and a regression suite.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain behavior versus knowledge without jargon and give a counterexample.**
-       *Proficient answer:* behavior changes how the model acts—tone, format, policy—while knowledge is factual content. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare prompting with model selection using quality, cost, latency, and risk.**
-       *Proficient answer:* prompting steers model behavior at inference via instructions and examples without weight updates; model selection matches capabilities, cost, latency, license, and risk to task requirements—not brand prestige. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after prompting; authorization before any side effect or retrieval of restricted data; observability at the transition choosing adaptation introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Choose the smallest intervention at the correct system layer.
+**Diagnosis exercise:** When is a prompt-only baseline appropriate?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    When the facts are already available and the issue is response format, style, or task interpretation.
 
 ## Evidence and further study
 

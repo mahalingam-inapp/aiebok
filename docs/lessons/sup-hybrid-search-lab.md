@@ -18,14 +18,8 @@ Combine lexical and dense retrieval with fusion.
 
 ## Exercise
 
-Show a query where fusion beats either method alone.
+Compare fusion against both individual rankings on the same queries.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Start with an exact policy ID and a paraphrase. Record the expected source and top-ranked result for lexical, dense, and combined retrieval. A result where fusion does not win is valid evidence.

@@ -1,7 +1,5 @@
 # Threat Modeling
 
-**Purpose:** Reference card for **threat modeling** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Threat modeling systematically identifies assets, adversaries, and attack paths for AI systems—STRIDE, attack trees adapted for LLM risks.
@@ -10,23 +8,17 @@ Threat modeling systematically identifies assets, adversaries, and attack paths 
 
 Diagram data flow from user → retrieval → model → tools noting untrusted inputs.
 
+## Check your understanding
+
+Produce threat model doc with mitigations mapped to each high-severity threat.
+
 ## When to use
 
 Use for any system combining untrusted user content, tools, or external retrieval.
 
-## When not to use
+## Limits
 
 Do not treat a single prompt rule as sufficient without tests and monitoring.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Produce threat model doc with mitigations mapped to each high-severity threat.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Produce threat model doc with mitigations mapped to each high-severity threat.
 - Tool abuse exfiltrating secrets
 - Missing authorization on retrieval paths
 
-## Trade-offs
-
-No mechanism is universal. Compare threat modeling against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare threat modeling against a simpler baseline on
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

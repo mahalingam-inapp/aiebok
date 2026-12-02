@@ -22,12 +22,14 @@ Design governed AI platforms.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Enterprise AI Building Blocks | Stable capability boundaries make vendor choices replaceable and governance consistent. | Apply without baseline or slice eval |
-| Identity, Data, and Trust Boundaries | A model call does not suspend ordinary identity and data-security requirements. | Apply without baseline or slice eval |
-| AWS Managed AI | Start with logical capabilities; use managed services where their constraints match the sy | Apply without baseline or slice eval |
-| Azure Managed AI | Cloud-native integration can accelerate governance but increases platform coupling. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Enterprise AI Building Blocks | Stable capability boundaries make vendor choices replaceable and governance consistent. |
+| Identity, Data, and Trust Boundaries | A model call does not suspend ordinary identity and data-security requirements. |
+| AWS Managed AI | Start with logical capabilities; use managed services where their constraints match the system. |
+| Azure Managed AI | Cloud-native integration can accelerate governance but increases platform coupling. |
+| Google Cloud and Portable Patterns | Portability is achieved through deliberate contracts and data ownership, not lowest-common-denominator design. |
+| Enterprise Operating Model | Architecture succeeds only when ownership, incentives, operations, and delivery practices align. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Produce reference architecture and ADRs.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Produce reference architecture and ADRs. Start with the inputs, deliverables, and review criteria in the [course project](../books/12-cloud-and-enterprise-ai-architecture/index.md#course-project). Use the parts of that project covered by this lesson sequence.

@@ -2,7 +2,7 @@
 
 ## Objective
 
-Build a citation validator that checks claim-to-source alignment.
+Change the answer in the citation fixture while keeping its source ID. Test a wrong number and a wrong unit, and show the abstention when the source is absent.
 
 ## Prerequisites
 
@@ -15,82 +15,20 @@ python labs/0605-rag-generation-and-citations/main.py
 python -m pytest labs/0605-rag-generation-and-citations/test_lab.py -q
 ```
 
-## Spec-driven habit (every lab)
+## Turn the exercise into a test
 
-Specification-driven development means **executable acceptance before implementation**—the same discipline whether you use [OpenSpec](https://openspec.dev/) in the repo or [Cursor](https://cursor.com/) in the editor.
+Save the supplied result as a regression case. For the changed input, write down the exact output or decision your experiment should produce. The bundled test checks that the original program runs. Add an assertion for the new behavior before calling the variation complete.
 
-1. **Write cases first** — Before changing `main.py`, write **three acceptance cases** for *RAG Generation and Citations* (normal, boundary, adversarial) in `specs/lab-0605.yaml` or as pytest cases in `test_lab.py`. Goal: Build a citation validator that checks claim-to-source alignment.
-2. **Review the spec** — share `specs/` or your test list with a teammate or agent *before* large diffs.
-3. **Implement to green** — run `python main.py` and `pytest test_lab.py -q`; spec failures block "done".
-
-### Cursor (editor workflow)
-
-```bash
-# From repo root — open the lab folder with spec context
-cursor labs/0605-*/
-```
-
-In Cursor **Agent** or **Plan** mode, paste a spec-first prompt:
-
-```text
-Read specs/lab-0605.yaml (or test_lab.py cases).
-Do not change main.py until we agree the acceptance cases cover normal, boundary, and adversarial inputs.
-Then implement the smallest diff that makes pytest pass.
-```
-
-Optional project rules (`.cursor/rules/spec-driven-labs.mdc`):
-
-```markdown
----
-description: Spec-first lab workflow
-globs: labs/**
----
-- Read acceptance cases before editing main.py
-- Add a failing test before fixing behavior
-- Run: python -m pytest test_lab.py -q
-```
-
-### OpenSpec (repo workflow)
-
-```bash
-npm install -g @fission-ai/openspec@latest   # Node 20.19+
-cd your-project
-openspec init                              # creates openspec/specs/ + openspec/changes/
-```
-
-Propose a lab-scoped change (names vary slightly by assistant profile):
-
-```text
-/opsx:propose Add acceptance spec for lab 6.5 — RAG Generation and Citations
-```
-
-Typical artifacts under `openspec/changes/<change-id>/`:
-
-```text
-proposal.md    # intent and scope
-tasks.md       # checkbox implementation list
-specs/         # ADDED/MODIFIED requirements (delta specs)
-design.md      # optional technical notes
-```
-
-Apply after review:
-
-```text
-/opsx:apply
-python -m pytest labs/0605-*/test_lab.py -q
-/opsx:archive
-```
-
-See the full [spec-driven workflow guide](../getting-started/spec-driven-workflow.md) for copy-paste templates.
+For tool setup and a full example, see the [spec-driven workflow guide](../getting-started/spec-driven-workflow.md).
 
 
-## Exercises
+## Check your understanding
 
-1. Predict output, run `main.py`, compare.
-2. Modify one mechanism-specific line and re-run tests.
-3. Document normal, boundary, and adversarial cases.
-4. Compare against a simpler baseline approach.
+1. A source states 30 days. The answer says 30 hours. Should the citation pass?
+2. Does a valid source ID prove the cited passage supports the answer?
+3. What is the appropriate behavior when there is no usable source?
 
-## Exit criteria
-
-`main.py` runs cleanly and `test_lab.py` passes; you can explain *why* behavior changed, not only that it ran.
+??? question "Answer guidance"
+    1. No. The unit changes the meaning.
+    2. No. Check the precise passage and its revision against the claim.
+    3. Abstain or ask for the missing information without inventing a source.

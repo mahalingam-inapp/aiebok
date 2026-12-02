@@ -42,14 +42,6 @@ The current policy ranks first for relevance, but the employee’s purchase pred
 
 Enforce eligibility before comparing relevance. Keep temporal and access checks as auditable filters, then compare rank quality only among eligible passages. This makes it easier to distinguish a missing candidate from a scoring error.
 
-## Learning objectives
-
-- Explain why ranking and context selection matters using the chapter scenario, not abstract definitions alone.
-- Trace how **reciprocal rank fusion** and **rerankers** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to context packing.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Every selected passage competes for limited attention; more context can reduce quality.
 
@@ -58,8 +50,6 @@ Enforce eligibility before comparing relevance. Keep temporal and access checks 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Several candidate lists</li><li>Fuse and rerank</li><li>Pack the strongest complete passages</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Reciprocal Rank Fusion
 
@@ -103,8 +93,6 @@ Context packing fits selected passages into the token window respecting priority
 
 ## Worked example
 
-**Book scenario:** An enterprise assistant must answer from authorized policies and cite the exact passages used.
-
 **Situation:** Initial retrieval returns twenty chunks but the model only accepts four; ranking and packing determine answer quality.
 
 **Baseline:** Take top-4 by BM25 score—redundant sections crowd out diversity.
@@ -119,7 +107,7 @@ Context packing fits selected passages into the token window respecting priority
 
 ## Follow the code
 
-Run this short Python demonstration of **ranking and context selection**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 rank_a = ["doc-leave", "doc-expense", "doc-security"]
@@ -133,108 +121,31 @@ def rrf(lists, k=60):
 print("rrf top2:", rrf([rank_a, rank_b])[:2])
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/06-hybrid-rag.py). Documents appearing high in both rankings receive the strongest reciprocal-rank-fusion scores.
-
 ## Engineering practice
 
-**Build:** Add reranking and measure quality versus latency.
+Use ranking lists [A, B] and [B, C]. Calculate their fused scores using the workbook rule and verify the top result. Add a tie and describe how ordering is decided.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/06-knowledge-and-retrieval-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without reciprocal rank fusion and record quality, latency, and failure cases.
-2. **Mechanism:** Add rerankers while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when ranking and context selection earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Compare two ranked lists and trace how reciprocal rank fusion combines them.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/06-knowledge-and-retrieval-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 6.4 — ranking and context selection:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0604.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 6.4](../../labs/0604-ranking-and-context-selection.md)
-
-
-## Architecture lens
-
-For a production design in **Knowledge and Retrieval Systems**, make the following explicit for **ranking and context selection**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns reciprocal rank fusion versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the diversity boundary expose? |
-| **Evidence** | Which eval slices prove ranking and context selection meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the context packing boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does reranking differ from fusion?
-
-??? question "Diagnosis guidance"
-    Fusion merges lists; rerank scores query-passage pairs deeply.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover reciprocal rank fusion or rerankers | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | ranking and context selection is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in context packing without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream reciprocal rank fusion behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Use fusion, reranking, diversity, deduplication, compression, and token-aware packing. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of ranking and context selection without explicit reciprocal rank fusion.
-- **Today:** Engineering teams implement ranking and context selection as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but context packing and governance constraints will still require explicit design.
-- **What survives:** Every selected passage competes for limited attention; more context can reduce quality.
+[Open lab 6.4](../../labs/0604-ranking-and-context-selection.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why does every selected passage compete for limited attention?
-2. How does reranking differ from fusion?
-3. What baseline packs top-k without deduplication?
+1. Two documents tie on reciprocal rank fusion. Can their scores alone establish which comes first?
+2. Does combining two ranked lists verify a passage against the question?
+3. What is a useful check before packing two chunks from one document?
 
 ??? question "Answer guidance"
-    Q1: Context window and model confusion limit useful evidence. Q2: Fusion merges lists; rerank scores query-passage pairs deeply. Q3: First-k BM25 hits verbatim.
+    1. No. Apply a stable tie-break and record it.
+    2. No. Reranking can score query–passage relevance, and factual support needs a separate check.
+    3. Check whether the chunks repeat the same evidence or support distinct necessary claims.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain reciprocal rank fusion without jargon and give a counterexample.**
-       *Proficient answer:* reciprocal rank fusion merges ranked lists by summing 1/(k + rank) per document across retrievers. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare rerankers with context packing using quality, cost, latency, and risk.**
-       *Proficient answer:* rerankers rescore top-k candidates with cross-attention models more accurate than bi-encoders alone; context packing fits selected passages into the token window respecting priority, citation needs, and truncation rules. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after rerankers; authorization before any side effect or retrieval of restricted data; observability at the transition ranking and context selection introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Every selected passage competes for limited attention; more context can reduce quality.
+**Diagnosis exercise:** Does combining two ranked lists verify a passage against the question?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Reranking can score query–passage relevance, and factual support needs a separate check.
 
 ## Evidence and further study
 

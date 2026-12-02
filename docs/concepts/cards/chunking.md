@@ -1,7 +1,5 @@
 # Chunking
 
-**Purpose:** Reference card for **chunking** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Chunking splits documents into index units sized for retrieval precision and generation context. Boundaries should respect sections, not arbitrary token counts alone.
@@ -10,24 +8,17 @@ Chunking splits documents into index units sized for retrieval precision and gen
 
 Splitting mid-table separates headers from values, producing useless retrieval hits.
 
+## Check your understanding
+
+Compare recall@5 with fixed-size versus section-aware chunking on table-heavy docs.
+
 ## When to use
 
 Use when answers must cite private or changing documents, identifiers and paraphrases both appear in queries, or model parametric knowledge is insufficient.
 
-## When not to use
+## Limits
 
 Skip when a deterministic query, small fixed FAQ, or fine-tuned behavior already meets requirements with lower ops cost.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Version embedding model, index, and preprocessing together.
-
-## Evidence of understanding
-
-Compare recall@5 with fixed-size versus section-aware chunking on table-heavy docs.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Compare recall@5 with fixed-size versus section-aware chunking on table-heavy do
 - Stale index after document or embedding model change
 - Cross-tenant leakage when metadata filters are missing
 
-## Trade-offs
-
-No mechanism is universal. Compare chunking against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare chunking against a simpler baseline on normal
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

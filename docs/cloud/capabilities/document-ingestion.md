@@ -16,13 +16,9 @@ Use when source formats vary (PDF, HTML, tickets) and lineage matters.
 | Azure | Document Intelligence + Azure Functions + AI Search indexers |
 | Google Cloud | Document AI + Cloud Functions + Vertex Search importers |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Use two versions of a policy table. Check that each chunk retains the correct version, page or row, and effective permissions.
 
 ## Common pitfalls
 

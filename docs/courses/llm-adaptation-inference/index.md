@@ -36,9 +36,15 @@ Python, basic linear algebra, train and holdout splits, and equivalents of the M
 
 ## Course project
 
+### Start here
+
+Run the included local fixtures with the same held-out cases across candidates. Record errors before and after the serving change and distinguish measured local outcomes from conclusions that would need a real checkpoint.
+
+### What to submit
+
 Compare a frozen baseline, a retrieval-augmented baseline, and an adapted model. Report held-out task results and quality after reducing precision. Use the optional local checkpoint lab for foundation-model transfer.
 
-**How to check your project**
+### How to check your work
 
 Keep train and held-out data separate. Measure inference quality, stored parameter memory, and repeated latency. Publish the model identity, hardware, precision, and a keep or revert decision.
 

@@ -4,7 +4,7 @@
 
 ## Objective
 
-Build a planner that outputs a validated dependency graph.
+Represent goals, prerequisites, steps, dependencies, state, uncertainty, and replanning without confusing a plausible plan with execution.
 
 ## Read
 
@@ -18,18 +18,19 @@ Build a planner that outputs a validated dependency graph.
 
 ## Exercise
 
-Apply the chapter insight: Plans are hypotheses about action sequences and must be updated by observations.
+Run the plan verifier with the steps in order, then swap two dependent steps. Add a missing-source test and record which condition prevents execution.
 
 ## Practice
 
-- Run [lab](../labs/0702-planning.md)
+- [Run the matching lab](../labs/0702-planning.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A plan reads a policy, checks its version, then compares it. Is a complete list of all three steps sufficient?
+2. What defect does swapping the comparison and the version check introduce?
+3. What if execution discovers that the policy cannot be read?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The order and prerequisites must be valid.
+    2. Comparison uses evidence whose version has yet to be verified.
+    3. Stop, ask for authorized evidence, or replan around a permitted source.

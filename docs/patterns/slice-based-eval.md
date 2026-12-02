@@ -1,17 +1,17 @@
 # Slice-Based Evaluation
 
-## Context
+## Situation
 
-Report metrics per subpopulation, not aggregates alone.
+Overall recall is 83%, but one group records 5 correct detections among 11 actual positives.
 
-## Solution
+## Apply the pattern
 
-Define slices upfront; gate release on worst-slice performance.
+Retain labels for the relevant group and report its denominator and score separately. Define the action that follows failure or missing coverage.
 
-## Consequences
+## Trade-off
 
-Surfaces hidden failures. More labels and analysis time.
+Small groups give uncertain estimates. Collect more representative labels before treating a difference as stable.
 
-## Do not use when
+## Check the result
 
-Homogeneous low-risk workloads.
+A 45% group recall is visible even under a strong average. A group with no labels is marked unevaluated.

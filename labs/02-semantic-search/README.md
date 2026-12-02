@@ -34,7 +34,8 @@ Treat **Semantic Search** like a mini feature: write what "done" means before yo
 
 ```bash
 cursor labs/02-semantic-search/
-python main.py && python -m pytest test_lab.py -q
+python labs/02-semantic-search/main.py
+python -m pytest labs/02-semantic-search/test_lab.py -q
 ```
 
 Full tooling walkthrough: [spec-driven workflow](../../docs/getting-started/spec-driven-workflow.md).

@@ -1,7 +1,5 @@
 # Generalization
 
-**Purpose:** Reference card for **generalization** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Generalization is performance on unseen data drawn from the deployment distribution, not memorization of training examples. The central engineering question is whether the system will work next month on real users.
@@ -10,23 +8,17 @@ Generalization is performance on unseen data drawn from the deployment distribut
 
 A memorizing model hits 100% on training tickets but fails on new product names never seen during training.
 
+## Check your understanding
+
+Compare train and held-out slice metrics and require held-out performance above a release threshold.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare train and held-out slice metrics and require held-out performance above a release threshold.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare train and held-out slice metrics and require held-out performance above 
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare generalization against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare generalization against a simpler baseline on 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

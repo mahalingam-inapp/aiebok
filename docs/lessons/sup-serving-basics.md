@@ -21,10 +21,4 @@ Load-test one endpoint and record P95 latency.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Record request count, concurrency, and input sizes with the 95th percentile. If you have no live endpoint, use fixture times and mark them as simulated.

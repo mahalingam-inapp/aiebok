@@ -1,7 +1,5 @@
 # Llm Judges
 
-**Purpose:** Reference card for **llm judges** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 LLM judges automate scoring using rubrics but must be calibrated against humans to avoid systematic bias.
@@ -10,23 +8,17 @@ LLM judges automate scoring using rubrics but must be calibrated against humans 
 
 GPT-4 judge scores faithfulness correlated 0.85 with human labels after calibration.
 
+## Check your understanding
+
+Sample 10% human audit of LLM judge scores each sprint; recalibrate if drift >5 points.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Sample 10% human audit of LLM judge scores each sprint; recalibrate if drift >5 points.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Sample 10% human audit of LLM judge scores each sprint; recalibrate if drift >5 
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare llm judges against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare llm judges against a simpler baseline on norm
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

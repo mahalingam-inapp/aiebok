@@ -1,7 +1,5 @@
 # Finops
 
-**Purpose:** Reference card for **finops** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 FinOps tracks and optimizes AI spend—tokens, GPU hours, API fees—against business value.
@@ -10,23 +8,17 @@ FinOps tracks and optimizes AI spend—tokens, GPU hours, API fees—against bus
 
 Dashboard shows cost per successful ticket deflection by model route.
 
+## Check your understanding
+
+Monthly review: top three cost drivers and optimization actions with owner.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Monthly review: top three cost drivers and optimization actions with owner.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Monthly review: top three cost drivers and optimization actions with owner.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare finops against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +43,3 @@ No mechanism is universal. Compare finops against a simpler baseline on normal, 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

@@ -1,7 +1,5 @@
 # Grounding
 
-**Purpose:** Reference card for **grounding** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Grounding ties model statements to verifiable evidence—retrieved passages, database rows, tool outputs. Ungrounded generation is speculation presented as fact.
@@ -10,23 +8,17 @@ Grounding ties model statements to verifiable evidence—retrieved passages, dat
 
 Support answers should quote the ticket macro article that authorizes the refund step.
 
+## Check your understanding
+
+Measure percent of claims with valid citations on a labeled answer set.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Measure percent of claims with valid citations on a labeled answer set.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Measure percent of claims with valid citations on a labeled answer set.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare grounding against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare grounding against a simpler baseline on norma
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

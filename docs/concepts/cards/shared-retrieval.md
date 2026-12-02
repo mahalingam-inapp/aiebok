@@ -1,7 +1,5 @@
 # Shared Retrieval
 
-**Purpose:** Reference card for **shared retrieval** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Shared retrieval services provide governed indexes, embedding pipelines, and search APIs reused across products.
@@ -10,24 +8,17 @@ Shared retrieval services provide governed indexes, embedding pipelines, and sea
 
 Enterprise policy index serves HR bot and IT bot with tenant filters from one platform team.
 
+## Check your understanding
+
+Measure index freshness SLA and per-tenant isolation in platform tests.
+
 ## When to use
 
 Use when answers must cite private or changing documents, identifiers and paraphrases both appear in queries, or model parametric knowledge is insufficient.
 
-## When not to use
+## Limits
 
 Skip when a deterministic query, small fixed FAQ, or fine-tuned behavior already meets requirements with lower ops cost.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Version embedding model, index, and preprocessing together.
-
-## Evidence of understanding
-
-Measure index freshness SLA and per-tenant isolation in platform tests.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Measure index freshness SLA and per-tenant isolation in platform tests.
 - Stale index after document or embedding model change
 - Cross-tenant leakage when metadata filters are missing
 
-## Trade-offs
-
-No mechanism is universal. Compare shared retrieval against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare shared retrieval against a simpler baseline o
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

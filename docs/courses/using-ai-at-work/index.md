@@ -32,9 +32,15 @@ AI Literacy or equivalent. All activities can be done on paper or in a document.
 
 ## Course project
 
+### Start here
+
+Use the workshop move from the lectures. The room is confirmed and the entrance is pending. Submit the brief, initial draft, checked draft, and the message you would send the facilities owner.
+
+### What to submit
+
 Improve a low-risk draft and retain a short record of the brief, checks, and edits.
 
-**How to check your project**
+### How to check your work
 
 Your final draft meets the brief, uses verified facts, and identifies who owns approval.
 

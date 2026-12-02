@@ -7,7 +7,7 @@ Each row includes a one-line definition; open the card for examples, checklists,
 ??? abstract "A (34)"
     | Topic | Definition |
     | --- | --- |
-    | [A](a.md) | A* expands the lowest estimated total-cost node first, combining path cost g(n) with heuristic h(n) toward the goal |
+    | [A](a.md) | A* expands the pending state with the smallest sum of distance traveled and estimated distance to the goal |
     | [A B Testing](a-b-testing.md) | A/B testing compares product variants on live users with ethical guardrails and pre-registered metrics |
     | [A B Tests](a-b-tests.md) | A/B tests compare prompt or context variants on live traffic with guardrail metrics |
     | [Ablations](ablations.md) | Ablations remove components to measure contribution—essential for judging which mechanism drives reported gains |
@@ -170,7 +170,7 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Faithfulness](faithfulness.md) | Faithfulness checks that generated statements are entailed by retrieved evidence, not hallucinated additions |
     | [Fallbacks](fallbacks.md) | Fallbacks switch to alternate models, cached answers, or human handoff when primary path fails |
     | [Feasibility](feasibility.md) | Feasibility assesses whether data, latency, risk, and model capability can meet requirements—not whether a demo works once |
-    | [Features And Labels](features-and-labels.md) | Features are inputs; labels are supervised targets—both must be available at the decision time you actually deploy |
+    | [Features And Labels](features-and-labels.md) | Features are inputs available when a prediction is made |
     | [Feedback](feedback.md) | Feedback closes the loop: outcomes from actions update beliefs, models, or policies for subsequent decisions |
     | [Few Shot Examples](few-shot-examples.md) | Few-shot examples demonstrate desired input–output patterns inside the prompt |
     | [Fine Tuning](fine-tuning.md) | Fine-tuning adapts pretrained weights with supervised or preference data when prompts and RAG cannot stabilize behavior |
@@ -413,7 +413,7 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Task Success](task-success.md) | Task success measures whether users completed their intended job with acceptable quality—not click-through on AI features |
     | [Team Topology](team-topology.md) | Team topology assigns platform, product, and enabling teams for AI delivery with clear interaction modes |
     | [Technology Forecasting](technology-forecasting.md) | Technology forecasting estimates when emerging capabilities become production-ready using evidence tiers and uncertainty bounds |
-    | [Temperature](temperature.md) | Temperature scales logits before softmax—lower sharpens the distribution (more deterministic), higher flattens it (more random) |
+    | [Temperature](temperature.md) | Divide logits by a positive temperature before softmax |
     | [Termination](termination.md) | Termination criteria stop search, agent loops, or generation when goals are met, budgets exhausted, or progress stalls |
     | [Test Time Adaptation](test-time-adaptation.md) | Test-time adaptation updates model behavior during inference from recent inputs—risky for stability without guardrails |
     | [Test Time Compute](test-time-compute.md) | Test-time compute spends extra inference—search, sampling, verification—at query time to improve accuracy |

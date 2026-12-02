@@ -18,14 +18,8 @@ Translate capabilities to GCP services.
 
 ## Exercise
 
-Map one architecture to GCP SKUs.
+Map one architecture to GCP services and identify the access checks.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Map model, runtime, and identity capabilities. Choose one interface that remains stable if the provider-side search component changes.

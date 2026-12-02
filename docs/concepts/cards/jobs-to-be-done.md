@@ -1,7 +1,5 @@
 # Jobs To Be Done
 
-**Purpose:** Reference card for **jobs to be done** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Jobs-to-be-done frames what users hire a product to accomplish, not which technology it uses. AI fits when it improves the job outcome measurably.
@@ -10,23 +8,17 @@ Jobs-to-be-done frames what users hire a product to accomplish, not which techno
 
 Users hire expense tool to 'get reimbursed fast', not to 'chat with AI'.
 
+## Check your understanding
+
+Write job statement and success metric independent of model choice.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Write job statement and success metric independent of model choice.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Write job statement and success metric independent of model choice.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare jobs to be done against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare jobs to be done against a simpler baseline on
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

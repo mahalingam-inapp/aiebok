@@ -71,7 +71,7 @@ def generate_unlocks() -> None:
     for ka_file, title, _, _, project, _, lesson_indices in KA_SPECS:
         first = lesson_indices[0]
         last = lesson_indices[-1]
-        lines.append(f"| {title} (6 lessons) | Practice project: {project[:60]}… |")
+        lines.append(f"| {title} (6 lessons) | Practice project: {project} |")
 
     lines.extend([
         "",

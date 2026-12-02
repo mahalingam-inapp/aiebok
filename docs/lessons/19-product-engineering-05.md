@@ -4,7 +4,7 @@
 
 ## Objective
 
-Run a bounded repository task with two assistants and compare review burden.
+Organize repositories, instructions, skills, context files, branches, reviews, tests, and coding-agent collaboration.
 
 ## Read
 
@@ -18,18 +18,19 @@ Run a bounded repository task with two assistants and compare review burden.
 
 ## Exercise
 
-Apply the chapter insight: AI accelerates change production, making specification and verification more important.
+Write a brief for a synthetic checkpoint bug. Include the file boundary, failing replay, allowed changes, and expected evidence from the review.
 
 ## Practice
 
-- Run [lab](../labs/0903-ai-native-development-workflow.md)
+- [Run the matching lab](../labs/0903-ai-native-development-workflow.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A repository rule says run tests. What else would a resume-verification skill need?
+2. Why examine the diff even if the coding assistant reports success?
+3. What local case should a checkpoint change replay?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Define the shutdown point, commands, expected state, and duplicate-effect check.
+    2. The test run may omit a case and the patch may include unintended changes.
+    3. Simulate interruption after a completed step, resume from persisted state, and verify the result appears once.

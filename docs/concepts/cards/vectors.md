@@ -1,7 +1,5 @@
 # Vectors
 
-**Purpose:** Reference card for **vectors** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Vectors represent objects as numeric arrays so similarity, direction, and composition become computable. They underpin embeddings, attention, and most modern ML pipelines.
@@ -10,24 +8,17 @@ Vectors represent objects as numeric arrays so similarity, direction, and compos
 
 Representing users and items as vectors lets recommendation score candidates with a dot product in milliseconds.
 
+## Check your understanding
+
+Compute dot products for three pairs and verify ordering matches your semantic expectations.
+
 ## When to use
 
 Use when answers must cite private or changing documents, identifiers and paraphrases both appear in queries, or model parametric knowledge is insufficient.
 
-## When not to use
+## Limits
 
 Skip when a deterministic query, small fixed FAQ, or fine-tuned behavior already meets requirements with lower ops cost.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Version embedding model, index, and preprocessing together.
-
-## Evidence of understanding
-
-Compute dot products for three pairs and verify ordering matches your semantic expectations.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Compute dot products for three pairs and verify ordering matches your semantic e
 - Stale index after document or embedding model change
 - Cross-tenant leakage when metadata filters are missing
 
-## Trade-offs
-
-No mechanism is universal. Compare vectors against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare vectors against a simpler baseline on normal,
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

@@ -1,7 +1,5 @@
 # Action Spaces
 
-**Purpose:** Reference card for **action spaces** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Action spaces define allowed agent operations—click, type, scroll, API call—with granularity affecting reliability.
@@ -10,23 +8,17 @@ Action spaces define allowed agent operations—click, type, scroll, API call—
 
 Semantic actions ('open_settings') beat raw coordinates when UI reskins change layout.
 
+## Check your understanding
+
+Compare success rate semantic versus coordinate actions after UI theme change.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare success rate semantic versus coordinate actions after UI theme change.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare success rate semantic versus coordinate actions after UI theme change.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare action spaces against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare action spaces against a simpler baseline on n
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

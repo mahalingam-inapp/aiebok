@@ -1,7 +1,5 @@
 # Batching
 
-**Purpose:** Reference card for **batching** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Batching groups requests to amortize GPU kernel overhead, improving throughput at possible latency cost. Continuous batching in servers interleaves sequences of different lengths.
@@ -10,23 +8,17 @@ Batching groups requests to amortize GPU kernel overhead, improving throughput a
 
 Batch size 32 may double throughput versus batch 1 but increase p95 latency for short prompts.
 
+## Check your understanding
+
+Load-test at concurrency 1, 8, and 32; report throughput and p95 latency.
+
 ## When to use
 
 Use when optimizing latency, cost, or throughput of generation and serving paths.
 
-## When not to use
+## Limits
 
 Skip micro-optimizations before measuring end-to-end SLOs and quality slices.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Load-test at concurrency 1, 8, and 32; report throughput and p95 latency.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Load-test at concurrency 1, 8, and 32; report throughput and p95 latency.
 - Sampling settings that look fluent but fail eval slices
 - Batching that violates latency SLOs
 
-## Trade-offs
-
-No mechanism is universal. Compare batching against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +43,3 @@ No mechanism is universal. Compare batching against a simpler baseline on normal
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

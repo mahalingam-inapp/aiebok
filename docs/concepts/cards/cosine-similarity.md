@@ -1,7 +1,5 @@
 # Cosine Similarity
 
-**Purpose:** Reference card for **cosine similarity** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Cosine similarity measures the angle between vectors, ignoring magnitude—standard for normalized embeddings in retrieval.
@@ -10,23 +8,17 @@ Cosine similarity measures the angle between vectors, ignoring magnitude—stand
 
 Two policy summaries of different lengths can match semantically when cosine is high despite different norms.
 
+## Check your understanding
+
+Verify identical rankings after L2-normalizing embeddings versus raw cosine computation.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Verify identical rankings after L2-normalizing embeddings versus raw cosine computation.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Verify identical rankings after L2-normalizing embeddings versus raw cosine comp
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare cosine similarity against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare cosine similarity against a simpler baseline 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

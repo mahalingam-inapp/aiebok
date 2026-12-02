@@ -275,6 +275,36 @@ CAPABILITY_SPECS: list[tuple[str, str, str, str, str, str, str, str]] = [
 ]
 
 
+CAPABILITY_CHECKS = {
+    "foundation-model-apis": "Replay the same allowed request and one that contains a restricted data class. Record model revision, region, and the policy result before comparing quality or price.",
+    "embedding-apis": "Encode the same marked records with the old and new versions. Compare the expected source ranks and rebuild a compatible index before switching the query encoder.",
+    "vector-databases": "Choose one permitted and one restricted nearest neighbor. Compare approximate results with exact ranking, and verify restricted content never reaches the caller.",
+    "hybrid-search-services": "Run an exact identifier and a paraphrase against the same corpus. Compare lexical, dense, and combined rankings. Record which revision each result points to.",
+    "document-ingestion": "Use two versions of a policy table. Check that each chunk retains the correct version, page or row, and effective permissions.",
+    "batch-inference": "Interrupt a batch halfway and submit the same manifest again. Confirm that completed IDs are preserved, duplicate effects are prevented, and incomplete IDs are reported.",
+    "real-time-inference": "Measure queue delay, time to first token, and time to completion under steady and burst traffic. Record workload and configured concurrency alongside percentiles.",
+    "model-fine-tuning": "Freeze a set of representative requests before training. Compare base and adapted versions on those requests and one unrelated task, then record where the training data may reside.",
+    "model-registry": "Try to promote an artifact without its approval record. Verify the gate holds, then restore a known revision and record the data, configuration, and evaluation identifiers.",
+    "feature-stores": "Construct an example with a value that arrived after prediction time. Ensure the training join excludes it and compare online and offline results for one raw record.",
+    "ml-pipelines": "Interrupt the pipeline after validation. Resume using the same dataset and job IDs and verify the final artifact references that validated run exactly once.",
+    "serverless-ai": "Replay the same request on a cold invocation and a warm invocation. Track fixed startup time separately and check the function's timeout behavior on a long request.",
+    "container-serving": "Replace an unhealthy replica during a small load test. Compare request failures, model-revision consistency, and time until the replacement is ready.",
+    "gpu-compute": "Measure memory, utilization, and verified tasks per second at two batch sizes. Include model weights and cache in the memory calculation.",
+    "identity-for-ai": "Use two signed-in users with different scopes. Confirm that the same valid query can access only the policy allowed to each identity.",
+    "secrets-management": "Rotate a credentials fixture and verify the workload uses the new version. Check that the old credential is rejected and neither appears in logs.",
+    "private-networking": "Trace the request from runtime to model endpoint and record its route. Test that an unapproved public path fails and the private path still works.",
+    "observability-for-llms": "Trace one accepted and one denied request from ingress to response. Confirm the stages link correctly and raw restricted input is absent from exported fields.",
+    "content-safety-filters": "Replay permitted and policy-blocked examples. Count false alarms separately from misses and check where uncertain cases go for review.",
+    "data-lake-for-ai": "Register a dated source and one derived dataset. Record who can read them and show how lineage identifies both when a record must be removed.",
+    "workflow-orchestration": "Pause at approval, restart the worker, and replay the same event. Confirm the applied effect appears once and a denied case has no effect.",
+    "api-gateways": "Send the same request with valid, expired, and insufficient credentials. Confirm each outcome and test how overload is reported to the caller.",
+    "cost-management": "Calculate total inference, retry, and review cost per verified task. Attribute duplicate charges or a change in workload to the correct service or team.",
+    "disaster-recovery": "Restore a versioned model route, index, and policy from known artifacts. Replay both a normal and a restricted request, and record observed recovery time.",
+    "compliance-audit": "Trace one approved action back to its actor, revision, and policy decision. Show who may read the evidence and how long it is kept.",
+    "edge-inference": "Compare two model formats on the same device and inputs. Record memory, latency, and task failures after the device reaches its steady operating temperature.",
+}
+
+
 def render_capability(spec: tuple[str, str, str, str, str, str, str, str]) -> str:
     slug, title, capability, aws, azure, gcp, when_to_use, pitfalls = spec
     return f"""# {title}
@@ -295,13 +325,9 @@ def render_capability(spec: tuple[str, str, str, str, str, str, str, str]) -> st
 | Azure | {azure} |
 | Google Cloud | {gcp} |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+{CAPABILITY_CHECKS[slug]}
 
 ## Common pitfalls
 

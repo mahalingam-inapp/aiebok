@@ -32,6 +32,9 @@ For a documented comparison, read [The errors a face-matching average hides](../
 
 Define a prediction cutoff and a naive baseline. Identify a feature available only after the cutoff.
 
+??? success "Compare your answer"
+    For ticket routing, freeze features at intake. Use the most frequent class as a baseline. The eventual closing team is unavailable at intake.
+
 ### Representations and neural networks
 
 - [03 · Unsupervised and Representation Learning](03-unsupervised-and-representation-learning.md){ .study-lecture data-lecture="03-unsupervised-and-representation-learning.md" }
@@ -40,6 +43,9 @@ Define a prediction cutoff and a naive baseline. Identify a feature available on
 **Checkpoint**
 
 Compare fitting a line with learning an intermediate representation. Name an input for which a line would be inadequate.
+
+??? success "Compare your answer"
+    A line can model wait time increasing at a constant rate. If a queue slows sharply when staffing runs out, compare with a representation that can capture that change.
 
 ### Evidence and lifecycle
 
@@ -50,19 +56,30 @@ Compare fitting a line with learning an intermediate representation. Name an inp
 
 Define a holdout slice and a rollback trigger. Explain which metric would detect the failure first.
 
+??? success "Compare your answer"
+    Hold out a later shift. Monitor schema errors immediately and compare that shift's labeled prediction errors when outcomes arrive.
+
 ## Notebook workshop
 
 Add a held-out point and compare the trained line with the mean of the training labels. Keep the held-out point outside DATA.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+Loss should decline while the learned line approaches the data-generating relationship y = 2x + 1. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/02-gradient-descent.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Deliver a prediction service with a data card, baseline, evaluation report, error analysis, and monitoring plan.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the workbook line and training-label mean as predictors. Reserve the existing point (4, 9) and add two later observations, recording their values before fitting. [Download the course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download }.
+
+### What to submit
+
+Submit the fixture, both sets of predictions, absolute error by observation, and an example of a signal to monitor after deployment.
+
+### How to check your work
+
+The held-out points never enter fitting. Report the error of both predictors on all held-out points and explain how a schema failure would be noticed before labels arrive.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Hastie, Tibshirani & Friedman — The Elements of Statistical Learning
 - Mitchell — Machine Learning
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

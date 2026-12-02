@@ -1,17 +1,17 @@
 # Human Approval Gate
 
-## Context
+## Situation
 
-Pause agent loops before irreversible or high-cost actions.
+An agenda change is drafted and then revised while waiting for review.
 
-## Solution
+## Apply the pattern
 
-Require explicit approval token before side-effect tools run.
+Bind approval to the exact action, target, and proposal revision. A changed proposal must be reviewed again.
 
-## Consequences
+## Trade-off
 
-Reduced catastrophic automation errors. Throughput and operator load.
+Review introduces delay. Define who handles urgent cases and what happens when the review expires.
 
-## Do not use when
+## Check the result
 
-Read-only or fully reversible actions.
+A pending proposal has no effect. Approval of revision 1 cannot apply revision 2.

@@ -32,9 +32,15 @@ AI Literacy or equivalent. The examples and scorecard require no coding.
 
 ## Course project
 
+### Start here
+
+Use the supplied candidate table as the dataset. Show the critical and latency gates before comparing spend per correct task. Use the course's stated thresholds and name one result that would reverse your choice.
+
+### What to submit
+
 Write a one-page recommendation using the same frozen-workload scenario as the technical model-selection course.
 
-**How to check your project**
+### How to check your work
 
 Use a matrix that records the work done, the number of valid outcomes, cost, operational risk, and who can reconsider the decision.
 

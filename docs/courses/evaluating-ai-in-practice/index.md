@@ -32,9 +32,15 @@ AI Literacy or equivalent. Use the examples on each lecture page with paper or a
 
 ## Course project
 
+### Start here
+
+Use the facilities notice exercise and fill the supplied scorecard. Show the source evidence, candidate result, total time including review, and the effect of each mistake. A paper simulation is sufficient.
+
+### What to submit
+
 Submit a one-page evidence scorecard for an AI-assisted workflow. Use three representative cases and record the existing method, review time, quality failures, and your next decision.
 
-**How to check your project**
+### How to check your work
 
 Include one case with incomplete evidence, one potentially harmful error, the review burden, and a condition that would reverse your decision.
 

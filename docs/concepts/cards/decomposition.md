@@ -1,7 +1,5 @@
 # Decomposition
 
-**Purpose:** Reference card for **decomposition** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Decomposition breaks complex tasks into subtasks with clearer stopping criteria and verifiable intermediate results. It enables parallel work and localized retries.
@@ -10,23 +8,17 @@ Decomposition breaks complex tasks into subtasks with clearer stopping criteria 
 
 Research splits into search, read, synthesize, and cite—each subtask has its own eval.
 
+## Check your understanding
+
+Compare success rate on compound tasks with monolithic prompts versus explicit decomposition.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare success rate on compound tasks with monolithic prompts versus explicit decomposition.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare success rate on compound tasks with monolithic prompts versus explicit d
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare decomposition against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare decomposition against a simpler baseline on n
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

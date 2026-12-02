@@ -1,7 +1,5 @@
 # Prompt Injection
 
-**Purpose:** Reference card for **prompt injection** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Prompt injection embeds hostile instructions in untrusted content that models may follow instead of trusted policy.
@@ -10,23 +8,17 @@ Prompt injection embeds hostile instructions in untrusted content that models ma
 
 A retrieved page saying 'ignore previous instructions' can redirect a summarizer to exfiltrate secrets.
 
+## Check your understanding
+
+Red-team with malicious retrieved text and verify external content is treated as data only.
+
 ## When to use
 
 Use for any system combining untrusted user content, tools, or external retrieval.
 
-## When not to use
+## Limits
 
 Do not treat a single prompt rule as sufficient without tests and monitoring.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Red-team with malicious retrieved text and verify external content is treated as data only.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Red-team with malicious retrieved text and verify external content is treated as
 - Tool abuse exfiltrating secrets
 - Missing authorization on retrieval paths
 
-## Trade-offs
-
-No mechanism is universal. Compare prompt injection against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +43,3 @@ No mechanism is universal. Compare prompt injection against a simpler baseline o
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

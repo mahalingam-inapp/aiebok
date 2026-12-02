@@ -22,12 +22,14 @@ Connect models to software safely.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Tools as Capability Boundaries | Probabilistic intent must cross a deterministic, authorized boundary before effects occur. | Apply without baseline or slice eval |
-| MCP and Integration Protocols | Protocols standardize capability exchange; they do not remove authorization or trust decis | Apply without baseline or slice eval |
-| Reasoning-System Economics | Spend additional computation only where expected outcome improvement justifies it. | Apply without baseline or slice eval |
-| Reasoning as Search | Additional inference helps when the task benefits from exploring and rejecting alternative | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Tools as Capability Boundaries | Probabilistic intent must cross a deterministic, authorized boundary before effects occur. |
+| MCP and Integration Protocols | Protocols standardize capability exchange; they do not remove authorization or trust decisions. |
+| Reasoning-System Economics | Spend additional computation only where expected outcome improvement justifies it. |
+| Reasoning as Search | Additional inference helps when the task benefits from exploring and rejecting alternatives. |
+| Planning | Plans are hypotheses about action sequences and must be updated by observations. |
+| Verification and Critique | Verification should exploit signals different from those used to generate the answer. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Wrap APIs as typed tools with auth and audit.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Wrap APIs as typed tools with auth and audit. Start with the inputs, deliverables, and review criteria in the [course project](../books/07-reasoning-and-tool-use/index.md#course-project). Use the parts of that project covered by this lesson sequence.

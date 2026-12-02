@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create a dataset split that respects time and entity boundaries.
+Frame an ML task before choosing an algorithm. Define the unit of prediction, target, decision, population, time boundary, data availability, and a simple baseline.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create a dataset split that respects time and entity boundaries.
 
 ## Exercise
 
-Apply the chapter insight: Most model failures begin as problem or data-definition failures.
+Draw a split for six synthetic tickets, two of which share an incident ID. Reserve the newest incident and show which features exist before a new ticket is routed.
 
 ## Practice
 
-- Run [lab](../labs/0201-problems-data-and-baselines.md)
+- [Run the matching lab](../labs/0201-problems-data-and-baselines.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Four of six tickets are routine. What accuracy does always predicting routine achieve?
+2. A feature records which team closed the ticket. Can you use it to predict the queue at intake?
+3. How should you split data if copies of a ticket share one incident ID?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Four out of six, or about 67%.
+    2. No. The closing team is recorded after the prediction.
+    3. Keep all copies of an incident together. Use later incidents to test performance on future traffic.

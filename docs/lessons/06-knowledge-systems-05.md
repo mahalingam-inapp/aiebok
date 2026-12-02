@@ -4,7 +4,7 @@
 
 ## Objective
 
-Build a citation validator that checks claim-to-source alignment.
+Construct grounded prompts, handle missing evidence, attribute claims, validate citations, and avoid unsupported synthesis.
 
 ## Read
 
@@ -18,18 +18,19 @@ Build a citation validator that checks claim-to-source alignment.
 
 ## Exercise
 
-Apply the chapter insight: A citation is useful only when it supports the nearby claim and resolves to source evidence.
+Change the answer in the citation fixture while keeping its source ID. Test a wrong number and a wrong unit, and show the abstention when the source is absent.
 
 ## Practice
 
-- Run [lab](../labs/0605-rag-generation-and-citations.md)
+- [Run the matching lab](../labs/0605-rag-generation-and-citations.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A source states 30 days. The answer says 30 hours. Should the citation pass?
+2. Does a valid source ID prove the cited passage supports the answer?
+3. What is the appropriate behavior when there is no usable source?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The unit changes the meaning.
+    2. No. Check the precise passage and its revision against the claim.
+    3. Abstain or ask for the missing information without inventing a source.

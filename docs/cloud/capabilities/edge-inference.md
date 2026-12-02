@@ -16,13 +16,9 @@ Use for latency-sensitive or offline scenarios.
 | Azure | Azure IoT Edge, ONNX on devices |
 | Google Cloud | Edge TPU / mobile deployment via TFLite |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Compare two model formats on the same device and inputs. Record memory, latency, and task failures after the device reaches its steady operating temperature.
 
 ## Common pitfalls
 

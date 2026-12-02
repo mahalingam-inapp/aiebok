@@ -42,14 +42,6 @@ An unsupervised analysis finds a tight cluster of short requests submitted in th
 
 Read sampled requests before turning cluster labels into operational categories. Compare source and task variables and check stability after removing time of day. A useful cluster can describe a form problem that no repair model should learn from.
 
-## Learning objectives
-
-- Explain why unsupervised and representation learning matters using the chapter scenario, not abstract definitions alone.
-- Trace how **clustering** and **dimensionality reduction** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to representation learning.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Structure found by an algorithm is a hypothesis to validate, not a fact.
 
@@ -58,8 +50,6 @@ Read sampled requests before turning cluster labels into operational categories.
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Unlabeled examples</li><li>Build representations</li><li>Group nearby samples</li><li>Inspect group stability</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Clustering
 
@@ -103,8 +93,6 @@ Representation learning discovers features automatically instead of hand-enginee
 
 ## Worked example
 
-**Book scenario:** A lender needs a prediction service whose errors can be explained across customer groups.
-
 **Situation:** Unlabeled merchant transaction narratives pile up; compliance wants emergent fraud motifs without predefined labels.
 
 **Baseline:** Random cluster assignment—stable clusters but meaningless.
@@ -119,7 +107,7 @@ Representation learning discovers features automatically instead of hand-enginee
 
 ## Follow the code
 
-Run this short Python demonstration of **unsupervised and representation learning**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 import math
@@ -135,108 +123,31 @@ dot = sum(va[w]*vb[w] for w in words)
 print("payroll vs retail dot:", round(dot, 3))
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/02-gradient-descent.py). Loss should decline while the learned line approaches the data-generating relationship y = 2x + 1.
-
 ## Engineering practice
 
-**Build:** Cluster a dataset, visualize it, and explain why clusters are not automatically meaningful categories.
+Run the term-vector example. Add another synthetic ticket to each group and compare dot products with and without a shared boilerplate term.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without clustering and record quality, latency, and failure cases.
-2. **Mechanism:** Add dimensionality reduction while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when unsupervised and representation learning earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Compare fitting a line with learning an intermediate representation. Name an input for which a line would be inadequate.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 2.3 — unsupervised and representation learning:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0203.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 2.3](../../labs/0203-unsupervised-and-representation-learning.md)
-
-
-## Architecture lens
-
-For a production design in **Machine Learning Systems**, make the following explicit for **unsupervised and representation learning**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns clustering versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the autoencoders boundary expose? |
-| **Evidence** | Which eval slices prove unsupervised and representation learning meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the representation learning boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would you detect clusters driven by MCC metadata instead of text?
-
-??? question "Diagnosis guidance"
-    Cluster purity tracks MCC one-to-one.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover clustering or dimensionality reduction | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | unsupervised and representation learning is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in representation learning without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream clustering behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Use unlabeled data to discover structure, compress observations, and learn reusable representations. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of unsupervised and representation learning without explicit clustering.
-- **Today:** Engineering teams implement unsupervised and representation learning as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but representation learning and governance constraints will still require explicit design.
-- **What survives:** Structure found by an algorithm is a hypothesis to validate, not a fact.
+[Open lab 2.3](../../labs/0203-unsupervised-and-representation-learning.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why are unsupervised clusters hypotheses rather than ground truth?
-2. How would you detect clusters driven by MCC metadata instead of text?
-3. What random baseline shows structure is non-trivial?
+1. Two ticket vectors have dot product zero. What does that tell you about their coordinates?
+2. All tickets from one source cluster together. How could you test whether boilerplate drove the result?
+3. What would establish that a cluster is useful for routing?
 
 ??? question "Answer guidance"
-    Q1: No label alignment—clusters may reflect formatting artifacts. Q2: Cluster purity tracks MCC one-to-one. Q3: Random cluster labels with same k.
+    1. They are orthogonal if both are nonzero. In the bag-of-words fixture, they share no represented terms.
+    2. Remove source boilerplate, keep the tickets fixed, and compare assignments.
+    3. Check assignments against independently labeled destinations and compare with an existing routing rule.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain clustering without jargon and give a counterexample.**
-       *Proficient answer:* clustering groups unlabeled points by similarity—k-means, hierarchical, or density methods. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare dimensionality reduction with representation learning using quality, cost, latency, and risk.**
-       *Proficient answer:* dimensionality reduction projects high-dimensional data to fewer dimensions for visualization, compression, or denoising—pca, t-sne, umap; representation learning discovers features automatically instead of hand-engineering them. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after dimensionality reduction; authorization before any side effect or retrieval of restricted data; observability at the transition unsupervised and representation learning introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Structure found by an algorithm is a hypothesis to validate, not a fact.
+**Diagnosis exercise:** All tickets from one source cluster together. How could you test whether boilerplate drove the result?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Remove source boilerplate, keep the tickets fixed, and compare assignments.
 
 ## Evidence and further study
 

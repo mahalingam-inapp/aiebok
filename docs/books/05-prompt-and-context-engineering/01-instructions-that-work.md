@@ -42,14 +42,6 @@ A prompt asks for a polished handoff. The notes establish which room closed but 
 
 Instructions should name the output, authoritative facts, and what to do when a value is missing. Compare drafts for the same notes with and without the missing-value rule. Look for grounded facts and time saved at review.
 
-## Learning objectives
-
-- Explain why instructions that work matters using the chapter scenario, not abstract definitions alone.
-- Trace how **instruction hierarchy** and **roles** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to constraints.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     A prompt is an interface specification for probabilistic behavior.
 
@@ -58,8 +50,6 @@ Instructions should name the output, authoritative facts, and what to do when a 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Task brief</li><li>Define required behavior and examples</li><li>Check outputs against the brief</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Instruction Hierarchy
 
@@ -103,8 +93,6 @@ Constraints specify forbidden actions, length limits, formats, and scope boundar
 
 ## Worked example
 
-**Book scenario:** A long-running assistant must fit policy, evidence, memory, and user input into a bounded context.
-
 **Situation:** A long-running assistant must fit policy, evidence, memory, and user input into a bounded context. Weak prompts cause it to invent escalation steps.
 
 **Baseline:** Single sentence prompt: "You are a helpful HR assistant."
@@ -119,7 +107,7 @@ Constraints specify forbidden actions, length limits, formats, and scope boundar
 
 ## Follow the code
 
-Run this short Python demonstration of **instructions that work**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 WEAK = "You are a helpful HR assistant."
@@ -133,108 +121,31 @@ for name, prompt in [("weak", WEAK), ("strong", STRONG)]:
     print(name, "chars:", len(prompt), "has_abstain:", "ABSTAIN" in prompt)
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/05-context-builder.py). Trusted high-priority sections consume the budget first; untrusted evidence remains explicitly marked as data.
-
 ## Engineering practice
 
-**Build:** Solve one task with weak and strong prompts and compare failures.
+Compare the two prompts on one answerable policy question and one question with no supporting source. Write the expected source or abstention before asking a model or simulating the response.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/05-prompt-and-context-engineering.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without instruction hierarchy and record quality, latency, and failure cases.
-2. **Mechanism:** Add roles while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when instructions that work earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write a prompt requirement and one schema check that can be evaluated independently of the model.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/05-prompt-and-context-engineering.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 5.1 — instructions that work:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0501.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 5.1](../../labs/0501-instructions-that-work.md)
-
-
-## Architecture lens
-
-For a production design in **Prompt and Context Engineering**, make the following explicit for **instructions that work**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns instruction hierarchy versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the few-shot examples boundary expose? |
-| **Evidence** | Which eval slices prove instructions that work meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the constraints boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do few-shot examples reduce ambiguous task interpretation?
-
-??? question "Diagnosis guidance"
-    They anchor format and refusal behavior concretely.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover instruction hierarchy or roles | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | instructions that work is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in constraints without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream instruction hierarchy behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Write clear tasks, roles, constraints, examples, delimiters, and success criteria while avoiding unnecessary prompt folklore. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of instructions that work without explicit instruction hierarchy.
-- **Today:** Engineering teams implement instructions that work as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but constraints and governance constraints will still require explicit design.
-- **What survives:** A prompt is an interface specification for probabilistic behavior.
+[Open lab 5.1](../../labs/0501-instructions-that-work.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is a prompt an interface specification rather than magic wording?
-2. How do few-shot examples reduce ambiguous task interpretation?
-3. What minimal prompt baseline should strong prompts beat?
+1. The long prompt contains an instruction to abstain. Does checking that phrase establish that the model obeys it?
+2. What missing-evidence example would you add?
+3. How would you isolate the effect of adding one example to the prompt?
 
 ??? question "Answer guidance"
-    Q1: It defines probabilistic I/O contract testable like any API. Q2: They anchor format and refusal behavior concretely. Q3: Generic helpful-assistant one-liner with no constraints.
+    1. No. It only verifies that the instruction is present.
+    2. Ask about a policy absent from the supplied records and expect an explicit unknown or a handoff without an invented citation.
+    3. Run both prompt versions with the same model, settings, inputs, and scorer.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain instruction hierarchy without jargon and give a counterexample.**
-       *Proficient answer:* instruction hierarchy ranks system, developer, and user messages so lower-priority text cannot override safety or policy. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare roles with constraints using quality, cost, latency, and risk.**
-       *Proficient answer:* roles—system, user, assistant, tool—label message provenance and expected behavior in chat apis; constraints specify forbidden actions, length limits, formats, and scope boundaries in prompts. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after roles; authorization before any side effect or retrieval of restricted data; observability at the transition instructions that work introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* A prompt is an interface specification for probabilistic behavior.
+**Diagnosis exercise:** What missing-evidence example would you add?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Ask about a policy absent from the supplied records and expect an explicit unknown or a handoff without an invented citation.
 
 ## Evidence and further study
 

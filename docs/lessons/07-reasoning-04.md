@@ -4,7 +4,7 @@
 
 ## Objective
 
-Wrap a read-only API as a typed tool and fuzz its arguments.
+Design typed tools, schemas, descriptions, errors, timeouts, idempotency, permissions, and audit records.
 
 ## Read
 
@@ -18,18 +18,19 @@ Wrap a read-only API as a typed tool and fuzz its arguments.
 
 ## Exercise
 
-Apply the chapter insight: Probabilistic intent must cross a deterministic, authorized boundary before effects occur.
+Replay the read-only search tool with a valid string, a blank string, and a list. Record where shape validation rejects a case and describe the separate access check.
 
 ## Practice
 
-- Run [lab](../labs/0704-tools-as-capability-boundaries.md)
+- [Run the matching lab](../labs/0704-tools-as-capability-boundaries.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The search tool needs a nonempty query string. What should happen to a blank or missing value?
+2. If the query is valid but the user lacks access, does passing validation allow the call?
+3. How do you prevent a stalled tool from consuming the entire workflow deadline?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Return a validation error before searching.
+    2. No. Validate input shape and enforce the permission separately.
+    3. Set a per-call timeout and a total deadline. Return a bounded failure or handoff when the budget is exhausted.

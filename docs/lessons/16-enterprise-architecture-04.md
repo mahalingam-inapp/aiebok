@@ -4,7 +4,7 @@
 
 ## Objective
 
-Map the same RAG design to Azure and compare identity integration.
+Map models, ML, search, functions, containers, integration, identity, data, security, and operations to Azure.
 
 ## Read
 
@@ -18,18 +18,19 @@ Map the same RAG design to Azure and compare identity integration.
 
 ## Exercise
 
-Apply the chapter insight: Cloud-native integration can accelerate governance but increases platform coupling.
+Map a group claim to an Azure search filter and test a user removed from that group. Document what remains under the application owner's control.
 
 ## Practice
 
-- Run [lab](../labs/1204-azure-managed-ai.md)
+- [Run the matching lab](../labs/1204-azure-managed-ai.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. An Entra group claim is useful for filtering documents. What check must precede using it?
+2. Why avoid placing provider-specific claim names throughout business logic?
+3. Which user change should an acceptance test include?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Validate the token and map the trusted claim to the application's authorization rules.
+    2. A single adapter can translate claims and reduce the work of migrating identity providers.
+    3. Remove a user from an allowed group and verify when access is revoked.

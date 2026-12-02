@@ -1,7 +1,5 @@
 # Vertex Ai Search
 
-**Purpose:** Reference card for **vertex ai search** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Vertex AI Search (Discovery Engine) provides enterprise search and grounding APIs with document ingest and ranking.
@@ -10,23 +8,17 @@ Vertex AI Search (Discovery Engine) provides enterprise search and grounding API
 
 Ingest GCS policy PDFs; grounding API returns answers with source references.
 
+## Check your understanding
+
+Measure grounding citation accuracy versus self-built OpenSearch RAG baseline.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Measure grounding citation accuracy versus self-built OpenSearch RAG baseline.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Measure grounding citation accuracy versus self-built OpenSearch RAG baseline.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare vertex ai search against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare vertex ai search against a simpler baseline o
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

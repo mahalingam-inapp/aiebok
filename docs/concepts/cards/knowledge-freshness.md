@@ -1,7 +1,5 @@
 # Knowledge Freshness
 
-**Purpose:** Reference card for **knowledge freshness** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Knowledge freshness measures how current stored facts are relative to the real world. Stale indexes cause confident wrong answers until re-ingestion catches up.
@@ -10,23 +8,17 @@ Knowledge freshness measures how current stored facts are relative to the real w
 
 A travel policy updated yesterday is invisible if the index last synced last month.
 
+## Check your understanding
+
+Track max document age in retrieved sets and alert when any source exceeds SLA staleness.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Track max document age in retrieved sets and alert when any source exceeds SLA staleness.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Track max document age in retrieved sets and alert when any source exceeds SLA s
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare knowledge freshness against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare knowledge freshness against a simpler baselin
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

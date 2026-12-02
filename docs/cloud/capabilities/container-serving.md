@@ -16,13 +16,9 @@ Use when you need open-weight models, custom routing, or on-prem parity.
 | Azure | AKS + custom containers |
 | Google Cloud | GKE + Cloud Run GPU |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Replace an unhealthy replica during a small load test. Compare request failures, model-revision consistency, and time until the replacement is ready.
 
 ## Common pitfalls
 

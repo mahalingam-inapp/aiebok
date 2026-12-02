@@ -1,7 +1,5 @@
 # Entra Id And Monitor
 
-**Purpose:** Reference card for **entra id and monitor** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Microsoft Entra ID and Azure Monitor provide identity, RBAC, and observability for Azure AI workloads.
@@ -10,23 +8,17 @@ Microsoft Entra ID and Azure Monitor provide identity, RBAC, and observability f
 
 Entra groups map to AI Search index ACLs; Monitor alerts on token spike anomalies.
 
+## Check your understanding
+
+Validate disabled Entra user cannot invoke Azure OpenAI within minutes.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Validate disabled Entra user cannot invoke Azure OpenAI within minutes.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Validate disabled Entra user cannot invoke Azure OpenAI within minutes.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare entra id and monitor against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare entra id and monitor against a simpler baseli
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

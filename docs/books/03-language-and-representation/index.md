@@ -32,6 +32,9 @@ For a documented comparison, read [Who gets left out of a transcript?](../../cas
 
 Write an ambiguous search query. Normalize two spelling variants without discarding their original source text.
 
+??? success "Compare your answer"
+    For “Can I roll PTO?”, record whether the user means carryover or cash-out. Use NFC for composed and decomposed accents and retain the original records.
+
 ### Tokens and representations
 
 - [03 · Tokenization](03-tokenization.md){ .study-lecture data-lecture="03-tokenization.md" }
@@ -40,6 +43,9 @@ Write an ambiguous search query. Normalize two spelling variants without discard
 **Checkpoint**
 
 Compare the visible tokens for two search queries. Identify a distinct word that should retrieve the same policy.
+
+??? success "Compare your answer"
+    Record the units emitted by the same tokenizer. “Credentials” can mean something close to “password” for retrieval even when the lexical tokens differ.
 
 ### Search and indexing
 
@@ -50,19 +56,30 @@ Compare the visible tokens for two search queries. Identify a distinct word that
 
 Record the top document for a token-overlap query and a synonym-only query. Explain the difference.
 
+??? success "Compare your answer"
+    The exact terms can match the password document. A synonym-only query gives zero lexical overlap in the fixture, so any first result is a tie-break.
+
 ## Notebook workshop
 
 Compare a direct password query with an alternate wording that shares no indexed terms. Use the scores to motivate a dense retrieval baseline.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+The outage document should rank highest because it shares the query's weighted terms; the example also exposes the limits of lexical features. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/03-tokenization-vectors.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Build and evaluate a multilingual semantic search engine with lexical and vector baselines.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the workbook policy snippets, the direct password query, and the query 'credentials forgotten'. Add a dated decoy policy with overlapping keywords. [Download the course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download }.
+
+### What to submit
+
+Submit an indexing and search notebook with a lexical baseline and a second ranking rule. A synonym dictionary is sufficient as a first comparison. Include a table with the expected and actual top result for each query.
+
+### How to check your work
+
+The password policy should remain first for its exact terms. Show how the lexical baseline behaves when there is no overlap and how the second rule handles that case and the decoy.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Manning, Raghavan & Schütze — Introduction to Information Retrieval
 - Mikolov et al. — Efficient Estimation of Word Representations in Vector Space
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

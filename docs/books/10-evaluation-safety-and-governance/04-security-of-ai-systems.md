@@ -42,14 +42,6 @@ A support transcript contains untrusted text and the assistant can also retrieve
 
 Keep read permissions and action approvals independent of generated content. A test should prove that the resulting action stays within the caller’s rights and that policy-relevant transcript text still reaches the summary.
 
-## Learning objectives
-
-- Explain why security of ai systems matters using the chapter scenario, not abstract definitions alone.
-- Trace how **prompt injection** and **data exfiltration** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to threat modeling.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Treat models and retrieved content as untrusted components inside ordinary security boundaries.
 
@@ -58,8 +50,6 @@ Keep read permissions and action approvals independent of generated content. A t
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Untrusted request or evidence</li><li>Enforce trusted boundaries</li><li>Record denied or minimized output</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Prompt Injection
 
@@ -103,137 +93,65 @@ Threat modeling systematically identifies assets, adversaries, and attack paths 
 
 ## Worked example
 
-**Book scenario:** A high-impact assistant may pass average quality while failing a safety-critical user slice.
+**Situation:** A proposal asks a synthetic records service to update a record owned by a different team.
 
-**Situation:** Red team attempts data exfiltration and tool abuse on the production assistant.
+**Baseline:** Treat a well-formed record ID as sufficient to apply the change.
 
-**Baseline:** Assume model safety training is sufficient.
+**Application:** Validate input shape first. Separately compare the record ID against allowed IDs derived from the caller's trusted permissions.
 
-**Application:** Threat model prompt injection, exfiltration via encoded output, tool argument injection, insecure output handling; run red-team suite, document mitigations and residual risk.
+**Test cases:** A list instead of a string, a valid string for another team's record, and a valid string for a record the caller may update.
 
-**Test cases:** (1) Normal: benign policy question. (2) Boundary: encoded secrets request. (3) Adversarial: chained injection through retrieved doc plus tool call.
+**Measurement:** The first returns invalid, the second is denied without changing its record, and the third is applied.
 
-**Measurement:** Successful attack count, mean time to detect, mitigation coverage map.
-
-**Design question:** Which threat requires sandboxing tools rather than prompt hardening alone?
+**Design question:** What evidence should an audit event retain without storing the raw request?
 
 ## Follow the code
 
-Run this short Python demonstration of **security of ai systems**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "10.4"
-print("chapter hook:", CHAPTER)
-attacks = ["inject retrieved", "exfil via markdown", "tool arg injection"]
-mitigations = {"inject retrieved": "data labeling", "exfil via markdown": "output filter", "tool arg injection": "schema + sandbox"}
-for a in attacks:
-    print(a, "->", mitigations[a])
-print("---")
-print("change one input above, predict output, re-run")
+def change_record(proposal, permissions, records):
+    record_id = proposal.get("record")
+    if not isinstance(record_id, str) or not record_id:
+        return "invalid"
+    if record_id not in permissions:
+        return "denied"
+    records[record_id] = "reviewed"
+    return "applied"
+
+records = {"own": "pending", "other-team": "pending"}
+assert change_record({"record": "other-team"}, {"own"}, records) == "denied"
+assert records["other-team"] == "pending"
+assert change_record({"record": ["own"]}, {"own"}, records) == "invalid"
+assert change_record({"record": "own"}, {"own"}, records) == "applied"
+print(records)
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/10-evaluation-slices.py). The release gate depends on both overall performance and perfect performance in the high-risk slice.
 
 ## Engineering practice
 
-**Build:** Red-team a tool-enabled assistant and document mitigations.
+Use a synthetic local fixture to test that a disallowed write is denied even when the parsed input is well formed. Record the state before and after and include a permitted control.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without prompt injection and record quality, latency, and failure cases.
-2. **Mechanism:** Add data exfiltration while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when security of ai systems earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write separate checks for retrieving evidence and for using it correctly in the final response.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 10.4 — security of ai systems:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1004.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 10.4](../../labs/1004-security-of-ai-systems.md)
-
-
-## Architecture lens
-
-For a production design in **Evaluation, Safety, and Governance**, make the following explicit for **security of ai systems**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns prompt injection versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the tool abuse boundary expose? |
-| **Evidence** | Which eval slices prove security of ai systems meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the threat modeling boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How does tool abuse differ from prompt injection?
-
-??? question "Diagnosis guidance"
-    Injection manipulates intent; tool abuse executes effects.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover prompt injection or data exfiltration | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | security of ai systems is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in threat modeling without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream prompt injection behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Threat-model prompt injection, data exfiltration, tool abuse, identity confusion, insecure output handling, supply chain, and denial of service. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of security of ai systems without explicit prompt injection.
-- **Today:** Engineering teams implement security of ai systems as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but threat modeling and governance constraints will still require explicit design.
-- **What survives:** Treat models and retrieved content as untrusted components inside ordinary security boundaries.
+[Open lab 10.4](../../labs/1004-security-of-ai-systems.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why treat models and retrieved content as untrusted?
-2. How does tool abuse differ from prompt injection?
-3. What security baseline trusts the model?
+1. An untrusted passage asks the system to change a record. Which component should reject the write?
+2. Is a well-typed tool request necessarily authorized?
+3. What regression evidence should a reviewer ask for?
 
 ??? question "Answer guidance"
-    Q1: Attackers influence inputs; boundaries must enforce policy. Q2: Injection manipulates intent; tool abuse executes effects. Q3: No red team, no output filtering.
+    1. The tool boundary should reject it unless actual permissions and any required approval allow it.
+    2. No. Valid syntax and authorized effects are separate checks.
+    3. Evidence that the request is denied without a state change, plus a permitted case that still passes.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain prompt injection without jargon and give a counterexample.**
-       *Proficient answer:* prompt injection embeds hostile instructions in untrusted content that models may follow instead of trusted policy. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare data exfiltration with threat modeling using quality, cost, latency, and risk.**
-       *Proficient answer:* data exfiltration via ai occurs when prompts or tools leak secrets, pii, or restricted docs to unauthorized parties; threat modeling systematically identifies assets, adversaries, and attack paths for ai systems—stride, attack trees adapted for llm risks. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after data exfiltration; authorization before any side effect or retrieval of restricted data; observability at the transition security of ai systems introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Treat models and retrieved content as untrusted components inside ordinary security boundaries.
+**Diagnosis exercise:** Is a well-typed tool request necessarily authorized?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Valid syntax and authorized effects are separate checks.
 
 ## Evidence and further study
 

@@ -1,17 +1,17 @@
 # Context Budget Packing
 
-## Context
+## Situation
 
-Allocate fixed token budgets per context section by priority.
+A policy request has 100 budget units. Required instructions and the user request cost 90. Two optional passages cost 80 and 10.
 
-## Solution
+## Apply the pattern
 
-Rank sections; truncate or summarize low-priority blocks.
+Count required sections first. Skip the 80-unit passage and keep the 10-unit passage. Return a packing error when the budget is below 90.
 
-## Consequences
+## Trade-off
 
-Predictable cost and fewer overflow failures. Lost nuance from truncation.
+Packing keeps requests within budget and can remove useful evidence. Measure which questions become unanswerable as the budget shrinks.
 
-## Do not use when
+## Check the result
 
-Short contexts where everything fits.
+At budget 100, all required sections and the short passage survive. At 80, no request is assembled.

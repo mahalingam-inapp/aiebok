@@ -1,7 +1,5 @@
 # Risk Tiers
 
-**Purpose:** Reference card for **risk tiers** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Risk tiers classify AI systems by potential harm—low, medium, high—driving eval depth, approval path, and monitoring.
@@ -10,23 +8,17 @@ Risk tiers classify AI systems by potential harm—low, medium, high—driving e
 
 Internal summarization is tier 1; automated credit decision is tier 3 with full gate package.
 
+## Check your understanding
+
+Assign tier per system; verify tier-3 systems have required controls before deploy.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Assign tier per system; verify tier-3 systems have required controls before deploy.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Assign tier per system; verify tier-3 systems have required controls before depl
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare risk tiers against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare risk tiers against a simpler baseline on norm
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

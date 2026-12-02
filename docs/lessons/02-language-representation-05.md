@@ -4,7 +4,7 @@
 
 ## Objective
 
-Run the cosine and semantic-search labs, then add hybrid scoring.
+Connect distance metrics, normalization, nearest neighbors, approximate indexes, clustering, filtering, and ranking.
 
 ## Read
 
@@ -18,18 +18,19 @@ Run the cosine and semantic-search labs, then add hybrid scoring.
 
 ## Exercise
 
-Apply the chapter insight: Retrieval quality depends on representation, metric, index, filters, and query—not the database brand.
+Run the dense ranking. Add a highly similar candidate from the wrong team and write a test that excludes it before choosing the top allowed result.
 
 ## Practice
 
-- Run [lab](../labs/0305-similarity-and-vector-search.md)
+- [Run the matching lab](../labs/0305-similarity-and-vector-search.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The dense example puts leave ahead of expense. Does that establish the leave record is authorized?
+2. Where would you enforce an explicit department restriction?
+3. What comparison would isolate an approximate index's missed neighbors?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The example ranks vectors by similarity.
+    2. Apply the restriction at the retrieval boundary and confirm restricted content cannot reach generation.
+    3. Compare approximate results with exact nearest neighbors using the same vectors, metric, and allowed corpus.

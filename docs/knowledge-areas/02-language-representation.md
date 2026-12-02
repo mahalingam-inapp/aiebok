@@ -22,12 +22,14 @@ Make language computable for search and models.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Why Language Is Hard | Language is not a string-processing problem; it is communication under context and assumpt | Apply without baseline or slice eval |
-| Corpora and Text Pipelines | Representation quality cannot recover information destroyed during ingestion. | Apply without baseline or slice eval |
-| Tokenization | Tokenization is an engineering boundary that determines what units the model can efficient | Apply without baseline or slice eval |
-| From Sparse Features to Embeddings | Different representations preserve different relationships; no representation is universal | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Why Language Is Hard | Language is not a string-processing problem; it is communication under context and assumptions. |
+| Corpora and Text Pipelines | Representation quality cannot recover information destroyed during ingestion. |
+| Tokenization | Tokenization is an engineering boundary that determines what units the model can efficiently process. |
+| From Sparse Features to Embeddings | Different representations preserve different relationships; no representation is universally best. |
+| Similarity and Vector Search | Retrieval quality depends on representation, metric, index, filters, and query—not the database brand. |
+| Embedding Systems in Production | Embedding changes are data migrations with quality, compatibility, and operational consequences. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Build lexical and semantic search baselines.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Build lexical and semantic search baselines. Start with the inputs, deliverables, and review criteria in the [course project](../books/03-language-and-representation/index.md#course-project). Use the parts of that project covered by this lesson sequence.

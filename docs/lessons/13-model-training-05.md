@@ -4,7 +4,7 @@
 
 ## Objective
 
-Write a deployment ADR comparing hosted and self-hosted inference.
+Design containers, serverless endpoints, Kubernetes, autoscaling, routing, fallbacks, regional placement, and disaster recovery.
 
 ## Read
 
@@ -18,18 +18,19 @@ Write a deployment ADR comparing hosted and self-hosted inference.
 
 ## Exercise
 
-Apply the chapter insight: Deployment choices allocate control, cost, latency, and operational burden.
+Write two routes for a synthetic request. Mark the hosted route prohibited for one data class and test that it cannot be selected even when it is cheaper.
 
 ## Practice
 
-- Run [lab](../labs/1105-deployment-and-routing.md)
+- [Run the matching lab](../labs/1105-deployment-and-routing.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The hosted route is unavailable. What must be true before sending the same request to a fallback?
+2. When would a manual route be acceptable?
+3. How would you verify a rollback?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The fallback must satisfy the request's data, authorization, and minimum quality rules.
+    2. When the workflow can wait and an accountable reviewer can provide service within the allowed time.
+    3. Pin the earlier revision and replay a known request through the actual release path.

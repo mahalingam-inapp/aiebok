@@ -42,14 +42,6 @@ The output shape is correct and happy-path tests pass. The assistant silently ap
 
 Add a replay case and assert the business effect count. Keep fixture inputs and workflow versions fixed when comparing changes. Test that the race or retry does not simply disappear from logs.
 
-## Learning objectives
-
-- Explain why testing ai systems matters using the chapter scenario, not abstract definitions alone.
-- Trace how **unit tests** and **contract tests** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to release gates.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Test deterministic properties deterministically and probabilistic behavior statistically.
 
@@ -58,8 +50,6 @@ Add a replay case and assert the business effect count. Keep fixture inputs and 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Versioned cases</li><li>Test stages and user outcomes</li><li>Gate on critical failures</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Unit Tests
 
@@ -103,8 +93,6 @@ Release gates block deployment until eval, security, and performance criteria pa
 
 ## Worked example
 
-**Book scenario:** A product team must convert a vague AI feature request into testable release evidence.
-
 **Situation:** Onboarding assistant mixes deterministic validators and probabilistic generation; QA needs a coherent test strategy.
 
 **Baseline:** Manual clicking in staging— misses regression on abstention behavior.
@@ -119,121 +107,40 @@ Release gates block deployment until eval, security, and performance criteria pa
 
 ## Follow the code
 
-Run this short Python demonstration of **testing ai systems**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "9.4"
-print("chapter hook:", CHAPTER)
 layers = ["unit", "contract", "scenario", "eval", "adversarial"]
 catch_abstain = {"unit": False, "contract": False, "scenario": True, "eval": True, "adversarial": False}
 for layer in layers:
     print(layer, "catches_abstain:", catch_abstain[layer])
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/09-spec-driven-development.py). Both executable acceptance examples pass; changing the abstention behavior should fail the second case.
 
 ## Engineering practice
 
-**Build:** Derive a test pyramid from an AI system architecture.
+Write an exact test for the output schema and a separate scenario test for a missing fact. Show which check catches a plausible unsupported answer.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without unit tests and record quality, latency, and failure cases.
-2. **Mechanism:** Add contract tests while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when testing ai systems earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Turn a rejection behavior into a test that fails for a plausible but incorrect answer.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 9.4 — testing ai systems:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0904.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 9.4](../../labs/0904-testing-ai-systems.md)
-
-
-## Architecture lens
-
-For a production design in **AI Software and Product Engineering**, make the following explicit for **testing ai systems**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns unit tests versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the eval datasets boundary expose? |
-| **Evidence** | Which eval slices prove testing ai systems meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the release gates boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What belongs in release gates?
-
-??? question "Diagnosis guidance"
-    Automated scenarios plus eval thresholds block promote.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover unit tests or contract tests | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | testing ai systems is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in release gates without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream unit tests behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Combine unit, contract, integration, scenario, regression, adversarial, and human tests across deterministic and probabilistic components. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of testing ai systems without explicit unit tests.
-- **Today:** Engineering teams implement testing ai systems as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but release gates and governance constraints will still require explicit design.
-- **What survives:** Test deterministic properties deterministically and probabilistic behavior statistically.
+[Open lab 9.4](../../labs/0904-testing-ai-systems.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. How do you test probabilistic vs deterministic components differently?
-2. What belongs in release gates?
-3. What testing baseline is manual only?
+1. What test catches a parser accepting a required field of the wrong type?
+2. Which test reveals a fluent answer when the expected outcome is abstention?
+3. How should a release handle one failed critical case despite a high aggregate score?
 
 ??? question "Answer guidance"
-    Q1: Deterministic: exact assertions; probabilistic: statistical eval over datasets. Q2: Automated scenarios plus eval thresholds block promote. Q3: QA clicks through UI before launch.
+    1. Use an exact schema or contract assertion.
+    2. Replay an end-to-end case with missing evidence and score the response against the abstention rule.
+    3. Hold if critical cases must all pass, and record the failing case and the revision.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain unit tests without jargon and give a counterexample.**
-       *Proficient answer:* unit tests verify deterministic functions and components in isolation with fast feedback. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare contract tests with release gates using quality, cost, latency, and risk.**
-       *Proficient answer:* contract tests verify integrations between services—api schemas, tool responses—without full end-to-end runs; release gates block deployment until eval, security, and performance criteria pass. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after contract tests; authorization before any side effect or retrieval of restricted data; observability at the transition testing ai systems introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Test deterministic properties deterministically and probabilistic behavior statistically.
+**Diagnosis exercise:** Which test reveals a fluent answer when the expected outcome is abstention?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Replay an end-to-end case with missing evidence and score the response against the abstention rule.
 
 ## Evidence and further study
 

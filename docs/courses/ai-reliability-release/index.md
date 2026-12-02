@@ -36,9 +36,15 @@ HTTP, basic event metrics, and Deploy and Operate an AI Service or equivalent.
 
 ## Course project
 
+### Start here
+
+Start with the workbook's dependency failure. Capture the first failing stage, the exact revision rolled back, and the result of replaying the same request after recovery. Include any work still waiting for a human.
+
+### What to submit
+
 Run a staged rollout with an injected dependency failure. Diagnose from traces, roll back, and submit an incident review with follow-up owners.
 
-**How to check your project**
+### How to check your work
 
 Specify user-facing service objectives, compute error-budget burn, apply canary gates by cohort, and verify after rollback that the baseline serves successfully.
 

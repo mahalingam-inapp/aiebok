@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement linear and logistic regression before using a library.
+Understand regression and classification as function approximation under a chosen loss. Connect linear models, trees, and neural networks through their assumptions.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement linear and logistic regression before using a library.
 
 ## Exercise
 
-Apply the chapter insight: The best model is the simplest one that meets the real decision requirement.
+Run the logistic regression demo. Record its weights, add a small L2 penalty to the gradient, then compare how the weight magnitudes change on the same rows.
 
 ## Practice
 
-- Run [lab](../labs/0202-supervised-learning.md)
+- [Run the matching lab](../labs/0202-supervised-learning.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Two classifiers have equal overall accuracy. One misses more positive cases. Which error count identifies that difference?
+2. Training loss falls while held-out loss rises. What would you compare before adding a larger model?
+3. Why should the threshold be held fixed when first comparing two training methods?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. False negatives. Also report the denominator of positive cases when comparing recall.
+    2. Compare stronger regularization or a simpler model on the same split.
+    3. It separates changes in predictions from changes in the action rule. Evaluate threshold changes separately.

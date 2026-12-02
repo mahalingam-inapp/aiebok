@@ -1,7 +1,5 @@
 # Session Memory
 
-**Purpose:** Reference card for **session memory** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Session memory persists within a conversation—recent turns, pending clarifications—without long-term storage. TTL and summarization policies prevent unbounded growth.
@@ -10,23 +8,17 @@ Session memory persists within a conversation—recent turns, pending clarificat
 
 Remembering the user's chosen account ID this session avoids re-asking on every message.
 
+## Check your understanding
+
+Measure token growth over 20-turn dialogues with and without rolling summarization.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Measure token growth over 20-turn dialogues with and without rolling summarization.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Measure token growth over 20-turn dialogues with and without rolling summarizati
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare session memory against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare session memory against a simpler baseline on 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

@@ -42,14 +42,6 @@ The first plan cannot disambiguate two parcel candidates. Ravi can pay for anoth
 
 Compare expected resolution time and review cost. A second call is justified if it can use new evidence or recover from a transient failure. If the address register lacks a field, a human clarification is more useful.
 
-## Learning objectives
-
-- Explain why reasoning-system economics matters using the chapter scenario, not abstract definitions alone.
-- Trace how **test-time compute** and **latency** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to budgets.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Spend additional computation only where expected outcome improvement justifies it.
 
@@ -58,8 +50,6 @@ Compare expected resolution time and review cost. A second call is justified if 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Task and budget</li><li>Choose reasoning effort</li><li>Compare marginal quality and spend</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Test-Time Compute
 
@@ -103,8 +93,6 @@ Budgets cap tokens, tool calls, wall time, or dollars per task or session. Hard 
 
 ## Worked example
 
-**Book scenario:** A research workflow must plan, call tools, and reject unsupported conclusions.
-
 **Situation:** Leadership wants higher answer quality but budget caps tokens and tool calls per research task.
 
 **Baseline:** Always run best-of-5 with full verifier loop—quality up, costs unsustainable.
@@ -119,7 +107,7 @@ Budgets cap tokens, tool calls, wall time, or dollars per task or session. Hard 
 
 ## Follow the code
 
-Run this short Python demonstration of **reasoning-system economics**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 routes = [
@@ -140,108 +128,31 @@ print(pick(0.8, 4))
 
 **Read the result.** The option set can be empty. A budgeted selector then returns no route, which a deployed system should handle through a documented fallback.
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/07-planner-verifier.py). Only the plan containing every required step in dependency order should pass verification.
-
 ## Engineering practice
 
-**Build:** Plot quality and cost for single-pass, best-of-N, and verifier loops.
+Compare the fixture's cost and quality for the two routes. Choose a maximum budget and write down when unresolved cases should pass to review.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without test-time compute and record quality, latency, and failure cases.
-2. **Mechanism:** Add latency while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when reasoning-system economics earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-List the minimum tool fields and estimate the budget for one verification retry.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 7.6 — reasoning-system economics:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0706.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 7.6](../../labs/0706-reasoning-system-economics.md)
-
-
-## Architecture lens
-
-For a production design in **Reasoning and Tool Use**, make the following explicit for **reasoning-system economics**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns test-time compute versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the cost-quality curves boundary expose? |
-| **Evidence** | Which eval slices prove reasoning-system economics meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the budgets boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do attackers exploit unbounded reasoning loops?
-
-??? question "Diagnosis guidance"
-    Ambiguity triggers repeated tool/model cycles.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover test-time compute or latency | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | reasoning-system economics is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in budgets without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream test-time compute behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Balance accuracy, latency, token use, parallel candidates, tool calls, caches, failure rates, and task value. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of reasoning-system economics without explicit test-time compute.
-- **Today:** Engineering teams implement reasoning-system economics as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but budgets and governance constraints will still require explicit design.
-- **What survives:** Spend additional computation only where expected outcome improvement justifies it.
+[Open lab 7.6](../../labs/0706-reasoning-system-economics.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. When is extra test-time compute worth the cost?
-2. How do attackers exploit unbounded reasoning loops?
-3. What baseline always maximizes quality?
+1. The fixture reports quality 0.78 at cost 1 and 0.86 at cost 3. What does the higher-cost policy buy in this comparison?
+2. Which cohort would you inspect before escalating every case?
+3. What should happen when the verifier times out?
 
 ??? question "Answer guidance"
-    Q1: When expected value of correctness gain exceeds marginal cost on slice. Q2: Ambiguity triggers repeated tool/model cycles. Q3: Best-of-N plus verifier on every query.
+    1. An increase of 0.08 in fixture quality for two additional cost units.
+    2. Separate difficult cases that may gain from easy cases that already pass under the cheaper policy.
+    3. Stop at the deadline and use the approved fallback or return unresolved.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain test-time compute without jargon and give a counterexample.**
-       *Proficient answer:* test-time compute spends extra inference—search, sampling, verification—at query time to improve accuracy. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare latency with budgets using quality, cost, latency, and risk.**
-       *Proficient answer:* latency is time from request to usable response—dominated by model, retrieval, tools, and serialization; budgets cap tokens, tool calls, wall time, or dollars per task or session. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after latency; authorization before any side effect or retrieval of restricted data; observability at the transition reasoning-system economics introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Spend additional computation only where expected outcome improvement justifies it.
+**Diagnosis exercise:** Which cohort would you inspect before escalating every case?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Separate difficult cases that may gain from easy cases that already pass under the cheaper policy.
 
 ## Evidence and further study
 

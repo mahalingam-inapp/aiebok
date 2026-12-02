@@ -34,9 +34,15 @@ Comfort reading Python and using Git. Take Visual Workflow Automation first if t
 
 ## Course project
 
+### Start here
+
+Start from the workbook's event route and acceptance cases. Gather results for a routine request, an urgent request, a duplicate, and a malformed input. Tie the review record to the exact patch that passed.
+
+### What to submit
+
 Submit a spec, a small reviewed implementation or patch, a reusable verification skill, and a recorded acceptance check.
 
-**How to check your project**
+### How to check your work
 
 Show the baseline and the changed case, the reviewed revision, and an isolated workflow for any parallel reviewers. The tests must cover a malformed event and a duplicate.
 

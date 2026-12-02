@@ -4,7 +4,7 @@
 
 ## Objective
 
-Complete the enterprise RAG architecture studio and threat model.
+Study graph, multi-hop, adaptive, and agentic retrieval together with tenancy, freshness, security, resilience, and cost.
 
 ## Read
 
@@ -18,18 +18,19 @@ Complete the enterprise RAG architecture studio and threat model.
 
 ## Exercise
 
-Apply the chapter insight: Advanced orchestration cannot compensate for weak data, retrieval, authorization, or evaluation.
+Use the single-limit and tenure-dependent questions from the demo. Compare the chosen route and cost and specify a case where the cheap route should hand off.
 
 ## Practice
 
-- Run [lab](../labs/0606-advanced-and-enterprise-rag.md)
+- [Run the matching lab](../labs/0606-advanced-and-enterprise-rag.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A policy question needs both a tenure rule and a carryover limit. Why might the simple path fail?
+2. Which comparison would justify routing just those questions to the more expensive path?
+3. What condition must both paths enforce before generation?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. One retrieved passage may supply only one of the two facts.
+    2. Check both paths on the same single-source and multi-source questions, measuring answer support and extra cost.
+    3. Use only evidence the requester is authorized to see.

@@ -42,14 +42,6 @@ A roster change should let users trade shifts, but managers ask who may confirm 
 
 Write observable acceptance cases for both allowed and denied actions. Clarify which person owns the rule before implementation. Then use the tests to hold the assistant and human implementation to the same standard.
 
-## Learning objectives
-
-- Explain why specification-driven development matters using the chapter scenario, not abstract definitions alone.
-- Trace how **functional specifications** and **acceptance criteria** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to evaluation specs.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Specifications align humans and agents around observable outcomes and constraints.
 
@@ -58,8 +50,6 @@ Write observable acceptance cases for both allowed and denied actions. Clarify w
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Expected behavior and boundary cases</li><li>Write acceptance tests</li><li>Compare candidate changes</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Functional Specifications
 
@@ -103,8 +93,6 @@ Evaluation specs define datasets, metrics, slices, and release thresholds before
 
 ## Worked example
 
-**Book scenario:** A product team must convert a vague AI feature request into testable release evidence.
-
 **Situation:** The onboarding assistant needs specs engineering and compliance can audit—prompts, tools, and evals must align.
 
 **Baseline:** Slack thread of informal requirements.
@@ -119,7 +107,7 @@ Evaluation specs define datasets, metrics, slices, and release thresholds before
 
 ## Follow the code
 
-Run this short Python demonstration of **specification-driven development**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 acceptance = [
@@ -133,27 +121,11 @@ for case in acceptance:
     print(case["input"], check(simulated, case["expect"]))
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/09-spec-driven-development.py). Both executable acceptance examples pass; changing the abstention behavior should fail the second case.
-
 ## Engineering practice
 
-**Build:** Write executable examples before implementation.
+Add a missing-evidence acceptance example to the workbook. Show a permissive implementation failing it and a conservative implementation passing it.
 
-Work in three passes tailored to this chapter:
-
-1. **Baseline:** Implement the task without functional specifications and record quality, latency, and failure cases.
-2. **Mechanism:** Add acceptance criteria while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when specification-driven development earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write a baseline workflow and one measurable acceptance case before adding a model.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
 ## Spec-driven tooling: OpenSpec and Cursor
 
@@ -297,75 +269,23 @@ mkdocs build --strict
 → Continue with [Lab 9.2](../../labs/0902-specification-driven-development.md) · [Spec-to-production guide](../../guides/spec-to-production-feature.md) · [Coding agent workspace](../../guides/coding-agent-workspace.md)
 
 
-## Architecture lens
+## Knowledge check
 
-For a production design in **AI Software and Product Engineering**, make the following explicit for **specification-driven development**:
+1. A requirement says to refuse approvals without evidence. What sample would make it testable?
+2. Where do accepted input types and permission rules belong?
+3. How would you tell the test is capable of failing?
 
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns functional specifications versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the prompt specs boundary expose? |
-| **Evidence** | Which eval slices prove specification-driven development meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the evaluation specs boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
+??? question "Answer guidance"
+    1. Provide a request with missing supporting records and expect a review outcome with no write.
+    2. In the validated tool or API contract and its enforcement.
+    3. Run it against an intentionally incorrect implementation that approves the unsupported request.
 
 ## Failure clinic
 
-**Diagnosis exercise:** What belongs in a tool contract versus a prompt?
+**Diagnosis exercise:** Where do accepted input types and permission rules belong?
 
 ??? question "Diagnosis guidance"
-    Contracts: types, errors, auth; prompts: intent and format.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover functional specifications or acceptance criteria | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | specification-driven development is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in evaluation specs without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream functional specifications behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Translate intent into functional, prompt, tool, agent, data, safety, and evaluation specifications with acceptance criteria. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of specification-driven development without explicit functional specifications.
-- **Today:** Engineering teams implement specification-driven development as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but evaluation specs and governance constraints will still require explicit design.
-- **What survives:** Specifications align humans and agents around observable outcomes and constraints.
-
-## Knowledge check
-
-1. Why write executable examples before implementation?
-2. What belongs in a tool contract versus a prompt?
-3. What spec baseline is prose-only?
-
-??? question "Answer guidance"
-    Q1: They define observable done and enable regression tests. Q2: Contracts: types, errors, auth; prompts: intent and format. Q3: Marketing one-pager without acceptance tests.
-
-## Mastery questions
-
-??? tip "Model answers (proficient level)"
-        1. **Explain functional specifications without jargon and give a counterexample.**
-       *Proficient answer:* functional specifications describe observable system behavior—inputs, outputs, errors—for builders and testers. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare acceptance criteria with evaluation specs using quality, cost, latency, and risk.**
-       *Proficient answer:* acceptance criteria are pass/fail conditions for feature completion—testable, unambiguous, tied to user value; evaluation specs define datasets, metrics, slices, and release thresholds before shipping. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after acceptance criteria; authorization before any side effect or retrieval of restricted data; observability at the transition specification-driven development introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Specifications align humans and agents around observable outcomes and constraints.
-
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+    In the validated tool or API contract and its enforcement.
 
 ## Evidence and further study
 

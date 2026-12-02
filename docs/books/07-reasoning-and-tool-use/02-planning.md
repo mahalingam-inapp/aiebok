@@ -42,14 +42,6 @@ A plan starts by drafting approval and then checks whether the parcel is even in
 
 Make eligibility a dependency before drafting. Represent missing evidence as a reason to stop and test the plan with a parcel outside the jurisdiction so the workflow never creates a misleading approval draft.
 
-## Learning objectives
-
-- Explain why planning matters using the chapter scenario, not abstract definitions alone.
-- Trace how **goal decomposition** and **plan representation** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to state.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Plans are hypotheses about action sequences and must be updated by observations.
 
@@ -58,8 +50,6 @@ Make eligibility a dependency before drafting. Represent missing evidence as a r
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Goal and dependencies</li><li>Order executable steps</li><li>Review preconditions before acting</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Goal Decomposition
 
@@ -103,8 +93,6 @@ State captures variables the system believes true at a point in execution—inve
 
 ## Worked example
 
-**Book scenario:** A research workflow must plan, call tools, and reject unsupported conclusions.
-
 **Situation:** The research workflow must produce a validated plan: gather sources, compare jurisdictions, draft summary—steps have dependencies and prerequisites.
 
 **Baseline:** Model outputs numbered list with hidden dependency violations.
@@ -119,7 +107,7 @@ State captures variables the system believes true at a point in execution—inve
 
 ## Follow the code
 
-Run this short Python demonstration of **planning**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 steps = {"fetch_US": [], "fetch_CA": [], "compare": ["fetch_US", "fetch_CA"], "draft": ["compare"]}
@@ -140,108 +128,31 @@ print("order and completeness checks passed")
 
 **Read the result.** A plan with all steps in the wrong order fails. A partial plan also fails the full-plan contract. Both conditions matter for later execution.
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/07-planner-verifier.py). Only the plan containing every required step in dependency order should pass verification.
-
 ## Engineering practice
 
-**Build:** Build a planner that outputs a validated dependency graph.
+Run the plan verifier with the steps in order, then swap two dependent steps. Add a missing-source test and record which condition prevents execution.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without goal decomposition and record quality, latency, and failure cases.
-2. **Mechanism:** Add plan representation while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when planning earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Specify the goal, allowed actions, and stop condition for a small research workflow.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/07-reasoning-and-tool-use.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 7.2 — planning:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0702.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 7.2](../../labs/0702-planning.md)
-
-
-## Architecture lens
-
-For a production design in **Reasoning and Tool Use**, make the following explicit for **planning**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns goal decomposition versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the dependencies boundary expose? |
-| **Evidence** | Which eval slices prove planning meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the state boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do dependency graphs prevent impossible tool order?
-
-??? question "Diagnosis guidance"
-    Validator blocks compare before both fetches complete.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover goal decomposition or plan representation | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | planning is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in state without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream goal decomposition behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Represent goals, prerequisites, steps, dependencies, state, uncertainty, and replanning without confusing a plausible plan with execution. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of planning without explicit goal decomposition.
-- **Today:** Engineering teams implement planning as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but state and governance constraints will still require explicit design.
-- **What survives:** Plans are hypotheses about action sequences and must be updated by observations.
+[Open lab 7.2](../../labs/0702-planning.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why are plans hypotheses rather than guarantees?
-2. How do dependency graphs prevent impossible tool order?
-3. What baseline lists steps without validation?
+1. A plan reads a policy, checks its version, then compares it. Is a complete list of all three steps sufficient?
+2. What defect does swapping the comparison and the version check introduce?
+3. What if execution discovers that the policy cannot be read?
 
 ??? question "Answer guidance"
-    Q1: Execution reveals missing tools, data, or permissions. Q2: Validator blocks compare before both fetches complete. Q3: Free-form bullet plan from single prompt.
+    1. No. The order and prerequisites must be valid.
+    2. Comparison uses evidence whose version has yet to be verified.
+    3. Stop, ask for authorized evidence, or replan around a permitted source.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain goal decomposition without jargon and give a counterexample.**
-       *Proficient answer:* goal decomposition maps a top-level objective into subgoals with success conditions and dependencies. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare plan representation with state using quality, cost, latency, and risk.**
-       *Proficient answer:* plan representation encodes steps, preconditions, effects, and dependencies in structures machines can validate—dags, strips, or typed json plans; state captures variables the system believes true at a point in execution—inventory, user intent, pending approvals. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after plan representation; authorization before any side effect or retrieval of restricted data; observability at the transition planning introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Plans are hypotheses about action sequences and must be updated by observations.
+**Diagnosis exercise:** What defect does swapping the comparison and the version check introduce?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Comparison uses evidence whose version has yet to be verified.
 
 ## Evidence and further study
 

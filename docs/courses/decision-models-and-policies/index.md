@@ -34,9 +34,15 @@ Basic probability and statistics, Python, and a working understanding of supervi
 
 ## Course project
 
+### Start here
+
+Use the workbook's service queue, costs, capacity, and logged choices. Check a boundary where the mandatory work will not fit and a logged context with missing action support. Report those outcomes separately from average reward.
+
+### What to submit
+
 Deliver a decision policy for a synthetic service queue, comparing thresholding, constrained assignment and a feedback policy.
 
-**How to check your project**
+### How to check your work
 
 Name the objective and action costs. Provide a defer route, enforce capacity, and report support and effective sample size for offline comparisons.
 

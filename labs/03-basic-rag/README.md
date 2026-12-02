@@ -34,7 +34,8 @@ Treat **Basic RAG** like a mini feature: write what "done" means before you tune
 
 ```bash
 cursor labs/03-basic-rag/
-python main.py && python -m pytest test_lab.py -q
+python labs/03-basic-rag/main.py
+python -m pytest labs/03-basic-rag/test_lab.py -q
 ```
 
 Full tooling walkthrough: [spec-driven workflow](../../docs/getting-started/spec-driven-workflow.md).

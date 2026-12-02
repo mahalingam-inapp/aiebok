@@ -4,7 +4,7 @@
 
 ## Objective
 
-Design a rollout with guardrails and decision thresholds.
+Measure task success, time, correction effort, retention, adoption, cost, risk, and ROI through staged experiments.
 
 ## Read
 
@@ -18,18 +18,19 @@ Design a rollout with guardrails and decision thresholds.
 
 ## Exercise
 
-Apply the chapter insight: A technically impressive feature is not successful until it improves a valued workflow.
+Begin with 15% time savings. Run the release gate with one clean result and one with a missed approval rate above the allowed limit. Record the decision and explain whether your time estimate includes review.
 
 ## Practice
 
-- Run [lab](../labs/0906-experiments-adoption-and-value.md)
+- [Run the matching lab](../labs/0906-experiments-adoption-and-value.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Median task time falls but missed approvals rise. Does the pilot meet a no-missed-approvals guardrail?
+2. What comparison exposes whether review time simply moved to a different team?
+3. Which result would support a limited expansion?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The guardrail blocks expansion.
+    2. Include verification, rework, and handoff time for all participating roles.
+    3. Show verified gains within the tested workload while every required guardrail passes.

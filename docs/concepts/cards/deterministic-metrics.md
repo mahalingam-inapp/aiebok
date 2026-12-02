@@ -1,7 +1,5 @@
 # Deterministic Metrics
 
-**Purpose:** Reference card for **deterministic metrics** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Deterministic metrics—exact match, F1 on spans, JSON validity—give reproducible scores without sampling variance.
@@ -10,24 +8,17 @@ Deterministic metrics—exact match, F1 on spans, JSON validity—give reproduci
 
 Schema validation pass rate is deterministic; helpfulness often is not.
 
+## Check your understanding
+
+Prefer deterministic metrics for CI gates; use statistical metrics with confidence intervals for quality tracking.
+
 ## When to use
 
 Use before every release, model swap, prompt change, or retrieval index migration.
 
-## When not to use
+## Limits
 
 Skip aggregate-only metrics when slices or safety cases can hide regressions.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Report worst-slice performance, not aggregate alone.
-
-## Evidence of understanding
-
-Prefer deterministic metrics for CI gates; use statistical metrics with confidence intervals for quality tracking.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Prefer deterministic metrics for CI gates; use statistical metrics with confiden
 - Stale eval sets that no longer match user behavior
 - LLM judges drifting from human standards
 
-## Trade-offs
-
-No mechanism is universal. Compare deterministic metrics against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare deterministic metrics against a simpler basel
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

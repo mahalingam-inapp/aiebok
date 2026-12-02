@@ -4,7 +4,7 @@
 
 ## Objective
 
-Compute dot products, cosine similarity, softmax, and one gradient update by hand.
+Compare three document vectors to the same query. Calculate which scores depend on a vector's length, then use small examples to connect the math to engineering decisions.
 
 ## Read
 
@@ -18,18 +18,19 @@ Compute dot products, cosine similarity, softmax, and one gradient update by han
 
 ## Exercise
 
-Apply the chapter insight: Mathematics is a compact language for relationships, uncertainty, and change.
+Double vector A while holding Q fixed. Calculate dot product and cosine, then confirm both in Python.
 
 ## Practice
 
-- Run [lab](../labs/0104-the-mathematics-engineers-need.md)
+- [Run the matching lab](../labs/0104-the-mathematics-engineers-need.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Calculate the dot product of Q = (2, 1) and A = (2, 0).
+2. What happens to cosine when A is doubled?
+3. What happens for a zero vector?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. 4.
+    2. The direction stays the same, so the cosine is unchanged.
+    3. There is no direction, so return a missing similarity.

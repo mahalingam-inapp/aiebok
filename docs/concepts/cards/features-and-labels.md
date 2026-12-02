@@ -1,32 +1,24 @@
 # Features And Labels
 
-**Purpose:** Reference card for **features and labels** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
-Features are inputs; labels are supervised targets—both must be available at the decision time you actually deploy. Leaking future information creates impressive offline metrics and production disasters.
+Features are inputs available when a prediction is made. Labels are outcomes used for training and evaluation and can arrive later. A feature computed using a later outcome can make offline scores look better than real predictions.
 
 ## Example
 
 Using 'time to resolution' as a feature to predict escalation leaks the outcome into the input.
 
+## Check your understanding
+
+For each feature, document availability timestamp relative to prediction time and reject any post-outcome fields.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-For each feature, document availability timestamp relative to prediction time and reject any post-outcome fields.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ For each feature, document availability timestamp relative to prediction time an
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare features and labels against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare features and labels against a simpler baselin
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

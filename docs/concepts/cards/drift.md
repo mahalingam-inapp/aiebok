@@ -1,7 +1,5 @@
 # Drift
 
-**Purpose:** Reference card for **drift** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Drift is change in input or label distributions over time—covariate, prior, or concept drift. Unmonitored drift erodes model value without code changes.
@@ -10,23 +8,17 @@ Drift is change in input or label distributions over time—covariate, prior, or
 
 New product vocabulary after a launch shifts ticket text while labels stay stable—covariate drift.
 
+## Check your understanding
+
+Monitor population stability index or embedding centroid shift weekly with alert thresholds.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Monitor population stability index or embedding centroid shift weekly with alert thresholds.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Monitor population stability index or embedding centroid shift weekly with alert
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare drift against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare drift against a simpler baseline on normal, b
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

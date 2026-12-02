@@ -4,7 +4,7 @@
 
 ## Objective
 
-Build a sampling playground and compare decoding strategies.
+Trace logits, softmax, temperature, top-k, top-p, streaming, batching, KV cache, prefix cache, and speculative decoding.
 
 ## Read
 
@@ -18,18 +18,19 @@ Build a sampling playground and compare decoding strategies.
 
 ## Exercise
 
-Apply the chapter insight: Generation is repeated conditional prediction shaped by decoding and system context.
+Keep logits fixed and print their probabilities at two temperatures. Compare the probabilities rather than comparing a single random draw.
 
 ## Practice
 
-- Run [lab](../labs/0405-inference-and-sampling.md)
+- [Run the matching lab](../labs/0405-inference-and-sampling.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The logits are fixed. What happens to the leading token's probability when temperature falls?
+2. What is cached during autoregressive decoding?
+3. What is a deterministic token-selection baseline under fixed logits?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. It increases when there is a unique largest logit.
+    2. Keys and values for prior tokens in the same sequence. Reusing prefixes across separate requests is an additional optimization.
+    3. Greedy selection takes the maximum at each step with a defined tie-break.

@@ -22,12 +22,14 @@ Evaluate emerging capabilities with evidence.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Long Context, World Models, and Continual Learning | Frontier techniques should be decomposed into representation, memory, search, learning, an | Apply without baseline or slice eval |
-| How to Track the Frontier | The durable skill is evaluating claims and mapping new mechanisms to established principle | Apply without baseline or slice eval |
-| Vision and Document Intelligence | Preserve spatial structure and provenance when converting visual documents into model cont | Apply without baseline or slice eval |
-| Speech and Audio | Audio systems are temporal, identity-sensitive, and latency-constrained. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Long Context, World Models, and Continual Learning | Frontier techniques should be decomposed into representation, memory, search, learning, and control claims. |
+| How to Track the Frontier | The durable skill is evaluating claims and mapping new mechanisms to established principles. |
+| Vision and Document Intelligence | Preserve spatial structure and provenance when converting visual documents into model context. |
+| Speech and Audio | Audio systems are temporal, identity-sensitive, and latency-constrained. |
+| Image and Video Generation | Generative quality includes controllability, consistency, provenance, safety, and workflow fit. |
+| Computer Use and Embodied Action | Acting through interfaces adds uncertainty and irreversible side effects to ordinary agent loops. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Reproduce one claim versus strong baselines.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Reproduce one claim versus strong baselines. Start with the inputs, deliverables, and review criteria in the [course project](../books/13-multimodal-and-frontier-systems/index.md#course-project). Use the parts of that project covered by this lesson sequence.

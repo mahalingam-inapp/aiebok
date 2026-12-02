@@ -16,13 +16,9 @@ Use when data residency and exfiltration risk matter.
 | Azure | Private endpoints for Azure OpenAI, VNet integration |
 | Google Cloud | VPC-SC, Private Service Connect |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Trace the request from runtime to model endpoint and record its route. Test that an unapproved public path fails and the private path still works.
 
 ## Common pitfalls
 

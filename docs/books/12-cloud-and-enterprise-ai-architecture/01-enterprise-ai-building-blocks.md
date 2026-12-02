@@ -42,14 +42,6 @@ A field worker must view current procedures on a weak connection and know which 
 
 Draw data, identity, retrieval, and recovery boundaries first. Then map capabilities to products. The weak-connection case may call for a timestamped local view, regardless of which platform serves the assistant.
 
-## Learning objectives
-
-- Explain why enterprise ai building blocks matters using the chapter scenario, not abstract definitions alone.
-- Trace how **AI gateways** and **model catalog** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to platform engineering.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Stable capability boundaries make vendor choices replaceable and governance consistent.
 
@@ -58,8 +50,6 @@ Draw data, identity, retrieval, and recovery boundaries first. Then map capabili
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Business workflow</li><li>Identify capability boundaries</li><li>Assign model, data and operations owners</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Ai Gateways
 
@@ -103,8 +93,6 @@ Platform engineering builds self-service AI infrastructure—gateways, eval harn
 
 ## Worked example
 
-**Book scenario:** An architect must implement the same governed AI capability on different cloud providers.
-
 **Situation:** An architect must implement the same governed AI capability on different cloud providers without rewriting product logic each migration.
 
 **Baseline:** Vendor-specific SDK calls scattered through application code.
@@ -119,121 +107,40 @@ Platform engineering builds self-service AI infrastructure—gateways, eval harn
 
 ## Follow the code
 
-Run this short Python demonstration of **enterprise ai building blocks**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "12.1"
-print("chapter hook:", CHAPTER)
 capabilities = ["gateway", "retrieval", "tool registry", "identity", "observability"]
 products = {"aws": "bedrock", "azure": "foundry", "gcp": "vertex"}
 for cap in capabilities:
     print(cap, "maps to provider-specific service behind interface")
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/12-cloud-capability-map.py). The logical architecture remains stable while provider-specific service names change.
 
 ## Engineering practice
 
-**Build:** Draw a logical platform architecture before naming products.
+Map one policy question to the gateway, identity, retrieval, model, and logging components. Mark which component owns each decision before assigning cloud services.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without ai gateways and record quality, latency, and failure cases.
-2. **Mechanism:** Add model catalog while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when enterprise ai building blocks earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Sketch the logical model, search, compute, and identity capabilities before picking services.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 12.1 — enterprise ai building blocks:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1201.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 12.1](../../labs/1201-enterprise-ai-building-blocks.md)
-
-
-## Architecture lens
-
-For a production design in **Cloud and Enterprise AI Architecture**, make the following explicit for **enterprise ai building blocks**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns ai gateways versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the shared retrieval boundary expose? |
-| **Evidence** | Which eval slices prove enterprise ai building blocks meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the platform engineering boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What makes vendor choices replaceable?
-
-??? question "Diagnosis guidance"
-    Stable interfaces and owned data.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover ai gateways or model catalog | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | enterprise ai building blocks is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in platform engineering without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream ai gateways behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Decompose platforms into gateways, model access, retrieval, tool integration, identity, policy, observability, evaluation, and developer experience. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of enterprise ai building blocks without explicit ai gateways.
-- **Today:** Engineering teams implement enterprise ai building blocks as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but platform engineering and governance constraints will still require explicit design.
-- **What survives:** Stable capability boundaries make vendor choices replaceable and governance consistent.
+[Open lab 12.1](../../labs/1201-enterprise-ai-building-blocks.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why define logical capabilities before products?
-2. What makes vendor choices replaceable?
-3. What architecture baseline embeds SDKs in app code?
+1. A policy assistant needs identity, search, and generation. Which should you map before choosing products?
+2. What keeps a model-adapter replacement from forcing every caller to change?
+3. What should a provider-swap test exercise?
 
 ??? question "Answer guidance"
-    Q1: Capabilities survive vendor renames and mergers. Q2: Stable interfaces and owned data. Q3: Direct Bedrock/OpenAI calls everywhere.
+    1. Map how the logical components handle each request, data, and failure.
+    2. Use a stable interface for requests, responses, and errors.
+    3. Run the same allowed and denied requests through both adapters and compare semantics, latency, and failures.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain AI gateways without jargon and give a counterexample.**
-       *Proficient answer:* ai gateways centralize model access with auth, rate limits, logging, routing, and policy enforcement for enterprise teams. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare model catalog with platform engineering using quality, cost, latency, and risk.**
-       *Proficient answer:* model catalog lists approved models with risk tier, eval status, and allowed use cases for developers; platform engineering builds self-service ai infrastructure—gateways, eval harnesses, templates—so product teams ship faster safely. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after model catalog; authorization before any side effect or retrieval of restricted data; observability at the transition enterprise ai building blocks introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Stable capability boundaries make vendor choices replaceable and governance consistent.
+**Diagnosis exercise:** What keeps a model-adapter replacement from forcing every caller to change?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Use a stable interface for requests, responses, and errors.
 
 ## Evidence and further study
 

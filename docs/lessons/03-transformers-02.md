@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement scaled dot-product attention and visualize weights.
+Build attention from queries, keys, values, similarity scores, normalization, and weighted aggregation.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement scaled dot-product attention and visualize weights.
 
 ## Exercise
 
-Apply the chapter insight: Attention is content-dependent routing of information.
+Run the attention example and compute the weighted value by hand. Change which key is masked, then record the output and the masked key's weight.
 
 ## Practice
 
-- Run [lab](../labs/0402-attention.md)
+- [Run the matching lab](../labs/0402-attention.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. For two values 2 and 8 with attention weights 0.25 and 0.75, what is the output?
+2. What changes if the second position is masked before computing softmax?
+3. Why divide dot-product logits by the square root of key dimension?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. 0.25 × 2 + 0.75 × 8 = 6.5.
+    2. The second weight is zero and the first is one, giving 2.
+    3. It counteracts the typical growth in logit scale with dimension and reduces premature concentration of the softmax.

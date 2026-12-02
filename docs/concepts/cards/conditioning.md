@@ -1,7 +1,5 @@
 # Conditioning
 
-**Purpose:** Reference card for **conditioning** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Conditioning steers generation with extra inputs—text, masks, ControlNet edges, brand assets.
@@ -10,23 +8,17 @@ Conditioning steers generation with extra inputs—text, masks, ControlNet edges
 
 Logo placement conditioned via layout mask keeps brand mark in safe zone.
 
+## Check your understanding
+
+Ablation: compare output compliance with versus without layout conditioning.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Ablation: compare output compliance with versus without layout conditioning.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Ablation: compare output compliance with versus without layout conditioning.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare conditioning against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare conditioning against a simpler baseline on no
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

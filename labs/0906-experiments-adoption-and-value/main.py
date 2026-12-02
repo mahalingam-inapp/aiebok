@@ -1,11 +1,15 @@
 """Lab 9.6: Experiments, Adoption, and Value"""
 
-CHAPTER = "9.6"
-print("chapter hook:", CHAPTER)
-metrics = {"time_saved": 0.15, "compliance_errors": 0.02, "slice_EU_success": -0.05}
-gates = {"compliance_errors_max": 0.01, "slice_min_success": 0.0}
-blocked = metrics["compliance_errors"] > gates["compliance_errors_max"]
-blocked |= metrics["slice_EU_success"] < gates["slice_min_success"]
-print({"blocked": blocked, "reason": "compliance or slice harm"})
-print("---")
-print("change one input above, predict output, re-run")
+def release(metrics):
+    reasons = []
+    if metrics["missed_approval_rate"] > 0.01:
+        reasons.append("approval errors")
+    if metrics["pilot_group_success_delta"] < 0:
+        reasons.append("pilot group regressed")
+    return {"blocked": bool(reasons), "reasons": reasons}
+
+candidate = {"time_saved": 0.15, "missed_approval_rate": 0.02,
+             "pilot_group_success_delta": -0.05}
+assert release(candidate)["blocked"]
+assert not release({**candidate, "missed_approval_rate": 0, "pilot_group_success_delta": 0})["blocked"]
+print(release(candidate))

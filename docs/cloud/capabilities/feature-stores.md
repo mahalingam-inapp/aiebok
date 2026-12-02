@@ -16,13 +16,9 @@ Use when training-serving skew breaks ranking or fraud models.
 | Azure | Azure ML feature store patterns |
 | Google Cloud | Vertex Feature Store |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Construct an example with a value that arrived after prediction time. Ensure the training join excludes it and compare online and offline results for one raw record.
 
 ## Common pitfalls
 

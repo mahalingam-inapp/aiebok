@@ -22,12 +22,14 @@ Select and benchmark model families for tasks.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Training Foundation Models | Pretraining compresses statistical regularities into parameters; it does not create a fact | Apply without baseline or slice eval |
-| Inference and Sampling | Generation is repeated conditional prediction shaped by decoding and system context. | Apply without baseline or slice eval |
-| Model Families and Selection | Select models as replaceable components against requirements, not by reputation. | Apply without baseline or slice eval |
-| Sequence Models Before Transformers | Architectures evolve in response to information-flow and optimization bottlenecks. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Training Foundation Models | Pretraining compresses statistical regularities into parameters; it does not create a fact database. |
+| Inference and Sampling | Generation is repeated conditional prediction shaped by decoding and system context. |
+| Model Families and Selection | Select models as replaceable components against requirements, not by reputation. |
+| Sequence Models Before Transformers | Architectures evolve in response to information-flow and optimization bottlenecks. |
+| Attention | Attention is content-dependent routing of information. |
+| The Transformer Block | Depth repeatedly mixes information and transforms representations. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Write a vendor-neutral model selection report.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Write a vendor-neutral model selection report. Start with the inputs, deliverables, and review criteria in the [course project](../books/04-transformers-and-foundation-models/index.md#course-project). Use the parts of that project covered by this lesson sequence.

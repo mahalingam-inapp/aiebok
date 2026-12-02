@@ -4,7 +4,7 @@
 
 ## Objective
 
-Fit increasingly flexible models to a small noisy dataset and plot errors.
+Fit two predictors to three queue sizes, then compare their forecasts for larger queues. See how a change in staffing can disrupt a good fit.
 
 ## Read
 
@@ -18,18 +18,19 @@ Fit increasingly flexible models to a small noisy dataset and plot errors.
 
 ## Exercise
 
-Apply the chapter insight: A system is useful when it performs under future conditions, not merely on its training examples.
+Change the observed time at holdout queue size five from 10 to 15 minutes. Recompute the fitted line's holdout error.
 
 ## Practice
 
-- Run [lab](../labs/0105-learning-and-generalization.md)
+- [Run the matching lab](../labs/0105-learning-and-generalization.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Which inputs were held out?
+2. Why did the lookup fail on them?
+3. What harder split would you try with real data?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Queue sizes four and five.
+    2. They were never keys in the lookup.
+    3. Hold out a later period or an unseen station.

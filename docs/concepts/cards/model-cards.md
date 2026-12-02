@@ -1,7 +1,5 @@
 # Model Cards
 
-**Purpose:** Reference card for **model cards** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Model cards document intended use, training data, limitations, metrics, and ethical considerations for a model version.
@@ -10,23 +8,17 @@ Model cards document intended use, training data, limitations, metrics, and ethi
 
 Card states model not for legal advice; lists languages supported and known failure modes.
 
+## Check your understanding
+
+Publish model card link in registry for every production model version.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Publish model card link in registry for every production model version.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Publish model card link in registry for every production model version.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare model cards against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare model cards against a simpler baseline on nor
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

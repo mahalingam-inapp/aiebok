@@ -16,13 +16,9 @@ Use when prompt/RAG cannot meet style or format requirements.
 | Azure | Azure OpenAI fine-tuning, Azure ML fine-tune pipelines |
 | Google Cloud | Vertex supervised fine-tuning / tuning jobs |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Freeze a set of representative requests before training. Compare base and adapted versions on those requests and one unrelated task, then record where the training data may reside.
 
 ## Common pitfalls
 

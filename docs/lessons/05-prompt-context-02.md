@@ -4,7 +4,7 @@
 
 ## Objective
 
-Build an invoice extractor with schema validation and adversarial inputs.
+Use schemas, constrained decoding, validation, repair, retries, and typed application boundaries.
 
 ## Read
 
@@ -18,18 +18,19 @@ Build an invoice extractor with schema validation and adversarial inputs.
 
 ## Exercise
 
-Apply the chapter insight: Free-form model output must become validated data before software trusts it.
+Run the validator against a valid response, invalid JSON, and a wrong field type. Add a valid value with a wrong source and identify the separate factual check it needs.
 
 ## Practice
 
-- Run [lab](../labs/0502-structured-generation.md)
+- [Run the matching lab](../labs/0502-structured-generation.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A response is valid JSON but gives a date as a list. Which check catches it?
+2. The date is a string but conflicts with the policy. Which check catches that?
+3. What should happen when a bounded repair cannot produce a valid result?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Validate against the output schema.
+    2. Compare the parsed value with the authoritative policy. A type check cannot establish factual support.
+    3. Return a failure or review outcome and avoid applying the invalid response.

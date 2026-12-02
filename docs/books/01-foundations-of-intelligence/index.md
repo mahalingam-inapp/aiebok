@@ -32,6 +32,9 @@ For a documented comparison, read [What changed for customer support workers](..
 
 Write a support-routing goal and identify an example where a fixed keyword rule misroutes a request.
 
+??? success "Compare your answer"
+    Use a queue decision as the goal. The word outage appears in both the outage report and the all-clear, so the keyword rule routes both to inspection.
+
 ### Search and mathematics
 
 - [03 · Search, Planning, and Decisions](03-search-planning-and-decisions.md){ .study-lecture data-lecture="03-search-planning-and-decisions.md" }
@@ -40,6 +43,9 @@ Write a support-routing goal and identify an example where a fixed keyword rule 
 **Checkpoint**
 
 Trace BFS and A* on the same grid. Record both path length and states expanded.
+
+??? success "Compare your answer"
+    On the supplied grid, both paths take seven moves. BFS expands 18 states and A* expands 16. Equal path length does not require the same sequence of cells.
 
 ### Learning and decisions
 
@@ -50,19 +56,30 @@ Trace BFS and A* on the same grid. Record both path length and states expanded.
 
 Assign separate costs to a wrong route and a human review. Specify when review becomes cheaper.
 
+??? success "Compare your answer"
+    At cutoff 0.70 the fixture misses one urgent report, costing 20. If a timely, accurate review of that report costs less than 20, review can reduce the cost of that miss.
+
 ## Notebook workshop
 
-Cover the route with a blocked cell and compare the path returned by each search. Record when the heuristic saves work.
+Run both searches on the supplied grid. Compare their path lengths and the number of expanded states. To extend the exercise, add a wall outside the start and goal and check whether the two returned lengths still agree.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+Both searches find a 7-step route on the grid. They can return different routes of that length. On this fixture, BFS expands 18 states and A* expands 16. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/01-search-planning.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Build and compare a rule-based solver, a search-based solver, and a learned predictor for one bounded problem.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the North Pier examples in Lectures 1–6. Keep three paired cases: a report and its correction, the station with Gate open and locked, and the queue sizes used for fitting and testing. [Download the course notebook](../../assets/notebooks/01-foundations-of-intelligence.ipynb){ download }.
+
+### What to submit
+
+Prepare a short dispatcher handoff. Include the report routes, a station route with its travel time, estimated review times, and a note about which decisions still require a person.
+
+### How to check your work
+
+Identify the correction that fools the keyword rule. Reproduce the 6- and 10-minute station routes, show held-out errors for both review-time predictors, and name a real observation that would change your recommendation.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Russell & Norvig — Artificial Intelligence: A Modern Approach
 - Sutton & Barto — Reinforcement Learning: An Introduction
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

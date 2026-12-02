@@ -1,17 +1,17 @@
 # Schema-First Tools
 
-## Context
+## Situation
 
-Design tools from OpenAPI/JSON Schema first.
+A local search tool expects a nonempty string. It receives a list in one test and a valid query from an unauthorized caller in another.
 
-## Solution
+## Apply the pattern
 
-Generate tool defs from schema.
+Validate the shape before hitting the search implementation. Enforce caller scope as a separate decision at the service boundary.
 
-## Consequences
+## Trade-off
 
-Consistency. Upfront design.
+Schemas make malformed input visible. Permission checks and timeout handling still need explicit tests.
 
-## Do not use when
+## Check the result
 
-Ad-hoc scripts.
+The malformed input fails validation, the denied call returns no data, and an allowed query returns only authorized records.

@@ -4,7 +4,7 @@
 
 ## Objective
 
-Load-test a local model at several concurrency levels.
+Connect accelerators, memory, quantization, model formats, servers, batching, streaming, caches, and speculative decoding.
 
 ## Read
 
@@ -18,18 +18,19 @@ Load-test a local model at several concurrency levels.
 
 ## Exercise
 
-Apply the chapter insight: Inference performance is a queueing and memory problem as much as a model problem.
+Use the simulated batch sizes in the demonstration. Calculate relative throughput, then add a queue delay estimate and explain how you would measure real tail latency.
 
 ## Practice
 
-- Run [lab](../labs/1104-inference-infrastructure.md)
+- [Run the matching lab](../labs/1104-inference-infrastructure.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Throughput rises at batch eight. Does it prove individual requests finish sooner?
+2. Do unrelated requests prevent a KV cache helping autoregressive decoding within each request?
+3. What should a real serving test record besides throughput?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. A request may wait for batching or have a longer completion time.
+    2. No. Prior keys and values are still cached within each sequence. Cross-request sharing is separate.
+    3. Measure queue delay, first-token latency, total latency, and peak memory under a defined workload.

@@ -4,7 +4,7 @@
 
 ## Objective
 
-Design a decision policy for a high-cost false-positive scenario.
+Take the same four report scores and try different dispatch thresholds. Calculate the cost of each policy and see where human review could help.
 
 ## Read
 
@@ -18,18 +18,19 @@ Design a decision policy for a high-cost false-positive scenario.
 
 ## Exercise
 
-Apply the chapter insight: Prediction and decision are separate layers; consequences belong in the decision layer.
+Double the cost of a missed urgent report. Recalculate the total cost at each threshold and identify which totals changed.
 
 ## Practice
 
-- Run [lab](../labs/0106-engineering-with-uncertainty.md)
+- [Run the matching lab](../labs/0106-engineering-with-uncertainty.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Which labeled examples are missed at threshold 0.70?
+2. Why can't the zero cost at 0.50 prove this threshold will work elsewhere?
+3. What evidence is needed for a manual-review route?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The urgent report with score 0.61.
+    2. The four cases are a small synthetic fixture used for comparison.
+    3. Measure reviewer capacity, turnaround, and errors on cases sent to review.

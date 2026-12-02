@@ -22,10 +22,4 @@ Compare base vs adapter on held-out slice.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Use the same held-out prompts and scoring for the base and adapted versions. Include one unrelated task to check for a regression. Use the linked lab's local fixtures if needed.

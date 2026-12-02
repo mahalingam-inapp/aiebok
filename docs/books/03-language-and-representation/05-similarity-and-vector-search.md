@@ -42,14 +42,6 @@ Connect distance metrics, normalization, nearest neighbors, approximate indexes,
 
 Similarity proposes candidates. It does not establish which record is legally or operationally applicable. Compare nearest neighbors against metadata-filtered results using actual patron tasks.
 
-## Learning objectives
-
-- Explain why similarity and vector search matters using the chapter scenario, not abstract definitions alone.
-- Trace how **dot product** and **cosine similarity** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to metadata filtering.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Retrieval quality depends on representation, metric, index, filters, and query—not the database brand.
 
@@ -58,8 +50,6 @@ Similarity proposes candidates. It does not establish which record is legally or
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Query vector</li><li>Compare against indexed vectors</li><li>Retrieve top k</li><li>Measure recall</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Dot Product
 
@@ -103,8 +93,6 @@ Metadata filtering restricts vector or lexical search by tenant, date, permissio
 
 ## Worked example
 
-**Book scenario:** Employees search for policies using vocabulary different from the source documents.
-
 **Situation:** Hybrid search must return the right policy when some queries are keyword-heavy ("form 1040") and others are conceptual ("can managers deny leave?").
 
 **Baseline:** Single dense retriever only—misses exact form numbers.
@@ -119,7 +107,7 @@ Metadata filtering restricts vector or lexical search by tenant, date, permissio
 
 ## Follow the code
 
-Run this short Python demonstration of **similarity and vector search**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 def cosine(a, b):
@@ -133,108 +121,31 @@ ranked = sorted(((k, cosine(q, v)) for k, v in docs.items()), key=lambda x: -x[1
 print("dense ranking:", ranked)
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/03-tokenization-vectors.py). The outage document should rank highest because it shares the query's weighted terms; the example also exposes the limits of lexical features.
-
 ## Engineering practice
 
-**Build:** Run the cosine and semantic-search labs, then add hybrid scoring.
+Run the dense ranking. Add a highly similar candidate from the wrong team and write a test that excludes it before choosing the top allowed result.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without dot product and record quality, latency, and failure cases.
-2. **Mechanism:** Add cosine similarity while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when similarity and vector search earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Record the top document for a token-overlap query and a synonym-only query. Explain the difference.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 3.5 — similarity and vector search:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0305.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 3.5](../../labs/0305-similarity-and-vector-search.md)
-
-
-## Architecture lens
-
-For a production design in **Language and Representation**, make the following explicit for **similarity and vector search**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns dot product versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the nearest neighbors boundary expose? |
-| **Evidence** | Which eval slices prove similarity and vector search meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the metadata filtering boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would metadata filtering fix a semantic false positive?
-
-??? question "Diagnosis guidance"
-    Exclude wrong department or expired docs before similarity.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover dot product or cosine similarity | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | similarity and vector search is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in metadata filtering without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream dot product behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Connect distance metrics, normalization, nearest neighbors, approximate indexes, clustering, filtering, and ranking. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of similarity and vector search without explicit dot product.
-- **Today:** Engineering teams implement similarity and vector search as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but metadata filtering and governance constraints will still require explicit design.
-- **What survives:** Retrieval quality depends on representation, metric, index, filters, and query—not the database brand.
+[Open lab 3.5](../../labs/0305-similarity-and-vector-search.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why does retrieval depend on metric and index—not just embedding model brand?
-2. How would metadata filtering fix a semantic false positive?
-3. What single-signal baseline should hybrid search beat?
+1. The dense example puts leave ahead of expense. Does that establish the leave record is authorized?
+2. Where would you enforce an explicit department restriction?
+3. What comparison would isolate an approximate index's missed neighbors?
 
 ??? question "Answer guidance"
-    Q1: Wrong metric or unnormalized vectors invert rankings; bad index misses neighbors. Q2: Exclude wrong department or expired docs before similarity. Q3: BM25-only or dense-only on full eval set.
+    1. No. The example ranks vectors by similarity.
+    2. Apply the restriction at the retrieval boundary and confirm restricted content cannot reach generation.
+    3. Compare approximate results with exact nearest neighbors using the same vectors, metric, and allowed corpus.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain dot product without jargon and give a counterexample.**
-       *Proficient answer:* dot product measures alignment between vectors—used in attention scores and similarity when magnitudes carry signal. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare cosine similarity with metadata filtering using quality, cost, latency, and risk.**
-       *Proficient answer:* cosine similarity measures the angle between vectors, ignoring magnitude—standard for normalized embeddings in retrieval; metadata filtering restricts vector or lexical search by tenant, date, permission, or document type before or after similarity scoring. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after cosine similarity; authorization before any side effect or retrieval of restricted data; observability at the transition similarity and vector search introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Retrieval quality depends on representation, metric, index, filters, and query—not the database brand.
+**Diagnosis exercise:** Where would you enforce an explicit department restriction?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Apply the restriction at the retrieval boundary and confirm restricted content cannot reach generation.
 
 ## Evidence and further study
 

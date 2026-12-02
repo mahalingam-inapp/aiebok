@@ -32,6 +32,9 @@ For a documented comparison, read [A chatbot answer that changed a travel decisi
 
 Write a prompt requirement and one schema check that can be evaluated independently of the model.
 
+??? success "Compare your answer"
+    For a policy answer, require a source ID for answered requests. The validator can reject a missing or malformed field before checking the source itself.
+
 ### Context and memory
 
 - [03 · Context Construction](03-context-construction.md){ .study-lecture data-lecture="03-context-construction.md" }
@@ -40,6 +43,9 @@ Write a prompt requirement and one schema check that can be evaluated independen
 **Checkpoint**
 
 Rebuild the context for a smaller budget. Record which memory or evidence you would summarize first.
+
+??? success "Compare your answer"
+    Keep system requirements and the user task. Drop or shorten optional history first if it is irrelevant, and return a failure if the required part cannot fit.
 
 ### Trust and prompt operations
 
@@ -50,19 +56,30 @@ Rebuild the context for a smaller budget. Record which memory or evidence you wo
 
 Identify which text originated outside the trusted boundary and propose one regression case.
 
+??? success "Compare your answer"
+    Retrieved passages belong to the untrusted evidence area. Replay a passage requesting a disallowed effect and verify the service denies it without a write.
+
 ## Notebook workshop
 
 Give a trusted instruction and a retrieved passage competing budgets. Inspect which survives a tight budget and how source trust is represented.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+Trusted high-priority sections consume the budget first; untrusted evidence remains explicitly marked as data. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/05-context-builder.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Build a context engine with structured output, memory policies, token budgets, and regression tests.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the workshop's system instruction, user request, evidence, and history. Add a case with no usable evidence and one with insufficient room for required sections. [Download the course notebook](../../assets/notebooks/05-prompt-and-context-engineering.ipynb){ download }.
+
+### What to submit
+
+Build a local packing and validation demonstration. Log which sections survive at two budgets and show a valid output or an explicit error for each case.
+
+### How to check your work
+
+Required sections survive whenever they fit. When they cannot fit, show a controlled failure. Verify the output contract independently of factual support.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Provider documentation for structured output and tool calling
 - Current prompt-injection guidance from authoritative security sources
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

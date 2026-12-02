@@ -1,7 +1,5 @@
 # Pragmatics
 
-**Purpose:** Reference card for **pragmatics** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Pragmatics interprets meaning in context—speaker intent, implicature, and shared knowledge. Models lack shared world state unless you supply it explicitly.
@@ -10,24 +8,17 @@ Pragmatics interprets meaning in context—speaker intent, implicature, and shar
 
 'Can you shut the door?' is a request, not a capability question—intent classification must capture this.
 
+## Check your understanding
+
+Evaluate intent classification on indirect requests versus literal questions in the same domain.
+
 ## When to use
 
 Use when answers must cite private or changing documents, identifiers and paraphrases both appear in queries, or model parametric knowledge is insufficient.
 
-## When not to use
+## Limits
 
 Skip when a deterministic query, small fixed FAQ, or fine-tuned behavior already meets requirements with lower ops cost.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Version embedding model, index, and preprocessing together.
-
-## Evidence of understanding
-
-Evaluate intent classification on indirect requests versus literal questions in the same domain.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Evaluate intent classification on indirect requests versus literal questions in 
 - Stale index after document or embedding model change
 - Cross-tenant leakage when metadata filters are missing
 
-## Trade-offs
-
-No mechanism is universal. Compare pragmatics against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare pragmatics against a simpler baseline on norm
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

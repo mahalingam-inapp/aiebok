@@ -4,7 +4,7 @@
 
 ## Objective
 
-Persist and resume an interrupted multi-step run.
+Manage working state, episodic history, durable checkpoints, resumability, compensation, and idempotent tools.
 
 ## Read
 
@@ -18,18 +18,19 @@ Persist and resume an interrupted multi-step run.
 
 ## Exercise
 
-Apply the chapter insight: Continuity requires durable state and recoverable effects, not merely longer context.
+Copy the example checkpoint and simulate a crash after a successful write. Replay using a stable request key and record how many destination records exist.
 
 ## Practice
 
-- Run [lab](../labs/0803-agent-memory-and-recovery.md)
+- [Run the matching lab](../labs/0803-agent-memory-and-recovery.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A job crashes after a request was sent. Does an unmarked checkpoint prove the request had no effect?
+2. How can the worker resume without issuing a second effect?
+3. When might an explicit compensating action be needed?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The destination may already have completed it.
+    2. Query the destination or reuse a durable idempotency key.
+    3. When a completed step must be reversed after a later failure and reversal is safe and authorized.

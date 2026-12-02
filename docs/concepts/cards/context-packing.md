@@ -1,7 +1,5 @@
 # Context Packing
 
-**Purpose:** Reference card for **context packing** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Context packing fits selected passages into the token window respecting priority, citation needs, and truncation rules. Packing order affects what the model emphasizes.
@@ -10,23 +8,17 @@ Context packing fits selected passages into the token window respecting priority
 
 Place highest-scored evidence first when middle-context attention is weaker in long windows.
 
+## Check your understanding
+
+Compare faithfulness when critical passage is first versus last at equal total tokens.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare faithfulness when critical passage is first versus last at equal total tokens.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare faithfulness when critical passage is first versus last at equal total t
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare context packing against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare context packing against a simpler baseline on
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

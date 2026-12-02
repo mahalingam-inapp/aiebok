@@ -1,17 +1,17 @@
 # Citation Validator
 
-## Context
+## Situation
 
-Verify generated claims against cited passages.
+A policy says a claim must be filed within 30 days. A draft says 30 hours and cites the right document.
 
-## Solution
+## Apply the pattern
 
-Align spans; flag unsupported sentences.
+Check the referenced revision and precise passage. Compare the quantity, unit, and applicable scope to the claim before publishing.
 
-## Consequences
+## Trade-off
 
-Reduces hallucinated citations. False rejects on paraphrase.
+An exact-match rule can reject legitimate paraphrases. Route uncertain cases to review or use a separately evaluated verifier.
 
-## Do not use when
+## Check the result
 
-No factual claims required.
+A correct restatement passes. The same source with the wrong unit fails.

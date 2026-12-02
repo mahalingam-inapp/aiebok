@@ -4,7 +4,7 @@
 
 ## Objective
 
-Write an impact assessment for a consequential use case.
+Assess bias, privacy, transparency, human impact, misuse, accessibility, high-impact decisions, and safe failure.
 
 ## Read
 
@@ -18,18 +18,19 @@ Write an impact assessment for a consequential use case.
 
 ## Exercise
 
-Apply the chapter insight: Responsible AI is a lifecycle of decisions and evidence, not a one-time checklist.
+Compare grammar assistance and a promotion recommendation. Name the affected person, what an erroneous output would change, and a way for someone to correct the evidence.
 
 ## Practice
 
-- Run [lab](../labs/1005-responsible-ai-and-risk.md)
+- [Run the matching lab](../labs/1005-responsible-ai-and-risk.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Why do a grammar correction and a promotion recommendation need different review?
+2. What should a reviewer have to contest a consequential recommendation?
+3. What change warrants repeating the risk evaluation?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The recommendation can affect a person's opportunities and needs stronger review.
+    2. The source evidence, policy, ability to correct factual errors, and a clear escalation route.
+    3. Reevaluate when the affected population, decision use, or inputs change materially.

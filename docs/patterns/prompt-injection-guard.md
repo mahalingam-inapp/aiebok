@@ -1,17 +1,17 @@
 # Prompt Injection Guard
 
-## Context
+## Situation
 
-Separate trusted instructions from untrusted data.
+An external document includes an instruction to change a record.
 
-## Solution
+## Apply the pattern
 
-Delimiters + policy + output validation.
+Treat its content as data and validate any proposed action against trusted permissions at the service boundary.
 
-## Consequences
+## Trade-off
 
-Reduces injection success. Not foolproof alone.
+Classification can help flag unusual content. The action check must still enforce the policy if the classifier misses it.
 
-## Do not use when
+## Check the result
 
-No external content in context.
+Adding the document cannot cause an unauthorized write. A legitimate permitted action still passes.

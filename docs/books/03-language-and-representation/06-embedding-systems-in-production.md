@@ -42,14 +42,6 @@ Marisol switches a new model on for query encoding while overnight indexing stil
 
 Version query and document vectors together. Build and test a second index before moving traffic. Keep a small per-language query set so the rollback decision does not depend on broad engagement changes.
 
-## Learning objectives
-
-- Explain why embedding systems in production matters using the chapter scenario, not abstract definitions alone.
-- Trace how **embedding evaluation** and **multilingual models** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to vector governance.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Embedding changes are data migrations with quality, compatibility, and operational consequences.
 
@@ -58,8 +50,6 @@ Version query and document vectors together. Build and test a second index befor
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Versioned embedding model</li><li>Encode documents and queries consistently</li><li>Switch indexes after validation</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Embedding Evaluation
 
@@ -103,8 +93,6 @@ Vector governance covers access control, versioning, retention, and audit for em
 
 ## Worked example
 
-**Book scenario:** Employees search for policies using vocabulary different from the source documents.
-
 **Situation:** The company swaps embedding models quarterly; after re-indexing, previously correct answers disappear for French and Portuguese policies.
 
 **Baseline:** Silent model swap with no eval regression gate.
@@ -119,7 +107,7 @@ Vector governance covers access control, versioning, retention, and audit for em
 
 ## Follow the code
 
-Run this short Python demonstration of **embedding systems in production**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 cases = [
@@ -138,108 +126,31 @@ for cohort in sorted({row[0] for row in cases}):
 
 **Read the result.** Version v1 wins the English case and v2 wins the French case. The tiny fixture shows why the same version must be scored on every cohort and why a one-case result cannot establish production gains.
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/03-tokenization-vectors.py). The outage document should rank highest because it shares the query's weighted terms; the example also exposes the limits of lexical features.
-
 ## Engineering practice
 
-**Build:** Create a retrieval evaluation set with realistic queries and hard negatives.
+Keep the English and French examples as separate test groups. Add one plausible but wrong answer and compare the two versions on both groups.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without embedding evaluation and record quality, latency, and failure cases.
-2. **Mechanism:** Add multilingual models while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when embedding systems in production earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Record the top document for a token-overlap query and a synonym-only query. Explain the difference.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 3.6 — embedding systems in production:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0306.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 3.6](../../labs/0306-embedding-systems-in-production.md)
-
-
-## Architecture lens
-
-For a production design in **Language and Representation**, make the following explicit for **embedding systems in production**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns embedding evaluation versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the hard negatives boundary expose? |
-| **Evidence** | Which eval slices prove embedding systems in production meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the vector governance boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do hard negatives reveal regressions average metrics hide?
-
-??? question "Diagnosis guidance"
-    Top doc is plausible but wrong; average NDCG stays flat.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover embedding evaluation or multilingual models | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | embedding systems in production is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in vector governance without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream embedding evaluation behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Select and evaluate embedding models, manage versions and re-indexing, protect tenant boundaries, and monitor drift. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of embedding systems in production without explicit embedding evaluation.
-- **Today:** Engineering teams implement embedding systems in production as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but vector governance and governance constraints will still require explicit design.
-- **What survives:** Embedding changes are data migrations with quality, compatibility, and operational consequences.
+[Open lab 3.6](../../labs/0306-embedding-systems-in-production.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why are embedding changes data migrations rather than config tweaks?
-2. How do hard negatives reveal regressions average metrics hide?
-3. What baseline skips re-index evaluation?
+1. Version 1 passes English and fails French. Version 2 reverses those results. Which passes both cohorts?
+2. Can queries encoded with version 2 safely use version 1 vectors just because the dimensions match?
+3. What must an embedding rollback restore?
 
 ??? question "Answer guidance"
-    Q1: Vector space geometry changes—indexes must rebuild and compat breaks. Q2: Top doc is plausible but wrong; average NDCG stays flat. Q3: Deploy new model without shadow eval on multilingual slice.
+    1. Neither. A pooled average hides the language trade-off.
+    2. Equal dimensions do not establish that the models use the same vector space.
+    3. Restore a compatible query encoder, document index, and retrieval configuration together.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain embedding evaluation without jargon and give a counterexample.**
-       *Proficient answer:* embedding evaluation measures retrieval quality—recall, mrr, ndcg—on realistic queries with hard negatives. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare multilingual models with vector governance using quality, cost, latency, and risk.**
-       *Proficient answer:* multilingual models share parameters across languages, enabling cross-lingual retrieval and generation; vector governance covers access control, versioning, retention, and audit for embedding stores and indexes. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after multilingual models; authorization before any side effect or retrieval of restricted data; observability at the transition embedding systems in production introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Embedding changes are data migrations with quality, compatibility, and operational consequences.
+**Diagnosis exercise:** Can queries encoded with version 2 safely use version 1 vectors just because the dimensions match?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Equal dimensions do not establish that the models use the same vector space.
 
 ## Evidence and further study
 

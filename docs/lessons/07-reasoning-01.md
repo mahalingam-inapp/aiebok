@@ -4,7 +4,7 @@
 
 ## Objective
 
-Solve a constraint problem with explicit state search.
+Separate recall from deliberate search and study decomposition, candidate generation, backtracking, and stopping.
 
 ## Read
 
@@ -18,18 +18,19 @@ Solve a constraint problem with explicit state search.
 
 ## Exercise
 
-Apply the chapter insight: Additional inference helps when the task benefits from exploring and rejecting alternatives.
+Run the bounded-search example at the supplied budget and a smaller one. Record what was expanded, what remains, and how you would distinguish partial progress from success.
 
 ## Practice
 
-- Run [lab](../labs/0701-reasoning-as-search.md)
+- [Run the matching lab](../labs/0701-reasoning-as-search.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A researcher can follow only three evidence links. What should count toward the budget?
+2. What should the workflow do when none of those links resolves the question?
+3. What two cases would reveal whether branching helps?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Count each attempted expansion or tool call according to the stated contract.
+    2. Return the best verified partial evidence or an explicit unresolved result.
+    3. Compare an easy case answered by the first source and a case with conflicting or incomplete first evidence.

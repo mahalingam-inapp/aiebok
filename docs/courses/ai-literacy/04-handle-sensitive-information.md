@@ -31,17 +31,26 @@ Provide the public facts and an audience description instead. Before sharing a f
 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Sensitive request</li><li>Keep only authorized task data</li><li>Ask a person if unsure</li></ol>
 
+<figure class="lecture-figure" markdown="1">
+
+![The event time, location, and audience are enough to draft this notice. The roster and contact details stay with the school.](../../assets/illustrations/literacy-04.png)
+
+<figcaption>The event time, location, and audience are enough to draft this notice. The roster and contact details stay with the school.</figcaption>
+</figure>
+
 ## How it works
 
 Check the organization's policy, the tool's approval for the data, and whether the task needs the information. Sensitive details can appear in text, attachments, transcripts, and metadata. Removing names may leave other details that identify a person.
 
-### Minimize the data before you think about the prompt
+### Build a prompt from the minimum useful facts
 
-Start with a copy of the task description, then list the facts the tool actually needs. For a closure announcement, the date, building, and audience category are enough. A spreadsheet with family names, email addresses, accessibility needs, and pickup arrangements adds exposure without improving the public draft.
+A coworker sends Amal the parent contact list and says, “Tell families the workshop moved.” The attachment has names, phone numbers, classroom rosters, and the new room. Separate **drafting** a notice from **delivering** it. A draft needs the new room and time. The existing school system can handle delivery to the correct audience separately.
 
-Removing names is only one step. A unique combination of class, date, and event can still point to a specific child. A substitute example is often easier to verify: write a fictitious situation with the same form and no real personal details, then adapt the output privately. Follow your organization’s rules for which tools can handle which classes of information.
+Write the draft request by hand: “Draft a notice for families registered for Thursday's 3 p.m. workshop. The workshop moves to Room 12. The entrance instructions are being confirmed.” Check that those facts are approved for the tool before submitting. Leave the attachment out.
 
-Checking the input and checking the output are separate jobs. An approved input might still produce a draft with inappropriate inferred details. Before sharing it, read it as the intended audience would and ask whether it reveals anything they do not need to know. Assign that check to a person, rather than relying on a line in the prompt.
+Removing names is useful only if what remains is appropriate. A rare event, a class, and an unusual accommodation can identify a student without a name. If the job only needs the notice format, replace the event and details with a fictional example first. Then adapt the template inside the approved school system.
+
+Check the response as well. A fluent answer could infer something never supplied, such as “wheelchair entrance unavailable.” Remove that claim or ask facilities to confirm it. The finished text should say which location is confirmed and what is still pending.
 
 ## Worked example
 

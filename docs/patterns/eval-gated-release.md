@@ -1,17 +1,17 @@
 # Eval-Gated Release
 
-## Context
+## Situation
 
-Block release until predefined eval slices pass.
+A candidate passes 99 routine requests and fails one required restricted-access case.
 
-## Solution
+## Apply the pattern
 
-CI runs component and end-to-end evals with thresholds.
+Record case membership and evaluate the critical gate separately from the pooled rate. Hold the release when either gate fails.
 
-## Consequences
+## Trade-off
 
-Safer deployment of probabilistic systems. Slower release cadence; eval maintenance.
+A strict gate needs trustworthy labels and coverage. Treat missing required cases as missing evidence.
 
-## Do not use when
+## Check the result
 
-Non-production experiments without user impact.
+The candidate stays on hold despite 99% overall success. A candidate with no critical cases evaluated also stays on hold.

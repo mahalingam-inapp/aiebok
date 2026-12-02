@@ -4,7 +4,7 @@
 
 ## Objective
 
-Design an evaluation rubric for generated campaign assets.
+Study diffusion, conditioning, latent representations, control, evaluation, provenance, copyright, and content safety.
 
 ## Read
 
@@ -18,18 +18,19 @@ Design an evaluation rubric for generated campaign assets.
 
 ## Exercise
 
-Apply the chapter insight: Generative quality includes controllability, consistency, provenance, safety, and workflow fit.
+Score one synthetic generated asset on brand, safety, and provenance. Change the rights status and show whether the same asset can still be released.
 
 ## Practice
 
-- Run [lab](../labs/1303-image-and-video-generation.md)
+- [Run the matching lab](../labs/1303-image-and-video-generation.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A generated graphic meets its brand target and fails source-rights review. Is it ready to publish?
+2. What evidence belongs with an approved version?
+3. How would you distinguish a failed conditioning request from a later edit?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. Treat source-rights review as a release requirement.
+    2. Record asset source, model and settings where permitted, reviewer, and distribution permission.
+    3. Compare the original generation inputs and output before reviewing the recorded edit history.

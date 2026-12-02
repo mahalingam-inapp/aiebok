@@ -1,17 +1,17 @@
 # Request Idempotency
 
-## Context
+## Situation
 
-Duplicate agent or API calls must not double-charge or double-write.
+The same accepted intake event arrives twice because its first acknowledgement was lost.
 
-## Solution
+## Apply the pattern
 
-Idempotency keys on side-effect tools.
+Validate the event before reserving its stable request ID. Apply the change and record the result with a durable uniqueness guarantee.
 
-## Consequences
+## Trade-off
 
-Safer retries. Key storage overhead.
+Coordinate retention with the maximum replay window. A repeated ID with different contents needs a conflict result.
 
-## Do not use when
+## Check the result
 
-Read-only idempotent reads only.
+A valid replay returns the original result. A malformed event cannot consume the ID for a later valid one.

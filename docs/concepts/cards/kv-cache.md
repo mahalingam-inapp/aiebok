@@ -1,7 +1,5 @@
 # Kv Cache
 
-**Purpose:** Reference card for **kv cache** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 The KV cache stores key and value tensors for prior tokens during autoregressive decoding, avoiding recomputation of the prefix. Memory grows linearly with context length.
@@ -10,23 +8,17 @@ The KV cache stores key and value tensors for prior tokens during autoregressive
 
 Streaming chat reuses cached states for system prompt and prior turns, cutting latency after the first token.
 
+## Check your understanding
+
+Compare tokens-per-second with and without KV cache on a 2k-token prefix.
+
 ## When to use
 
 Use when optimizing latency, cost, or throughput of generation and serving paths.
 
-## When not to use
+## Limits
 
 Skip micro-optimizations before measuring end-to-end SLOs and quality slices.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare tokens-per-second with and without KV cache on a 2k-token prefix.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare tokens-per-second with and without KV cache on a 2k-token prefix.
 - Sampling settings that look fluent but fail eval slices
 - Batching that violates latency SLOs
 
-## Trade-offs
-
-No mechanism is universal. Compare kv cache against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +43,3 @@ No mechanism is universal. Compare kv cache against a simpler baseline on normal
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

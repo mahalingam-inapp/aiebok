@@ -22,12 +22,14 @@ Understand attention, blocks, training, and inference.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Sequence Models Before Transformers | Architectures evolve in response to information-flow and optimization bottlenecks. | Apply without baseline or slice eval |
-| Attention | Attention is content-dependent routing of information. | Apply without baseline or slice eval |
-| The Transformer Block | Depth repeatedly mixes information and transforms representations. | Apply without baseline or slice eval |
-| Training Foundation Models | Pretraining compresses statistical regularities into parameters; it does not create a fact | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Sequence Models Before Transformers | Architectures evolve in response to information-flow and optimization bottlenecks. |
+| Attention | Attention is content-dependent routing of information. |
+| The Transformer Block | Depth repeatedly mixes information and transforms representations. |
+| Training Foundation Models | Pretraining compresses statistical regularities into parameters; it does not create a fact database. |
+| Inference and Sampling | Generation is repeated conditional prediction shaped by decoding and system context. |
+| Model Families and Selection | Select models as replaceable components against requirements, not by reputation. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Implement attention and compare decoder configurations.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Implement attention and compare decoder configurations. Start with the inputs, deliverables, and review criteria in the [course project](../books/04-transformers-and-foundation-models/index.md#course-project). Use the parts of that project covered by this lesson sequence.

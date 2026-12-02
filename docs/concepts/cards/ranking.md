@@ -1,7 +1,5 @@
 # Ranking
 
-**Purpose:** Reference card for **ranking** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Ranking orders candidates—retrieved passages or context sections—by relevance, recency, or priority before the model sees them. Final order determines what fits in the token budget and what the model can cite.
@@ -10,23 +8,17 @@ Ranking orders candidates—retrieved passages or context sections—by relevanc
 
 Reranking retrieved chunks by cross-encoder score beats vector order alone for policy QA.
 
+## Check your understanding
+
+Compare nDCG@5 or answer faithfulness before and after reranking at equal token budget.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare nDCG@5 or answer faithfulness before and after reranking at equal token budget.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare nDCG@5 or answer faithfulness before and after reranking at equal token 
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare ranking against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare ranking against a simpler baseline on normal,
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

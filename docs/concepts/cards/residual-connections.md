@@ -1,7 +1,5 @@
 # Residual Connections
 
-**Purpose:** Reference card for **residual connections** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Residual connections add layer inputs to outputs, easing gradient flow through deep stacks. They let layers learn incremental refinements instead of full remappings.
@@ -10,23 +8,17 @@ Residual connections add layer inputs to outputs, easing gradient flow through d
 
 Transformer blocks compute attention(x) + x rather than attention(x) alone.
 
+## Check your understanding
+
+Train depth-12 with and without residuals and compare convergence speed.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Train depth-12 with and without residuals and compare convergence speed.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Train depth-12 with and without residuals and compare convergence speed.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare residual connections against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare residual connections against a simpler baseli
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

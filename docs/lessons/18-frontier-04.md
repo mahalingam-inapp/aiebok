@@ -4,7 +4,7 @@
 
 ## Objective
 
-Build a transcript pipeline with timestamps and confidence handling.
+Connect ASR, diarization, audio understanding, TTS, streaming, latency, consent, and voice safety.
 
 ## Read
 
@@ -18,18 +18,19 @@ Build a transcript pipeline with timestamps and confidence handling.
 
 ## Exercise
 
-Apply the chapter insight: Audio systems are temporal, identity-sensitive, and latency-constrained.
+Transcribe or use a supplied short reference and mark a low-confidence span. Report word errors separately from speaker attribution errors.
 
 ## Practice
 
-- Run [lab](../labs/1302-speech-and-audio.md)
+- [Run the matching lab](../labs/1302-speech-and-audio.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Which span in the example goes to review, one at 0.95 or one at 0.55?
+2. What should be shown if a speaker's identity is unclear?
+3. What should a streaming evaluation record beyond word errors?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The lower-confidence span at 0.55.
+    2. Show the timestamped words and mark the speaker unknown.
+    3. Record time to partial and final transcripts and track attribution errors separately.

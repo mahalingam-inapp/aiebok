@@ -4,7 +4,7 @@
 
 ## Objective
 
-Instrument a request and inject provider, retrieval, and validation failures.
+Version prompts, models, data, and evals; trace requests; monitor quality and cost; canary, roll back, and respond to incidents.
 
 ## Read
 
@@ -18,18 +18,19 @@ Instrument a request and inject provider, retrieval, and validation failures.
 
 ## Exercise
 
-Apply the chapter insight: Every production change needs evidence, observability, and a reversible release path.
+Replay the rollback example at two candidate scores. Record the selected version, the gate result, and the request you would use to verify recovery.
 
 ## Practice
 
-- Run [lab](../labs/1106-llmops.md)
+- [Run the matching lab](../labs/1106-llmops.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Candidate quality falls six points in the example. What action does the fixture take?
+2. Which fields help explain the rollback without storing full request content?
+3. Which request would you replay after restoring the previous version?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. It rolls back.
+    2. Use approved identifiers, configuration versions, latency, and failure stages.
+    3. Replay the failed case and a routine case to check both recovery and ordinary service.

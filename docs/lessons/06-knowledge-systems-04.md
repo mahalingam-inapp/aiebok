@@ -4,7 +4,7 @@
 
 ## Objective
 
-Add reranking and measure quality versus latency.
+Use fusion, reranking, diversity, deduplication, compression, and token-aware packing.
 
 ## Read
 
@@ -18,18 +18,19 @@ Add reranking and measure quality versus latency.
 
 ## Exercise
 
-Apply the chapter insight: Every selected passage competes for limited attention; more context can reduce quality.
+Use ranking lists [A, B] and [B, C]. Calculate their fused scores using the workbook rule and verify the top result. Add a tie and describe how ordering is decided.
 
 ## Practice
 
-- Run [lab](../labs/0604-ranking-and-context-selection.md)
+- [Run the matching lab](../labs/0604-ranking-and-context-selection.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Two documents tie on reciprocal rank fusion. Can their scores alone establish which comes first?
+2. Does combining two ranked lists verify a passage against the question?
+3. What is a useful check before packing two chunks from one document?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. Apply a stable tie-break and record it.
+    2. No. Reranking can score query–passage relevance, and factual support needs a separate check.
+    3. Check whether the chunks repeat the same evidence or support distinct necessary claims.

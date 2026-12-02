@@ -16,13 +16,9 @@ Use when managed APIs are too expensive or too constrained.
 | Azure | Azure NC/ND series, AmlCompute |
 | Google Cloud | GCE A2/L4, Vertex training clusters |
 
-## Engineering checklist
+## What to test
 
-1. Define the enduring capability independent of vendor names.
-2. Map identity, network, and data boundaries before choosing SKUs.
-3. Benchmark latency, cost, and quality on *your* workload—not generic benchmarks.
-4. Document model/index versions and rollback steps in an ADR.
-5. Add observability for retrieval, prompts, tools, and outputs.
+Measure memory, utilization, and verified tasks per second at two batch sizes. Include model weights and cache in the memory calculation.
 
 ## Common pitfalls
 

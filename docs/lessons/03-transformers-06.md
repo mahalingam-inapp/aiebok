@@ -4,7 +4,7 @@
 
 ## Objective
 
-Benchmark candidate models on a task-specific dataset.
+Compare base, instruction, reasoning, code, embedding, reranking, reward, safety, speech, vision, and diffusion models.
 
 ## Read
 
@@ -18,18 +18,19 @@ Benchmark candidate models on a task-specific dataset.
 
 ## Exercise
 
-Apply the chapter insight: Select models as replaceable components against requirements, not by reputation.
+Write down the example router's costs for its low- and high-risk cases. Add a case where the cheapest option misses a required behavior and define a measurement that would establish whether it is eligible.
 
 ## Practice
 
-- Run [lab](../labs/0406-model-families-and-selection.md)
+- [Run the matching lab](../labs/0406-model-families-and-selection.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A routing example sends the low-risk request to a cheaper model. Does the example measure its quality?
+2. A feature only needs to rank the three best policy passages. Which kind of model can you try first?
+3. What evidence would justify changing the router?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. Its cost table and rules illustrate the decision.
+    2. A retrieval model such as an embedding encoder, with a reranker if the evaluation supports it.
+    3. Compare candidate routes on the same cases, including critical errors, cost, latency, and fallback decisions.

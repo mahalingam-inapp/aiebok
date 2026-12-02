@@ -1,7 +1,5 @@
 # Coordination
 
-**Purpose:** Reference card for **coordination** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Coordination synchronizes multiple agents—shared queues, locks, message passing—to avoid conflicting actions. It adds latency and failure modes.
@@ -10,23 +8,17 @@ Coordination synchronizes multiple agents—shared queues, locks, message passin
 
 Two workers must not edit the same document; lease coordinates exclusive access.
 
+## Check your understanding
+
+Stress test concurrent agents and measure conflict rate with and without coordination.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Stress test concurrent agents and measure conflict rate with and without coordination.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Stress test concurrent agents and measure conflict rate with and without coordin
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare coordination against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare coordination against a simpler baseline on no
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

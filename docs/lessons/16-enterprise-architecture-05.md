@@ -4,7 +4,7 @@
 
 ## Objective
 
-Map the design to Google Cloud and identify the migration boundary.
+Map Vertex AI, search, Cloud Run, GKE, data, events, identity, and operations while identifying portable seams.
 
 ## Read
 
@@ -18,18 +18,19 @@ Map the design to Google Cloud and identify the migration boundary.
 
 ## Exercise
 
-Apply the chapter insight: Portability is achieved through deliberate contracts and data ownership, not lowest-common-denominator design.
+Use the workbook's provider mappings to draw the same request through two clouds. Separate portable source data from provider-specific indexing and permissions.
 
 ## Practice
 
-- Run [lab](../labs/1205-google-cloud-and-portable-patterns.md)
+- [Run the matching lab](../labs/1205-google-cloud-and-portable-patterns.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A team exports embedding vectors in Parquet. Does that guarantee compatibility with a replacement encoder?
+2. What else should be retained for reindexing?
+3. Which behavior should the replacement adapter demonstrate?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The representation depends on the encoder and preprocessing.
+    2. Preserve authorized source records, stable IDs, filter metadata, and the indexing manifest.
+    3. Run the same queries under the same permissions and compare ranking and denial behavior.

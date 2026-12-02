@@ -1,7 +1,5 @@
 # Contract Tests
 
-**Purpose:** Reference card for **contract tests** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Contract tests verify integrations between services—API schemas, tool responses—without full end-to-end runs. They catch breaking changes early.
@@ -10,23 +8,17 @@ Contract tests verify integrations between services—API schemas, tool response
 
 Consumer test asserts search API returns fields reranker expects.
 
+## Check your understanding
+
+Run contract tests in CI on every API schema change.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Run contract tests in CI on every API schema change.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Run contract tests in CI on every API schema change.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare contract tests against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare contract tests against a simpler baseline on 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

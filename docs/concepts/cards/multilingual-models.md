@@ -1,7 +1,5 @@
 # Multilingual Models
 
-**Purpose:** Reference card for **multilingual models** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Multilingual models share parameters across languages, enabling cross-lingual retrieval and generation. Performance varies by language pair and training data balance.
@@ -10,23 +8,17 @@ Multilingual models share parameters across languages, enabling cross-lingual re
 
 A Spanish employee query can retrieve English policy text if the embedding space aligns concepts.
 
+## Check your understanding
+
+Evaluate recall@5 separately per language on parallel query sets.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Evaluate recall@5 separately per language on parallel query sets.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Evaluate recall@5 separately per language on parallel query sets.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare multilingual models against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare multilingual models against a simpler baselin
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

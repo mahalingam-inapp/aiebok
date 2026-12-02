@@ -1,7 +1,5 @@
 # Tool Registry
 
-**Purpose:** Reference card for **tool registry** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Tool registry catalogs approved agent tools with schemas, owners, and security review status.
@@ -10,24 +8,17 @@ Tool registry catalogs approved agent tools with schemas, owners, and security r
 
 Registry entry for create_jira_ticket includes schema v2 and pentest date.
 
+## Check your understanding
+
+Agents may only bind tools present in registry with current approval.
+
 ## When to use
 
 Use when tasks require multi-step decisions, tool use, or recovery across variable inputs.
 
-## When not to use
+## Limits
 
 Skip when a deterministic workflow with fixed steps is clearer and safer.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Bound steps, cost, tools, and human approval for side effects.
-
-## Evidence of understanding
-
-Agents may only bind tools present in registry with current approval.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Agents may only bind tools present in registry with current approval.
 - Tool calls with excessive privilege
 - Lost state after partial failures
 
-## Trade-offs
-
-No mechanism is universal. Compare tool registry against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare tool registry against a simpler baseline on n
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

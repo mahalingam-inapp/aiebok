@@ -1,7 +1,5 @@
 # Roi
 
-**Purpose:** Reference card for **roi** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 ROI compares value gained—time saved, revenue, deflected tickets—to total cost—build, inference, review, incidents.
@@ -10,23 +8,17 @@ ROI compares value gained—time saved, revenue, deflected tickets—to total co
 
 Saving 500 agent-hours/month at $40/hr must exceed inference plus maintenance cost.
 
+## Check your understanding
+
+Document ROI calculation assumptions and revisit quarterly with actuals.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Document ROI calculation assumptions and revisit quarterly with actuals.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Document ROI calculation assumptions and revisit quarterly with actuals.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare roi against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare roi against a simpler baseline on normal, bou
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

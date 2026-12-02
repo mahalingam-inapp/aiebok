@@ -32,6 +32,9 @@ For a documented comparison, read [Two studies measured two different coding job
 
 Write a baseline workflow and one measurable acceptance case before adding a model.
 
+??? success "Compare your answer"
+    For a policy help desk, record the current search workflow. Add an acceptance case requiring a current source for an answered question.
+
 ### Development and testing
 
 - [03 · AI-Native Development Workflow](03-ai-native-development-workflow.md){ .study-lecture data-lecture="03-ai-native-development-workflow.md" }
@@ -40,6 +43,9 @@ Write a baseline workflow and one measurable acceptance case before adding a mod
 **Checkpoint**
 
 Turn a rejection behavior into a test that fails for a plausible but incorrect answer.
+
+??? success "Compare your answer"
+    Supply a request with no current evidence and expect abstention. An invented answer with plausible wording fails the check.
 
 ### Experience and value
 
@@ -50,19 +56,30 @@ Turn a rejection behavior into a test that fails for a plausible but incorrect a
 
 Name a user-facing fallback and a guardrail metric for a pilot.
 
+??? success "Compare your answer"
+    Provide a link to the manual policy route. A wrong scope or unsupported critical instruction blocks expansion even if the pilot saves time.
+
 ## Notebook workshop
 
 Add an out-of-scope case. Decide what an acceptable handoff looks like and check that the demonstration follows it.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+Both executable acceptance examples pass; changing the abstention behavior should fail the second case. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/09-spec-driven-development.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Take one AI feature from problem discovery through a specification-driven implementation and evidence-based release.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the acceptance examples in the workshop and pick one routine and one missing-evidence request for a policy assistant. [Download the course notebook](../../assets/notebooks/09-ai-software-and-product-engineering.ipynb){ download }.
+
+### What to submit
+
+Submit a small patch or mock implementation, an acceptance spec, its test results, and two sentences a user sees when the assistant must hand off.
+
+### How to check your work
+
+The ordinary case still passes. The missing-evidence case fails against a permissive baseline and passes against your candidate without a write or an invented answer.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Repository contribution and test documentation
 - Architecture Decision Record guidance and product experiment literature
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

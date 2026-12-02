@@ -22,12 +22,14 @@ Deliver useful human-centered products.
 
 ## Core mechanisms
 
-| Mechanism | Engineering role | Common failure |
-|---|---|---|
-| Discovering the Right Problem | Optimize the human outcome, not the amount of AI in the product. | Apply without baseline or slice eval |
-| Human-Centered AI UX | Trust grows from control, evidence, and recoverability—not from confident prose. | Apply without baseline or slice eval |
-| Experiments, Adoption, and Value | A technically impressive feature is not successful until it improves a valued workflow. | Apply without baseline or slice eval |
-| Specification-Driven Development | Specifications align humans and agents around observable outcomes and constraints. | Apply without baseline or slice eval |
+| Lecture | Engineering idea |
+|---|---|
+| Discovering the Right Problem | Optimize the human outcome, not the amount of AI in the product. |
+| Human-Centered AI UX | Trust grows from control, evidence, and recoverability—not from confident prose. |
+| Experiments, Adoption, and Value | A technically impressive feature is not successful until it improves a valued workflow. |
+| Specification-Driven Development | Specifications align humans and agents around observable outcomes and constraints. |
+| AI-Native Development Workflow | AI accelerates change production, making specification and verification more important. |
+| Testing AI Systems | Test deterministic properties deterministically and probabilistic behavior statistically. |
 
 ## Core topics
 
@@ -48,8 +50,4 @@ Apply reference architectures in [architectures/](../architectures/index.md). Th
 
 ## Practice project
 
-Prototype and experiment with adoption guardrails.
-
-## Mastery checkpoint
-
-You can teach the lesson path to a peer using one diagram, one baseline comparison, and one failure story from your own implementation.
+Prototype and experiment with adoption guardrails. Start with the inputs, deliverables, and review criteria in the [course project](../books/09-ai-software-and-product-engineering/index.md#course-project). Use the parts of that project covered by this lesson sequence.

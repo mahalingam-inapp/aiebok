@@ -14,6 +14,7 @@ from catalog_helpers import (
     title_from_slug,
 )
 from chapter_catalog import CHAPTER_HOOKS
+from chapter_enrichments import render_knowledge_check
 from generate_books import BOOKS, slug
 from spec_driven_content import render_lab_spec_section, render_starter_spec_section
 from generate_expansion import lab_slug
@@ -485,18 +486,11 @@ def test_main_exits_zero():
     assert result.stdout.strip()
 '''
 
-    spec_repo = render_lab_spec_section(
-        book_no, chapter_no, title, practice, extended=(ls == "0902-specification-driven-development")
-    )
-    spec_doc = render_lab_spec_section(
-        book_no,
-        chapter_no,
-        title,
-        practice,
-        extended=(ls == "0902-specification-driven-development"),
-        for_docs=True,
-    )
-
+    extended = (ls == "0902-specification-driven-development")
+    spec_repo = render_lab_spec_section(extended=extended)
+    spec_doc = render_lab_spec_section(extended=extended, for_docs=True)
+    topics = BOOKS[book_no - 1]["chapters"][chapter_no - 1][2]
+    check = render_knowledge_check(book_no, chapter_no, topics)
     readme = f"""# Lab {book_no}.{chapter_no} — {title}
 
 ## Objective
@@ -521,26 +515,9 @@ python -m pytest test_lab.py -q
 
 {spec_repo}
 
-## Tasks
+## Check your understanding
 
-1. Run `main.py` and predict the output before executing.
-2. Modify one line tied to the chapter mechanism; observe the change.
-3. Add one boundary case and one adversarial case as code or documented input.
-4. Record latency or quality notes compared to a naive baseline.
-
-## Expected observations
-
-Output should be non-empty and change predictably when the chapter mechanism is altered.
-
-## Reflection
-
-- What failure mode appeared first when you stressed the baseline?
-- Which metric would you use before adding complexity?
-
-## Extensions
-
-- Add a second test case to `test_lab.py`
-- Link results to the matching [concept card](../../docs/concepts/cards/index.md)
+{check}
 """
 
     doc = f"""# Lab {book_no}.{chapter_no} — {title}
@@ -562,16 +539,9 @@ python -m pytest labs/{ls}/test_lab.py -q
 
 {spec_doc}
 
-## Exercises
+## Check your understanding
 
-1. Predict output, run `main.py`, compare.
-2. Modify one mechanism-specific line and re-run tests.
-3. Document normal, boundary, and adversarial cases.
-4. Compare against a simpler baseline approach.
-
-## Exit criteria
-
-`main.py` runs cleanly and `test_lab.py` passes; you can explain *why* behavior changed, not only that it ran.
+{check}
 """
     return main_py, test_py, readme, doc
 

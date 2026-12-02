@@ -1,7 +1,5 @@
 # Inter Rater Agreement
 
-**Purpose:** Reference card for **inter rater agreement** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Inter-rater agreement measures how consistently multiple human graders apply rubrics—Cohen's kappa, Krippendorff's alpha.
@@ -10,23 +8,17 @@ Inter-rater agreement measures how consistently multiple human graders apply rub
 
 Low agreement on tone dimension means rubric needs refinement before scaling labeling.
 
+## Check your understanding
+
+Compute kappa per rubric dimension; block scaling if below 0.6.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compute kappa per rubric dimension; block scaling if below 0.6.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compute kappa per rubric dimension; block scaling if below 0.6.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare inter rater agreement against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare inter rater agreement against a simpler basel
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

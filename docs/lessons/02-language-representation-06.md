@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create a retrieval evaluation set with realistic queries and hard negatives.
+Select and evaluate embedding models, manage versions and re-indexing, protect tenant boundaries, and monitor drift.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create a retrieval evaluation set with realistic queries and hard negatives.
 
 ## Exercise
 
-Apply the chapter insight: Embedding changes are data migrations with quality, compatibility, and operational consequences.
+Keep the English and French examples as separate test groups. Add one plausible but wrong answer and compare the two versions on both groups.
 
 ## Practice
 
-- Run [lab](../labs/0306-embedding-systems-in-production.md)
+- [Run the matching lab](../labs/0306-embedding-systems-in-production.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Version 1 passes English and fails French. Version 2 reverses those results. Which passes both cohorts?
+2. Can queries encoded with version 2 safely use version 1 vectors just because the dimensions match?
+3. What must an embedding rollback restore?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Neither. A pooled average hides the language trade-off.
+    2. Equal dimensions do not establish that the models use the same vector space.
+    3. Restore a compatible query encoder, document index, and retrieval configuration together.

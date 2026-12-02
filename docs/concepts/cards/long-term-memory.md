@@ -1,7 +1,5 @@
 # Long Term Memory
 
-**Purpose:** Reference card for **long term memory** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Long-term memory stores durable facts—preferences, past resolutions—retrieved selectively for future sessions. It requires consent, expiry, and correction paths.
@@ -10,23 +8,17 @@ Long-term memory stores durable facts—preferences, past resolutions—retrieve
 
 Storing preferred language and timezone reduces friction but must be deletable on request.
 
+## Check your understanding
+
+Test memory write, retrieval, update, and deletion with audit logs for GDPR requests.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Test memory write, retrieval, update, and deletion with audit logs for GDPR requests.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Test memory write, retrieval, update, and deletion with audit logs for GDPR requ
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare long term memory against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare long term memory against a simpler baseline o
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

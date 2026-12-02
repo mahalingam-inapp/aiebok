@@ -1,7 +1,5 @@
 # Capability Decomposition
 
-**Purpose:** Reference card for **capability decomposition** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Capability decomposition splits intelligence into perception, memory, learning, planning, and action so teams can own, test, and debug each part. Without it, fluent outputs hide which capability failed.
@@ -10,23 +8,17 @@ Capability decomposition splits intelligence into perception, memory, learning, 
 
 Incident routing can fail in classification while generation still reads naturally—decomposition exposes the failing box.
 
+## Check your understanding
+
+Draw a capability map and mark which component owns each failure from a real incident postmortem.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Draw a capability map and mark which component owns each failure from a real incident postmortem.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Draw a capability map and mark which component owns each failure from a real inc
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare capability decomposition against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare capability decomposition against a simpler ba
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

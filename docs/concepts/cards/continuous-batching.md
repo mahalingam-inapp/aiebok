@@ -1,7 +1,5 @@
 # Continuous Batching
 
-**Purpose:** Reference card for **continuous batching** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Continuous batching schedules active and newly arriving requests together at generation-step boundaries. It changes utilization and queueing, especially when inputs and outputs vary in length.
@@ -10,33 +8,29 @@ Continuous batching schedules active and newly arriving requests together at gen
 
 When a short request finishes, a new request can occupy its capacity while other requests continue decoding.
 
+## Check your understanding
+
+Report time to first token, inter-token latency and throughput by concurrency and prompt-length cohort.
+
 ## When to use
 
 Use when request lengths vary and generation steps leave reusable capacity.
 
-## When not to use
+## Limits
 
 Single-request latency benchmarks cannot justify changing a shared scheduler.
-
-## Engineering checklist
-
-- Benchmark short and long requests at several arrival rates.
-
-## Evidence of understanding
-
-Report time to first token, inter-token latency and throughput by concurrency and prompt-length cohort.
 
 ## Common failure modes
 
 - Higher throughput conceals increased time to first token for cold requests.
 
-## Trade-offs
+## Implementation check
 
-No mechanism is universal. Compare continuous batching against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
+- Benchmark short and long requests at several arrival rates.
+
 
 ## Related study
 
 - [Run the course practicum](../../courses/reasoning-efficient-inference/index.md)
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

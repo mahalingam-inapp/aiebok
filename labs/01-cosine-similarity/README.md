@@ -34,7 +34,8 @@ Treat **Cosine Similarity** like a mini feature: write what "done" means before 
 
 ```bash
 cursor labs/01-cosine-similarity/
-python main.py && python -m pytest test_lab.py -q
+python labs/01-cosine-similarity/main.py
+python -m pytest labs/01-cosine-similarity/test_lab.py -q
 ```
 
 Full tooling walkthrough: [spec-driven workflow](../../docs/getting-started/spec-driven-workflow.md).

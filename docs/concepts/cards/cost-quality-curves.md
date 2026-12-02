@@ -1,7 +1,5 @@
 # Cost Quality Curves
 
-**Purpose:** Reference card for **cost quality curves** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Cost-quality curves plot spend—tokens, GPU seconds, API dollars—against task metrics. They guide routing and when to stop adding compute.
@@ -10,23 +8,17 @@ Cost-quality curves plot spend—tokens, GPU seconds, API dollars—against task
 
 Best-of-N may lift accuracy 2 points for 4× cost—acceptable only above a revenue threshold.
 
+## Check your understanding
+
+Generate curve points for three strategies and document chosen operating point rationale.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Generate curve points for three strategies and document chosen operating point rationale.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Generate curve points for three strategies and document chosen operating point r
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare cost quality curves against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare cost quality curves against a simpler baselin
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

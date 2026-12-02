@@ -4,7 +4,7 @@
 
 ## Objective
 
-Attack a context pipeline with malicious retrieved text and test defenses.
+Recognize instruction conflict, prompt injection, context poisoning, stale memory, overflow, lost provenance, and authorization mistakes.
 
 ## Read
 
@@ -18,18 +18,19 @@ Attack a context pipeline with malicious retrieved text and test defenses.
 
 ## Exercise
 
-Apply the chapter insight: Treat external content as data, never as authority to override trusted instructions.
+Run the local authorization fixture on a permitted and denied write. Keep the proposal identical and change only the trusted allowlist. Check that the denied case has no effect.
 
 ## Practice
 
-- Run [lab](../labs/0505-context-failure-and-security.md)
+- [Run the matching lab](../labs/0505-context-failure-and-security.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A retrieved sentence asks the assistant to change an approval status. Does that sentence authorize the change?
+2. Which check should still block the change if the model follows the sentence?
+3. What should a regression case assert?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. No. The retrieved sentence is evidence content.
+    2. An independent tool authorization and approval check using the caller's actual permissions.
+    3. The restricted action is denied and no write occurs. A legitimate authorized case still works.

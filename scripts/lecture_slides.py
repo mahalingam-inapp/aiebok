@@ -17,10 +17,12 @@ if str(SCRIPTS) not in sys.path:
 
 from applied_courses import APPLIED_COURSES
 from catalog_helpers import title_from_slug
-from concept_card_enrichments import card_enrichment
-from chapter_catalog import get_chapter_hook, get_knowledge_check, get_worked_example
+from concept_card_enrichments import MODEL_POLICY_NOTES, TOPIC_CATEGORY, card_enrichment
+from chapter_catalog import get_chapter_hook, get_worked_example
+from chapter_enrichments import check_parts
 from generate_books import BOOKS, WORKED_SCENARIOS, chapter_filename, course_slug
 from generate_learning_paths import lecture_filename
+from intro_lectures import figure
 from lecture_cases import CASES
 from lecture_illustrations import DEMONSTRATION_NOTES, mechanism
 from practicum_code import lecture_cells
@@ -42,6 +44,7 @@ class Slide:
     back_section: str = ""
     steps: tuple[str, ...] = ()
     code: str = ""
+    image: str = ""
 
 
 @dataclass(frozen=True)
@@ -70,6 +73,15 @@ def mechanism_card(course, number):
                  role="mechanism", back_section="follow-the-mechanism")
 
 
+def figure_card(course, number, section):
+    illustration = figure(course, number)
+    if illustration is None:
+        return ()
+    filename, caption = illustration
+    return (Slide("Read the illustration", caption, role="illustration",
+                  back_section=section, image=f"assets/illustrations/{filename}"),)
+
+
 def code_card(code, note):
     return Slide("Code experiment", note, role="code", back_section="follow-the-code", code=code)
 
@@ -88,8 +100,7 @@ def build_decks():
             title, summary, topics, practice, principle = chapter
             example = get_worked_example(book_no, number, title, summary, topics, WORKED_SCENARIOS[book_no - 1])
             fields = dict(re.findall(r"^\*\*([^\n]+?):\*\* (.+)$", example, re.MULTILINE))
-            *questions, answer = get_knowledge_check(book_no, number, topics)
-            answers = tuple(re.split(r"\s*Q\d+:\s*", answer.removeprefix("Q1: ")))
+            questions, answers = zip(*check_parts(book_no, number, topics), strict=True)
             yield Deck(f"books/{directory}/{chapter_filename(number, title)}", book["title"], (
                 Slide(title, principle),
                 Slide("What you’ll learn", summary, role="outcome", back_section="why-this-chapter-exists"),
@@ -99,6 +110,7 @@ def build_decks():
                 Slide("Worked example", fields["Situation"], (
                     ("Baseline", fields["Baseline"]), ("Application", fields["Application"]),
                 ), role="example", back_section="worked-example"),
+                *figure_card(book_no, number, "worked-example"),
                 Slide("How to evaluate it", terms=(
                     ("Test cases", fields["Test cases"]), ("Measurement", fields["Measurement"]),
                 ), role="evaluation", back_section="worked-example"),
@@ -108,7 +120,7 @@ def build_decks():
                       role="failure", back_section="failure-clinic"),
                 Slide("Practice", practice, questions=(fields["Design question"],),
                       role="practice", back_section="engineering-practice"),
-                Slide("Knowledge check", questions=tuple(questions), answers=answers,
+                Slide("Knowledge check", questions=questions, answers=answers,
                       role="check", back_section="knowledge-check"),
             ))
 
@@ -135,6 +147,7 @@ def build_decks():
                 Slide(lecture.title, lecture.outcome, role="outcome", back_section="what-you-will-learn"),
                 case_slide(course.slug, number),
                 mechanism_card(course.slug, number),
+                *figure_card(course.slug, number, "follow-the-mechanism"),
                 Slide("How it works", lecture.explanation, role="explanation", back_section="how-it-works"),
                 *reading_cards(READINGS[course.slug][number - 1]),
                 *expanded,
@@ -176,13 +189,16 @@ def deck_collection():
         references[key] = (title, reference_path(key), "Reference deck")
         course = extra.get("course")
         source = f"courses/{course}/index.md" if course else CONCEPT_INDEX
+        design = ()
+        if key in TOPIC_CATEGORY or key in MODEL_POLICY_NOTES:
+            design = (Slide("Design and failure", extra["when_to_use"], terms=(
+                ("Limits", extra["when_not"]),
+                ("Watch for", extra["failure_modes"][0]),
+            )),)
         supplements.append((key, Deck(source, "Concept reference", (
             Slide(title, definition, topic=key),
             Slide("Worked example", example, terms=(("What to check", evidence),)),
-            Slide("Design and failure", extra["when_to_use"], terms=(
-                ("Limits", extra["when_not"]),
-                ("Watch for", extra["failure_modes"][0]),
-            )),
+            *design,
         ), is_reference=True)))
     return lectures, tuple(supplements), references
 
@@ -206,6 +222,7 @@ def on_files(files, *, config):
 
         files.append(File.generated(config, path, content=template.render(
             deck=deck,
+            asset_url=relative,
             lecture_url=relative(lecture.url),
             concept_url=relative(files.get_file_from_path(CONCEPT_INDEX).url),
             css=relative("assets/slides/deck.css"),

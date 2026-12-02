@@ -36,9 +36,15 @@ Python and automated tests. Familiarity with specification-driven development an
 
 ## Course project
 
+### Start here
+
+Start with the formatter fixture and proposed patch in the workbook. Run the baseline, then stage a valid proposal and a proposal that breaks the existing format. Show which revision is approved and whether replay changes the final output.
+
+### What to submit
+
 Demonstrate a supervised change to a deterministic formatter. Preserve its spec, structured proposal, regression report, approval decision, and replay record.
 
-**How to check your project**
+### How to check your work
 
 Show that a wrong proposal fails before approval, an otherwise valid proposal waits, and a repeated approved request does not apply twice. Explain how your checks and review would transfer to a coding-agent framework.
 

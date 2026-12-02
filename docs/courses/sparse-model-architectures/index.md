@@ -34,9 +34,15 @@ Python, vector operations, and the transformer feed-forward and attention blocks
 
 ## Course project
 
+### Start here
+
+Use the workbook's expert assignments. Compare a balanced batch with a skewed batch under the same capacity. Record served and overflow assignments and report weight residency separately from active computation.
+
+### What to submit
+
 Submit a sparse-routing simulator and an architecture decision for a fixed interactive and batch workload.
 
-**How to check your project**
+### How to check your work
 
 Count active and resident parameters separately. Include a load-skew slice and an overflow policy. Identify which bottleneck needs a real multi-device benchmark.
 

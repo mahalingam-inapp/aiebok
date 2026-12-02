@@ -42,14 +42,6 @@ The pilot routes 90 of 100 tickets correctly. The mobile slice contributes 8 of 
 
 Report per-slice denominators and inspect the serialized request reaching the model. Fix a contract if the text was lost. If it arrived intact, compare error types and availability of supporting fields before adding model complexity.
 
-## Learning objectives
-
-- Explain why evaluation and error analysis matters using the chapter scenario, not abstract definitions alone.
-- Trace how **confusion matrix** and **precision and recall** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to slice analysis.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     An aggregate metric can hide the exact population where a system is unsafe or useless.
 
@@ -58,8 +50,6 @@ Report per-slice denominators and inspect the serialized request reaching the mo
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Predictions and labels</li><li>Count errors by slice</li><li>Inspect examples</li><li>Choose a fix</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Confusion Matrix
 
@@ -103,137 +93,72 @@ Slice analysis evaluates metrics on subpopulations—language, product, tenant�
 
 ## Worked example
 
-**Book scenario:** A lender needs a prediction service whose errors can be explained across customer groups.
+**Situation:** A review team wants to know how often the model is correct when it flags a positive case.
 
-**Situation:** Regulators ask why the model denies more applications in one region; aggregate AUC masks the disparity.
+**Baseline:** Report only overall precision and recall across 200 labeled records.
 
-**Baseline:** Report global AUC only—hides regional recall collapse.
+**Application:** Of 55 positive predictions across all records, 40 are correct. In group B, only 5 of 17 are correct. Precision falls from about 73% to 29%.
 
-**Application:** Build confusion matrices overall and by region, compute recall@deny with Wilson confidence intervals, run slice analysis on income bands, write error taxonomy (data missing vs true risk vs score threshold).
+**Test cases:** Overall there are 48 actual positives, of which 40 are found. Group B contains 11 actual positives, of which 5 are found.
 
-**Test cases:** (1) Normal: balanced region with adequate sample size. (2) Boundary: region with n=30—wide confidence intervals. (3) Adversarial: proxy feature encoding zip code leading to disparate impact.
+**Measurement:** Group B recall is about 45% while overall recall is about 83%. Both rates depend on the denominators.
 
-**Measurement:** Slice recall CIs, calibration by region, and taxonomy counts driving next experiment.
+**Design question:** If the group has few labeled examples, how would you decide what evidence to collect before changing the threshold?
 
-**Design question:** Which slice would you gate release on despite strong global AUC?
+<figure class="lecture-figure" markdown="1">
+
+![Overall precision and recall are 73% and 83%. In group B they fall to 29% and 45%. In group B, only 5 of 17 positive predictions are correct.](../../assets/illustrations/ml-05.png)
+
+<figcaption>Overall precision and recall are 73% and 83%. In group B they fall to 29% and 45%. In group B, only 5 of 17 positive predictions are correct.</figcaption>
+</figure>
 
 ## Follow the code
 
-Run this short Python demonstration of **evaluation and error analysis**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-confusion = {"TP": 40, "FP": 10, "FN": 8, "TN": 142}
+confusion = {"TP": 40, "FP": 15, "FN": 8, "TN": 137}
 def metrics(c):
-    prec = c["TP"] / (c["TP"] + c["FP"] + 1e-9)
-    rec = c["TP"] / (c["TP"] + c["FN"] + 1e-9)
-    return round(prec, 3), round(rec, 3)
+    predicted_positive = c["TP"] + c["FP"]
+    actual_positive = c["TP"] + c["FN"]
+    precision = c["TP"] / predicted_positive if predicted_positive else None
+    recall = c["TP"] / actual_positive if actual_positive else None
+    return precision, recall
 slice_b = {"TP": 5, "FP": 12, "FN": 6, "TN": 20}
-print("overall:", metrics(confusion))
-print("slice_b:", metrics(slice_b))
+other = {outcome: confusion[outcome] - slice_b[outcome] for outcome in confusion}
+assert all(count >= 0 for count in other.values())
+for name, counts in (("Overall", confusion), ("Group B", slice_b)):
+    precision, recall = metrics(counts)
+    print(f"{name}: precision {precision:.1%}, recall {recall:.1%}")
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/02-gradient-descent.py). Loss should decline while the learned line approaches the data-generating relationship y = 2x + 1.
+**Read the result.** Precision divides correct positives by predicted positives. Recall divides the same correct positives by actual positives. Group B is included in the overall totals.
 
 ## Engineering practice
 
-**Build:** Write an error taxonomy and compare two models with confidence intervals.
+Use the demonstration's overall and group B counts. Model a lower cutoff by moving two group B false negatives to true positives and three true negatives to false positives. Update both group B and overall counts, then recompute precision and recall.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without confusion matrix and record quality, latency, and failure cases.
-2. **Mechanism:** Add precision and recall while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when evaluation and error analysis earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Define a holdout slice and a rollback trigger. Explain which metric would detect the failure first.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 2.5 — evaluation and error analysis:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0205.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 2.5](../../labs/0205-evaluation-and-error-analysis.md)
-
-
-## Architecture lens
-
-For a production design in **Machine Learning Systems**, make the following explicit for **evaluation and error analysis**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns confusion matrix versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the calibration boundary expose? |
-| **Evidence** | Which eval slices prove evaluation and error analysis meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the slice analysis boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What distinguishes calibration failure from threshold failure in one region?
-
-??? question "Diagnosis guidance"
-    Calibration: miscalibrated scores; threshold: wrong operating point.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover confusion matrix or precision and recall | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | evaluation and error analysis is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in slice analysis without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream confusion matrix behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Choose metrics from the decision context, estimate uncertainty, inspect slices, and turn mistakes into the next experiment. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of evaluation and error analysis without explicit confusion matrix.
-- **Today:** Engineering teams implement evaluation and error analysis as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but slice analysis and governance constraints will still require explicit design.
-- **What survives:** An aggregate metric can hide the exact population where a system is unsafe or useless.
+[Open lab 2.5](../../labs/0205-evaluation-and-error-analysis.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why can aggregate AUC hide an unsafe slice?
-2. What distinguishes calibration failure from threshold failure in one region?
-3. What evaluation baseline uses only global accuracy?
+1. In a group of 20 urgent reports, a classifier finds 15. What is recall for that group?
+2. If reports scored near 0.8 turn out urgent only half the time, what problem does that show?
+3. What would lowering the threshold generally do to misses and false alarms on the same cases?
 
 ??? question "Answer guidance"
-    Q1: Strong performance on majority slice dominates AUC. Q2: Calibration: miscalibrated scores; threshold: wrong operating point. Q3: Majority-class predictor on accuracy only.
+    1. 15 divided by 20, or 75%.
+    2. The scores overestimate the observed event rate in that group.
+    3. It can recover missed urgent reports and can raise false alarms. Recount both at the new threshold.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain confusion matrix without jargon and give a counterexample.**
-       *Proficient answer:* a confusion matrix counts predicted versus actual classes, exposing which errors dominate. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare precision and recall with slice analysis using quality, cost, latency, and risk.**
-       *Proficient answer:* precision is correctness among positive predictions; recall is coverage of actual positives; slice analysis evaluates metrics on subpopulations—language, product, tenant—to catch aggregate illusions. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after precision and recall; authorization before any side effect or retrieval of restricted data; observability at the transition evaluation and error analysis introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* An aggregate metric can hide the exact population where a system is unsafe or useless.
+**Diagnosis exercise:** If reports scored near 0.8 turn out urgent only half the time, what problem does that show?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    The scores overestimate the observed event rate in that group.
 
 ## Evidence and further study
 

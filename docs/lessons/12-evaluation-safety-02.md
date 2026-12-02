@@ -4,7 +4,7 @@
 
 ## Objective
 
-Calibrate an automated judge against two human reviewers.
+Combine exact metrics, semantic similarity, pairwise comparison, human review, LLM judges, calibration, and uncertainty.
 
 ## Read
 
@@ -18,18 +18,19 @@ Calibrate an automated judge against two human reviewers.
 
 ## Exercise
 
-Apply the chapter insight: Every metric encodes a theory of quality; validate that theory against real decisions.
+Apply a small rubric to four paired reviews. Calculate raw agreement and write one clarified rule that resolves an actual disagreement.
 
 ## Practice
 
-- Run [lab](../labs/1002-metrics-and-human-judgment.md)
+- [Run the matching lab](../labs/1002-metrics-and-human-judgment.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Two reviewers agree on two out of four independent ratings. What raw agreement should you report?
+2. Does that alone tell you their labels are correct?
+3. What would you do before using the rubric as a release gate?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. 50%. Report the sample size.
+    2. No. Both may interpret the rule incorrectly, and raw agreement depends on label frequency.
+    3. Resolve disagreements against reference evidence, revise the rubric, and retest on fresh cases.

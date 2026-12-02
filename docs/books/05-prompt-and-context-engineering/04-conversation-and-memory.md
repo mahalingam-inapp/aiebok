@@ -42,14 +42,6 @@ A coordinator cancels a closure mentioned in a previous turn. The assistant repe
 
 Store confirmed, tentative, and superseded items differently. Retrieve by effective date and preserve who made a change. Provide correction and expiry paths instead of treating every prior statement as persistent truth.
 
-## Learning objectives
-
-- Explain why conversation and memory matters using the chapter scenario, not abstract definitions alone.
-- Trace how **working memory** and **session memory** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to memory retrieval.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Memory is selected state reconstructed for the next decision.
 
@@ -58,8 +50,6 @@ Store confirmed, tentative, and superseded items differently. Retrieve by effect
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Current turn and stored history</li><li>Select relevant memory</li><li>Update within retention policy</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Working Memory
 
@@ -103,138 +93,64 @@ Memory retrieval selects relevant past facts given the current query—vector se
 
 ## Worked example
 
-**Book scenario:** A long-running assistant must fit policy, evidence, memory, and user input into a bounded context.
+**Situation:** An employee asks whether a stipend was approved. A database record says approved on day 3. A later cached summary says pending.
 
-**Situation:** The long-running assistant must remember prior approvals without stuffing full transcripts into every request.
+**Baseline:** Use the most recent text record regardless of source.
 
-**Baseline:** Send entire chat history verbatim—hits token limits and leaks stale facts.
+**Application:** Use the database as the authority for approval. With both records the answer is approved. With only the summary, mark the fact unverified.
 
-**Application:** Separate working transcript, rolling summary, and semantic memory store; score memory candidates by recency, relevance, and source authority; inject top-k into context builder.
+**Test cases:** Test both sources present, summary only, and a newer authoritative database entry.
 
-**Test cases:** (1) Normal: user references decision from yesterday. (2) Boundary: summary contradicts episodic log. (3) Adversarial: user claims false prior approval stored in memory.
+**Measurement:** Each answer carries an explicit status. If evidence is absent, the selector does not invent an approval.
 
-**Measurement:** Recall of needed facts vs tokens used; conflict detection rate between summary and log.
-
-**Design question:** When should semantic memory yield to authoritative database lookup?
+**Design question:** When would you allow a summary to supply a preference, even though it cannot supply an approval?
 
 ## Follow the code
 
-Run this short Python demonstration of **conversation and memory**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 memories = [
-    {"text": "Approved WFH stipend", "score": 0.9, "source": "db"},
-    {"text": "User likes concise answers", "score": 0.4, "source": "summary"},
+    {"topic": "stipend", "value": "approved", "source": "db", "day": 3},
+    {"topic": "stipend", "value": "pending", "source": "summary", "day": 4},
 ]
-query = "WFH stipend approval"
-def relevance(m, q):
-    return m["score"] * (1 if any(w in m["text"].lower() for w in q.lower().split()) else 0.2)
-ranked = sorted(memories, key=lambda m: -relevance(m, query))
-print("selected:", ranked[0])
+
+def verified_stipend(records):
+    authoritative = [r for r in records if r["topic"] == "stipend" and r["source"] == "db"]
+    latest = max(authoritative, key=lambda record: record["day"], default=None)
+    return latest["value"] if latest else "unverified"
+
+assert verified_stipend(memories) == "approved"
+assert verified_stipend(memories[1:]) == "unverified"
+print("Both records:", verified_stipend(memories))
+print("Summary only:", verified_stipend(memories[1:]))
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/05-context-builder.py). Trusted high-priority sections consume the budget first; untrusted evidence remains explicitly marked as data.
 
 ## Engineering practice
 
-**Build:** Implement a conversation summarizer and memory scoring policy.
+Give the memory selector a newer stale summary and an authoritative database entry. Explain how the two records should be ranked, then test the policy for an unavailable authoritative source.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/05-prompt-and-context-engineering.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without working memory and record quality, latency, and failure cases.
-2. **Mechanism:** Add session memory while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when conversation and memory earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Rebuild the context for a smaller budget. Record which memory or evidence you would summarize first.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/05-prompt-and-context-engineering.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 5.4 — conversation and memory:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0504.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 5.4](../../labs/0504-conversation-and-memory.md)
-
-
-## Architecture lens
-
-For a production design in **Prompt and Context Engineering**, make the following explicit for **conversation and memory**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns working memory versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the long-term memory boundary expose? |
-| **Evidence** | Which eval slices prove conversation and memory meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the memory retrieval boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would conflicting summary and episodic log appear at runtime?
-
-??? question "Diagnosis guidance"
-    Assistant cites summary fact absent from authoritative log.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover working memory or session memory | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | conversation and memory is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in memory retrieval without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream working memory behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Separate transcript, session state, summaries, semantic memory, episodic memory, user preferences, and source-of-truth data. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of conversation and memory without explicit working memory.
-- **Today:** Engineering teams implement conversation and memory as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but memory retrieval and governance constraints will still require explicit design.
-- **What survives:** Memory is selected state reconstructed for the next decision.
+[Open lab 5.4](../../labs/0504-conversation-and-memory.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is memory selected state rather than full transcript storage?
-2. How would conflicting summary and episodic log appear at runtime?
-3. What baseline sends full history every turn?
+1. The current database record disagrees with a summary. Which is the authority in the example?
+2. What should happen if the database record is no longer available?
+3. What trace would help a reviewer explain why a memory was used?
 
 ??? question "Answer guidance"
-    Q1: Reconstruction for next decision must be bounded and scored. Q2: Assistant cites summary fact absent from authoritative log. Q3: Unbounded chat append with no summarization.
+    1. The approved database record.
+    2. Mark the fact unverified and ask for confirmation if it controls a decision.
+    3. Record the selected source, date or version, and reason for selection, within the permitted retention policy.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain working memory without jargon and give a counterexample.**
-       *Proficient answer:* working memory holds transient state for the current turn—scratchpad notes, intermediate calculations—not durable across sessions. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare session memory with memory retrieval using quality, cost, latency, and risk.**
-       *Proficient answer:* session memory persists within a conversation—recent turns, pending clarifications—without long-term storage; memory retrieval selects relevant past facts given the current query—vector search, keyword, or structured lookup. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after session memory; authorization before any side effect or retrieval of restricted data; observability at the transition conversation and memory introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Memory is selected state reconstructed for the next decision.
+**Diagnosis exercise:** What should happen if the database record is no longer available?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Mark the fact unverified and ask for confirmation if it controls a decision.
 
 ## Evidence and further study
 

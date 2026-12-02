@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create an ingestion manifest and measure parse fidelity.
+Preserve provenance while parsing documents, OCR, tables, images, metadata, permissions, versions, and deletions.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create an ingestion manifest and measure parse fidelity.
 
 ## Exercise
 
-Apply the chapter insight: Retrieval cannot recover content or permissions lost during ingestion.
+Draw two versions of the same policy table. Give each indexed chunk a version, source, location, and effective access rule. Mark which records an unauthorized user may retrieve.
 
 ## Practice
 
-- Run [lab](../labs/0602-document-ingestion.md)
+- [Run the matching lab](../labs/0602-document-ingestion.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Two policy revisions give different allowances. What does each indexed passage need to identify?
+2. A user can read the document title but cannot read its text. May that text enter the answer prompt?
+3. What test detects swapped table columns early?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The source document, version, and location within it.
+    2. No. Apply the effective passage or document scope before returning evidence.
+    3. Use a table with distinct known values and assert the extracted value stays associated with the correct row and column.

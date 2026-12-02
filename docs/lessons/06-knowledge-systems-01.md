@@ -4,7 +4,7 @@
 
 ## Objective
 
-Classify ten requirements by the correct knowledge mechanism.
+Decide among direct context, search, databases, knowledge graphs, RAG, fine-tuning, and deterministic rules.
 
 ## Read
 
@@ -18,18 +18,19 @@ Classify ten requirements by the correct knowledge mechanism.
 
 ## Exercise
 
-Apply the chapter insight: Put knowledge in the component best suited to update, govern, query, and verify it.
+Match three requests to data sources: today's count, the exact page of a handbook, and a friendlier draft. Explain what would make each answer checkable.
 
 ## Practice
 
-- Run [lab](../labs/0601-knowledge-outside-the-model.md)
+- [Run the matching lab](../labs/0601-knowledge-outside-the-model.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A user asks for today's headcount. What kind of source supports that answer?
+2. For a citation to the exact policy page, what must retrieval preserve?
+3. Which option would you try for tone when policy facts are already correct?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Use an authorized query to the current system of record.
+    2. Preserve the document revision and page or passage locator.
+    3. Start with a prompt and examples, then measure whether the behavior warrants training.

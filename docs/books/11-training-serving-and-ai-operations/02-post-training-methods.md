@@ -42,14 +42,6 @@ A tuned version matches the training examples more closely. Reviewers notice it 
 
 Hold out realistic new requests and include abstentions in the behavioral criteria. Compare the base and adapted versions on formatting and uncertainty independently before interpreting a loss improvement.
 
-## Learning objectives
-
-- Explain why post-training methods matters using the chapter scenario, not abstract definitions alone.
-- Trace how **SFT** and **LoRA** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to distillation.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Adaptation trades generality and operational simplicity for targeted behavior.
 
@@ -58,8 +50,6 @@ Hold out realistic new requests and include abstentions in the behavioral criter
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Base model and behavior data</li><li>Optimize an adaptation objective</li><li>Check held-out regressions</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### SFT
 
@@ -103,8 +93,6 @@ Distillation trains smaller student models to mimic larger teachers, trading cap
 
 ## Worked example
 
-**Book scenario:** A service must route requests across models while controlling cost and retaining rollback.
-
 **Situation:** Support assistant needs tighter adherence to escalation phrasing; base instruct model drifts on edge cases.
 
 **Baseline:** Longer prompts only—context cost rises, drift remains.
@@ -119,41 +107,21 @@ Distillation trains smaller student models to mimic larger teachers, trading cap
 
 ## Follow the code
 
-Run this short Python demonstration of **post-training methods**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "11.2"
-print("chapter hook:", CHAPTER)
 methods = {"prompt": 0.82, "SFT": 0.91, "DPO": 0.93}
 cost = {"prompt": 1, "SFT": 4, "DPO": 6}
 target = 0.90
 choice = min((m for m, s in methods.items() if s >= target), key=lambda m: cost[m])
 print({"method": choice, "score": methods[choice]})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/11-model-router.py). Low-risk simple work routes to the cheaper model; high-risk work routes to the higher-quality model.
 
 ## Engineering practice
 
-**Build:** Fine-tune a small model and evaluate held-out behavior.
+Create one example reference answer and one preferred/rejected pair for the same synthetic request. Explain which method would use each and define a held-out regression case.
 
-Work in three passes tailored to this chapter:
-
-1. **Baseline:** Implement the task without sft and record quality, latency, and failure cases.
-2. **Mechanism:** Add lora while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when post-training methods earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Specify a behavior where prompt changes are a reasonable baseline before considering an adapter.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
 ### Train a rank-one adapter and evaluate held-out inputs
 
@@ -206,86 +174,25 @@ print(f"Held-out squared error: base={base_error:.3f}, adapted={adapted_error:.3
 assert adapted_error < 0.1 * base_error
 ```
 
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 11.2 — post-training methods:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1102.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 11.2](../../labs/1102-post-training-methods.md)
-
-
-## Architecture lens
-
-For a production design in **Training, Serving, and AI Operations**, make the following explicit for **post-training methods**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns sft versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the qlora boundary expose? |
-| **Evidence** | Which eval slices prove post-training methods meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the distillation boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** When prefer DPO over SFT?
-
-??? question "Diagnosis guidance"
-    Clear preference pairs on style/safety judgments.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover sft or lora | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | post-training methods is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in distillation without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream sft behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Understand supervised fine-tuning, LoRA, QLoRA, preference data, RLHF, DPO, distillation, and model merging. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of post-training methods without explicit sft.
-- **Today:** Engineering teams implement post-training methods as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but distillation and governance constraints will still require explicit design.
-- **What survives:** Adaptation trades generality and operational simplicity for targeted behavior.
+[Open lab 11.2](../../labs/1102-post-training-methods.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. What trade does adaptation make against generality?
-2. When prefer DPO over SFT?
-3. What post-training baseline is prompt-only?
+1. You have correct reference responses for many requests. Which training signal can use them directly?
+2. What extra data does preference training need?
+3. What should be checked before deploying either adapted model?
 
 ??? question "Answer guidance"
-    Q1: Targeted behavior vs broader capability and ops complexity. Q2: Clear preference pairs on style/safety judgments. Q3: Zero-shot instruct with no weight updates.
+    1. Supervised fine-tuning.
+    2. Pairs or rankings with documented preferences for the same input.
+    3. Evaluate the same held-out target tasks and unrelated capabilities for regression.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain SFT without jargon and give a counterexample.**
-       *Proficient answer:* supervised fine-tuning trains on input–output pairs to imitate desired behaviors on similar tasks. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare LoRA with distillation using quality, cost, latency, and risk.**
-       *Proficient answer:* lora fine-tunes low-rank adapter matrices in attention layers, reducing trainable parameters versus full fine-tuning; distillation trains smaller student models to mimic larger teachers, trading capability for cost and speed. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after lora; authorization before any side effect or retrieval of restricted data; observability at the transition post-training methods introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Adaptation trades generality and operational simplicity for targeted behavior.
+**Diagnosis exercise:** What extra data does preference training need?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Pairs or rankings with documented preferences for the same input.
 
 ## Evidence and further study
 

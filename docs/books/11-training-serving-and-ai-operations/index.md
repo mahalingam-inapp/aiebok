@@ -32,6 +32,9 @@ For a documented comparison, read [When a better-liked model got harder to trust
 
 Specify a behavior where prompt changes are a reasonable baseline before considering an adapter.
 
+??? success "Compare your answer"
+    Start with a prompt for inconsistent output format. Keep representative unseen requests so you can tell whether an adapter adds a real benefit.
+
 ### Datasets and inference infrastructure
 
 - [03 · Dataset Engineering](03-dataset-engineering.md){ .study-lecture data-lecture="03-dataset-engineering.md" }
@@ -40,6 +43,9 @@ Specify a behavior where prompt changes are a reasonable baseline before conside
 **Checkpoint**
 
 Describe a held-out slice and a serving constraint. Explain which one affects training versus deployment.
+
+??? success "Compare your answer"
+    Hold out an unseen request family to measure learned behavior. A latency or memory limit constrains deployment even if that slice passes.
 
 ### Deployment and operations
 
@@ -50,21 +56,32 @@ Describe a held-out slice and a serving constraint. Explain which one affects tr
 
 Compare routing choices and write a rollback trigger in terms of latency and quality.
 
+??? success "Compare your answer"
+    Compare the same workload at the same offered load. Revert if the candidate exceeds the stated tail latency budget or fails a required quality case.
+
 ## Notebook workshop
 
 Compare the router's decisions for a simple task and a high-risk task. Draft a separate held-out evaluation for any future fine-tune.
 
 In the applied exercise for Lecture 02, you will train a rank-one adapter and evaluate held-out inputs.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+Low-risk simple work routes to the cheaper model; high-risk work routes to the higher-quality model. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/11-model-router.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Adapt and serve a small model, benchmark it, instrument it, and release it with rollback evidence.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use the workbook's local routing demonstration. Create one request needing a current policy, one needing consistent output shape, and one that cannot use the hosted route. [Download the course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download }.
+
+### What to submit
+
+Submit the smallest suitable intervention per case and a local replay of normal routing, a hold or fallback, and rollback. Use fixture scores and label them as such.
+
+### How to check your work
+
+Preserve the same request and measurement for the baseline and candidate. A route that violates a data requirement is excluded before cost comparison. Replay at least one request after rollback.
 
 ## Suggested three-week schedule
 
@@ -72,23 +89,16 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Hu et al. — LoRA
 - Ouyang et al. — InstructGPT
 - Official inference-server documentation
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

@@ -1,7 +1,5 @@
 # Values
 
-**Purpose:** Reference card for **values** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Values carry the content aggregated by attention weights—what actually flows between positions. Weighted sums of values update each position's representation.
@@ -10,23 +8,17 @@ Values carry the content aggregated by attention weights—what actually flows b
 
 Attending to a verb's value brings predicate information into the subject's representation.
 
+## Check your understanding
+
+Compare hidden states with and without value projection on a toy attention module.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare hidden states with and without value projection on a toy attention module.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare hidden states with and without value projection on a toy attention modul
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare values against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare values against a simpler baseline on normal, 
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

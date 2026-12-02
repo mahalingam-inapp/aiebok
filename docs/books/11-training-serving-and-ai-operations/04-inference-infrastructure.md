@@ -42,14 +42,6 @@ The model serves short requests quickly but slows when 30 long contract excerpts
 
 Separate arrival rates, input length, generation work, and wait time. Compare a small candidate with batching or input limits on a representative mix before assuming a single hardware change solves the bottleneck.
 
-## Learning objectives
-
-- Explain why inference infrastructure matters using the chapter scenario, not abstract definitions alone.
-- Trace how **GPUs** and **quantization** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to kv cache.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Inference performance is a queueing and memory problem as much as a model problem.
 
@@ -58,8 +50,6 @@ Separate arrival rates, input length, generation work, and wait time. Compare a 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Incoming requests</li><li>Separate prefill and decode</li><li>Measure cache, queueing and throughput</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### GPUs
 
@@ -103,8 +93,6 @@ The KV cache stores key and value tensors for prior tokens during autoregressive
 
 ## Worked example
 
-**Book scenario:** A service must route requests across models while controlling cost and retaining rollback.
-
 **Situation:** Self-hosted inference must serve onboarding assistant peaks; latency spikes when concurrency jumps.
 
 **Baseline:** Single-process model server batch size 1.
@@ -119,121 +107,40 @@ The KV cache stores key and value tensors for prior tokens during autoregressive
 
 ## Follow the code
 
-Run this short Python demonstration of **inference infrastructure**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "11.4"
-print("chapter hook:", CHAPTER)
 batch_sizes = [1, 4, 8]
 for b in batch_sizes:
     throughput = b / (1 + 0.1 * (b - 1))
     print(f"batch={b} relative_throughput={throughput:.2f}")
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/11-model-router.py). Low-risk simple work routes to the cheaper model; high-risk work routes to the higher-quality model.
 
 ## Engineering practice
 
-**Build:** Load-test a local model at several concurrency levels.
+Use the simulated batch sizes in the demonstration. Calculate relative throughput, then add a queue delay estimate and explain how you would measure real tail latency.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without gpus and record quality, latency, and failure cases.
-2. **Mechanism:** Add quantization while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when inference infrastructure earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Describe a held-out slice and a serving constraint. Explain which one affects training versus deployment.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/11-training-serving-and-ai-operations.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 11.4 — inference infrastructure:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1104.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 11.4](../../labs/1104-inference-infrastructure.md)
-
-
-## Architecture lens
-
-For a production design in **Training, Serving, and AI Operations**, make the following explicit for **inference infrastructure**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns gpus versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the vllm boundary expose? |
-| **Evidence** | Which eval slices prove inference infrastructure meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the kv cache boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** When does KV cache stop helping?
-
-??? question "Diagnosis guidance"
-    Unique prefixes every request—no reuse.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover gpus or quantization | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | inference infrastructure is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in kv cache without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream gpus behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Connect accelerators, memory, quantization, model formats, servers, batching, streaming, caches, and speculative decoding. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of inference infrastructure without explicit gpus.
-- **Today:** Engineering teams implement inference infrastructure as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but kv cache and governance constraints will still require explicit design.
-- **What survives:** Inference performance is a queueing and memory problem as much as a model problem.
+[Open lab 11.4](../../labs/1104-inference-infrastructure.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is inference a queueing and memory problem?
-2. When does KV cache stop helping?
-3. What infra baseline ignores batching?
+1. Throughput rises at batch eight. Does it prove individual requests finish sooner?
+2. Do unrelated requests prevent a KV cache helping autoregressive decoding within each request?
+3. What should a real serving test record besides throughput?
 
 ??? question "Answer guidance"
-    Q1: Requests wait in queues; memory bounds batch and context. Q2: Unique prefixes every request—no reuse. Q3: Serial single-request server at scale.
+    1. No. A request may wait for batching or have a longer completion time.
+    2. No. Prior keys and values are still cached within each sequence. Cross-request sharing is separate.
+    3. Measure queue delay, first-token latency, total latency, and peak memory under a defined workload.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain GPUs without jargon and give a counterexample.**
-       *Proficient answer:* gpus accelerate matrix operations for training and inference; memory capacity limits model size and batch. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare quantization with KV cache using quality, cost, latency, and risk.**
-       *Proficient answer:* quantization reduces weight precision—int8, int4—to cut memory and increase throughput with small quality trade-offs; the kv cache stores key and value tensors for prior tokens during autoregressive decoding, avoiding recomputation of the prefix. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after quantization; authorization before any side effect or retrieval of restricted data; observability at the transition inference infrastructure introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Inference performance is a queueing and memory problem as much as a model problem.
+**Diagnosis exercise:** Do unrelated requests prevent a KV cache helping autoregressive decoding within each request?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Prior keys and values are still cached within each sequence. Cross-request sharing is separate.
 
 ## Evidence and further study
 

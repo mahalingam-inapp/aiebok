@@ -32,6 +32,9 @@ For a documented comparison, read [Why GitHub paused queued work](../../casebook
 
 Identify where a fixed workflow is sufficient. Write an invariant for a bounded loop.
 
+??? success "Compare your answer"
+    Use the fixed path if the sequence is known. One invariant is that each iteration either advances a verified step or consumes a finite attempt.
+
 ### Recovery and patterns
 
 - [03 · Agent Memory and Recovery](03-agent-memory-and-recovery.md){ .study-lecture data-lecture="03-agent-memory-and-recovery.md" }
@@ -40,6 +43,9 @@ Identify where a fixed workflow is sufficient. Write an invariant for a bounded 
 **Checkpoint**
 
 Record what must survive a restart so an approved action is handled once.
+
+??? success "Compare your answer"
+    Persist the action and revision approved, its step status, and a stable idempotency key. Test a restart after the effect but before checkpointing.
 
 ### Coordination and operations
 
@@ -50,19 +56,30 @@ Record what must survive a restart so an approved action is handled once.
 
 Choose a stopping rule and specify what evidence an operator receives on failure.
 
+??? success "Compare your answer"
+    Separate goal reached from attempt budget spent. Give the operator the last persisted step, outcome, request ID, and safe resume or manual route.
+
 ## Notebook workshop
 
 Trace the example from planning to its approval pause, then resume after approval and verify that it reaches completion.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+The state machine pauses at approval, resumes after approval, and terminates within the attempt budget. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/08-agent-state-machine.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Build a durable multi-step agent with checkpoints, approval gates, evaluation, and observable termination.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Start with the local onboarding workflow. Use a successful request, a request awaiting approval, and a simulated interruption after a write. [Download the course notebook](../../assets/notebooks/08-agent-systems.ipynb){ download }.
+
+### What to submit
+
+Submit a state table and a runnable or simulated replay showing persisted state, the approval decision, and the destination's record count.
+
+### How to check your work
+
+The paused request does not write. Restart after the simulated interruption and demonstrate one final record and a traceable termination reason.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Primary papers for the selected agent pattern
 - Distributed-systems references for durable execution and idempotency
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

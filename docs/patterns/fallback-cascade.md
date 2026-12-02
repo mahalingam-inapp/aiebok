@@ -1,17 +1,17 @@
 # Fallback Cascade
 
-## Context
+## Situation
 
-Try primary path then ordered fallbacks.
+The primary policy service times out. A backup is faster but is approved for public data only.
 
-## Solution
+## Apply the pattern
 
-Define fallback chain with explicit user messaging.
+Apply the same data and quality constraints to every route before using it. Return a manual handoff when no eligible route remains.
 
-## Consequences
+## Trade-off
 
-Higher availability. Complexity and opaque behavior.
+Every attempted route consumes time and cost. Account for both in the deadline and outcome report.
 
-## Do not use when
+## Check the result
 
-Hard failure acceptable.
+A public request may use the backup. A restricted request stays in the approved region and does not reach it.

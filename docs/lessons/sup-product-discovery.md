@@ -18,14 +18,8 @@ Find problems worth automating.
 
 ## Exercise
 
-Interview workflow and quantify baseline pain.
+Interview a workflow participant or use a simulated interview. Estimate the cost of the current process.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Pick a task and record who performs it, where they wait, and how often it repeats. Use a simulated interview or a consenting participant and label the source of your estimate.

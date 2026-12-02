@@ -32,6 +32,9 @@ For a documented comparison, read [Two zones and one deletion boundary](../../ca
 
 Sketch the logical model, search, compute, and identity capabilities before picking services.
 
+??? success "Compare your answer"
+    Show a trusted identity, authorization at search, model access, and a trace. Map services only after the trust path is clear.
+
 ### AWS and Azure implementations
 
 - [03 · AWS Managed AI](03-aws-managed-ai.md){ .study-lecture data-lecture="03-aws-managed-ai.md" }
@@ -40,6 +43,9 @@ Sketch the logical model, search, compute, and identity capabilities before pick
 **Checkpoint**
 
 Compare the AWS and Azure mapping. Identify which identity and data controls require verification.
+
+??? success "Compare your answer"
+    AWS IAM and Azure Entra can supply identity to the runtime. Both designs still need verified document-level access and an allowed path for telemetry.
 
 ### Portability and operating model
 
@@ -50,19 +56,30 @@ Compare the AWS and Azure mapping. Identify which identity and data controls req
 
 Map the same design to Google Cloud and assign an owner for each operational control.
 
+??? success "Compare your answer"
+    Use the same logical contract and test cases on the Google Cloud mapping. Give identity policy, data access, and incident recovery distinct accountable owners.
+
 ## Notebook workshop
 
 Compare the logical keys in the provider maps. Identify a capability that would need its own abstraction and conformance test.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+The logical architecture remains stable while provider-specific service names change. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/12-cloud-capability-map.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Produce a multi-cloud-capable enterprise AI reference architecture and five architecture decision records.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Use a two-team policy assistant. Sketch the same model, search, identity, and logging components before mapping them to two providers covered in the course. [Download the course notebook](../../assets/notebooks/12-cloud-and-enterprise-ai-architecture.ipynb){ download }.
+
+### What to submit
+
+Submit an architecture diagram, a provider mapping, and evidence from a paper or local replay of one allowed read, a cross-team read, and a provider outage.
+
+### How to check your work
+
+Show the trusted source of identity, where document authorization is enforced, who owns recovery, and how the restricted document remains unavailable during fallback.
 
 ## Suggested three-week schedule
 
@@ -70,22 +87,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Official AWS, Azure, and Google Cloud architecture and service documentation
 - Organization security and data-governance standards
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

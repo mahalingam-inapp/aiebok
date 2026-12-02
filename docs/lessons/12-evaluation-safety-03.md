@@ -4,7 +4,7 @@
 
 ## Objective
 
-Build a failure attribution matrix for a RAG system.
+Evaluate ingestion, retrieval, generation, tools, agents, UX, latency, cost, and business outcomes separately and together.
 
 ## Read
 
@@ -18,18 +18,19 @@ Build a failure attribution matrix for a RAG system.
 
 ## Exercise
 
-Apply the chapter insight: Stage-specific evaluation makes failures diagnosable and improvements attributable.
+Add a case with correct retrieval and an invalid response shape. Show the first failing stage, then compare that diagnosis with an overall pass count.
 
 ## Practice
 
-- Run [lab](../labs/1003-evaluation-by-system-stage.md)
+- [Run the matching lab](../labs/1003-evaluation-by-system-stage.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. A correct source is absent from the top results. Which stage failed first?
+2. The source is present but the final answer misstates its number. Where do you investigate next?
+3. Why keep a full journey check alongside both stage checks?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Retrieval, assuming the source was available and authorized.
+    2. Check grounding and citation verification against the exact returned passage.
+    3. Interactions can fail even when isolated components pass.

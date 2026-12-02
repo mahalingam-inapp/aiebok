@@ -1,7 +1,5 @@
 # Compensation
 
-**Purpose:** Reference card for **compensation** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Compensation undo or offsets partial effects when later steps fail—Saga pattern for agents. Without it, retries duplicate charges or records.
@@ -10,23 +8,17 @@ Compensation undo or offsets partial effects when later steps fail—Saga patter
 
 Failed booking after charge triggers automatic refund compensation transaction.
 
+## Check your understanding
+
+Simulate mid-saga failure and verify compensation returns system to pre-transaction state.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Simulate mid-saga failure and verify compensation returns system to pre-transaction state.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Simulate mid-saga failure and verify compensation returns system to pre-transact
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare compensation against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare compensation against a simpler baseline on no
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

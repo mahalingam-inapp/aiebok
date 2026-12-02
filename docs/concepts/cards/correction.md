@@ -1,7 +1,5 @@
 # Correction
 
-**Purpose:** Reference card for **correction** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Correction flows let users fix wrong AI outputs and feed improvements—labels, prompts, or models. Without correction, errors repeat silently.
@@ -10,23 +8,17 @@ Correction flows let users fix wrong AI outputs and feed improvements—labels, 
 
 Thumbs-down on answer captures expected response for eval set addition.
 
+## Check your understanding
+
+Track correction rate and time-to-incorporate into eval or training.
+
 ## When to use
 
 Use when the mechanism directly addresses a measured gap versus simpler baselines on your workload.
 
-## When not to use
+## Limits
 
 Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Track correction rate and time-to-incorporate into eval or training.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Track correction rate and time-to-incorporate into eval or training.
 - Ignoring boundary and adversarial inputs
 - Optimizing demo cases instead of production slices
 
-## Trade-offs
-
-No mechanism is universal. Compare correction against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare correction against a simpler baseline on norm
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

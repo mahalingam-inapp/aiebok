@@ -1,7 +1,5 @@
 # Authorization
 
-**Purpose:** Reference card for **authorization** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Authorization ensures retrieved and acted-upon data respects user permissions—not just authentication. RAG without authZ leaks restricted documents into answers.
@@ -10,23 +8,17 @@ Authorization ensures retrieved and acted-upon data respects user permissions—
 
 An employee should not retrieve executive compensation docs via semantic search without role checks.
 
+## Check your understanding
+
+Run queries as low-privilege users and confirm zero restricted chunks appear in context.
+
 ## When to use
 
 Use for any system combining untrusted user content, tools, or external retrieval.
 
-## When not to use
+## Limits
 
 Do not treat a single prompt rule as sufficient without tests and monitoring.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Run queries as low-privilege users and confirm zero restricted chunks appear in context.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Run queries as low-privilege users and confirm zero restricted chunks appear in 
 - Tool abuse exfiltrating secrets
 - Missing authorization on retrieval paths
 
-## Trade-offs
-
-No mechanism is universal. Compare authorization against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -55,4 +44,3 @@ No mechanism is universal. Compare authorization against a simpler baseline on n
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

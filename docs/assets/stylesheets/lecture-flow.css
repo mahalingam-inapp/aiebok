@@ -26,3 +26,18 @@
   letter-spacing: .05em;
   color: var(--learning-accent, #17614e);
 }
+
+.lecture-figure {
+  margin: 1.35rem 0;
+}
+.lecture-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .35rem;
+}
+.lecture-figure figcaption {
+  margin: .55rem 0 0;
+  font-style: normal;
+  color: var(--learning-muted, #425961);
+}

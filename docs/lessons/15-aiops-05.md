@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create a data card and contamination check for a small dataset.
+Curate, label, deduplicate, filter, balance, version, document, and protect training and evaluation data.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create a data card and contamination check for a small dataset.
 
 ## Exercise
 
-Apply the chapter insight: Data design is model behavior design.
+Find the overlapping case ID in the sample data. Add a copy with a new ID and devise a split that keeps the two records together.
 
 ## Practice
 
-- Run [lab](../labs/1103-dataset-engineering.md)
+- [Run the matching lab](../labs/1103-dataset-engineering.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. Case 103 appears in training and evaluation. What must change before an honest evaluation?
+2. Can unique IDs alone rule out leakage?
+3. Why group records before splitting?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Remove contamination and rerun on a split that the training process has not seen.
+    2. No. Copies can have different IDs.
+    3. It keeps near duplicates and records from the same underlying case on one side of the split.

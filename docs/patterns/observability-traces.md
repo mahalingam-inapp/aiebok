@@ -1,17 +1,17 @@
 # Observability Traces
 
-## Context
+## Situation
 
-Trace retrieval, prompts, tools, and outputs per request.
+A single request fetches a policy, drafts text, then fails citation validation.
 
-## Solution
+## Apply the pattern
 
-Structured spans with versions and latencies.
+Assign one request ID and separate retrieval, generation, and validation stages. Record source and configuration IDs where permitted.
 
-## Consequences
+## Trade-off
 
-Debuggability in production. Storage cost and PII risk.
+A trace is useful only if stages can be joined. Keep private source text out of exports unless specifically approved.
 
-## Do not use when
+## Check the result
 
-Offline batch without SLOs.
+The trace names validation as the first failed stage, while retaining enough version information to replay the case.

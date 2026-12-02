@@ -224,3 +224,7 @@ h2 { font-size: clamp(1.65rem, 3.7vw, 3rem); }
   border-radius: .35rem;
   font-size: .9rem;
 }
+
+.card-illustration { margin: .1rem 0 .5rem; }
+.card-illustration img { display: block; max-width: 100%; height: auto; border-radius: .3rem; }
+.card-illustration figcaption { margin-top: .5rem; color: #42525c; }

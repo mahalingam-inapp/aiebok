@@ -30,9 +30,15 @@ No programming required. Use the supplied synthetic cases. A sandbox account or 
 
 ## Course project
 
+### Start here
+
+Use the five fixture events in the workflow guide. Import the disabled workflow or complete the same steps on paper. Record the accepted, rejected, duplicate, and review outcomes before connecting any live destination.
+
+### What to submit
+
 Deliver a disabled-by-default intake workflow, or a paper walkthrough of the same steps, with results for valid, repeated, malformed, and review-required requests.
 
-**How to check your project**
+### How to check your work
 
 Show where each case goes, what is recorded, and who approves changes. Compare the behavior with the published acceptance cases.
 

@@ -32,6 +32,9 @@ For a documented comparison, read [A chatbot answer that changed a travel decisi
 
 Sketch source identifiers and chunk lineage for two versions of the same policy.
 
+??? success "Compare your answer"
+    Keep a stable source identifier and a version identifier for each revision. Each chunk points to its version and original section or page.
+
 ### Retrieval and reranking
 
 - [03 · Retrieval](03-retrieval.md){ .study-lecture data-lecture="03-retrieval.md" }
@@ -40,6 +43,9 @@ Sketch source identifiers and chunk lineage for two versions of the same policy.
 **Checkpoint**
 
 Compare two ranked lists and trace how reciprocal rank fusion combines them.
+
+??? success "Compare your answer"
+    For [A, B] and [B, C], B scores 1/62 + 1/61 with the worksheet's k = 60. A and C appear only once and rank below B.
 
 ### Grounded answers and enterprise constraints
 
@@ -50,21 +56,32 @@ Compare two ranked lists and trace how reciprocal rank fusion combines them.
 
 Define pass cases for authorized evidence, no relevant evidence, and a citation to the wrong passage.
 
+??? success "Compare your answer"
+    An authorized source supports the requested claim. No matching source leads to abstention. The wrong passage fails even when it belongs to the right document.
+
 ## Notebook workshop
 
 Build rankings with one shared candidate. Test how agreement affects rank before evaluating citation faithfulness separately.
 
 In the applied exercise for Lecture 05, you will evaluate grounded answers against an access boundary.
 
-The notebook includes each lecture's short demonstration and a checked exercise. For setup and execution, see [Course notebooks](../../labs/notebooks/index.md).
+Documents appearing high in both rankings receive the strongest reciprocal-rank-fusion scores. The notebook includes the workshop and its checks. [Course code sample](../../code-samples/06-hybrid-rag.py) · [Notebook setup](../../labs/notebooks/index.md)
 
 <span id="book-project"></span>
 
 ## Course project
 
-Deliver an enterprise RAG system with authorization, hybrid retrieval, reranking, citations, and stage-specific evaluation.
+### Start here
 
-Submit a short specification, an implementation or architecture, evidence from a baseline comparison, and one architecture decision record. Include one example that fails and explain how you would handle it.
+Start with the authorized travel and payroll passages in Lecture 5. Add a superseded travel passage and a question with no matching evidence. [Download the course notebook](../../assets/notebooks/06-knowledge-and-retrieval-systems.ipynb){ download }.
+
+### What to submit
+
+Submit a small policy answerer and a table recording query, role, returned source IDs, answer text, and verification result.
+
+### How to check your work
+
+An employee can get the current travel answer but cannot see payroll text. Unknown requests abstain. A source pointing to the wrong version or supporting a different claim fails separately from retrieval.
 
 ## Suggested three-week schedule
 
@@ -72,22 +89,15 @@ Submit a short specification, an implementation or architecture, evidence from a
 - **Week 2:** Complete the second section and start the project.
 - **Week 3:** Complete the final section and the notebook workshop. Evaluate and review the project.
 
-## Assessment
+## Self-review
 
-| Evidence | Weight |
-|---|---:|
-| Lecture knowledge checks | 20% |
-| Runnable exercises and failure cases | 30% |
-| Course project | 35% |
-| Architecture defense and reflection | 15% |
+- Compare your lecture and section answers with the supplied guidance.
+- Run the notebook workshop and save the output for the original and changed case.
+- Use the course project's checks to review your submission. Include a case where your approach fails or needs a handoff.
 
 ## Anchor readings
 
 - Lewis et al. — Retrieval-Augmented Generation
 - Karpukhin et al. — Dense Passage Retrieval
-
-## Completion standard
-
-Complete the lecture checks and section checkpoints, run the notebook workshop, and defend your project against a simpler alternative using the evidence you collected.
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

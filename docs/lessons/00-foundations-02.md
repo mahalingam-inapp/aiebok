@@ -4,7 +4,7 @@
 
 ## Objective
 
-Implement a tiny rule engine and document where it becomes brittle.
+Compare a keyword rule with a rule that uses a verified passenger status. See where a learned model could help and what its output would need to establish.
 
 ## Read
 
@@ -18,18 +18,19 @@ Implement a tiny rule engine and document where it becomes brittle.
 
 ## Exercise
 
-Apply the chapter insight: New paradigms usually absorb rather than erase earlier engineering techniques.
+Add a report with unknown passenger status. Predict its queue and explain who verifies it before dispatch.
 
 ## Practice
 
-- Run [lab](../labs/0102-from-symbols-to-statistics.md)
+- [Run the matching lab](../labs/0102-from-symbols-to-statistics.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. What field controls the second rule?
+2. What happens when the field is unknown?
+3. How do you test a learned replacement fairly?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. Verified passenger status.
+    2. Send it to a person for review.
+    3. Evaluate on held-out reports and measure field extraction and final routing separately.

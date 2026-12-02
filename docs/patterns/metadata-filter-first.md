@@ -1,17 +1,17 @@
 # Metadata Filter First
 
-## Context
+## Situation
 
-Apply ACL and facet filters before vector search.
+A payroll record is the closest vector match to an employee's query. That employee may see only the public policy.
 
-## Solution
+## Apply the pattern
 
-Hard filters shrink candidate set.
+Derive scope from authenticated identity and apply access filters before any result reaches the model or user.
 
-## Consequences
+## Trade-off
 
-Security and relevance. Over-filtering empty results.
+Restrictive filters can leave too few candidates. Measure recall over the permitted set and use an explicit no-evidence result.
 
-## Do not use when
+## Check the result
 
-Open internal corpus.
+The permitted policy can be returned. The payroll text and its citation never enter the assistant context.

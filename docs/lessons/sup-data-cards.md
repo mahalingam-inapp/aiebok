@@ -22,10 +22,4 @@ Produce a data card for one eval set.
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
-
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+Record the purpose, source and revision, label owner, exclusions, and one slice missing from the dataset. Explain what that omission prevents you from concluding.

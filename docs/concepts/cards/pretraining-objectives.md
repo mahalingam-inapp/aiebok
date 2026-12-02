@@ -1,7 +1,5 @@
 # Pretraining Objectives
 
-**Purpose:** Reference card for **pretraining objectives** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Pretraining objectives define self-supervised targets—causal LM, masked LM, denoising—that shape what models learn from raw text. Objective choice affects bidirectionality and use cases.
@@ -10,23 +8,17 @@ Pretraining objectives define self-supervised targets—causal LM, masked LM, de
 
 Causal LM suits generation; masked LM suits understanding tasks before fine-tuning.
 
+## Check your understanding
+
+Compare downstream task scores after pretraining two small models with different objectives.
+
 ## When to use
 
 Use when behavior must change systematically across many examples and prompts alone cannot reach quality or format targets.
 
-## When not to use
+## Limits
 
 Skip when RAG, better prompts, or routing fix the gap with less regression risk.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-
-## Evidence of understanding
-
-Compare downstream task scores after pretraining two small models with different objectives.
 
 ## Common failure modes
 
@@ -34,9 +26,6 @@ Compare downstream task scores after pretraining two small models with different
 - Catastrophic forgetting of general capabilities
 - Train-serve skew from preprocessing differences
 
-## Trade-offs
-
-No mechanism is universal. Compare pretraining objectives against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -53,4 +42,3 @@ No mechanism is universal. Compare pretraining objectives against a simpler base
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

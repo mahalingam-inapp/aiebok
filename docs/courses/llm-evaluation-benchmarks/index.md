@@ -36,9 +36,15 @@ Python, model-backed applications, and basic evaluation metrics.
 
 ## Course project
 
+### Start here
+
+Freeze the workbook questions, rubric, and expected evidence before scoring the candidates. Include one critical case and one uncertain label. Record where the decision changes when a critical outcome is removed or fails.
+
+### What to submit
+
 Compare three candidates on a frozen workload. Submit a benchmark report, rubric, candidate versions, slice results, and a model decision.
 
-**How to check your project**
+### How to check your work
 
 Use the same cases for each candidate. Report coverage, grader agreement, latency, and cost per correct task. Block a candidate that fails a critical slice even when its aggregate score is higher.
 

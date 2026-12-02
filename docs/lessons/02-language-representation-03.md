@@ -4,7 +4,7 @@
 
 ## Objective
 
-Write a toy byte-pair tokenizer and compare segmentations.
+Understand character, word, and subword tokenization; BPE, WordPiece, and SentencePiece; and the impact on cost, latency, languages, and code.
 
 ## Read
 
@@ -18,18 +18,19 @@ Write a toy byte-pair tokenizer and compare segmentations.
 
 ## Exercise
 
-Apply the chapter insight: Tokenization is an engineering boundary that determines what units the model can efficiently process.
+Follow the toy pair counts. Change one repeated pair and predict which pair wins. Keep a tie-breaking rule you can apply by hand.
 
 ## Practice
 
-- Run [lab](../labs/0303-tokenization.md)
+- [Run the matching lab](../labs/0303-tokenization.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. The toy tokenizer counts four occurrences of 00. What becomes a merge candidate?
+2. Does the tokenizer's toy output tell you the token count for a hosted model?
+3. What would you measure when comparing two tokenizers on English and Finnish examples?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. The adjacent symbols 0 and 0.
+    2. No. Counts depend on the deployed model's vocabulary and rules.
+    3. Run both real tokenizers on the same examples and compare token counts and preservation of relevant words or identifiers.

@@ -1,17 +1,17 @@
 # Checkpoint Resume
 
-## Context
+## Situation
 
-Persist agent state to survive interruptions.
+A worker writes a laptop assignment and stops before marking the job complete.
 
-## Solution
+## Apply the pattern
 
-Save state after each step; resume idempotently.
+Persist the request ID before the write. On restart, look up the destination result under that key and resume after the verified effect.
 
-## Consequences
+## Trade-off
 
-Reliable long-running workflows. Storage and consistency complexity.
+This requires a destination lookup or an idempotent write. If neither exists, send unresolved results to a person.
 
-## Do not use when
+## Check the result
 
-Sub-minute synchronous tasks.
+Replay the request after the simulated interruption and count destination records. There should be one.

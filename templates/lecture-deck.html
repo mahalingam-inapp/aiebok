@@ -40,7 +40,12 @@
       {% else %}
       <h2 id="title-{{ loop.index }}" tabindex="-1">{{ slide.title }}</h2>
       {% endif %}
-      {% if slide.text %}<p class="lead">{{ slide.text }}</p>{% endif %}
+      {% if slide.image %}
+      <figure class="card-illustration">
+        <img src="{{ asset_url(slide.image) }}" alt="{{ slide.text }}">
+        <figcaption>{{ slide.text }}</figcaption>
+      </figure>
+      {% elif slide.text %}<p class="lead">{{ slide.text }}</p>{% endif %}
       {% if slide.steps %}
       <ol class="lecture-flow" aria-label="Steps of the mechanism">
         {% for step in slide.steps %}<li>{{ step }}</li>{% endfor %}

@@ -36,9 +36,15 @@ Python functions, JSON, and basic retrieval. See Prompt and Context Engineering 
 
 ## Course project
 
+### Start here
+
+Use the workbook's policy records. Replay a supported question, a paraphrase, a question with no evidence, and a restricted request. Record which source IDs reached the assistant and show the expected answer or abstention beside the actual result.
+
+### What to submit
+
 Deliver a runnable assistant for a small public or synthetic knowledge base. Include representative questions, a deterministic baseline, and a decision memo comparing model or retrieval choices.
 
-**How to check your project**
+### How to check your work
 
 Show a valid answer, insufficient evidence, restricted evidence, and a response that fails validation. Report retrieval recall, grounded answer accuracy, and fallback rates separately. Record model version and measurement conditions if you use a live model.
 

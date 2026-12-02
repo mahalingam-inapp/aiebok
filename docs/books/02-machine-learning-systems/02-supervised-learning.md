@@ -42,14 +42,6 @@ The model sees 100 urgent and 900 ordinary requests. Moving the priority thresho
 
 The policy trade-off is measurable. Estimate effects on urgent misses and technician capacity separately, then ask who can absorb the additional reviews. A change that increases recall can still fail if it creates a queue long enough to delay all urgent work.
 
-## Learning objectives
-
-- Explain why supervised learning matters using the chapter scenario, not abstract definitions alone.
-- Trace how **regression** and **classification** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to optimization.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     The best model is the simplest one that meets the real decision requirement.
 
@@ -58,8 +50,6 @@ The policy trade-off is measurable. Estimate effects on urgent misses and techni
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Features and labels</li><li>Predict probabilities</li><li>Update weights</li><li>Score held-out predictions</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Regression
 
@@ -103,8 +93,6 @@ Optimization finds parameters that minimize loss—SGD, Adam, learning-rate sche
 
 ## Worked example
 
-**Book scenario:** A lender needs a prediction service whose errors can be explained across customer groups.
-
 **Situation:** The lender must predict default risk from twelve numeric features with interpretability requirements for compliance.
 
 **Baseline:** Linear logistic regression with L2 regularization—coefficients readable by auditors.
@@ -119,7 +107,7 @@ Optimization finds parameters that minimize loss—SGD, Adam, learning-rate sche
 
 ## Follow the code
 
-Run this short Python demonstration of **supervised learning**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 X = [[1.0, 0.5], [1.0, 1.2], [1.0, 2.0]]
@@ -135,108 +123,31 @@ for _ in range(30):
 print("weights:", [round(v, 3) for v in w])
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/02-gradient-descent.py). Loss should decline while the learned line approaches the data-generating relationship y = 2x + 1.
-
 ## Engineering practice
 
-**Build:** Implement linear and logistic regression before using a library.
+Run the logistic regression demo. Record its weights, add a small L2 penalty to the gradient, then compare how the weight magnitudes change on the same rows.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without regression and record quality, latency, and failure cases.
-2. **Mechanism:** Add classification while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when supervised learning earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Define a prediction cutoff and a naive baseline. Identify a feature available only after the cutoff.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/02-machine-learning-systems.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 2.2 — supervised learning:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0202.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 2.2](../../labs/0202-supervised-learning.md)
-
-
-## Architecture lens
-
-For a production design in **Machine Learning Systems**, make the following explicit for **supervised learning**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns regression versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the loss functions boundary expose? |
-| **Evidence** | Which eval slices prove supervised learning meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the optimization boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** What symptom indicates regularization is too weak on small lending data?
-
-??? question "Diagnosis guidance"
-    Large train/val gap and wild coefficients.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover regression or classification | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | supervised learning is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in optimization without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream regression behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Understand regression and classification as function approximation under a chosen loss. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of supervised learning without explicit regression.
-- **Today:** Engineering teams implement supervised learning as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but optimization and governance constraints will still require explicit design.
-- **What survives:** The best model is the simplest one that meets the real decision requirement.
+[Open lab 2.2](../../labs/0202-supervised-learning.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why specify the loss function before choosing model architecture?
-2. What symptom indicates regularization is too weak on small lending data?
-3. What linear baseline anchors complex model comparisons?
+1. Two classifiers have equal overall accuracy. One misses more positive cases. Which error count identifies that difference?
+2. Training loss falls while held-out loss rises. What would you compare before adding a larger model?
+3. Why should the threshold be held fixed when first comparing two training methods?
 
 ??? question "Answer guidance"
-    Q1: Wrong loss optimizes accuracy while compliance needs recall on denies. Q2: Large train/val gap and wild coefficients. Q3: Logistic regression with L2 and same features.
+    1. False negatives. Also report the denominator of positive cases when comparing recall.
+    2. Compare stronger regularization or a simpler model on the same split.
+    3. It separates changes in predictions from changes in the action rule. Evaluate threshold changes separately.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain regression without jargon and give a counterexample.**
-       *Proficient answer:* regression predicts continuous targets—latency, revenue, temperature—by minimizing loss over numeric outputs. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare classification with optimization using quality, cost, latency, and risk.**
-       *Proficient answer:* classification assigns inputs to discrete categories via scores converted to labels; optimization finds parameters that minimize loss—sgd, adam, learning-rate schedules, and batch size interact with convergence speed and final quality. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after classification; authorization before any side effect or retrieval of restricted data; observability at the transition supervised learning introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* The best model is the simplest one that meets the real decision requirement.
+**Diagnosis exercise:** Training loss falls while held-out loss rises. What would you compare before adding a larger model?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    Compare stronger regularization or a simpler model on the same split.
 
 ## Evidence and further study
 

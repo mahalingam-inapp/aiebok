@@ -1,7 +1,5 @@
 # Sentence Embeddings
 
-**Purpose:** Reference card for **sentence embeddings** used across AIEBOK books and knowledge areas.
-
 ## Core explanation
 
 Sentence embeddings encode whole utterances into vectors for semantic search and clustering. Quality depends on training objective and domain match.
@@ -10,24 +8,17 @@ Sentence embeddings encode whole utterances into vectors for semantic search and
 
 Embedding employee questions matches handbook paraphrases even without shared keywords.
 
+## Check your understanding
+
+Benchmark recall@5 on paraphrase pairs with hard negative passages in the index.
+
 ## When to use
 
 Use when answers must cite private or changing documents, identifiers and paraphrases both appear in queries, or model parametric knowledge is insufficient.
 
-## When not to use
+## Limits
 
 Skip when a deterministic query, small fixed FAQ, or fine-tuned behavior already meets requirements with lower ops cost.
-
-## Engineering checklist
-
-- State the decision this mechanism supports before implementation.
-- Compare against a simpler baseline on normal, boundary, and adversarial cases.
-- Define metrics, slices, and rollback before production rollout.
-- Version embedding model, index, and preprocessing together.
-
-## Evidence of understanding
-
-Benchmark recall@5 on paraphrase pairs with hard negative passages in the index.
 
 ## Common failure modes
 
@@ -35,9 +26,6 @@ Benchmark recall@5 on paraphrase pairs with hard negative passages in the index.
 - Stale index after document or embedding model change
 - Cross-tenant leakage when metadata filters are missing
 
-## Trade-offs
-
-No mechanism is universal. Compare sentence embeddings against a simpler baseline on normal, boundary, and adversarial cases before adding operational complexity.
 
 ## Related concepts
 
@@ -54,4 +42,3 @@ No mechanism is universal. Compare sentence embeddings against a simpler baselin
 
 - [Question index](../../reference/question-index.md)
 - [Guided lessons](../../lessons/index.md)
-- Run the matching chapter lab under `labs/` when available

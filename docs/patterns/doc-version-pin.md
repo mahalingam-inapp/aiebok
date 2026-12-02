@@ -1,17 +1,17 @@
 # Document Version Pin
 
-## Context
+## Situation
 
-Pin answers to explicit corpus version.
+Two versions of an expense policy give different deadlines.
 
-## Solution
+## Apply the pattern
 
-Expose version in UI and logs.
+Store the revision used in each request and attach the precise source to the claim. Resolve which revision is effective before retrieval.
 
-## Consequences
+## Trade-off
 
-Auditability. UX complexity.
+Pinning supports reproduction, but a superseded revision should not silently become the default. Handle pending updates explicitly.
 
-## Do not use when
+## Check the result
 
-Static FAQ.
+A fresh request uses the current revision. Replaying a historical evaluation can identify the earlier revision without treating it as today's policy.

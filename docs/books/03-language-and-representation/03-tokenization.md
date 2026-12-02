@@ -42,14 +42,6 @@ Two translated help requests have similar character counts. One consistently use
 
 Inspect tokenization with actual examples for each locale, then budget outputs and context accordingly. Monitoring characters alone will miss a token-boundary effect that people experience as shorter or less grounded answers.
 
-## Learning objectives
-
-- Explain why tokenization matters using the chapter scenario, not abstract definitions alone.
-- Trace how **vocabulary** and **subwords** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to token budgets.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Tokenization is an engineering boundary that determines what units the model can efficiently process.
 
@@ -58,8 +50,6 @@ Inspect tokenization with actual examples for each locale, then budget outputs a
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Text</li><li>Apply vocabulary rules</li><li>Produce token IDs</li><li>Count against the budget</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Vocabulary
 
@@ -103,8 +93,6 @@ Token budgets cap how many tokens each prompt section—system, evidence, user�
 
 ## Worked example
 
-**Book scenario:** Employees search for policies using vocabulary different from the source documents.
-
 **Situation:** The semantic search engine must handle product codes (XR-9000), multilingual policy names, and long compound German words within a fixed token budget.
 
 **Baseline:** Whitespace word tokenizer—splits codes and inflates rare words.
@@ -119,7 +107,7 @@ Token budgets cap how many tokens each prompt section—system, evidence, user�
 
 ## Follow the code
 
-Run this short Python demonstration of **tokenization**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
 corpus = "PTO PTO accrual XR-9000 XR-9000 policy"
@@ -134,108 +122,31 @@ print("most frequent pair:", merge, "count:", pairs[merge])
 print("word token count:", len(words))
 ```
 
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/03-tokenization-vectors.py). The outage document should rank highest because it shares the query's weighted terms; the example also exposes the limits of lexical features.
-
 ## Engineering practice
 
-**Build:** Write a toy byte-pair tokenizer and compare segmentations.
+Follow the toy pair counts. Change one repeated pair and predict which pair wins. Keep a tie-breaking rule you can apply by hand.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without vocabulary and record quality, latency, and failure cases.
-2. **Mechanism:** Add subwords while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when tokenization earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Compare the visible tokens for two search queries. Identify a distinct word that should retrieve the same policy.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 3.3 — tokenization:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0303.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 3.3](../../labs/0303-tokenization.md)
-
-
-## Architecture lens
-
-For a production design in **Language and Representation**, make the following explicit for **tokenization**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns vocabulary versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the bpe boundary expose? |
-| **Evidence** | Which eval slices prove tokenization meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the token budgets boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would character-level tokenization change cost for English vs agglutinative text?
-
-??? question "Diagnosis guidance"
-    English explodes sequence length; agglutinative may compress poorly at char level.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover vocabulary or subwords | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | tokenization is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in token budgets without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream vocabulary behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Understand character, word, and subword tokenization; BPE, WordPiece, and SentencePiece; and the impact on cost, latency, languages, and code. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of tokenization without explicit vocabulary.
-- **Today:** Engineering teams implement tokenization as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but token budgets and governance constraints will still require explicit design.
-- **What survives:** Tokenization is an engineering boundary that determines what units the model can efficiently process.
+[Open lab 3.3](../../labs/0303-tokenization.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is tokenization an engineering boundary rather than a linguistic detail?
-2. How would character-level tokenization change cost for English vs agglutinative text?
-3. What baseline tokenizer ignores subwords?
+1. The toy tokenizer counts four occurrences of 00. What becomes a merge candidate?
+2. Does the tokenizer's toy output tell you the token count for a hosted model?
+3. What would you measure when comparing two tokenizers on English and Finnish examples?
 
 ??? question "Answer guidance"
-    Q1: It fixes the units models process, affecting cost, latency, and OOV behavior. Q2: English explodes sequence length; agglutinative may compress poorly at char level. Q3: Whitespace split with no BPE.
+    1. The adjacent symbols 0 and 0.
+    2. No. Counts depend on the deployed model's vocabulary and rules.
+    3. Run both real tokenizers on the same examples and compare token counts and preservation of relevant words or identifiers.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain vocabulary without jargon and give a counterexample.**
-       *Proficient answer:* vocabulary is the set of tokens a model or index recognizes; out-of-vocabulary items become unknown or split subwords. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare subwords with token budgets using quality, cost, latency, and risk.**
-       *Proficient answer:* subword units split rare words into frequent pieces so models handle morphology and typos without huge vocabularies; token budgets cap how many tokens each prompt section—system, evidence, user—may consume. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after subwords; authorization before any side effect or retrieval of restricted data; observability at the transition tokenization introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Tokenization is an engineering boundary that determines what units the model can efficiently process.
+**Diagnosis exercise:** Does the tokenizer's toy output tell you the token count for a hosted model?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Counts depend on the deployed model's vocabulary and rules.
 
 ## Evidence and further study
 

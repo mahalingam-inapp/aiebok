@@ -4,7 +4,7 @@
 
 ## Objective
 
-Create a capability map for a familiar human task.
+Follow a lift report from the rider's words to a dispatch action. See which part of the system understood enough to help and where it lost a crucial detail.
 
 ## Read
 
@@ -18,18 +18,19 @@ Create a capability map for a familiar human task.
 
 ## Exercise
 
-Apply the chapter insight: Intelligence is system behavior under goals and constraints, not a property inferred from fluent language.
+Add an all-clear and a routine message. Predict the routes, then compare them with the dispatcher's labels.
 
 ## Practice
 
-- Run [lab](../labs/0101-what-intelligence-means.md)
+- [Run the matching lab](../labs/0101-what-intelligence-means.md).
 
 ## Check yourself
 
-1. What problem does this lesson solve that a generic LLM call does not?
-2. What baseline would you compare against before adding complexity?
-3. What failure mode appears first under stress?
+1. What action does the baseline choose for a report containing outage?
+2. Why is the correction misrouted?
+3. What simple baseline should a replacement beat?
 
-## Unlock
-
-Completing this lesson prepares you for the next item in your [knowledge-area path](../knowledge-areas/index.md) and related [build guides](../guides/index.md).
+??? question "Answer guidance"
+    1. It routes the report to inspection.
+    2. The word set lost negation.
+    3. Use the fixed keyword rule and compare on the same labeled reports.

@@ -42,14 +42,6 @@ One reviewer grades the policy conclusion, another grades clarity. Their mean sc
 
 Write an observable rubric for each dimension and ask both reviewers to rate a small shared sample. Inspect disagreements and label cases independently before averaging.
 
-## Learning objectives
-
-- Explain why metrics and human judgment matters using the chapter scenario, not abstract definitions alone.
-- Trace how **deterministic metrics** and **human evaluation** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to inter-rater agreement.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Every metric encodes a theory of quality; validate that theory against real decisions.
 
@@ -58,8 +50,6 @@ Write an observable rubric for each dimension and ask both reviewers to rate a s
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Response and rubric</li><li>Collect scores and reviewer labels</li><li>Measure agreement</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Deterministic Metrics
 
@@ -103,8 +93,6 @@ Inter-rater agreement measures how consistently multiple human graders apply rub
 
 ## Worked example
 
-**Book scenario:** A high-impact assistant may pass average quality while failing a safety-critical user slice.
-
 **Situation:** Automated metrics disagree with compliance reviewers on whether answers are "good enough."
 
 **Baseline:** BLEU score on reference answers—misaligned with policy fidelity.
@@ -119,121 +107,40 @@ Inter-rater agreement measures how consistently multiple human graders apply rub
 
 ## Follow the code
 
-Run this short Python demonstration of **metrics and human judgment**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "10.2"
-print("chapter hook:", CHAPTER)
 human = [1, 0, 1, 1]
 judge = [1, 1, 1, 0]
 agree = sum(h == j for h, j in zip(human, judge)) / len(human)
 print({"agreement": round(agree, 2)})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/10-evaluation-slices.py). The release gate depends on both overall performance and perfect performance in the high-risk slice.
 
 ## Engineering practice
 
-**Build:** Calibrate an automated judge against two human reviewers.
+Apply a small rubric to four paired reviews. Calculate raw agreement and write one clarified rule that resolves an actual disagreement.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without deterministic metrics and record quality, latency, and failure cases.
-2. **Mechanism:** Add human evaluation while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when metrics and human judgment earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Choose an error whose cost justifies a separate release criterion and define who labels it.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/10-evaluation-safety-and-governance.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 10.2 — metrics and human judgment:
-
-1. Draft cases in `test_lab.py` or `specs/lab-1002.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 10.2](../../labs/1002-metrics-and-human-judgment.md)
-
-
-## Architecture lens
-
-For a production design in **Evaluation, Safety, and Governance**, make the following explicit for **metrics and human judgment**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns deterministic metrics versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the llm judges boundary expose? |
-| **Evidence** | Which eval slices prove metrics and human judgment meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the inter-rater agreement boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How do confidence intervals change release decisions?
-
-??? question "Diagnosis guidance"
-    Wide CI on small slice means pass rate uncertain—gate may fail.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover deterministic metrics or human evaluation | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | metrics and human judgment is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in inter-rater agreement without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream deterministic metrics behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Combine exact metrics, semantic similarity, pairwise comparison, human review, LLM judges, calibration, and uncertainty. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of metrics and human judgment without explicit deterministic metrics.
-- **Today:** Engineering teams implement metrics and human judgment as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but inter-rater agreement and governance constraints will still require explicit design.
-- **What survives:** Every metric encodes a theory of quality; validate that theory against real decisions.
+[Open lab 10.2](../../labs/1002-metrics-and-human-judgment.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why does every metric encode a theory of quality?
-2. How do confidence intervals change release decisions?
-3. What metric baseline uses exact match on paraphrases?
+1. Two reviewers agree on two out of four independent ratings. What raw agreement should you report?
+2. Does that alone tell you their labels are correct?
+3. What would you do before using the rubric as a release gate?
 
 ??? question "Answer guidance"
-    Q1: BLEU rewards n-grams not fidelity or safety. Q2: Wide CI on small slice means pass rate uncertain—gate may fail. Q3: Exact string match on reference answers.
+    1. 50%. Report the sample size.
+    2. No. Both may interpret the rule incorrectly, and raw agreement depends on label frequency.
+    3. Resolve disagreements against reference evidence, revise the rubric, and retest on fresh cases.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain deterministic metrics without jargon and give a counterexample.**
-       *Proficient answer:* deterministic metrics—exact match, f1 on spans, json validity—give reproducible scores without sampling variance. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare human evaluation with inter-rater agreement using quality, cost, latency, and risk.**
-       *Proficient answer:* human evaluation labels outputs quality when automation cannot capture nuance or safety; inter-rater agreement measures how consistently multiple human graders apply rubrics—cohen's kappa, krippendorff's alpha. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after human evaluation; authorization before any side effect or retrieval of restricted data; observability at the transition metrics and human judgment introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Every metric encodes a theory of quality; validate that theory against real decisions.
+**Diagnosis exercise:** Does that alone tell you their labels are correct?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. Both may interpret the rule incorrectly, and raw agreement depends on label frequency.
 
 ## Evidence and further study
 

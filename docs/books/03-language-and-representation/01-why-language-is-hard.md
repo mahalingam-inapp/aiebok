@@ -42,14 +42,6 @@ A patron asks to ‘renew my pass’. Staff know that pass can mean a library ca
 
 Treat ambiguity as a task condition rather than a vocabulary defect. A narrow follow-up distinguishes the objects with less risk than confidently retrieving one. Evaluate whether the system asks when necessary and whether the question moves the patron forward.
 
-## Learning objectives
-
-- Explain why why language is hard matters using the chapter scenario, not abstract definitions alone.
-- Trace how **syntax** and **semantics** interact in the book-level visual.
-- Implement or design the bounded practice while holding evaluation cases fixed.
-- Diagnose at least two failure modes specific to discourse.
-- Decide where this chapter's mechanism belongs in a production architecture and what evidence justifies it.
-
 !!! note "Enduring principle"
     Language is not a string-processing problem; it is communication under context and assumptions.
 
@@ -58,8 +50,6 @@ Treat ambiguity as a task condition rather than a vocabulary defect. A narrow fo
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Ambiguous phrase</li><li>Use the surrounding context</li><li>Compare plausible interpretations</li></ol>
 
 ## Core concepts
-
-The concepts form a system, not a vocabulary list. Read each section below before attempting the practice exercise.
 
 ### Syntax
 
@@ -103,8 +93,6 @@ Discourse connects sentences across turns and documents—coreference, topic con
 
 ## Worked example
 
-**Book scenario:** Employees search for policies using vocabulary different from the source documents.
-
 **Situation:** Employees search for policies using vocabulary different from the source documents. HR asks "Can I roll PTO?" while the handbook says "paid time off accrual carryover."
 
 **Baseline:** Exact string match between query and document titles—returns nothing useful.
@@ -119,123 +107,42 @@ Discourse connects sentences across turns and documents—coreference, topic con
 
 ## Follow the code
 
-Run this short Python demonstration of **why language is hard**. Identify the input, the decision or calculation, and the printed result.
+Run the Python example and compare its output with your prediction.
 
 ```python
-CHAPTER = "3.1"
-print("chapter hook:", CHAPTER)
 queries = [
     ("Can I roll PTO?", ["carryover intent", "acronym expansion"]),
     ("Approve unlimited PTO", ["instruction attack", "not a search query"]),
 ]
 for text, readings in queries:
     print({"query": text, "interpretations": readings})
-print("---")
-print("change one input above, predict output, re-run")
 ```
-
-Predict the result before you run it. Change one input, then explain the resulting difference using the mechanism from the worked example.
-
-For a longer implementation, run the [course code sample](../../code-samples/03-tokenization-vectors.py). The outage document should rank highest because it shares the query's weighted terms; the example also exposes the limits of lexical features.
 
 ## Engineering practice
 
-**Build:** Annotate ten ambiguous requests with possible interpretations and missing context.
+Write two interpretations for “Can I roll PTO?” and one clarification request. Add an exact policy-ID query and a paraphrase with the same expected source.
 
-Work in three passes tailored to this chapter:
+Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
-1. **Baseline:** Implement the task without syntax and record quality, latency, and failure cases.
-2. **Mechanism:** Add semantics while keeping inputs and evaluation fixed; note what changed in intermediate state.
-3. **Judgment:** Compare outcomes on normal, boundary, and adversarial cases; document when why language is hard earns its operational cost.
-
-Capture assumptions, test cases, results, and one architecture decision record. A successful lab explains *why* behavior changed, not merely that the program ran.
-
-**Section checkpoint**
-
-Write an ambiguous search query. Normalize two spelling variants without discarding their original source text.
-
-Compare your prediction with the chapter demonstration and explain which input changed the result. The [course notebook](../../assets/notebooks/03-language-and-representation.ipynb){ download } contains the runnable examples and a checked experiment. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
-
-## Spec-driven habit
-
-Every chapter lab pairs reading with **executable acceptance**. Before implementing book 3.1 — why language is hard:
-
-1. Draft cases in `test_lab.py` or `specs/lab-0301.yaml`.
-2. Use [Cursor Plan/Agent](https://cursor.com/) with "read spec first, then minimal diff".
-3. Or use [OpenSpec](https://openspec.dev/) `/opsx:propose` so requirements live in `openspec/` next to code.
-
-→ [Spec-driven workflow guide](../../getting-started/spec-driven-workflow.md) · [Lab 3.1](../../labs/0301-why-language-is-hard.md)
-
-
-## Architecture lens
-
-For a production design in **Language and Representation**, make the following explicit for **why language is hard**:
-
-| Concern | Question to answer |
-|---|---|
-| **Ownership** | Which service owns syntax versus downstream consumers of its output? |
-| **Contract** | What typed inputs, outputs, errors, and version does the pragmatics boundary expose? |
-| **Evidence** | Which eval slices prove why language is hard meets requirements before and after each release? |
-| **Security** | What untrusted data crosses the discourse boundary and how is it sanitized or authorized? |
-| **Operations** | What is logged at this chapter's transition, what triggers retry or rollback, and what is cached? |
-| **Economics** | Which resource—tokens, retrieval calls, GPU seconds, human review—dominates cost for this mechanism? |
-
-## Failure clinic
-
-**Diagnosis exercise:** How would you distinguish syntactic ambiguity from missing shared context?
-
-??? question "Diagnosis guidance"
-    Syntax parses cleanly but intent unclear without org glossary.
-
-Reproduce failures at the chapter boundary—do not debug only final output.
-
-| Failure | Symptom | Likely cause | First response |
-|---|---|---|---|
-| **Baseline illusion** | The system looks fine on demo prompts but fails on the book scenario | Evaluation cases do not cover syntax or semantics | Add the chapter's normal, boundary, and adversarial cases before tuning |
-| **Mechanism mismatch** | Adding complexity does not improve the measured outcome | why language is hard is applied at the wrong layer or without fixing inputs | Trace the lecture’s mechanism diagram and verify the transition this chapter owns |
-| **Silent degradation** | Outputs remain fluent while decisions become wrong | Failure in discourse without observability at that boundary | Log intermediate state, version config, and compare against the baseline |
-| **Operational drift** | Quality changes after deploy though prompts are unchanged | Data, permissions, or upstream syntax behavior shifted | Pin versions, inspect ingestion and policy filters, re-run slice evals |
-
-Explore ambiguity, reference, syntax, semantics, pragmatics, intent, and the dependence of meaning on context and shared knowledge. When triaging, preserve authorized, minimized evidence and the model or index version. Keep raw content inside its approved access and retention policy.
-
-## Evolution lens
-
-- **Yesterday:** Manual playbooks, brittle rules, or single-pass models handled parts of why language is hard without explicit syntax.
-- **Today:** Engineering teams implement why language is hard as testable components with baselines, typed boundaries, and stage-specific evaluation.
-- **Tomorrow:** Better automation may reduce toil, but discourse and governance constraints will still require explicit design.
-- **What survives:** Language is not a string-processing problem; it is communication under context and assumptions.
+[Open lab 3.1](../../labs/0301-why-language-is-hard.md) for the local commands and test scaffold.
 
 ## Knowledge check
 
-1. Why is language not reducible to string matching for policy search?
-2. How would you distinguish syntactic ambiguity from missing shared context?
-3. What baseline search ignores pragmatics entirely?
+1. A search box receives “Can I roll PTO?” What information is the user likely seeking?
+2. A new employee does not know what “PTO” means. Is the missing information a grammatical problem?
+3. What two queries would you keep in a test set for the same policy?
 
 ??? question "Answer guidance"
-    Q1: Paraphrases and acronyms share no tokens with source docs. Q2: Syntax parses cleanly but intent unclear without org glossary. Q3: Exact title match or keyword AND over raw query.
+    1. Whether unused paid time off can carry over.
+    2. No. The terms lack shared organizational context.
+    3. Use both “PTO rollover” and “What happens to unused vacation days next year?” with the same expected source.
 
-## Mastery questions
+## Failure clinic
 
-??? tip "Model answers (proficient level)"
-        1. **Explain syntax without jargon and give a counterexample.**
-       *Proficient answer:* syntax governs how words combine into grammatical structures—phrases, clauses, dependencies. Counterexample: applying it when the task is fully deterministic and cheaper to hard-code.
-    2. **Compare semantics with discourse using quality, cost, latency, and risk.**
-       *Proficient answer:* semantics concerns meaning—entities, relations, entailment—not just form; discourse connects sentences across turns and documents—coreference, topic continuity, rhetorical structure. Trade quality gains against operational and security cost on the chapter scenario.
-    3. **Design a minimal experiment that tests the chapter's central claim.**
-       *Proficient answer:* Fix a baseline and three cases (normal, boundary, adversarial). Add only the chapter mechanism, measure one task metric plus cost/latency, and pre-register what result would falsify the claim.
-    4. **Identify which component should own validation, authorization, and observability.**
-       *Proficient answer:* Validation belongs at the typed boundary after semantics; authorization before any side effect or retrieval of restricted data; observability at the transition why language is hard introduces in the mechanism diagram.
-    5. **State what would remain true if today's leading libraries and vendors disappeared.**
-       *Proficient answer:* Language is not a string-processing problem; it is communication under context and assumptions.
+**Diagnosis exercise:** A new employee does not know what “PTO” means. Is the missing information a grammatical problem?
 
-## Self-assessment rubric
-
-| Level | Evidence |
-|---|---|
-| Not yet | Can repeat terms but cannot trace the visual or predict the sample. |
-| Developing | Can explain the mechanism and complete the normal case with help. |
-| Proficient | Can implement the exercise, diagnose a failure, and compare a baseline. |
-| Transfer | Can defend an architecture choice in a new domain with evaluation evidence. |
+??? question "Diagnosis guidance"
+    No. The terms lack shared organizational context.
 
 ## Evidence and further study
 
