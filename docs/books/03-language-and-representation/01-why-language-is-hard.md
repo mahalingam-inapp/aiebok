@@ -105,6 +105,16 @@ Discourse connects sentences across turns and documents—coreference, topic con
 
 **Design question:** Which ambiguous query would cause the most harm if answered from literal semantics alone without pragmatics?
 
+## Worked walkthrough
+
+### Follow the user's question from words to an intent
+
+A new employee asks whether they can roll PTO. The system has to expand the acronym and infer what roll refers to. One plausible intent is carrying unused leave into the next year. If people also use roll for cashing out leave at this company, the query cannot tell which action the user intends.
+
+Start with a literal policy-ID query as a control. An exact lexical match may be ideal for that case. Add a paraphrase with the same intended policy and a short ambiguous question with two reasonable targets. For the paraphrase, judge whether the same authoritative source is retrieved. For the ambiguous question, judge whether the answer asks the necessary clarification before giving instructions.
+
+Syntax concerns how the words are assembled. Semantics concerns their conventional meanings, and pragmatics concerns what the speaker is trying to accomplish in context. The same words can take a different reference in a later turn. A useful representation can include the relevant prior topic or user choice, while retaining an explicit unknown when the context does not resolve it.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

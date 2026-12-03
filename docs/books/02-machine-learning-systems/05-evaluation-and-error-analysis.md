@@ -112,6 +112,16 @@ Slice analysis evaluates metrics on subpopulations—language, product, tenant�
 <figcaption>Overall precision and recall are 73% and 83%. In group B they fall to 29% and 45%. In group B, only 5 of 17 positive predictions are correct.</figcaption>
 </figure>
 
+## Worked walkthrough
+
+### Derive both denominators from the confusion matrix
+
+Group B has 5 true positives, 12 false positives, 6 false negatives, and 20 true negatives. If you staff review based on positive predictions, 17 cases arrive and 5 are correct. Precision is 5/17, about 29%. If you ask how many truly urgent cases were found, there were 11 and 5 were found. Recall is 5/11, about 45%. The denominators answer different operational questions.
+
+In the practice variant, two missed cases are recovered and three routine cases are newly flagged. Group B becomes 7 true positives, 15 false positives, 4 false negatives, and 17 true negatives. Its recall rises to 7/11 and its precision to 7/22 on this particular example. The positive queue grows from 17 to 22. Updating the overall counts as well gives recall 42/48 and precision 42/60.
+
+A real threshold experiment needs the original scores. This arithmetic only shows how moving counts changes workload and error rates. Keep the threshold-selection set separate from the final test, report group sizes, and communicate uncertainty when a handful of cases can move a percentage by many points.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -162,7 +172,8 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Hastie, Tibshirani & Friedman — The Elements of Statistical Learning
+- James et al. — [An Introduction to Statistical Learning](https://www.statlearning.com/)
+- Ioffe and Szegedy — [Batch Normalization](https://arxiv.org/abs/1502.03167)
 - Mitchell — Machine Learning
 
 ## Continue

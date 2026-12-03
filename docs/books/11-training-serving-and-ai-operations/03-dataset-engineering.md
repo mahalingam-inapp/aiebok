@@ -105,6 +105,16 @@ Data cards document dataset sources, collection, demographics, limitations, and 
 
 **Design question:** Which check catches eval leakage that random splitting misses?
 
+## Worked walkthrough
+
+### Keep variants of one case on the same side of the split
+
+Case 103 occurs in training and evaluation. This direct overlap is easy to detect by ID. If a second copy uses a different ID and abbreviated wording, an ID check alone passes. Compare lineage, normalized text, and near-duplicate signals, then group related records before splitting.
+
+Reserve representative cases from later periods or held-out source families. A generated paraphrase of an evaluation prompt can contaminate it even if no original ID survives. Keep the prompt generator and source version in the dataset manifest so another reviewer can reconstruct how the case was made.
+
+Describe the intended and absent populations in a data card. If a gap remains in a critical slice, report the missing evidence instead of inferring a result from the pooled set. Preserve labels and exclusions so a future rerun evaluates the same workload.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

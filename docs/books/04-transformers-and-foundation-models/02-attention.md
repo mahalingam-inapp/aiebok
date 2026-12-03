@@ -112,6 +112,16 @@ Attention masks zero out disallowed positions—future tokens in decoding, paddi
 <figcaption>The first value contributes about 6.70 and the second about 0.66. The masked value 99 contributes zero. Together, the contributions are about 7.36.</figcaption>
 </figure>
 
+## Worked walkthrough
+
+### Calculate what the masked position contributes
+
+The query matches the first and third keys. The third value is 99, enough to dominate a result if admitted. The scores for the first and second positions are 1/√2 and 0. The third position is disallowed, so compute softmax over the first two scores. The resulting weights are about 0.67 and 0.33.
+
+The values are 10 and 2. Multiplying each value by its weight gives about 6.70 and 0.66. The weighted sum is about 7.36. Masking after softmax would already have allocated some probability to the disallowed position. Setting that position's contribution to zero without renormalizing would leave less than one unit of weight on the allowed positions.
+
+Think of a query as a request for information, a key as what a position can match, and a value as the content the position contributes. Software must implement their tensor shapes and masks explicitly. In an autoregressive model the mask excludes future positions. A padding mask solves a different problem. A query with no permitted keys needs a defined result or a clear error.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -161,9 +171,11 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Vaswani et al. — Attention Is All You Need
-- Devlin et al. — BERT
-- Brown et al. — Language Models are Few-Shot Learners
+- Vaswani et al. — [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- Ba, Kiros, and Hinton — [Layer Normalization](https://arxiv.org/abs/1607.06450)
+- Xiong et al. — [On Layer Normalization in the Transformer Architecture](https://proceedings.mlr.press/v119/xiong20b.html)
+- Devlin et al. — [BERT](https://arxiv.org/abs/1810.04805)
+- Brown et al. — [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 
 ## Continue
 

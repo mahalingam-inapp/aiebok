@@ -182,10 +182,83 @@ def masked_attention():
     save(fig, "transformers-02.png")
 
 
+def transformer_block():
+    data = chapter_fixture(4, 3)
+    length, width = data["length"], data["width"]
+    fig, ax = plt.subplots(figsize=(9.4, 4.6), facecolor=PAPER)
+    ax.set(xlim=(0, 10), ylim=(0, 5))
+    ax.axis("off")
+    ax.set_title("Two updates, one residual stream", loc="left", fontsize=21, weight="bold", pad=12)
+
+    def label(x, y, text, color=MINT):
+        ax.text(x, y, text, ha="center", va="center", fontsize=11,
+                bbox=dict(boxstyle="round,pad=.45", facecolor=color, edgecolor=LINE))
+
+    def arrow(start, end, bend=0):
+        ax.annotate("", end, start, arrowprops=dict(arrowstyle="->", lw=1.7, color=TEAL,
+                    connectionstyle=f"arc3,rad={bend}"))
+
+    shape = f"{length} rows × {width}"
+    label(.75, 2.5, f"Input\n{shape}", PAPER)
+    label(3.1, 1.45, "Layer norm\nCausal attention")
+    label(7, 1.45, "Layer norm\nFeed-forward")
+    label(4.85, 2.5, "+")
+    label(8.4, 2.5, "+")
+    label(9.45, 3.9, f"Output\n{shape}", PAPER)
+    arrow((1.5, 2.5), (4.55, 2.5))
+    arrow((1.35, 2.17), (2.26, 1.52), .16)
+    arrow((3.97, 1.6), (4.75, 2.23), .08)
+    arrow((5.15, 2.5), (8.1, 2.5))
+    arrow((5.4, 2.38), (6.24, 1.59), .13)
+    arrow((7.79, 1.57), (8.34, 2.2), .09)
+    arrow((8.68, 2.64), (9.32, 3.5), .16)
+    ax.text(4.8, 3.38, f"The residual stream keeps its shape ({shape})",
+            color=MUTED, ha="center", fontsize=11)
+    ax.text(3.1, .64, "Mix permitted positions", color=MUTED, ha="center", fontsize=10)
+    ax.text(7, .64, "Transform each row", color=MUTED, ha="center", fontsize=10)
+    save(fig, "transformers-03.png")
+
+
+def fused_ranks():
+    data = chapter_fixture(6, 4)
+    ranks = (["A", "B"], ["B", "C"])
+    docs = ["A", "B", "C"]
+    first = dict(data["rrf"]([ranks[0]]))
+    second = dict(data["rrf"]([ranks[1]]))
+    combined = dict(data["rrf"](ranks))
+    fig, ax = chart("Two rankings give B two contributions", "Reciprocal rank score")
+    lower = [first.get(doc, 0) for doc in docs]
+    ax.bar(docs, lower, width=.52, color=TEAL, label="List 1: A, B")
+    top = ax.bar(docs, [second.get(doc, 0) for doc in docs], bottom=lower,
+                 width=.52, color=RED, label="List 2: B, C")
+    ax.bar_label(top, labels=[f"{combined[doc]:.4f}" for doc in docs], padding=4)
+    ax.set(ylim=(0, .041), xlabel="Candidate")
+    ax.legend(frameon=False)
+    save(fig, "retrieval-04.png")
+
+
+def decision_costs():
+    fig, ax = chart("Review can be cheapest near the threshold", "Expected cost")
+    probabilities = [index / 100 for index in range(101)]
+    ax.plot(probabilities, [2 * (1 - p) for p in probabilities], color=RED, lw=2.4, label="Act")
+    ax.plot(probabilities, [8 * p for p in probabilities], color=TEAL, lw=2.4, label="Wait")
+    ax.axhline(.5, color=INK, ls="--", lw=1.8, label="Review")
+    ax.axvspan(.5 / 8, 1 - .5 / 2, color=MINT, zorder=0)
+    ax.axvline(.19, color=MUTED, ls=":", lw=1.4)
+    ax.annotate("Example probability: 0.19", (.19, .5), (.28, 2.44),
+                arrowprops=dict(arrowstyle="->", color=MUTED), color=MUTED)
+    ax.set(xlabel="Probability the case is urgent", xlim=(0, 1), ylim=(0, 3.2))
+    ax.legend(loc="upper right", frameon=False)
+    save(fig, "decisions-01.png")
+
+
 def main():
     DESTINATION.mkdir(parents=True, exist_ok=True)
     unequal_quality()
     masked_attention()
+    transformer_block()
+    fused_ranks()
+    decision_costs()
     panel_figure("literacy-01.png", "One closure, three different outputs", (
         ("Fixed rule", "Reopening date field is blank.", "Flag a missing date.", MINT),
         ("Prediction", "Earlier closures had 18, 24 and 30 calls.", "Estimate 24 calls.", MINT),

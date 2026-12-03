@@ -105,6 +105,16 @@ Termination criteria stop search, agent loops, or generation when goals are met,
 
 **Design question:** What stopping rule prevents infinite refinement loops on ambiguous policy text?
 
+## Worked walkthrough
+
+### Make an unfinished search return an honest result
+
+A researcher must compare the current deadlines in two policy sources. The state records which sources have been inspected, the dates found, and open contradictions. Reading another permitted source creates a new state and consumes one action. If the first source is old, backtrack and keep searching for a current revision until the budget is spent.
+
+A heuristic can prioritize recent documents or a source named in the request. That orders work and does not establish which source is authoritative. Keep a verifier that checks date and scope before accepting a result. In the demonstration, the expansion count measures attempted choices, not solved cases. A queue with work left at the limit is unfinished evidence.
+
+Define a termination rule for success, time or action limits, and unavailable evidence. Show the operator what was confirmed and which facts remain open. Compare a single-pass rule and bounded search on the same easy and contradictory cases before increasing the budget.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

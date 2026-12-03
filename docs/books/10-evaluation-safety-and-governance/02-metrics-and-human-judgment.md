@@ -105,6 +105,16 @@ Inter-rater agreement measures how consistently multiple human graders apply rub
 
 **Design question:** When must human review override an automated judge pass?
 
+## Worked walkthrough
+
+### Explain a disagreement before averaging it away
+
+Two reviewers independently grade four outputs. They agree on two, so the raw agreement is 50%. The statistic describes agreement on those four cases. It says little about the expected rate for a larger workload and does not identify which reviewer interpreted the rule correctly.
+
+Read a disagreement with the source and the rubric in front of you. Suppose one reviewer accepts a response with a correct deadline and no required approval condition. If that omission changes what the recipient may do, revise the rubric to make both items explicit. Double-rank fresh examples after the revision to see whether the criterion helped.
+
+A model-based judge may help score many outputs after validation against human judgments. Keep critical checks deterministic where possible, and record uncertainty over paired cases when comparing candidates. A confidence interval measures sampling uncertainty under assumptions and cannot repair a consistently wrong rubric.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

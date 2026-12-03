@@ -105,6 +105,16 @@ Approval gates pause execution until authorized humans confirm high-impact actio
 
 **Design question:** When does supervisor overhead exceed its fault-isolation benefit?
 
+## Worked walkthrough
+
+### Choose who proposes, who acts, and who checks
+
+A support team wants two independent policy sources reviewed before proposing an answer. A planner can identify the records needed. Workers fetch them within their assigned scopes. A reviewer verifies the final claim. Each role hands off an explicit result containing the source revision and a failure reason when it cannot complete its part.
+
+For a small workload, one worker can issue both read-only operations and compare the results. A supervisor and multiple workers add calls, coordination, and recovery states. They can help when the work is genuinely independent or needs different specialist permissions. Measure the added complexity using the actual end-to-end task.
+
+Define an approval for the proposed effect separately from a review of the answer. A source reviewer can confirm a document without having authority to publish a notice. Test an incomplete handoff and a revised proposal that no longer matches the approval.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -105,6 +105,16 @@ Sentence embeddings encode whole utterances into vectors for semantic search and
 
 **Design question:** For which query types would you still prefer sparse TF–IDF over embeddings in production?
 
+## Worked walkthrough
+
+### Work out why the allowance document wins
+
+The query contains equipment and allowance. In the allowance document, equipment occurs twice and allowance once. In the deadline document, equipment occurs once and allowance is absent. Under the fixture's smoothed weights, equipment appears in both records and gets an inverse-document-frequency factor of 1. Allowance appears once and contributes about 1.405 to the first record. The scores are therefore about 3.405 and 1.
+
+The extra allowance term carries useful exact evidence. If the request uses reimbursement instead of allowance, the pure lexical score for that particular term is zero. An embedding can bring such wording closer, while a lexical baseline can retain the advantage on policy identifiers, part numbers, and spelling-sensitive names. Neither score by itself says the underlying policy is current.
+
+Compare one exact-ID query and one paraphrase against the same labeled source. If adding dense retrieval recovers the paraphrase but pushes the exact ID below a decoy, retain both results separately. The ranking change is a trade between two workloads that an average can conceal.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

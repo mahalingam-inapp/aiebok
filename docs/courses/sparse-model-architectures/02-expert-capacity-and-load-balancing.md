@@ -38,6 +38,12 @@ A batch can favor one expert even when the router looks balanced across a long e
 ### Count assignments per batch
 Top-2 over 100 tokens produces 200 assignments if every token reaches two experts. Divide assignment counts by the available capacity and inspect the highest-loaded expert. Weighting the result by the total number of original tokens answers a different question. A capacity limit may be a training design choice, and some serving implementations use dropless kernels. A simulator with overflow demonstrates the consequence of a fixed-capacity policy. It does not imply every implementation drops tokens.
 
+### Count which preferences fit after capacity is enforced
+
+Eight tokens arrive. Six prefer expert 0 and two prefer expert 1. With capacity four each, first-choice-only routing sends four to expert 0 and two to expert 1, leaving two over capacity. A permitted second choice can move those two to expert 1 and fill both experts.
+
+With capacity three each, at most six can fit. Rerouting changes which expert serves some tokens and two still overflow. Count overflow and changed assignment separately. A serving policy has to say what happens to overflow, and an evaluation should compare its impact on both quality and turnaround time.
+
 ## Worked example
 
 Six tokens choose expert 0 and two choose expert 1. With a capacity of four per expert, two assignments overflow even though total capacity is eight. Rerouting them fills the second expert but changes which expert processes their tokens.

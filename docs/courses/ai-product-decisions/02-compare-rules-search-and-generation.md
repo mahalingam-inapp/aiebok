@@ -43,6 +43,18 @@ Consider clinic hours, directions, and appointment preparation. The hours can co
 
 Use the current workflow as the comparison. Ask whether a person can resolve the task with a lookup page plus a staff queue. If the generated candidate adds value, identify the tasks where it does, then check that its claims remain grounded. Consider maintenance and escalation, since a more expressive interface can add review work.
 
+### Match three front-desk requests to their first test
+
+Use a directory for a known value, search for an official document, and try a drafted answer when several passages must be combined. For each option, write the evidence a reviewer would need to call the task complete.
+
+| Request | First mechanism to try | Observable pass condition |
+|---|---|---|
+| Is the north office open at 5 p.m.? | Read the branch directory | Return the current closing time for the north office |
+| Which form covers a mailing address change? | Search policy titles and descriptions | Return the official form, including its valid revision |
+| Do two instructions apply when I have already submitted a form? | Draft from the approved passages with staff review | Preserve both conditions, cite sources, and ask a person when the rules conflict |
+
+Start with the directory and search. Add generation only for a well-defined type of question where assembling passages is the actual burden. Reuse the same three questions when comparing interfaces so improvement can be attributed to the change rather than an easier task.
+
 ## Worked example
 
 An eligibility checker can use approved rules. A policy library can use search. Drafting a personalized summary from verified policy may justify generation with review.

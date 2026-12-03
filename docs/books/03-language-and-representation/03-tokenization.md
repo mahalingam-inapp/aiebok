@@ -105,6 +105,16 @@ Token budgets cap how many tokens each prompt sectionâ€”system, evidence, userâ€
 
 **Design question:** When does subword tokenization help product codes but hurt exact identifier search?
 
+## Worked walkthrough
+
+### Count one merge, then ask what changes downstream
+
+The toy corpus contains XR-9000 twice. In each occurrence, the run of three zeros contributes two adjacent 00 pairs, so the count is four. The code ranks pair candidates from these counts. A full byte-pair encoder would choose a pair, replace nonoverlapping occurrences by a new symbol, and repeat the count over the updated sequences. Counting overlapping pairs and applying nonoverlapping replacements are distinct steps.
+
+The learned vocabulary is only part of a deployed tokenizer. Its normalization, pre-tokenization, special symbols, and tie handling affect the resulting sequence. The fixture's six whitespace units are a useful baseline, but they do not say how many tokens a production model charges for the same string. Try the tokenizer actually paired with that model when you estimate capacity.
+
+Token length matters to throughput, cost, and truncation. Compare the same content in two languages and keep policy IDs and code in a separate group. A shorter sequence can still be a poor fit if the processing pipeline drops distinctions that the model needs for the task.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -38,6 +38,12 @@ MoE changes the feed-forward path. Attention variants change how a layer represe
 ### Match architecture to a real request shape
 Use one formula per attention or recurrent layer. Grouped-query attention reduces KV heads relative to multi-head attention, while some recurrent layers keep a fixed-size state for each active sequence. Compressed latent KV is a third approach and cache layout varies by runtime. Report actual device memory separately from arithmetic estimates. Measure long-context evidence use as well as memory, and fix the model and tokenizer when isolating a serving-engine change.
 
+### Compare fixed state with state that grows per token
+
+In the fixture, every full-attention layer stores two tensors per position. With four key–value heads, width 128 each, and two bytes per value, that is 2,048 bytes per layer per token. Across 32 attention layers at 4,096 tokens, it gives 268,435,456 bytes, or 256 MiB.
+
+The hybrid example uses eight attention layers plus 24 fixed recurrent states, giving 68,681,728 bytes, or 65.5 MiB, for the same context. Keep weights and temporary buffers separate. Compare exact recall and long-context quality before concluding that the smaller state is a better fit.
+
 ## Worked example
 
 A 32-layer hybrid with eight full-attention layers can grow less token-dependent state than 32 equivalent full-attention layers. The recurrent layers still consume fixed per-sequence state, and the crossover changes with context length.

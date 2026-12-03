@@ -105,6 +105,16 @@ Provenance for generated media records model, prompt, timestamp, and user for co
 
 **Design question:** Which metadata field prevents a confidential chunk appearing in general retrieval?
 
+## Worked walkthrough
+
+### Preserve the identity of a value as you ingest it
+
+Two policy scans contain a table with different meal limits. When a parser flattens the table, “local” and “international” might no longer be attached to the right amounts. A clean numeric string is insufficient if the row it came from vanished. Keep each value's row label, page and source coordinates where available.
+
+Give the policy a stable document ID and each published revision its own version ID. Record effective dates and access rules on the chunks or maintain a verifiable mapping to the source policy. When a document is superseded or removed, the indexing pipeline must be able to find and retire its derived chunks.
+
+Check one table with deliberately different values, one heading split awkwardly across pages, and one chunk whose source access is restricted. Inspect the manifest before evaluating retrieval. An excellent search system cannot recover a row association or an access rule that ingestion threw away.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -151,8 +161,9 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Lewis et al. — Retrieval-Augmented Generation
-- Karpukhin et al. — Dense Passage Retrieval
+- Lewis et al. — [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- Karpukhin et al. — [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)
+- Cormack, Clarke, and Büttcher — [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114)
 
 ## Continue
 

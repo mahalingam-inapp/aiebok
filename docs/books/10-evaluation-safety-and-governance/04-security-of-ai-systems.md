@@ -105,6 +105,16 @@ Threat modeling systematically identifies assets, adversaries, and attack paths 
 
 **Design question:** What evidence should an audit event retain without storing the raw request?
 
+## Worked walkthrough
+
+### Locate the control that protects the record
+
+The synthetic example proposes updating a record belonging to another team. Its record ID is a valid string. The service still has to check that the authenticated caller may act on that record. The expected denial includes evidence that the record state did not change.
+
+Draw the trust boundary around who supplies the request, who validates the arguments, and who controls the destination permission. A model-generated proposal and a retrieved passage are untrusted at the point of execution. The service should derive permissions from a trusted session or role, and sensitive outbound content needs its own controlled policy.
+
+Use one malformed input, one well-formed unauthorized case, and one permitted case against the local fixture. Record a minimal decision reason and relevant version. This checks both that protection works and that ordinary operations still pass after the control changes.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

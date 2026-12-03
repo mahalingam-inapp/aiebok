@@ -105,6 +105,16 @@ Data provenance records origin, transformations, timestamps, and responsible par
 
 **Design question:** Which normalization step is irreversible and therefore requires archived raw copies?
 
+## Worked walkthrough
+
+### Normalize a copy and keep the evidence
+
+The character é can be stored as one code point or as e followed by a combining accent. Both can look identical in the interface. The two café strings in the code have different original lengths and become equal under NFC. That is canonical equivalence: there is a well-defined transformation preserving their Unicode meaning.
+
+The third input contains a zero-width character inside PTO. NFC leaves it in place because canonical composition does not remove format characters. A team might deliberately remove certain invisible characters for searching machine-generated policy IDs, but some scripts use such characters meaningfully. Make that a documented transformation with test cases rather than applying it to all text.
+
+Keep the input record and an indexed copy with the normalization version, language, and source locator. After a transformation change, rerun a set of known identifiers and multilingual terms and compare ranks. If an exact reference stopped matching, inspect the serialized text and token sequence before changing the embedding model.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

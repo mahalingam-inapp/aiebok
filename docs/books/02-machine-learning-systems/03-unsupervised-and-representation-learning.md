@@ -105,6 +105,16 @@ Representation learning discovers features automatically instead of hand-enginee
 
 **Design question:** What evidence would convince you a cluster is a fraud hypothesis rather than a preprocessing artifact?
 
+## Worked walkthrough
+
+### Decide whether a cluster represents work or formatting
+
+Use two messages: salary direct deposit batch and card swipe retail purchase. The fixture turns each into a weighted term vector. No coordinate is nonzero in both, so their dot product is zero. That is a statement about the chosen representation. It does not tell a coordinator that the groups deserve different queues.
+
+Now add a common footer, submitted through the mobile form. A term appearing in every document gets zero inverse-document-frequency weight with the particular formula log(N/df) used here. A footer that occurs only on mobile requests can still dominate if its terms are otherwise rare. Compare the clusters before and after removal while holding the underlying requests fixed. Ask a dispatcher to label a small sample independently and compare the proposed grouping with those labels.
+
+Dimensionality reduction gives a lower-dimensional view. An autoencoder learns to compress and reconstruct inputs, and a self-supervised objective derives a training signal from the inputs themselves. Neither objective establishes that the resulting structure preserves the urgency or destination the workflow needs. Use downstream labels to test that separate claim.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -151,7 +161,8 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Hastie, Tibshirani & Friedman — The Elements of Statistical Learning
+- James et al. — [An Introduction to Statistical Learning](https://www.statlearning.com/)
+- Ioffe and Szegedy — [Batch Normalization](https://arxiv.org/abs/1502.03167)
 - Mitchell — Machine Learning
 
 ## Continue

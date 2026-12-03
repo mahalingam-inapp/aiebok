@@ -105,6 +105,16 @@ Microsoft Entra ID and Azure Monitor provide identity, RBAC, and observability f
 
 **Design question:** Which Azure-native integration most reduces custom auth code—and what coupling does it create?
 
+## Worked walkthrough
+
+### Carry trustworthy group membership into a search decision
+
+An employee's identity token contains group information. Verify the token and map the trusted claims to an application authorization rule. Azure AI Search can use filters over the indexed document audience. The application chooses the filter from the verified relationship, rather than taking a group name from a search box.
+
+Separate model access, retrieval, runtime, and monitoring in the diagram. The service may use managed identity for calls to dependencies, while the user still has distinct document permissions. Keep raw provider claim names inside the identity adapter so the rest of the workflow can reason about application scopes.
+
+Test an employee allowed in the old group and the same employee after removal. Check when an old token or cached result expires. Record which control changes and when access is expected to stop. A diagram showing logos alone cannot answer that question.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

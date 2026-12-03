@@ -38,6 +38,12 @@ A contextual bandit observes context, chooses one action and receives feedback f
 ### Check overlap before reporting value
 A log provides a reward only for the action it took. A deterministic target puts weight only on matching logged actions, but it requires support for its chosen action in every context being evaluated. Compute effective sample size as the squared sum of weights divided by their sum of squares. A confidence interval or sensitivity analysis is more informative than extra decimal places. If the logger's probabilities were never recorded, an assumed replay estimator may tell you more about the assumptions than the policy.
 
+### Work through the four logged cases
+
+The target always chooses A. One logged row matches A, has reward 1, and had probability 0.25 of being chosen. It receives weight 4. The other three rows chose B and have weight zero for this target. Ordinary IPS divides the sum of weighted rewards by the number of logged rows, so the estimate is 4/4 = 1. The effective sample size is 4²/4² = 1.
+
+Matching rows do not necessarily support a policy well. One effective observation offers little confidence. Even an unmatched row matters to the support check. If the logger gave A zero probability in that row's context, the comparison cannot estimate the target's outcome there. Keep the count, policy versions, and missing-support cases alongside any estimate.
+
 ## Worked example
 
 When an action has probability one quarter under the logger and the new policy always chooses it, a matching action contributes weight four. High weights can make a few examples dominate the estimate.
@@ -76,7 +82,7 @@ print("IPS and effective sample size", ips(logged))
 
 ## Try it yourself
 
-Compute the weighted mean and effective sample size, then set one required logging probability to zero.
+Compute ordinary IPS by dividing the weighted reward sum by the number of logged rows. Calculate effective sample size, then set one required logging probability to zero.
 
 [Download the workbook](../../assets/notebooks/decision-models-and-policies.ipynb){ download } and run through **Lecture 03** in order. See [Jupyter setup](../../labs/notebooks/index.md#set-up-jupyter) if needed.
 

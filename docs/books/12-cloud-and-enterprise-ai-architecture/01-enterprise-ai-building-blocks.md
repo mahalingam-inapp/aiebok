@@ -105,6 +105,16 @@ Platform engineering builds self-service AI infrastructure—gateways, eval harn
 
 **Design question:** Which capability boundary must stay stable across vendors?
 
+## Worked walkthrough
+
+### Follow one request before naming services
+
+An employee signs in, asks about the travel policy, and expects a source. The gateway identifies the team and applies model-use rules. The retrieval service looks for authorized, current evidence. A model proposes a response, a verifier checks the claim and citation, and approved trace fields record the decision. Each step has an input, an output, and an owner.
+
+A model catalog describes approved routes, allowed data classes, and versions. An adapter wraps provider-specific requests behind an explicit contract. Stable interfaces help replacement, but a new provider can impose different authentication, output semantics, limits, or regions. Test those differences at the adapter boundary.
+
+Proof of the architecture comes from walking a permitted request, a denied request, and a provider failure. Ask where identity was resolved, whether restricted content entered a model call, and who responds if no eligible route remains.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -41,28 +41,58 @@ A product request such as “add a chatbot” names an interface rather than the
 
 Suppose a caller waits six minutes to ask for opening hours. The staff answer takes 20 seconds. A clear, maintained schedule page may reduce the wait without requiring people to explain their question to a model. If many callers need to understand how two written policies interact, search and a staff handoff may address a different gap. The two cases need different tests.
 
-Turn an observation into a narrow decision. State the audience, workflow step, measured baseline, and change you can verify. Ask which other paths users take when the new feature fails. A pilot focused on a real bottleneck is easier to stop, improve, or expand than one that promises to automate the entire service.""",
+Turn an observation into a narrow decision. State the audience, workflow step, measured baseline, and change you can verify. Ask which other paths users take when the new feature fails. A pilot focused on a real bottleneck is easier to stop, improve, or expand than one that promises to automate the entire service.
+
+### Calculate the part of the delay you can remove
+
+The six-minute wait and 20-second answer add up to 380 seconds. A perfect shortcut that compresses only the staff answer cannot save more than 20 seconds on that path. A correct, findable schedule could avoid the wait altogether. Measure whether users actually find and trust the current page before building a more elaborate interface.
+
+Write the first pilot around completing the opening-hours lookup. The audience is callers who can also use the site. The outcome is finding the correct time for the chosen branch. Compare time to the correct answer, the number of people who still call, and whether the page was accurate during a holiday closure.""",
         """### Choose the simplest mechanism that meets the need
 
 Rules suit cases where inputs and decisions are known and the organization can keep them current. Search helps people find an authoritative document when the decision remains theirs. Generation is useful when language needs to be reorganized, summarized, or adapted for an audience. Each mechanism still depends on a source and an owner.
 
 Consider clinic hours, directions, and appointment preparation. The hours can come from a directory. Directions might be assembled from a maintained template. Explaining preparation across several documents may call for a draft with citations and a staff handoff for ambiguous questions. One interface can offer all three behaviors deliberately.
 
-Use the current workflow as the comparison. Ask whether a person can resolve the task with a lookup page plus a staff queue. If the generated candidate adds value, identify the tasks where it does, then check that its claims remain grounded. Consider maintenance and escalation, since a more expressive interface can add review work.""",
+Use the current workflow as the comparison. Ask whether a person can resolve the task with a lookup page plus a staff queue. If the generated candidate adds value, identify the tasks where it does, then check that its claims remain grounded. Consider maintenance and escalation, since a more expressive interface can add review work.
+
+### Match three front-desk requests to their first test
+
+Use a directory for a known value, search for an official document, and try a drafted answer when several passages must be combined. For each option, write the evidence a reviewer would need to call the task complete.
+
+| Request | First mechanism to try | Observable pass condition |
+|---|---|---|
+| Is the north office open at 5 p.m.? | Read the branch directory | Return the current closing time for the north office |
+| Which form covers a mailing address change? | Search policy titles and descriptions | Return the official form, including its valid revision |
+| Do two instructions apply when I have already submitted a form? | Draft from the approved passages with staff review | Preserve both conditions, cite sources, and ask a person when the rules conflict |
+
+Start with the directory and search. Add generation only for a well-defined type of question where assembling passages is the actual burden. Reuse the same three questions when comparing interfaces so improvement can be attributed to the change rather than an easier task.""",
         """### Pair benefits with a guardrail
 
 A benefit measures the improvement you want, such as fewer repeat calls or less waiting. A guardrail measures a failure you cannot accept as the price of that improvement. Making them separate keeps good routine results from canceling out a consequential mistake.
 
 Imagine the front desk redirects 60 of 100 routine callers to a useful source. The same pilot gives one incorrect instruction to a caller with a preparation question. Count the successful redirects, but report the consequential mistake in its own slice. A single combined number would hide which outcome the pilot is allowed to optimize.
 
-Before release, name the denominator, acceptable limit, and person who reviews a breach. Give rejected or uncertain cases an explicit fallback. A stop rule should say what to pause and what continues. The front desk may keep serving the routine directory workload while preparation questions return to staff.""",
+Before release, name the denominator, acceptable limit, and person who reviews a breach. Give rejected or uncertain cases an explicit fallback. A stop rule should say what to pause and what continues. The front desk may keep serving the routine directory workload while preparation questions return to staff.
+
+### Decide with both rows of the pilot report
+
+Suppose 60 of 100 directory requests are resolved without a call, and 1 of 10 exception requests gives a wrong next step. The directory resolution rate is 60%. The exception error rate is 10%. A blended 69 of 110 would mix successful redirects with correct exception answers and hide the exception error rate.
+
+Before the pilot, set a directory target and a separate exception requirement. If the approved threshold is at least 50% resolution and zero wrong exception steps in the trial, the directory meets its target and the exception route fails. Assign an owner who can pause the failing route while the front desk continues to handle it manually.""",
         """### Write the decision while the evidence is fresh
 
 A pilot decision should record scope, outcome, remaining uncertainty, and an owner. “The pilot worked” leaves the next operator unable to tell which tasks passed. “Continue with published hours and directions for this cohort” gives them a bounded action they can verify.
 
 Read a sparse result carefully. Five correct answers about preparation are encouraging, but they say little about rare exceptions. If a mistake could leave a caller in the wrong queue, keep that slice with staff until you have better evidence. Record which cases are missing, who can supply them, and what result would justify revisiting the hold.
 
-When you choose to pause, preserve the benefit evidence as well as the failure. The organization may still have a valuable directory or a better handoff even if one proposed form of automation is unsuitable. A clear decision memo helps separate a failed experiment from a judgment about all uses of the technology.""",
+When you choose to pause, preserve the benefit evidence as well as the failure. The organization may still have a valuable directory or a better handoff even if one proposed form of automation is unsuitable. A clear decision memo helps separate a failed experiment from a judgment about all uses of the technology.
+
+### Record what you will do on Monday
+
+Use the two counts from the previous lecture. A decision note could say: continue directing the current audience to the published directory. Return exception questions to the front desk. The operations lead owns the change. Staff will test a repaired exception route on newly labeled examples before considering another trial.
+
+Give the next reviewer a concrete reason to revisit the decision. For example, a changing office schedule makes directory maintenance part of the release. If observed hours do not match the authoritative schedule, switch back to the staffed route until updates are verified. A decision memo should make this response possible without reconstructing the pilot from a slide.""",
     ),
     "managing-ai-delivery": (
         """### Ask whose experience the average represents
@@ -470,35 +500,107 @@ READINGS.update({
         """### What crosses the boundary
 Apply the router to a token's hidden state and inspect the scores before interpreting the chosen experts. The scores determine expert identity and can also influence the mixture weights. The residual stream and attention use separate computation. In a model with one shared expert, add that expert's compute for every token before comparing with a dense feed-forward block. Always state which parameters your active-count comparison includes.
 
-A request-level cascade may choose a sparse model as an endpoint. That service decision happens at a different layer from the token router, and you can change it without altering the checkpoint.""",
+A request-level cascade may choose a sparse model as an endpoint. That service decision happens at a different layer from the token router, and you can change it without altering the checkpoint.
+
+### Calculate one routed token by hand
+
+The logits for two experts are 1 and 0, and their outputs are 2 and 6. Top-1 chooses the first, so its normalized weight is 1 and the result is 2. For top-2, subtract the maximum before exponentiating. The weights become approximately 0.731 and 0.269, producing 2 × 0.731 + 6 × 0.269, about 3.076.
+
+In the fixture 100 shared parameters and two 400-parameter experts reside in memory. Top-1 uses 500 parameters for this token and top-2 uses 900. Both still store 900. This explains why multiplying active parameters by tokens cannot by itself size the device memory for serving.""",
         """### Count assignments per batch
-Top-2 over 100 tokens produces 200 assignments if every token reaches two experts. Divide assignment counts by the available capacity and inspect the highest-loaded expert. Weighting the result by the total number of original tokens answers a different question. A capacity limit may be a training design choice, and some serving implementations use dropless kernels. A simulator with overflow demonstrates the consequence of a fixed-capacity policy. It does not imply every implementation drops tokens.""",
+Top-2 over 100 tokens produces 200 assignments if every token reaches two experts. Divide assignment counts by the available capacity and inspect the highest-loaded expert. Weighting the result by the total number of original tokens answers a different question. A capacity limit may be a training design choice, and some serving implementations use dropless kernels. A simulator with overflow demonstrates the consequence of a fixed-capacity policy. It does not imply every implementation drops tokens.
+
+### Count which preferences fit after capacity is enforced
+
+Eight tokens arrive. Six prefer expert 0 and two prefer expert 1. With capacity four each, first-choice-only routing sends four to expert 0 and two to expert 1, leaving two over capacity. A permitted second choice can move those two to expert 1 and fill both experts.
+
+With capacity three each, at most six can fit. Rerouting changes which expert serves some tokens and two still overflow. Count overflow and changed assignment separately. A serving policy has to say what happens to overflow, and an evaluation should compare its impact on both quality and turnaround time.""",
         """### Placement belongs in the latency budget
-Split weight memory from communication. Replicating a popular expert may reduce load on one rank at the cost of memory elsewhere. Measure collective time, maximum rank load, per-device memory, and throughput with fixed sequence lengths and concurrency. A low average rank load can coexist with a straggler because the step must wait for the slowest participants. Compare a placement change with the same routed workload to isolate its effect.""",
+Split weight memory from communication. Replicating a popular expert may reduce load on one rank at the cost of memory elsewhere. Measure collective time, maximum rank load, per-device memory, and throughput with fixed sequence lengths and concurrency. A low average rank load can coexist with a straggler because the step must wait for the slowest participants. Compare a placement change with the same routed workload to isolate its effect.
+
+### Derive communication bytes from a placement
+
+One remote assignment with an activation width of 4,096 and two bytes per element sends 8,192 bytes in one direction. Sending and returning same-sized activations gives 16,384 bytes. When all 72 assignments are remote in the swapped fixture, the payload is 1,179,648 bytes. With the matching placement, those assignments are local.
+
+A payload estimate does not supply wall-clock latency. Collective overhead, concurrency, load imbalance, and hardware topology affect the slowest rank. Compare placements with the same token stream, then profile dispatch and return separately before choosing a placement.""",
         """### Match architecture to a real request shape
-Use one formula per attention or recurrent layer. Grouped-query attention reduces KV heads relative to multi-head attention, while some recurrent layers keep a fixed-size state for each active sequence. Compressed latent KV is a third approach and cache layout varies by runtime. Report actual device memory separately from arithmetic estimates. Measure long-context evidence use as well as memory, and fix the model and tokenizer when isolating a serving-engine change.""",
+Use one formula per attention or recurrent layer. Grouped-query attention reduces KV heads relative to multi-head attention, while some recurrent layers keep a fixed-size state for each active sequence. Compressed latent KV is a third approach and cache layout varies by runtime. Report actual device memory separately from arithmetic estimates. Measure long-context evidence use as well as memory, and fix the model and tokenizer when isolating a serving-engine change.
+
+### Compare fixed state with state that grows per token
+
+In the fixture, every full-attention layer stores two tensors per position. With four key–value heads, width 128 each, and two bytes per value, that is 2,048 bytes per layer per token. Across 32 attention layers at 4,096 tokens, it gives 268,435,456 bytes, or 256 MiB.
+
+The hybrid example uses eight attention layers plus 24 fixed recurrent states, giving 68,681,728 bytes, or 65.5 MiB, for the same context. Keep weights and temporary buffers separate. Compare exact recall and long-context quality before concluding that the smaller state is a better fit.""",
     ),
     "reasoning-efficient-inference": (
         """### Spend the budget where you can measure it
 Choose a quality gate that can be checked against the request and its authoritative evidence. Pin the prompt, endpoint version, and settings for the first and second attempts. Report verified successes divided by eligible requests and spend divided by verified successes. A cheaper average request can still produce a more expensive usable result. Use a fallback path when the remaining latency budget cannot fit another attempt.
 
-An inference budget chooses how much compute to use for a deployed checkpoint. Post-training methods change the checkpoint itself. For example, reinforcement learning from verifiable rewards can use an outcome checker to score training responses. If you compare checkpoints as well as budgets, change one axis at a time. Include checks for whether the outputs satisfy the intended task beyond the reward signal.""",
+An inference budget chooses how much compute to use for a deployed checkpoint. Post-training methods change the checkpoint itself. For example, reinforcement learning from verifiable rewards can use an outcome checker to score training responses. If you compare checkpoints as well as budgets, change one axis at a time. Include checks for whether the outputs satisfy the intended task beyond the reward signal.
+
+### Count the first attempt when a case escalates
+
+The four-case fixture gives cheap-only two verified results for four units of spend. Expensive-only gives three for 16 units. The cascade tries all four cheaply and escalates two for four units each. It gets three verified results for 12 units.
+
+Divide by verified results to compare successful work. The cascade costs 4 units per verified result, expensive-only about 5.33, and cheap-only 2. Cheap-only still misses a third result that the expensive routes can verify. Choose among cost, required coverage, and case-level failures. The fixture labels illustrate the calculation and carry no measured model or latency claims.""",
         """### A verifier can fail too
-With a deterministic verifier, make the acceptance predicate part of the test suite. Use deliberately flawed candidates, including one whose stated answer is right while its action is infeasible. If a judge must read free text, calibrate it against human judgments and test whether irrelevant formatting or wording affects its labels. Track generator coverage, false acceptances, and out-of-budget cases separately.""",
+With a deterministic verifier, make the acceptance predicate part of the test suite. Use deliberately flawed candidates, including one whose stated answer is right while its action is infeasible. If a judge must read free text, calibrate it against human judgments and test whether irrelevant formatting or wording affects its labels. Track generator coverage, false acceptances, and out-of-budget cases separately.
+
+### Reject an infeasible route before trusting the reported cost
+
+The first West-to-East proposal uses a lift that is closed. The second proposes a direct trip but reports 6 minutes for an edge that costs 7. The third uses the same direct edge and reports 7, which agrees with the graph. Trying only the first proposal yields no verified route. Trying all three returns the third.
+
+The verifier checks the endpoints, each allowed edge, and the reported total. It accepts the first valid proposal under the budget. To prove that the chosen route is globally shortest, compare it against an exact search over the same permitted graph.""",
         """### Keep comparison conditions fixed
-Draft and target can have different compute costs and batching behavior. Log how many proposed tokens are accepted per check and compare against a non-speculative baseline on the same output lengths. Greedy verification is a useful teaching limit. For sampling, equality to one sampled target continuation is not the acceptance rule, and dropping the correction step can change the output distribution.""",
+Draft and target can have different compute costs and batching behavior. Log how many proposed tokens are accepted per check and compare against a non-speculative baseline on the same output lengths. Greedy verification is a useful teaching limit. For sampling, equality to one sampled target continuation is not the acceptance rule, and dropping the correction step can change the output distribution.
+
+### Stop a greedy verification check at the first disagreement
+
+The draft proposes a, b, x, d. The target's positions begin a, b, c. Accept the shared prefix a, b, then commit the target correction c. The draft's final d belongs to a different prefix and is not used. The step reports two draft acceptances and three committed tokens.
+
+With identical prefixes there is no correction in this teaching model. In a production comparison, count the draft work, verification work, and elapsed time on matched workloads. Full speculative sampling has a probability correction rule that this greedy example deliberately leaves out.""",
         """### Report tails with their workloads
-Keep warm cache, cold cache, short prompt, long prompt, low concurrency, and saturation visible in the benchmark. Time to first token covers queueing and prefill. Inter-token timing captures cadence during decode. Record total end-to-end latency as its own measure. The output from the faster route must still pass the same frozen functional checks. Bottlenecks can move when a batching or caching change makes another stage busier.""",
+Keep warm cache, cold cache, short prompt, long prompt, low concurrency, and saturation visible in the benchmark. Time to first token covers queueing and prefill. Inter-token timing captures cadence during decode. Record total end-to-end latency as its own measure. The output from the faster route must still pass the same frozen functional checks. Bottlenecks can move when a batching or caching change makes another stage busier.
+
+### Check a cold cohort without letting warm traffic hide it
+
+There are 100 warm requests at 85 ms and three cold requests at 140, 210, and 310 ms. Under the fixture's nearest-rank definition, pooled p95 is the 98th result, which is 85 ms. Cold p95 is its third result, or 310 ms. A 200 ms cold-cohort requirement therefore fails even though the pooled number passes.
+
+Report the three cold examples and label their measurements as synthetic. In a live trial, collect enough cold requests to judge the tail and report uncertainty. The release record should identify which cohort triggered the decision and which workload still needs evidence.""",
     ),
     "decision-models-and-policies": (
         """### Put utility above the score
-Write a table of actions and their costs conditional on each outcome. Take expectations using the estimated probability, then compare these expected costs with a review option. On historical cases, measure realized outcomes and costs separately. Compare calibration by slice because a score can be calibrated overall and biased in a smaller group. If the options consume shared reviewer time, defer thresholds alone cannot enforce that budget.""",
+Write a table of actions and their costs conditional on each outcome. Take expectations using the estimated probability, then compare these expected costs with a review option. On historical cases, measure realized outcomes and costs separately. Compare calibration by slice because a score can be calibrated overall and biased in a smaller group. If the options consume shared reviewer time, defer thresholds alone cannot enforce that budget.
+
+### Calculate the three costs at one probability
+
+At score 0.19, acting costs 2 × (1 − 0.19) = 1.62 in expectation. Waiting costs 8 × 0.19 = 1.52. With a review cost of 0.50, choose review. At a review cost of 2, waiting is cheapest. Without review the two expected costs intersect at probability 2/(2 + 8) = 0.20.
+
+In the fixture the 0.19 report later proves urgent. Waiting then incurs a realized cost of 8, even though its expected cost was 1.52. The numbers answer different questions. The simplified review calculation assumes review resolves the case perfectly and instantly. If review can miss urgent work or creates a delay, include those costs and limit the capacity it consumes.""",
         """### Separate feasibility from performance
-Start with a tiny instance where you can enumerate every plan and verify the optimum. Then use variables for task inclusion, precedence, and assignment as you extend the model. Evaluate a greedy baseline against the same rules. For a bigger solver, record objective value, bounds, elapsed time, and status. Defining who handles an infeasible instance matters when the plan determines real work.""",
+Start with a tiny instance where you can enumerate every plan and verify the optimum. Then use variables for task inclusion, precedence, and assignment as you extend the model. Evaluate a greedy baseline against the same rules. For a bigger solver, record objective value, bounds, elapsed time, and status. Defining who handles an infeasible instance matters when the plan determines real work.
+
+### Enumerate the assignments the queue can execute
+
+With two slots, the empty choice is worth zero, either small job is worth six, and the large job by itself is worth nine. Both small jobs together use the same two slots and return 12. Any combination of a small job and the large one requires three slots and is infeasible. Selecting the largest individual value first therefore loses three units here.
+
+At capacity one, only an empty or one-small-job assignment fits. If the large job is mandatory, there is no feasible set. Preserve that result in the caller's response. Returning the empty set as if all requirements were met would obscure the difference between low value and impossibility.""",
         """### Check overlap before reporting value
-A log provides a reward only for the action it took. A deterministic target puts weight only on matching logged actions, but it requires support for its chosen action in every context being evaluated. Compute effective sample size as the squared sum of weights divided by their sum of squares. A confidence interval or sensitivity analysis is more informative than extra decimal places. If the logger's probabilities were never recorded, an assumed replay estimator may tell you more about the assumptions than the policy.""",
+A log provides a reward only for the action it took. A deterministic target puts weight only on matching logged actions, but it requires support for its chosen action in every context being evaluated. Compute effective sample size as the squared sum of weights divided by their sum of squares. A confidence interval or sensitivity analysis is more informative than extra decimal places. If the logger's probabilities were never recorded, an assumed replay estimator may tell you more about the assumptions than the policy.
+
+### Work through the four logged cases
+
+The target always chooses A. One logged row matches A, has reward 1, and had probability 0.25 of being chosen. It receives weight 4. The other three rows chose B and have weight zero for this target. Ordinary IPS divides the sum of weighted rewards by the number of logged rows, so the estimate is 4/4 = 1. The effective sample size is 4²/4² = 1.
+
+Matching rows do not necessarily support a policy well. One effective observation offers little confidence. Even an unmatched row matters to the support check. If the logger gave A zero probability in that row's context, the comparison cannot estimate the target's outcome there. Keep the count, policy versions, and missing-support cases alongside any estimate.""",
         """### Account for actions that change what happens next
-A one-step bandit ignores subsequent state. Planning with a transition model allows a choice now to change later workload and rewards. Offline trajectory methods need coverage for the sequences a policy might produce, and observational logs can omit important influences. For a pilot, freeze a baseline, decide which decisions stay with staff, and set clear guardrails on repeat visits or unresolved requests.""",
+A one-step bandit ignores subsequent state. Planning with a transition model allows a choice now to change later workload and rewards. Offline trajectory methods need coverage for the sequences a policy might produce, and observational logs can omit important influences. For a pilot, freeze a baseline, decide which decisions stay with staff, and set clear guardrails on repeat visits or unresolved requests.
+
+### Show what changes when the horizon includes a second period
+
+The example starts with a pending inspection. Deferring earns 3 units now and leads to a repeat visit. Inspecting earns 1 and resolves the case. With a one-period horizon, the model chooses defer because 3 is greater than 1. Over two undiscounted periods, deferring yields 3 − 5 = −2 while inspecting yields 1 + 0 = 1.
+
+This conclusion depends on the transition and reward assumptions. If actual revisits are uncertain, the model needs their probability and impact. In a pilot, measure repeat visits and unresolved work separately from immediate throughput. Keep a limit for critical harm and preserve the existing route for contexts the evaluation does not support.""",
     ),
 })
 
@@ -507,30 +609,78 @@ READINGS.update({
     "enterprise-ai-operating-model": (
         """### Make intake a decision you can review
 
-Ask for one ordinary request and one request the workflow should send to a person. Those are more useful than a description like ‘automate policy’. Write down the unit of value, the current process, who owns the outcome, and what data the workflow needs. If the proposal cannot name who corrects a wrong result, send it back with that question. A reusable intake packet helps the next reviewer make the same decision.""",
+Ask for one ordinary request and one request the workflow should send to a person. Those are more useful than a description like ‘automate policy’. Write down the unit of value, the current process, who owns the outcome, and what data the workflow needs. If the proposal cannot name who corrects a wrong result, send it back with that question. A reusable intake packet helps the next reviewer make the same decision.
+
+### Compare two requests at intake
+
+The policy-help proposal has an owner in Support, approved evidence, and a manual route. It can enter a bounded pilot. The refund proposal estimates eight times as many minutes saved but has no owner, no approved data, and no manual route. Applying refunds also changes payment state and requires review.
+
+Increasing the savings estimate from 800 to 2,000 minutes leaves all four blockers in place. To move the proposal forward, name an owner and propose a bounded first use, such as arranging documents for an authorized reviewer. Show what information the service may read and which role can authorize an actual payment.""",
         """### Draw the route a request actually takes
 
-Separate the caller's identity from the model's service identity. For a model-backed lookup, both the gateway and data service may enforce policy, but they protect different resources. Verify that evidence is scoped before ranking, and that the chosen provider is approved for the environment. Keep budget limits and telemetry rules versioned. Teams can then use the same supported integration and still own their workflows.""",
+Separate the caller's identity from the model's service identity. For a model-backed lookup, both the gateway and data service may enforce policy, but they protect different resources. Verify that evidence is scoped before ranking, and that the chosen provider is approved for the environment. Keep budget limits and telemetry rules versioned. Teams can then use the same supported integration and still own their workflows.
+
+### Apply two independent permissions to one support request
+
+Start with a Support caller, the stable model, and the Support policy. The fixture returns allowed. Keep everything else fixed and substitute a Claims policy. The result is source_denied. Restore the Support source and choose an unapproved model. The result is unapproved_model.
+
+These outcomes belong to different owners. The model catalog owner approves model routes, and the data owner defines who can see a policy. Retain controlled outcome codes for diagnosis. In a deployed service, check the approved access and retention of those records and keep restricted policy content out of them.""",
         """### Ask what changed before asking who approved it
 
-Store model, prompt, data and evaluation revisions in the release record. An approver may accept a precise experiment today. If a fallback or dataset changes tomorrow, decide whether the same evidence still applies. A shadow run can expose real traffic patterns while leaving the existing workflow in charge. Treat the shadow plan itself as an approved data use and verify that the stable route continues to work.""",
+Store model, prompt, data and evaluation revisions in the release record. An approver may accept a precise experiment today. If a fallback or dataset changes tomorrow, decide whether the same evidence still applies. A shadow run can expose real traffic patterns while leaving the existing workflow in charge. Treat the shadow plan itself as an approved data use and verify that the stable route continues to work.
+
+### Hold the release after one critical case fails
+
+A release has 11 routine passes and one failed critical case. Its overall rate is about 92%, above the illustrative 90% gate. The critical requirement still holds the release. Removing the failed row leaves no tested critical case and also results in a hold. Record those two reasons distinctly in the review evidence.
+
+If all cases pass, approval still has to name the candidate. An approval for r1 cannot release r2 in the fixture. The reviewer should be able to find the critical case, the result, the candidate revision, and the next owner without referring to a separate conversation.""",
         """### Give usage a meaningful denominator
 
-Count staff who can use the workflow, staff or tasks that actually use it, and outcomes people verified. Compare total service costs and review time across the same task boundary. Track costs per team and review load before deciding how to allocate funding. If quality holds but adoption falls, interview the people relying on the old route and check which requests the new one can handle.""",
+Count staff who can use the workflow, staff or tasks that actually use it, and outcomes people verified. Compare total service costs and review time across the same task boundary. Track costs per team and review load before deciding how to allocate funding. If quality holds but adoption falls, interview the people relying on the old route and check which requests the new one can handle.
+
+### Compare cost after counting review
+
+The stable cohort attempts 70 of 100 eligible tasks and verifies 60. Its service cost is 80 and review takes 30 minutes. At a labor rate of 60 per hour, that is 110/60 or about 1.83 per verified task. The candidate attempts 80, verifies 75, and spends 50 in service cost and 90 in review. Its comparable cost is 140/75 or about 1.87.
+
+The candidate handles more attempts and finishes more verified work. It also costs slightly more per verified result at this labor rate. Identify the extra review step before deciding whether to expand. Funding may still make sense if the added verified work justifies its cost and the critical requirements pass.""",
     ),
     "langsmith-observability-and-evals": (
         """### Decide what telemetry can leave the service
 
-Use the parent run to align nested operations with the request outcome. Status, version and duration often explain where a problem occurred without recording payloads. Allowlist values and fields before export; a safe-looking metadata field can otherwise carry a full prompt or an exception with query text. Set environment-specific access and retention. Compare with pinned OpenTelemetry GenAI conventions if your organization needs portable spans. Inspect how your exporter handles each field before assuming equivalent semantics.""",
+Use the parent run to align nested operations with the request outcome. Status, version and duration often explain where a problem occurred without recording payloads. Allowlist values and fields before export; a safe-looking metadata field can otherwise carry a full prompt or an exception with query text. Set environment-specific access and retention. Compare with pinned OpenTelemetry GenAI conventions if your organization needs portable spans. Inspect how your exporter handles each field before assuming equivalent semantics.
+
+### Read a trace from the parent into its stages
+
+The example records parent run r1 for answer_policy, then children r2 for retrieval and r3 for validation. Parent IDs let a reviewer find the children for that request. The recorded durations are 90 ms for the parent, 33 ms for retrieval, and 4 ms for validation. The children are a partial breakdown and need not sum to the parent time.
+
+Inspect the exported fields rather than assuming instrumentation omits content. The local records contain identifiers, stage, release, elapsed time, and an outcome label. A real tracing project also needs scoped read access and rules for when traces expire.""",
         """### Separate a reference from an evaluator
 
-The reference captures what the owner expects on the case. The evaluator implements the check, so a rubric edit can change a score without any application changes. Keep revisions for both. For a score from a model judge, ask reviewers to label a small set with known disagreements and check consistency before treating the score as release evidence. A deterministic check is easier to explain for a closed set of source IDs.""",
+The reference captures what the owner expects on the case. The evaluator implements the check, so a rubric edit can change a score without any application changes. Keep revisions for both. For a score from a model judge, ask reviewers to label a small set with known disagreements and check consistency before treating the score as release evidence. A deterministic check is easier to explain for a closed set of source IDs.
+
+### Grade the outcome before reading the prose
+
+Use two examples. When an answer is supported, expect answered and the ID of the current source. When evidence is missing, expect abstain and no source. A response can have persuasive text and still report the wrong ID. Record both status and provenance checks so the failed condition stays visible.
+
+Freeze the expected examples and evaluator revision before comparing candidates. If reviewers change what counts as a correct abstention, rerun both versions against the changed contract. A locally printed result demonstrates the evaluation logic before you wire it to a hosted experiment.""",
         """### Make the paired comparison easy to replay
 
-Use the same cases, evaluator, and decision rule for both candidates. Record the target configuration separately from the human-readable experiment name. In CI, a failed critical fixture or missing critical coverage can block promotion even if the overall pass rate is unchanged. Preserve both experiment records so the person approving a release can see exactly which cases improved and which regressed.""",
+Use the same cases, evaluator, and decision rule for both candidates. Record the target configuration separately from the human-readable experiment name. In CI, a failed critical fixture or missing critical coverage can block promotion even if the overall pass rate is unchanged. Preserve both experiment records so the person approving a release can see exactly which cases improved and which regressed.
+
+### Read the failed critical row in an experiment
+
+The candidate passes current and unknown. It fails restricted, which expects abstention without a source. The report says two of three cases passed and marks the release ineligible. Check the row's two failed fields before changing the prompt or retrieval. Earlier trace evidence can show whether the restricted passage entered the context.
+
+Evaluate the baseline and candidate on the same fixed dataset and head revisions. Then remove the critical example and check the gate again. That result represents missing coverage, which also blocks promotion in this exercise. It is a different investigation from a confirmed failure.""",
         """### Close the feedback loop without contaminating the test set
 
-An online rule can surface a pattern and send sampled runs for annotation. A reviewer can confirm facts, select a failure category, and approve a minimized reproduction. Capture the reason for promotion and keep personal or tenant-bound information out of portable fixtures. Use a separate development set if you tune against the reproduction. Re-run a frozen holdout and track recurrence on the next version.""",
+An online rule can surface a pattern and send sampled runs for annotation. A reviewer can confirm facts, select a failure category, and approve a minimized reproduction. Capture the reason for promotion and keep personal or tenant-bound information out of portable fixtures. Use a separate development set if you tune against the reproduction. Re-run a frozen holdout and track recurrence on the next version.
+
+### Turn one reviewed trace into a case without keeping its raw input
+
+A stale-revision incident is reviewed by the policy owner, who confirms the current expected source is policy-v3. After minimizing the record, the proposed case retains a synthetic ID and its expected outcome. The unreviewed trace does not join the new dataset.
+
+Confirm that the evaluator can reproduce the issue on the approved fixture. Store the new dataset revision separately from the frozen set used for earlier comparisons, then run both baselines as appropriate. Name the person responsible for checking recurrence so the collected evidence can lead to an operational decision.""",
     ),
 })
 
@@ -539,29 +689,77 @@ READINGS.update({
     "visual-workflow-automation": (
         """### Give every route a visible outcome
 
-A valid event contains a nonempty request ID, an allowed category, and an allowed urgency. A reject is useful evidence about an invalid input. A duplicate records a repeated valid ID. Review means a person decides what happens next. A draft is an inspectable artifact with no external effect. Put these meanings in the acceptance table before choosing nodes or connectors. If you add an AI classifier later, verify its proposed category before routing and preserve a human route for uncertain results.""",
+A valid event contains a nonempty request ID, an allowed category, and an allowed urgency. A reject is useful evidence about an invalid input. A duplicate records a repeated valid ID. Review means a person decides what happens next. A draft is an inspectable artifact with no external effect. Put these meanings in the acceptance table before choosing nodes or connectors. If you add an AI classifier later, verify its proposed category before routing and preserve a human route for uncertain results.
+
+### Trace a rider request before choosing a connector
+
+Take a routine fare request with a nonempty ID. Check the category and urgency against the allowed values. When both pass and the ID is new within the fixture, the request reaches draft. Change only urgency to urgent and the request goes to review. Remove category and the request is rejected before any route is chosen.
+
+Write those outcomes next to the sample inputs. Use the same acceptance contract when changing platforms. Should a workflow propose another action later, specify the effect and approval owner explicitly before attaching a real destination.""",
         """### Inspect the flow with a manual trigger
 
-Run the five fixtures as one batch so the example can remember accepted IDs between items. Watch the malformed event and its corrected copy separately. If the malformed event creates a ledger entry, the correction gets wrongly rejected as a duplicate. A manual run makes the ordering reproducible. An execution log shows what entered each step and what left it. Once the transformation is correct, use a Switch and harmless sink steps to inspect each branch independently.""",
+Run the five fixtures as one batch so the example can remember accepted IDs between items. Watch the malformed event and its corrected copy separately. If the malformed event creates a ledger entry, the correction gets wrongly rejected as a duplicate. A manual run makes the ordering reproducible. An execution log shows what entered each step and what left it. Once the transformation is correct, use a Switch and harmless sink steps to inspect each branch independently.
+
+### Follow the five results in one n8n execution
+
+Run the manual trigger. Inspect the Code node result, which shows draft, review, reject, draft, and duplicate in order. The third record is malformed, so validation rejects it before reserving its ID. The later valid record can still use that ID, and its valid repetition then appears as duplicate.
+
+The supplied workflow retains IDs during one execution. Run the same batch again and expect the same list because the in-memory set is rebuilt. Cross-execution deduplication needs a persistent store or an idempotent destination. Test the contract before adding those connections.""",
         """### Treat tool differences as implementation details
 
-Translate the same vocabulary of trigger, validation, state, branch, and effect into each tool. A Zapier filter can stop a run, whereas a path can carry a reject disposition to an inspection step. Make route filters must avoid unintended overlaps. In Power Automate, a Compose action can expose the output of either branch without a connector write. Choose one platform to implement and compare it case by case. Record the setup, permissions, and history the operator would need during a failure.""",
+Translate the same vocabulary of trigger, validation, state, branch, and effect into each tool. A Zapier filter can stop a run, whereas a path can carry a reject disposition to an inspection step. Make route filters must avoid unintended overlaps. In Power Automate, a Compose action can expose the output of either branch without a connector write. Choose one platform to implement and compare it case by case. Record the setup, permissions, and history the operator would need during a failure.
+
+### Map the same case to a visible outcome on each platform
+
+Start an urgent access event in a sandbox. In Zapier, use a Path or an explicit branch that writes to a review fixture. In Make, use a router branch with a matching filter. In Power Automate, use a condition or switch to send a mock review outcome. For n8n, inspect the bundled Code node output.
+
+A run that stops at a filter may leave only a platform run status. If staff need to distinguish rejected, unmatched, and duplicate records, decide where each outcome is recorded. Compare the exact case dispositions across tools before comparing the number of steps.""",
         """### Design for a lost response
 
-Many triggers or destinations can redeliver the same request. If checking an ID and writing a record are separate operations, two runs can both see an empty ledger. Batch-local memory lets you demonstrate the expected routing, but it resets across executions. For a real effect, reserve the key durably or use a destination that can treat multiple attempts as one operation. Record what happened before replying. When the outcome is uncertain, show that state to the named operator.""",
+Many triggers or destinations can redeliver the same request. If checking an ID and writing a record are separate operations, two runs can both see an empty ledger. Batch-local memory lets you demonstrate the expected routing, but it resets across executions. For a real effect, reserve the key durably or use a destination that can treat multiple attempts as one operation. Record what happened before replying. When the outcome is uncertain, show that state to the named operator.
+
+### Recover an acknowledgement lost after a write
+
+Suppose a draft record was created but the connector never received confirmation. A retry can query the destination by request ID or send the same idempotency key again. If the destination returns the previous result, record it and finish. If the outcome is unknown and duplication has consequences, hand off to the operator.
+
+Tie a reviewer decision to the draft version that person saw. A later edit needs fresh approval before the reviewed effect can run. Keep fixture tests for a repeated valid event, an uncertain result, and a declined or stale approval.""",
     ),
     "coding-agent-delivery": (
         """### Describe what must stay true
 
-An agent needs enough context to reproduce a problem and review its own change. Point it to the contract, the allowed file scope, and a known failure. Ask it to preserve a passing case, report the exact check, and leave a small diff. A rejected event and a corrected event with the same ID protect a stronger invariant than a test that only asks whether a routine request succeeds.""",
+An agent needs enough context to reproduce a problem and review its own change. Point it to the contract, the allowed file scope, and a known failure. Ask it to preserve a passing case, report the exact check, and leave a small diff. A rejected event and a corrected event with the same ID protect a stronger invariant than a test that only asks whether a routine request succeeds.
+
+### Show the coding agent a failing case with a stable result
+
+Use a routine fare request as the control. It should still enter the draft queue after the change. An urgent access request currently enters the draft queue and should instead need review. Record the input and expected disposition for both before requesting a patch.
+
+In a brief, identify the local routing function and permitted files. Require the original results beside the new ones. Save the implementation choice for the patch proposal. A reviewer can judge whether the change meets the requirement by replaying those same cases and looking for unintended changes.""",
         """### Keep durable instructions and task instructions separate
 
-Use the repository's supported rule mechanism to record boundaries and build commands. Put a repeatable acceptance procedure in a short verification skill, then ask the agent to use it for this change. Codex, Cursor, OpenCode, and Claude Code organize these files differently. The procedure can remain the same. Actual permissive tool settings may extend beyond a prompt, so restrict available tools and use a sandbox for the exercise.""",
+Use the repository's supported rule mechanism to record boundaries and build commands. Put a repeatable acceptance procedure in a short verification skill, then ask the agent to use it for this change. Codex, Cursor, OpenCode, and Claude Code organize these files differently. The procedure can remain the same. Actual permissive tool settings may extend beyond a prompt, so restrict available tools and use a sandbox for the exercise.
+
+### Decide what belongs in a rule, a skill, and a permission
+
+A standing rule might say to retain existing public dispositions. A verification skill can say to run the intake fixture and compare the results for a routine record, an urgent record, and a malformed one. Runtime permissions decide whether the assistant may edit the local module or reach a network destination.
+
+For the malformed trial, use a category supplied as a list. The patched code returns reject rather than guessing a category. Record the result beside a valid request. When verifying the same change in another editor, reuse the acceptance cases and report the exact patch or revision you evaluated.""",
         """### Assign different evidence to different reviewers
 
-Independent reviewers can read the same baseline and candidate without touching the patch. Give one the scope and validation check and another the duplicate behavior. Require both to report a concrete case and where it fails. An integrator owns the change. If two agents must write, split files or use separate worktrees and agree on the interface before comparing overlapping results.""",
+Independent reviewers can read the same baseline and candidate without touching the patch. Give one the scope and validation check and another the duplicate behavior. Require both to report a concrete case and where it fails. An integrator owns the change. If two agents must write, split files or use separate worktrees and agree on the interface before comparing overlapping results.
+
+### Review two independent conditions on one revision
+
+Ask one reviewer whether validation rejects a malformed event without consuming its ID. Ask a second to replay the same valid event and check that the duplicate does not create a second draft. Both use the same local fixture and reviewed revision. They return observations the integrator can reproduce.
+
+The sequence matters: validate first, reserve an ID for a valid event, then return the stored result for that ID on replay. A set kept in memory demonstrates these batch outcomes. Across multiple workers or restarts, replay safety depends on the destination or a durable uniqueness contract.""",
         """### Treat a missing result as a release failure
 
-A release record needs the same IDs and expected dispositions as the original contract. A summary that says five runs succeeded is weaker than the five actual outputs. Ask who approved the specific revision and what they ran. Keep a previous definition or commit and a manual route the next operator can reach. The notebook uses exact comparisons to show why dropping one result or accepting a second draft must block release.""",
+A release record needs the same IDs and expected dispositions as the original contract. A summary that says five runs succeeded is weaker than the five actual outputs. Ask who approved the specific revision and what they ran. Keep a previous definition or commit and a manual route the next operator can reach. The notebook uses exact comparisons to show why dropping one result or accepting a second draft must block release.
+
+### Write the handoff at the first changed disposition
+
+The fixture expects draft, review, reject, draft, and duplicate in order. If the fifth outcome becomes draft, both an expected duplicate is missing and an extra draft was allowed. That record blocks the revision even if the first four outcomes are correct.
+
+Capture the expected and actual outcome, the input identifier, the reviewed revision, and the next owner. The local test can report an eligible revision, while a real release also needs an approved environment, connectors, and rollback owner. Re-run the accepted cases against the actual revision selected for release.""",
     ),
 })

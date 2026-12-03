@@ -105,6 +105,16 @@ Tests provide executable specifications for tools, plans, and outputs in reasoni
 
 **Design question:** Why must verification use signals different from generation?
 
+## Worked walkthrough
+
+### Gate correctness before comparing candidate scores
+
+A high-scoring answer cites a passage containing the wrong cap. A lower-scoring answer states 240 and cites the supporting passage. Start with a verifier that sees both the claim and the authoritative source. Reject the unsupported answer, then compare scores among the remaining eligible candidates.
+
+Self-consistency combines votes from multiple samples. Agreement can be useful when individual mistakes differ. Several samples can also repeat the same unsupported answer because they see the same ambiguous context. An independent check against source evidence detects a kind of failure that counting votes cannot.
+
+Try adding a particularly fluent unsupported candidate. The verifier should exclude it before any quality ranking, and a set with no passing answers should return unresolved. Compare the gain in verified successes with the cost of producing and checking candidates.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

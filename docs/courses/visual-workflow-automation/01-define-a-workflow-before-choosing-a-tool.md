@@ -39,6 +39,12 @@ A trigger describes when work begins. A contract specifies required inputs and a
 
 A valid event contains a nonempty request ID, an allowed category, and an allowed urgency. A reject is useful evidence about an invalid input. A duplicate records a repeated valid ID. Review means a person decides what happens next. A draft is an inspectable artifact with no external effect. Put these meanings in the acceptance table before choosing nodes or connectors. If you add an AI classifier later, verify its proposed category before routing and preserve a human route for uncertain results.
 
+### Trace a rider request before choosing a connector
+
+Take a routine fare request with a nonempty ID. Check the category and urgency against the allowed values. When both pass and the ID is new within the fixture, the request reaches draft. Change only urgency to urgent and the request goes to review. Remove category and the request is rejected before any route is chosen.
+
+Write those outcomes next to the sample inputs. Use the same acceptance contract when changing platforms. Should a workflow propose another action later, specify the effect and approval owner explicitly before attaching a real destination.
+
 ## Worked example
 
 HarborLink receives a request ID, category, and urgency. Routine access and fare requests go to a draft queue. Urgent requests go to human review. Unknown categories and malformed values are rejected.

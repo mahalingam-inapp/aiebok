@@ -105,6 +105,16 @@ Model selection matches capabilities, cost, latency, license, and risk to task r
 
 **Design question:** Which scenario incorrectly defaults to fine-tuning when retrieval would suffice?
 
+## Worked walkthrough
+
+### Identify what has to change before choosing adaptation
+
+An assistant gives an old expense deadline, produces inconsistent JSON, and cannot state today's inventory count. Each symptom suggests a different intervention. For the first, retrieve the current policy and verify its citation. For format, begin with an explicit output contract and validation. For inventory, use an authorized connection to the system of record.
+
+If format still fails after the prompt and validation are established, collect examples of the desired behavior and weigh supervised adaptation against changing models. Keep cases for behavior you already rely on. The improvement must show up on examples the training step did not see, and the remaining failure needs a controlled fallback.
+
+Create an experiment record with the hypothesized failure, proposed intervention, outcome metric, and a smaller baseline. An adapter can improve style or task performance. It cannot replace a current source or a permissions boundary.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

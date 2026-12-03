@@ -6,7 +6,7 @@
 
 ## Why this exists
 
-Multi-head attention runs several attention operations in parallel with separate projections, letting different heads capture diverse relations. Heads are often redundant but increase capacity.
+Multi-head attention runs several attention operations in parallel with separate projections, letting different heads capture diverse relations. Multiple heads allow different weighting patterns. Which patterns are learned depends on the task and weights.
 
 ## Core intuition
 

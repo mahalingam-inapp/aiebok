@@ -105,6 +105,16 @@ Constraints specify forbidden actions, length limits, formats, and scope boundar
 
 **Design question:** Which prompt element—constraints or examples—fixes hallucinated escalation paths most cheaply?
 
+## Worked walkthrough
+
+### Turn one ambiguity into an acceptance case
+
+An employee asks for a travel reimbursement deadline. The model receives a dated policy excerpt, any relevant details from the employee, and an instruction to answer with a source. Decide separately what to do when the policy is missing. “Be helpful” cannot tell a reader whether an unsupported deadline was an acceptable answer.
+
+Write one answerable example with a precise source and one with no source, where the expected result is an explicit unknown. Keep wording and user request fixed when comparing two prompts. The lecture code can check whether an abstention instruction appears in the prompt. Only a separate evaluation can establish whether outputs actually abstain in the missing-evidence case.
+
+Label retrieved content as evidence and give it a clear boundary. Use explicit priority rules for trusted instructions. Labels and delimiters help organize input, but the application still enforces data access and validates effects. A prompt can shape a proposal without being the component that decides whether an action is permitted.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

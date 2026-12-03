@@ -105,6 +105,16 @@ Thresholds are minimum acceptable metric values for release or routing decisions
 
 **Design question:** Which case would you promote to blocking gate despite small sample size?
 
+## Worked walkthrough
+
+### Translate a requirement into a failing example
+
+A policy assistant must cite current evidence or abstain. Write an example with a request, the authorized documents available at that moment, and an observable expected result. If the evidence does not establish an exception, a passing result asks for clarification or declines the claim rather than guessing.
+
+Make a failure example explicit. A response can name the correct policy and still give an unsupported extension. Score those as separate rubric items and mark the consequence of publishing the wrong deadline. If that error blocks release, count cases of that class independently across the workload.
+
+Freeze the version of the cases and expected outcomes before comparing candidates. Reserve a separate set for iteration. A score improves on the frozen set only if the implementation changes its behavior under fixed evaluation conditions, rather than because hard examples were edited or removed.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

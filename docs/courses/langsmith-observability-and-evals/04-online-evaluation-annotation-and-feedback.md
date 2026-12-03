@@ -39,6 +39,12 @@ Offline evaluation has known inputs and often reference outputs. Online evaluati
 
 An online rule can surface a pattern and send sampled runs for annotation. A reviewer can confirm facts, select a failure category, and approve a minimized reproduction. Capture the reason for promotion and keep personal or tenant-bound information out of portable fixtures. Use a separate development set if you tune against the reproduction. Re-run a frozen holdout and track recurrence on the next version.
 
+### Turn one reviewed trace into a case without keeping its raw input
+
+A stale-revision incident is reviewed by the policy owner, who confirms the current expected source is policy-v3. After minimizing the record, the proposed case retains a synthetic ID and its expected outcome. The unreviewed trace does not join the new dataset.
+
+Confirm that the evaluator can reproduce the issue on the approved fixture. Store the new dataset revision separately from the frozen set used for earlier comparisons, then run both baselines as appropriate. Name the person responsible for checking recurrence so the collected evidence can lead to an operational decision.
+
 ## Worked example
 
 A rare stale-source complaint appears in an on-call sample. The reviewer confirms the issue against a dated policy and creates a synthetic regression example with the same failure shape. The trace ID remains useful for investigation without becoming a public test fixture.

@@ -105,6 +105,16 @@ Retries re-invoke models or tools after transient failures or validation misses,
 
 **Design question:** Where should validation live—inside the model prompt or in application code after generation?
 
+## Worked walkthrough
+
+### Walk a response through three independent checks
+
+The processing path begins with text, while the next component needs a value with a declared type. First parse the response. A missing brace is a syntax failure. Then apply the contract. A numeric string, boolean where a number is expected, or unexpected field can be valid JSON and still fail that contract.
+
+Finally test the value against the authorized source and workflow rule. A well-formed decimal can describe the wrong amount. A schema that says amount must be a number cannot establish that it matches the invoice. Keep that failure distinct so the operator can trace whether the problem is parsing, field shape, or factual support.
+
+A bounded repair can reformat a recoverable response and then rerun the same checks. Set a limit before invoking the model. If the only evidence is an invalid or unsupported value, report the failure and route to review before any write. A retry that changes both shape and meaning needs to be checked for both.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

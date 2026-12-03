@@ -38,6 +38,12 @@ Continuous batching can admit a new request between generation steps. Prefix cac
 ### Report tails with their workloads
 Keep warm cache, cold cache, short prompt, long prompt, low concurrency, and saturation visible in the benchmark. Time to first token covers queueing and prefill. Inter-token timing captures cadence during decode. Record total end-to-end latency as its own measure. The output from the faster route must still pass the same frozen functional checks. Bottlenecks can move when a batching or caching change makes another stage busier.
 
+### Check a cold cohort without letting warm traffic hide it
+
+There are 100 warm requests at 85 ms and three cold requests at 140, 210, and 310 ms. Under the fixture's nearest-rank definition, pooled p95 is the 98th result, which is 85 ms. Cold p95 is its third result, or 310 ms. A 200 ms cold-cohort requirement therefore fails even though the pooled number passes.
+
+Report the three cold examples and label their measurements as synthetic. In a live trial, collect enough cold requests to judge the tail and report uncertainty. The release record should identify which cohort triggered the decision and which workload still needs evidence.
+
 ## Worked example
 
 A cache improves repeated short prompts. A cohort with long unique prompts gains little and may experience worse p95 time to first token because it competes for capacity.

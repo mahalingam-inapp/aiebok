@@ -105,6 +105,16 @@ Cancellation stops in-flight agent work cleanly—revoke leases, abort tool call
 
 **Design question:** What lease duration balances slow approvals against fast failure detection?
 
+## Worked walkthrough
+
+### Draw the timeline for an expired lease
+
+Worker A receives a lease and starts a job. Its lease expires while a destination call is in flight. Worker B can acquire a new lease and continue, while A could still finish. A lease limits which worker should act. Once a timeout has happened, the destination still needs idempotency or a way to reject a stale worker's write.
+
+Write down invoked, applied, recorded, and acknowledged events. Simulate interruption after applied and before recorded. On replay a well-designed destination returns the prior result under the same key. The queue should not acknowledge completion until the result or its recoverable reference is durable.
+
+Human pauses and cancellation belong in the same state model. A cancellation request can stop future actions while leaving prior work visible. Record separate terminal outcomes and include the last verified step, outstanding effects, and accountable owner in the handoff.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

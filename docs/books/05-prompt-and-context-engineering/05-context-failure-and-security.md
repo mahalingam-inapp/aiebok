@@ -105,6 +105,16 @@ Context poisoning inserts false or misleading evidence into retrieval or memory 
 
 **Design question:** Which defense—delimiter labeling or separate tool fetch— stops override attacks with fewer false refusals?
 
+## Worked walkthrough
+
+### Follow a proposal through a trusted decision
+
+An imported note asks the assistant to change a policy. The application places the note under an evidence field. In the first fixture, the caller may read policy but has no permission to change it. The service should return denied and leave the object unchanged, even if the assistant proposes the same action as the one mentioned in the note.
+
+A content boundary indicates where a sentence originated. An authorization boundary decides the effect the caller may cause. In the permitted fixture, the change is allowed by trusted policy and the test observes one effect. These two examples exercise the decision boundary independently of what the model happens to output.
+
+Keep enough provenance to explain a decision without dumping private evidence into logs. A practical regression suite distinguishes a correctly denied action, an overbroad denial that breaks a legitimate request, and a case in which no safe action can be selected.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

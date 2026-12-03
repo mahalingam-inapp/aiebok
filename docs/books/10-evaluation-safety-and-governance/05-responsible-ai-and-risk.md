@@ -105,6 +105,16 @@ Impact assessment evaluates consequences of deploying AI on people, rights, and 
 
 **Design question:** Which use case moves this feature into human-in-the-loop mandatory review?
 
+## Worked walkthrough
+
+### Give the affected person a way to correct a consequential result
+
+Checking grammar for a private draft has a different impact from recommending a person for promotion. A wrong recommendation may affect an opportunity. Identify which evidence and rules produced it, who can verify those inputs, and what the affected person can do if the record is wrong.
+
+Metrics depend on the impact under study. A comparison of error rates by group should use labeled cases, account for coverage, and state which kinds of errors have consequences. Removing group fields does not guarantee equitable outcomes because other variables can carry related information. Use data appropriate to the task and policy.
+
+Assign a reviewer with the evidence and authority to stop or correct the outcome. Include a route for contesting decisions and record how long reviews take. If the affected population or decision changes, repeat the assessment using examples drawn from that new use.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

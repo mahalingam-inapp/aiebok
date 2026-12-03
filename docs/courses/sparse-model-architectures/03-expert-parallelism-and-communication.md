@@ -38,6 +38,12 @@ Expert parallelism distributes expert weights across devices. A token whose chos
 ### Placement belongs in the latency budget
 Split weight memory from communication. Replicating a popular expert may reduce load on one rank at the cost of memory elsewhere. Measure collective time, maximum rank load, per-device memory, and throughput with fixed sequence lengths and concurrency. A low average rank load can coexist with a straggler because the step must wait for the slowest participants. Compare a placement change with the same routed workload to isolate its effect.
 
+### Derive communication bytes from a placement
+
+One remote assignment with an activation width of 4,096 and two bytes per element sends 8,192 bytes in one direction. Sending and returning same-sized activations gives 16,384 bytes. When all 72 assignments are remote in the swapped fixture, the payload is 1,179,648 bytes. With the matching placement, those assignments are local.
+
+A payload estimate does not supply wall-clock latency. Collective overhead, concurrency, load imbalance, and hardware topology affect the slowest rank. Compare placements with the same token stream, then profile dispatch and return separately before choosing a placement.
+
 ## Worked example
 
 For 64 remote assignments of width 4096 at two bytes per number, dispatch and return together move 1 MiB of activation payload under the simple accounting model.

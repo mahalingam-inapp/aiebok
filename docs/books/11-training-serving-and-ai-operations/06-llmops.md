@@ -105,6 +105,16 @@ FinOps tracks and optimizes AI spend—tokens, GPU hours, API fees—against bus
 
 **Design question:** Which signal triggers rollback fastest with lowest false positives?
 
+## Worked walkthrough
+
+### Use traces to check that recovery actually happened
+
+The fixture shows a candidate dropping from 0.85 to 0.79. The decline is six percentage points and exceeds the permitted three points. Restore the baseline revision and replay the failed case with a known ordinary case. Verify which revision served them so normal-looking output cannot conceal a stale router configuration.
+
+A trace connects request, retrieval, generation, and validation decisions. Save approved IDs, timing, version and outcome. Record consent and retention rules for any captured content. A short replay can use synthetic fixtures carrying the same failure conditions without collecting raw private inputs.
+
+Cost tracking should include retries, fallbacks, and human review. Compare verified outcomes, cost, and latency on the same workload. A canary is useful only if a designated operator can detect the failed gate and restore a tested combination of versions.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

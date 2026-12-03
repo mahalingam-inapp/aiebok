@@ -39,6 +39,12 @@ Start an n8n workflow with Manual Trigger during development. A Code or Edit Fie
 
 Run the five fixtures as one batch so the example can remember accepted IDs between items. Watch the malformed event and its corrected copy separately. If the malformed event creates a ledger entry, the correction gets wrongly rejected as a duplicate. A manual run makes the ordering reproducible. An execution log shows what entered each step and what left it. Once the transformation is correct, use a Switch and harmless sink steps to inspect each branch independently.
 
+### Follow the five results in one n8n execution
+
+Run the manual trigger. Inspect the Code node result, which shows draft, review, reject, draft, and duplicate in order. The third record is malformed, so validation rejects it before reserving its ID. The later valid record can still use that ID, and its valid repetition then appears as duplicate.
+
+The supplied workflow retains IDs during one execution. Run the same batch again and expect the same list because the in-memory set is rebuilt. Cross-execution deduplication needs a persistent store or an idempotent destination. Test the contract before adding those connections.
+
 ## Worked example
 
 The provided n8n example uses a manual trigger and classifies each bundled fixture in one Code node. The final output contains draft, review, reject, and duplicate dispositions for inspection.

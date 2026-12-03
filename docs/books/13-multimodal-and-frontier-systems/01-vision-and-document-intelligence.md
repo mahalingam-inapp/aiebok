@@ -105,6 +105,16 @@ Visual grounding links language to regions or objects in images—pointing, boun
 
 **Design question:** When must human review gate fields below OCR confidence threshold?
 
+## Worked walkthrough
+
+### Preserve the row next to the extracted amount
+
+A scanned table lists 75 in one category and 45 in the next. OCR may read both numbers correctly and still lose their association with the row labels. A layout-aware pipeline should record the field name, value, page, row or bounding region, and source revision.
+
+Try the same extraction when the intended row is partially obscured. A confidence check can route the result to review, but confidence is not evidence that a particular amount came from the right place. Show the original crop to a reviewer so they can distinguish a digit error from a row-selection error.
+
+Measure field accuracy and source accuracy separately on a few realistic examples. A reading that outputs the right total but cites a different row fails provenance. For an uncertain value, an explicit review outcome is preferable to a rounded guess.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

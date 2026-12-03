@@ -13,6 +13,10 @@ FIGURES = {
     (1, 6): ("foundations-06.png", "On the four labeled reports, a low cutoff wastes dispatches and a high cutoff misses urgent reports. The zero at 0.50 describes this sample."),
     (2, 5): ("ml-05.png", "Overall precision and recall are 73% and 83%. In group B they fall to 29% and 45%. In group B, only 5 of 17 positive predictions are correct."),
     (4, 2): ("transformers-02.png", "The first value contributes about 6.70 and the second about 0.66. The masked value 99 contributes zero. Together, the contributions are about 7.36."),
+    (4, 3): ("transformers-03.png", "Four rows of width eight pass through two residual additions. Causal attention mixes current and earlier token positions. The feed-forward network changes features within each row. Both updates return to width eight."),
+    (6, 4): ("retrieval-04.png", "At k = 60, A appears first in list one, C appears second in list two, and B appears in both. B receives 1/62 plus 1/61 and ranks first."),
+    ("decision-models-and-policies", 1): ("decisions-01.png", "At probability 0.19, expected costs are 1.62 to act, 1.52 to wait, and 0.50 to review. The curves for act and wait meet at probability 0.20."),
+
 }
 
 

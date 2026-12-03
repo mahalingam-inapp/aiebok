@@ -38,6 +38,12 @@ Prefill processes the prompt. Decode produces incremental continuations and acce
 ### Keep comparison conditions fixed
 Draft and target can have different compute costs and batching behavior. Log how many proposed tokens are accepted per check and compare against a non-speculative baseline on the same output lengths. Greedy verification is a useful teaching limit. For sampling, equality to one sampled target continuation is not the acceptance rule, and dropping the correction step can change the output distribution.
 
+### Stop a greedy verification check at the first disagreement
+
+The draft proposes a, b, x, d. The target's positions begin a, b, c. Accept the shared prefix a, b, then commit the target correction c. The draft's final d belongs to a different prefix and is not used. The step reports two draft acceptances and three committed tokens.
+
+With identical prefixes there is no correction in this teaching model. In a production comparison, count the draft work, verification work, and elapsed time on matched workloads. Full speculative sampling has a probability correction rule that this greedy example deliberately leaves out.
+
 ## Worked example
 
 A four-token draft with a mismatch at position three commits the first two draft tokens and the target's third token. The last draft token is discarded because it depends on a different prefix.

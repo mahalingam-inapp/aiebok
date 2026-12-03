@@ -38,6 +38,12 @@ When decisions share a constraint, a per-item score cannot choose the full actio
 ### Separate feasibility from performance
 Start with a tiny instance where you can enumerate every plan and verify the optimum. Then use variables for task inclusion, precedence, and assignment as you extend the model. Evaluate a greedy baseline against the same rules. For a bigger solver, record objective value, bounds, elapsed time, and status. Defining who handles an infeasible instance matters when the plan determines real work.
 
+### Enumerate the assignments the queue can execute
+
+With two slots, the empty choice is worth zero, either small job is worth six, and the large job by itself is worth nine. Both small jobs together use the same two slots and return 12. Any combination of a small job and the large one requires three slots and is infeasible. Selecting the largest individual value first therefore loses three units here.
+
+At capacity one, only an empty or one-small-job assignment fits. If the large job is mandatory, there is no feasible set. Preserve that result in the caller's response. Returning the empty set as if all requirements were met would obscure the difference between low value and impossibility.
+
 ## Worked example
 
 One job pays 9 units and occupies both available slots. Two smaller jobs pay 6 units each and fit together. Taking the highest-value single job leaves three units of value on the table.

@@ -17,12 +17,12 @@ Start with **AI for Everyone** or **AI for Managers and Product Leaders** if you
 - 29 downloadable course workbooks · 5 starter notebooks
 - 20 knowledge-area maps
 - 163 topic guides (120 knowledge-area + 43 supplemental)
-- 377 concepts in learning cards (43 featured deep-dives)
+- 379 concepts in learning cards (43 featured deep-dives)
 - 100 patterns (98 catalog + 2 starter deep-dives)
 - 25 architecture studios
 - 13 build guides · 26 cloud capability guides
 - 83 labs (78 chapter + 5 starter) · 13 code samples
-- approximately 375,000 words of deployable learning content in `docs/`
+- approximately 393,000 words of deployable learning content in `docs/`
 <!-- site-stats:publication:end -->
 
 ## Explore the curriculum

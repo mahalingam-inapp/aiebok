@@ -38,6 +38,12 @@ A generator proposes candidates, and a separate verifier checks observable condi
 ### A verifier can fail too
 With a deterministic verifier, make the acceptance predicate part of the test suite. Use deliberately flawed candidates, including one whose stated answer is right while its action is infeasible. If a judge must read free text, calibrate it against human judgments and test whether irrelevant formatting or wording affects its labels. Track generator coverage, false acceptances, and out-of-budget cases separately.
 
+### Reject an infeasible route before trusting the reported cost
+
+The first West-to-East proposal uses a lift that is closed. The second proposes a direct trip but reports 6 minutes for an edge that costs 7. The third uses the same direct edge and reports 7, which agrees with the graph. Trying only the first proposal yields no verified route. Trying all three returns the third.
+
+The verifier checks the endpoints, each allowed edge, and the reported total. It accepts the first valid proposal under the budget. To prove that the chosen route is globally shortest, compare it against an exact search over the same permitted graph.
+
 ## Worked example
 
 A route planner proposes traces. The verifier checks which edges exist, whether any station is closed, and whether the reported total matches the route. A polished rationale cannot substitute for these checks.

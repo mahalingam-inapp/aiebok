@@ -105,6 +105,16 @@ A sparse mixture-of-experts layer routes each token to a subset of expert feed-f
 
 **Design question:** What evidence would show the model compressed statistical patterns rather than storing retrievable policy text verbatim?
 
+## Worked walkthrough
+
+### Convert a corpus size into update steps
+
+Suppose a corpus contains ten million tokens and the batch has 32 sequences of length 512. A full batch consumes 16,384 tokens, so the floor calculation is 610 full updates for one pass. A loader might also train on a partial batch, use gradient accumulation, or pack sequences with different utilization. State those choices before treating 610 as an execution estimate.
+
+An autoregressive training example supplies a prefix and predicts the next token. Masked objectives hide parts of the input, and encoder–decoder objectives can map one sequence to another. The loss evaluates the training target. It does not test whether an answer quotes today's handbook. For changing facts, an evaluation needs a dated external source and a check of the returned claim.
+
+Many near-duplicate examples can inflate the token count without contributing much variation in evidence. For a sparse mixture-of-experts model, distinguish the total stored weights from the subset active per token. Data mix, routing, and optimizer state also affect cost. A single token-to-parameter ratio is a description of the fixture, not a universal rule for a larger run.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -145,9 +155,11 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Vaswani et al. — Attention Is All You Need
-- Devlin et al. — BERT
-- Brown et al. — Language Models are Few-Shot Learners
+- Vaswani et al. — [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- Ba, Kiros, and Hinton — [Layer Normalization](https://arxiv.org/abs/1607.06450)
+- Xiong et al. — [On Layer Normalization in the Transformer Architecture](https://proceedings.mlr.press/v119/xiong20b.html)
+- Devlin et al. — [BERT](https://arxiv.org/abs/1810.04805)
+- Brown et al. — [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 
 ## Continue
 

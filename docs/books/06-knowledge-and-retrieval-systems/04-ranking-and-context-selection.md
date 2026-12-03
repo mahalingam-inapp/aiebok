@@ -105,6 +105,23 @@ Context packing fits selected passages into the token window respecting priority
 
 **Design question:** When does adding more retrieved context reduce answer quality?
 
+<figure class="lecture-figure" markdown="1">
+
+![At k = 60, A appears first in list one, C appears second in list two, and B appears in both. B receives 1/62 plus 1/61 and ranks first.](../../assets/illustrations/retrieval-04.png)
+
+<figcaption>At k = 60, A appears first in list one, C appears second in list two, and B appears in both. B receives 1/62 plus 1/61 and ranks first.</figcaption>
+</figure>
+
+## Worked walkthrough
+
+### Fuse two rankings by hand
+
+Take ranked lists [A, B] and [B, C] and reciprocal rank fusion with a constant of 60. A contributes 1/61 from the first list. C contributes 1/62 from the second. B contributes 1/62 plus 1/61, about 0.0325, so it ranks first. This formula combines rank positions without comparing the raw scores used by the two search engines.
+
+If two candidates have identical fused scores, define a stable tie order for reproducible evaluation. A reranker can then inspect the query and each passage together. A high rerank score means the passage looks relevant to that question. It does not mean the final answer used it faithfully.
+
+When packing context, inspect whether several top candidates repeat the same rule. If each has the same source and revision, keeping just one may make room for a different condition the user also needs. Keep evaluation split across candidate recall, ordering quality, and final answer support.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -117,7 +134,7 @@ def rrf(lists, k=60):
     for ranking in lists:
         for rank, doc in enumerate(ranking, 1):
             scores[doc] = scores.get(doc, 0) + 1/(k+rank)
-    return sorted(scores.items(), key=lambda x: -x[1])
+    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
 print("rrf top2:", rrf([rank_a, rank_b])[:2])
 ```
 
@@ -149,8 +166,9 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Lewis et al. — Retrieval-Augmented Generation
-- Karpukhin et al. — Dense Passage Retrieval
+- Lewis et al. — [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- Karpukhin et al. — [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)
+- Cormack, Clarke, and Büttcher — [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114)
 
 ## Continue
 

@@ -105,6 +105,16 @@ Optimization finds parameters that minimize loss—SGD, Adam, learning-rate sche
 
 **Design question:** When would a tree ensemble beat linear regression without violating interpretability requirements?
 
+## Worked walkthrough
+
+### Follow one weight update before fitting a classifier
+
+Start with a bias and one feature weight, both zero. For the first fixture row [1, 0.5] and label 0, the score is zero and the sigmoid turns it into 0.5. The gradient of binary cross-entropy with respect to the score is p − y, which is 0.5 here. Multiply by each input coordinate to get gradients 0.5 and 0.25. At learning rate 0.3, one update makes the weights −0.15 and −0.075.
+
+The next example sees the changed weights. This is an online update within the training loop, so the row order affects the intermediate path. The fitted score is still separate from the decision threshold. If missing an urgent request costs more than sending a routine one to review, change the downstream threshold and compare both errors on fixed validation cases.
+
+In the extension, add an L2 penalty to the feature weight by adding a term proportional to the weight to its gradient. Keep the bias unpenalized and the split fixed. Strong regularization can shrink useful weights too, so a smaller norm is evidence that the term acted, not evidence of a better classifier.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -151,7 +161,8 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Hastie, Tibshirani & Friedman — The Elements of Statistical Learning
+- James et al. — [An Introduction to Statistical Learning](https://www.statlearning.com/)
+- Ioffe and Szegedy — [Batch Normalization](https://arxiv.org/abs/1502.03167)
 - Mitchell — Machine Learning
 
 ## Continue

@@ -93,32 +93,58 @@ Metadata filtering restricts vector or lexical search by tenant, date, permissio
 
 ## Worked example
 
-**Situation:** Hybrid search must return the right policy when some queries are keyword-heavy ("form 1040") and others are conceptual ("can managers deny leave?").
+**Situation:** A staff query matches leave and expense policies. A payroll-only vector is an exact semantic match for the query.
 
-**Baseline:** Single dense retriever only—misses exact form numbers.
+**Baseline:** Use cosine to rank every vector in storage.
 
-**Application:** Run cosine similarity lab, add metadata filters (department, effective date), implement reciprocal rank fusion between BM25 and dense rankings, measure recall@10.
+**Application:** Filter records using caller scope and skip undefined similarities before sorting. Leave is the first eligible result for staff.
 
-**Test cases:** (1) Normal: paraphrase query. (2) Boundary: filter excludes superseded policy version. (3) Adversarial: query embedding dominated by generic HR words.
+**Test cases:** Compare staff, payroll, and a caller with no authorized records. Include a stored zero vector.
 
-**Measurement:** Recall@k per query class (lexical vs semantic), p95 latency with ANN index vs brute force.
+**Measurement:** Inspect returned IDs as well as scores. The payroll record must never appear in a staff result, even though it has the largest unfiltered score.
 
-**Design question:** Which failure mode justifies adding metadata filters before upgrading the embedding model?
+**Design question:** How would you separate misses due to the index from exclusions due to the access policy?
+
+## Worked walkthrough
+
+### Separate what is similar from what is permitted
+
+The numerical example ranks the leave record ahead of the expense record by cosine. If a third record has the same direction as the query but is restricted to payroll, it would be the closest by that metric. The caller still cannot receive it. Retrieve against the permitted corpus or use an index with an access filter that is enforced before returning evidence.
+
+Cosine divides the dot product by both lengths. Two vectors with the same direction have cosine one even if one is twice as long. Use the same encoder, normalization and metric on the query and stored records. Decide explicitly what happens with a zero vector. An index optimized for a different metric can give unexpected rankings even when the code accepts the input.
+
+Once exact search works on a small allowed collection, compare an approximate index to it. Use the same query vectors and labels. Record which exact neighbors are recovered and how much latency changes, especially under restrictive filters. Changing the encoder and the index together makes the cause of a ranking difference harder to isolate.
 
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
 
 ```python
+from math import hypot
+
 def cosine(a, b):
-    dot = sum(x*y for x, y in zip(a, b))
-    na = sum(x*x for x in a) ** 0.5
-    nb = sum(y*y for y in b) ** 0.5
-    return dot / (na * nb + 1e-9)
-q = [0.2, 0.9, 0.1]
-docs = {"leave": [0.3, 0.8, 0.0], "expense": [0.9, 0.1, 0.2]}
-ranked = sorted(((k, cosine(q, v)) for k, v in docs.items()), key=lambda x: -x[1])
-print("dense ranking:", ranked)
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    lengths = hypot(*a) * hypot(*b)
+    return dot / lengths if lengths else None
+
+def rank(query, records, team):
+    scored = []
+    for source, (vector, audience) in records.items():
+        if team in audience and (score := cosine(query, vector)) is not None:
+            scored.append((source, score))
+    return sorted(scored, key=lambda row: (-row[1], row[0]))
+
+query = (0.2, 0.9, 0.1)
+records = {
+    "leave": ((0.3, 0.8, 0.0), {"staff"}),
+    "expense": ((0.9, 0.1, 0.2), {"staff"}),
+    "payroll": (query, {"payroll"}),
+    "empty": ((0, 0, 0), {"staff"}),
+}
+assert cosine(query, (0, 0, 0)) is None
+assert [source for source, _ in rank(query, records, "staff")] == ["leave", "expense"]
+assert rank(query, records, "payroll")[0][0] == "payroll"
+print("Staff ranking:", rank(query, records, "staff"))
 ```
 
 ## Engineering practice

@@ -6,7 +6,7 @@ MLP blocks apply position-wise feed-forward networks after attention, adding non
 
 ## Example
 
-FFN layers store factual associations in some interpretability studies of LMs.
+A width-eight input can be transformed to sixteen intermediate features and projected back to eight before the residual addition.
 
 ## Check your understanding
 
@@ -29,8 +29,8 @@ Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
 
 ## Related concepts
 
+- [Layer Normalization](../../concepts/cards/layer-normalization.md)
 - [Multi Head Attention](../../concepts/cards/multi-head-attention.md)
-- [Normalization](../../concepts/cards/normalization.md)
 - [Position](../../concepts/cards/position.md)
 - [Residual Connections](../../concepts/cards/residual-connections.md)
 

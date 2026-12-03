@@ -11,17 +11,17 @@ from intro_lectures import FOUNDATIONS_CHECKS, FOUNDATIONS_CODE, FOUNDATIONS_EXA
 
 
 WORKED_EXAMPLES: dict[tuple[int, int], str] = {
-    (2, 1): """**Situation:** A lender needs a prediction service whose errors can be explained across customer groups. Product asks for "approve/deny" but data only has past committee decisions.
+    (2, 1): """**Situation:** The repair coordinator needs a baseline for routing new tickets under fixed intake conditions.
 
-**Baseline:** Predict majority class (approve) for every application—high accuracy, useless for risk.
+**Baseline:** Use the most frequent label among older, labeled requests and choose that route for every new ticket.
 
-**Application:** Frame unit of prediction (application at submission time), label (committee decision within 30 days), forbid future payment behavior as features, split by application date and customer entity, and ship a frequency baseline before any complex model.
+**Application:** The training fixture contains three routine and two urgent labels. The majority route is routine. Among six later tickets, four are routine, so the baseline scores four out of six.
 
-**Test cases:** (1) Normal: complete application with stable income fields. (2) Boundary: application submitted at midnight UTC boundary. (3) Adversarial: duplicate applications with synchronized IDs leaking target via entity overlap in train and test.
+**Test cases:** Evaluate a new incident, a duplicate tied to an earlier incident, and an example whose closing team is known only afterward.
 
-**Measurement:** AUC vs baseline, slice metrics by region, and leakage audit checklist pass/fail.
+**Measurement:** Report accuracy alongside urgent-case recall. The baseline catches zero of the two urgent cases.
 
-**Design question:** Which feature would you ban first after a leakage review, and how would slice metrics expose it?""",
+**Design question:** How would grouping copies of the same repair incident change how you make the split?""",
     (2, 2): """**Situation:** The lender must predict default risk from twelve numeric features with interpretability requirements for compliance.
 
 **Baseline:** Linear logistic regression with L2 regularization—coefficients readable by auditors.
@@ -121,17 +121,17 @@ WORKED_EXAMPLES: dict[tuple[int, int], str] = {
 **Measurement:** Recall@5 for lexical vs dense on paraphrase slice; average query latency.
 
 **Design question:** For which query types would you still prefer sparse TF–IDF over embeddings in production?""",
-    (3, 5): """**Situation:** Hybrid search must return the right policy when some queries are keyword-heavy ("form 1040") and others are conceptual ("can managers deny leave?").
+    (3, 5): """**Situation:** A staff query matches leave and expense policies. A payroll-only vector is an exact semantic match for the query.
 
-**Baseline:** Single dense retriever only—misses exact form numbers.
+**Baseline:** Use cosine to rank every vector in storage.
 
-**Application:** Run cosine similarity lab, add metadata filters (department, effective date), implement reciprocal rank fusion between BM25 and dense rankings, measure recall@10.
+**Application:** Filter records using caller scope and skip undefined similarities before sorting. Leave is the first eligible result for staff.
 
-**Test cases:** (1) Normal: paraphrase query. (2) Boundary: filter excludes superseded policy version. (3) Adversarial: query embedding dominated by generic HR words.
+**Test cases:** Compare staff, payroll, and a caller with no authorized records. Include a stored zero vector.
 
-**Measurement:** Recall@k per query class (lexical vs semantic), p95 latency with ANN index vs brute force.
+**Measurement:** Inspect returned IDs as well as scores. The payroll record must never appear in a staff result, even though it has the largest unfiltered score.
 
-**Design question:** Which failure mode justifies adding metadata filters before upgrading the embedding model?""",
+**Design question:** How would you separate misses due to the index from exclusions due to the access policy?""",
     (3, 6): """**Situation:** The company swaps embedding models quarterly; after re-indexing, previously correct answers disappear for French and Portuguese policies.
 
 **Baseline:** Silent model swap with no eval regression gate.
@@ -165,17 +165,17 @@ WORKED_EXAMPLES: dict[tuple[int, int], str] = {
 **Measurement:** With the third masked, its weight must be zero and the output about 7.36. If only the second is allowed, the output is 2.
 
 **Design question:** Why would setting the final value to zero after softmax give a different result?""",
-    (4, 3): """**Situation:** The team assembles a minimal transformer block to predict the next token in incident summaries, ensuring tensor shapes flow correctly through attention and FFN.
+    (4, 3): """**Situation:** Four token vectors of width eight enter one causal transformer block with two heads.
 
-**Baseline:** Single attention head without residuals—training unstable on small data.
+**Baseline:** Replace the attention update with zero. All remaining operations are position-wise and cannot make an allowed earlier token influence a later output.
 
-**Application:** Stack multi-head attention (2 heads), residual connections, layer norm, and two-layer FFN; verify shape (batch, seq, dim) at each sub-layer; apply causal mask for autoregressive training.
+**Application:** Split queries, keys, and values across the two heads. Attend only to current and earlier tokens. Combine the heads and add the attention update, then add a position-wise feed-forward update.
 
-**Test cases:** (1) Normal: seq_len=8, dim=16. (2) Boundary: seq_len=1 (degenerate attention). (3) Adversarial: mask bug allowing peek at future tokens.
+**Test cases:** Preserve four rows of width eight. Change the last input row and expect earlier outputs to match. If you change the width to 12 and use three heads, expect four features per head again.
 
-**Measurement:** Training loss stability with/without residuals; shape assertion pass rate in unit tests.
+**Measurement:** Check input and output shapes and causal independence before attempting training. The fixture uses fixed weights and does not estimate prediction quality.
 
-**Design question:** Which component—residual path or normalization—would you remove first to demonstrate training failure?""",
+**Design question:** Why would normalization over the whole sequence violate the causal test even with a correct attention mask?""",
     (4, 4): """**Situation:** Leadership asks for compute and data estimates to pretrain a tiny domain language model on internal policies without mistaking pretraining for a fact database.
 
 **Baseline:** Assume memorizing all policies guarantees correct answers at inference.
@@ -187,17 +187,17 @@ WORKED_EXAMPLES: dict[tuple[int, int], str] = {
 **Measurement:** Tokens/param ratio, estimated GPU-hours, contamination check pass rate.
 
 **Design question:** What evidence would show the model compressed statistical patterns rather than storing retrievable policy text verbatim?""",
-    (4, 5): """**Situation:** A team must explain why decoding settings change model output and latency when serving incident summaries from a local model.
+    (4, 5): """**Situation:** The next-token logits are fixed at 2.0, 1.0, 0.5, and 0.1.
 
-**Baseline:** Greedy decoding (argmax) only—deterministic but often repetitive.
+**Baseline:** Use the largest logit as a deterministic choice.
 
-**Application:** Build sampling playground: logits → temperature-scaled softmax → top-k and top-p filters; simulate KV cache hit on repeated prefix tokens; compare tokens/sec with and without cache.
+**Application:** Compare softmax probabilities at temperatures 0.5 and 2.0. The colder distribution allocates more probability to the first token.
 
-**Test cases:** (1) Normal: temperature=0.7, top_p=0.9. (2) Boundary: temperature→0 approaches greedy. (3) Adversarial: top_k=1 still stochastic if temperature high.
+**Test cases:** Use a unique largest logit and a second example with equal logits. Reject a temperature of zero rather than dividing by it.
 
-**Measurement:** Output diversity (distinct n-grams), latency per token, cache memory vs prefix length.
+**Measurement:** Compare full distributions before sampling. For equal logits, both temperatures produce the same uniform distribution.
 
-**Design question:** When does KV caching stop helping because the prefix changes every request?""",
+**Design question:** Why can a single observed token be the same at both temperatures even when the distributions differ?""",
     (4, 6): """**Situation:** Platform team must pick among base, instruction-tuned, code, embedding, and reranker models for the policy assistant—vendor marketing overwhelms requirements.
 
 **Baseline:** Choose the largest model name on the leaderboard regardless of task.
@@ -806,15 +806,16 @@ WORKED_EXAMPLES: dict[tuple[int, int], str] = {
 }
 
 CHAPTER_HOOKS: dict[tuple[int, int], str] = {
-    (2, 1): '''apps = [
-    {"id": 1, "income": 80000, "decision": 1},
-    {"id": 2, "income": 40000, "decision": 0},
-    {"id": 3, "income": 120000, "decision": 1},
-]
-baseline_rate = sum(a["decision"] for a in apps) / len(apps)
-pred = 1 if baseline_rate >= 0.5 else 0
-acc = sum(pred == a["decision"] for a in apps) / len(apps)
-print({"majority_pred": pred, "accuracy": round(acc, 3)})''',
+    (2, 1): '''from collections import Counter
+
+# Separate earlier, labeled requests from the later evaluation cases.
+training = ["routine", "urgent", "routine", "routine", "urgent"]
+evaluation = ["urgent", "routine", "routine", "urgent", "routine", "routine"]
+majority = Counter(training).most_common(1)[0][0]
+correct = sum(label == majority for label in evaluation)
+assert majority == "routine" and correct == 4
+print(f"Predict {majority} for every case: {correct}/{len(evaluation)} correct.")
+print("Urgent cases caught:", sum(label == "urgent" and majority == "urgent" for label in evaluation))''',
     (2, 2): '''X = [[1.0, 0.5], [1.0, 1.2], [1.0, 2.0]]
 y = [0, 0, 1]
 w = [0.0, 0.0]
@@ -913,15 +914,31 @@ def tfidf(text, term):
 scores = {name: sum(tfidf(text, term) for term in query) for name, text in documents.items()}
 assert scores["allowance"] > scores["deadlines"]
 print({name: round(score, 3) for name, score in scores.items()})''',
-    (3, 5): '''def cosine(a, b):
-    dot = sum(x*y for x, y in zip(a, b))
-    na = sum(x*x for x in a) ** 0.5
-    nb = sum(y*y for y in b) ** 0.5
-    return dot / (na * nb + 1e-9)
-q = [0.2, 0.9, 0.1]
-docs = {"leave": [0.3, 0.8, 0.0], "expense": [0.9, 0.1, 0.2]}
-ranked = sorted(((k, cosine(q, v)) for k, v in docs.items()), key=lambda x: -x[1])
-print("dense ranking:", ranked)''',
+    (3, 5): '''from math import hypot
+
+def cosine(a, b):
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    lengths = hypot(*a) * hypot(*b)
+    return dot / lengths if lengths else None
+
+def rank(query, records, team):
+    scored = []
+    for source, (vector, audience) in records.items():
+        if team in audience and (score := cosine(query, vector)) is not None:
+            scored.append((source, score))
+    return sorted(scored, key=lambda row: (-row[1], row[0]))
+
+query = (0.2, 0.9, 0.1)
+records = {
+    "leave": ((0.3, 0.8, 0.0), {"staff"}),
+    "expense": ((0.9, 0.1, 0.2), {"staff"}),
+    "payroll": (query, {"payroll"}),
+    "empty": ((0, 0, 0), {"staff"}),
+}
+assert cosine(query, (0, 0, 0)) is None
+assert [source for source, _ in rank(query, records, "staff")] == ["leave", "expense"]
+assert rank(query, records, "payroll")[0][0] == "payroll"
+print("Staff ranking:", rank(query, records, "staff"))''',
     (3, 6): '''cases = [
     ("en", "leave-en", {"v1": ["leave-en"], "v2": ["expense-en"]}),
     ("fr", "leave-fr", {"v1": ["expense-fr"], "v2": ["leave-fr"]}),
@@ -953,39 +970,88 @@ weights = [exp(score - largest) if keep else 0 for score, keep in zip(scores, al
 weights = [weight / sum(weights) for weight in weights]
 assert weights[2] == 0
 print("attention output", round(sum(w * v for w, v in zip(weights, values)), 3))''',
-    (4, 3): '''seq, dim, heads = 4, 8, 2
-assert dim % heads == 0
-head_dim = dim // heads
-x = [[0.1 * (i+j) for j in range(dim)] for i in range(seq)]
-def layer_norm(row):
-    mu = sum(row) / len(row)
-    var = sum((v-mu)**2 for v in row) / len(row)
-    return [(v-mu)/(var+1e-5)**0.5 for v in row]
-out = [layer_norm(row) for row in x]
-print({"seq": seq, "dim": dim, "head_dim": head_dim, "row0_norm_mean": round(sum(out[0])/len(out[0]), 3)})''',
+    (4, 3): '''from math import exp, sqrt
+
+def layer_normalize(row):
+    mean = sum(row) / len(row)
+    variance = sum((value - mean) ** 2 for value in row) / len(row)
+    return [(value - mean) / sqrt(variance + 1e-5) for value in row]
+
+def add_rows(left, right):
+    return [a + b for a, b in zip(left, right, strict=True)]
+
+def causal_attention(rows, heads):
+    # Use identity projections for Q, K, V and the combined output.
+    width = len(rows[0])
+    if heads <= 0 or width % heads:
+        raise ValueError("width must be divisible by a positive head count")
+    depth = width // heads
+    updates = []
+    for i, row in enumerate(rows):
+        merged = []
+        for head in range(heads):
+            start = head * depth
+            stop = start + depth
+            query = row[start:stop]
+            visible = [key[start:stop] for key in rows[:i + 1]]
+            scores = [sum(q * k for q, k in zip(query, key)) / sqrt(depth)
+                      for key in visible]
+            peak = max(scores)
+            weights = [exp(score - peak) for score in scores]
+            total = sum(weights)
+            merged.extend(sum(w * value for w, value in zip(weights, column)) / total
+                          for column in zip(*visible))
+        updates.append(merged)
+    return updates
+
+def feed_forward(row):
+    # Fixed position-wise weights expand width d to 2d, then project to d.
+    positive = [max(0, value) for value in row]
+    negative = [max(0, -value) for value in row]
+    return [0.5 * a + 0.25 * b for a, b in zip(positive, negative)]
+
+def block(rows, heads):
+    normalized = [layer_normalize(row) for row in rows]
+    attention = causal_attention(normalized, heads)
+    stream = [add_rows(row, update) for row, update in zip(rows, attention)]
+    return [add_rows(row, feed_forward(layer_normalize(row))) for row in stream]
+
+length, width, heads = 4, 8, 2
+inputs = [[(position + 1) * (feature + 1) / 10 for feature in range(width)]
+          for position in range(length)]
+output = block(inputs, heads)
+changed_last = [*inputs[:-1], inputs[-1][::-1]]
+assert len(output) == length and all(len(row) == width for row in output)
+assert output != inputs
+assert block(changed_last, heads)[:-1] == output[:-1]
+assert block(changed_last, heads)[-1] != output[-1]
+print(f"Input/output: {length} × {width}; each head: {length} × {width // heads}")
+print("Earlier positions match after changing the last token.")''',
     (4, 4): '''tokens, params, epochs, batch = 10_000_000, 50_000_000, 1, 32
 steps = tokens // (batch * 512)
 ratio = tokens / params
 print({"train_steps_approx": steps, "tokens_per_param": round(ratio, 2)})
 print("note: pretrain learns distributions, not a queryable policy DB")''',
-    (4, 5): '''import random
+    (4, 5): '''from math import exp, isfinite
+from random import Random
+
+def probabilities(logits, temperature):
+    if temperature <= 0 or not isfinite(temperature):
+        raise ValueError("temperature must be finite and positive")
+    largest = max(logits)
+    weights = [exp((value - largest) / temperature) for value in logits]
+    total = sum(weights)
+    return [weight / total for weight in weights]
+
 logits = [2.0, 1.0, 0.5, 0.1]
-def sample_temp(logits, temp=1.0):
-    scaled = [l/temp for l in logits]
-    m = max(scaled)
-    ex = [math.exp(l-m) for l in scaled]
-    s = sum(ex)
-    probs = [e/s for e in ex]
-    r = random.random()
-    c = 0
-    for i, p in enumerate(probs):
-        c += p
-        if r <= c:
-            return i, probs
-    return len(probs)-1, probs
-import math
-idx, probs = sample_temp(logits, temp=0.8)
-print({"sampled_index": idx, "probs": [round(p, 3) for p in probs]})''',
+cold = probabilities(logits, 0.5)
+warm = probabilities(logits, 2.0)
+assert cold[0] > warm[0]
+assert abs(sum(warm) - 1) < 1e-12
+assert probabilities([1.0, 1.0], 0.5) == probabilities([1.0, 1.0], 2.0)
+print("Cold:", [round(p, 3) for p in cold])
+print("Warm:", [round(p, 3) for p in warm])
+print("One reproducible warm draw:", Random(7).choices(range(len(logits)), weights=warm)[0])''',
     (4, 6): '''tasks = {"lookup": 0.95, "cite": 0.88, "route": 0.91}
 models = {"small-instruct": 0.01, "large-reason": 0.08}
 def route(task, risk):
@@ -1102,7 +1168,7 @@ def rrf(lists, k=60):
     for ranking in lists:
         for rank, doc in enumerate(ranking, 1):
             scores[doc] = scores.get(doc, 0) + 1/(k+rank)
-    return sorted(scores.items(), key=lambda x: -x[1])
+    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
 print("rrf top2:", rrf([rank_a, rank_b])[:2])''',
     (6, 5): '''# Fixture of structured claims extracted from a single policy field.
 source = {"id": "leave-v2", "section": "accrual_cap", "value": 240, "unit": "hours"}

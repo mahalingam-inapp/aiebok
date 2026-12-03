@@ -105,6 +105,16 @@ Audit logs record who accessed which models, documents, and tools with immutable
 
 **Design question:** Where must authorization occur—in the model prompt or at each tool/data boundary?
 
+## Worked walkthrough
+
+### Trace when identity becomes a document decision
+
+Alice authenticates successfully in Team A. That gives the application a verified identity. It does not allow her to read Team B's documents. Resolve her team and permissions using the trusted identity context and check each candidate source before returning evidence.
+
+Retain the caller scope or a reference to it across the gateway, search, and service invocation. A tool may have its own resource policy and may be serving a different set of tenants. Credentials that permit the service to call a dependency do not by themselves permit a user to see every record the dependency holds.
+
+For one permitted and one denied query, draw where authorization occurs and what information remains in logs. Check residency and retention for generated output and telemetry as well as source content. Then repeat the denied case with cached data to ensure the same restrictions still apply.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

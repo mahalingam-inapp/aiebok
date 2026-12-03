@@ -38,6 +38,12 @@ A one-step reward can favor actions that make later outcomes worse. A Markov dec
 ### Account for actions that change what happens next
 A one-step bandit ignores subsequent state. Planning with a transition model allows a choice now to change later workload and rewards. Offline trajectory methods need coverage for the sequences a policy might produce, and observational logs can omit important influences. For a pilot, freeze a baseline, decide which decisions stay with staff, and set clear guardrails on repeat visits or unresolved requests.
 
+### Show what changes when the horizon includes a second period
+
+The example starts with a pending inspection. Deferring earns 3 units now and leads to a repeat visit. Inspecting earns 1 and resolves the case. With a one-period horizon, the model chooses defer because 3 is greater than 1. Over two undiscounted periods, deferring yields 3 − 5 = −2 while inspecting yields 1 + 0 = 1.
+
+This conclusion depends on the transition and reward assumptions. If actual revisits are uncertain, the model needs their probability and impact. In a pilot, measure repeat visits and unresolved work separately from immediate throughput. Keep a limit for critical harm and preserve the existing route for contexts the evaluation does not support.
+
 ## Worked example
 
 Deferring an inspection frees a slot immediately but increases the chance of a later repeat visit. A policy that counts only completed tasks per hour learns to defer expensive cases.

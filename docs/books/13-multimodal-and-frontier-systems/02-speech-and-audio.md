@@ -105,6 +105,16 @@ Voice safety covers consent, voice cloning abuse, deepfake detection, and secure
 
 **Design question:** What latency budget forces streaming vs batch ASR architecture?
 
+## Worked walkthrough
+
+### Review the words, the speaker, and the time range
+
+The fixture's first speech span has confidence 0.95, and the second 0.55. The lower-confidence span goes to review. A user interface can show the words alongside start and end times and play the corresponding audio. The speaker should remain unknown when attribution is not established.
+
+Word error rate compares a transcript with a reference. If a 10-word reference has one substitution and one deletion, the error rate is 2/10. A wrong speaker label can be important even if every word is correct. Record that error separately, especially where an attributed commitment changes the next action.
+
+Streaming implementations may show partial text before a final result replaces it. Measure time to first useful text, time to final words, and how often partial text changes. Delay any consequence that depends on an uncertain date or name until it has been confirmed.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

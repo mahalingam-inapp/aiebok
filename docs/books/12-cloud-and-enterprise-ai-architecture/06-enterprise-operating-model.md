@@ -105,6 +105,16 @@ Vendor management evaluates AI providers on security, compliance, cost, performa
 
 **Design question:** What incentive aligns product teams with central platform without blocking innovation?
 
+## Worked walkthrough
+
+### Assign a decision to the team that can verify it
+
+The platform team operates the gateway and shared infrastructure. The product team knows whether an output is useful and owns the use-case evaluation. Governance defines required approvals and evidence. If every responsibility is assigned to a generic AI team, an outage or harmful output may have no accountable response.
+
+Write a service catalog entry that gives access steps, support hours, limits, cost attribution, and escalation contacts. Include a service-level objective with a precise denominator. For example, define a good response as both on time and valid. Failed attempts still matter even when a provider returns HTTP success.
+
+Walk a normal onboarding request and one incident. Show who restores the gateway, who decides whether an affected use case can resume, and who communicates with its users. The operating model becomes teachable when a reader can follow the handoff under pressure.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

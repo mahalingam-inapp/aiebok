@@ -105,6 +105,16 @@ CloudWatch and IAM deliver AWS monitoring, alerting, and access control for AI w
 
 **Design question:** When would EKS beat Lambda for the tool execution layer?
 
+## Worked walkthrough
+
+### Map separate AWS responsibilities in a policy assistant
+
+Bedrock can provide access to a managed model. OpenSearch can index and return relevant passages. The application runtime may use Lambda or EKS depending on request duration and operating needs. IAM controls AWS principals and their access to resources. The product still needs a rule connecting the user's verified scope to the documents they may see.
+
+Draw one request. The runtime uses an assigned role to query the index. Before adding its results to a model request, apply the document-level access policy. Record approved stage metrics in the telemetry path. Model permissions and trace access are additional controls that should be reviewable separately.
+
+Use an allowed and a restricted document with similar wording to test the mapping. Specify the expected runtime identity and region, then verify both using the configured environment if you deploy it. A paper replay is adequate for the design exercise, while live authorization and quotas need environment-specific checks.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

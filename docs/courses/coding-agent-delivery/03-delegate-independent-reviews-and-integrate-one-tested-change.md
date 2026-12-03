@@ -39,6 +39,12 @@ Give reviewers independent questions and the same revision. Ask for reproducible
 
 Independent reviewers can read the same baseline and candidate without touching the patch. Give one the scope and validation check and another the duplicate behavior. Require both to report a concrete case and where it fails. An integrator owns the change. If two agents must write, split files or use separate worktrees and agree on the interface before comparing overlapping results.
 
+### Review two independent conditions on one revision
+
+Ask one reviewer whether validation rejects a malformed event without consuming its ID. Ask a second to replay the same valid event and check that the duplicate does not create a second draft. Both use the same local fixture and reviewed revision. They return observations the integrator can reproduce.
+
+The sequence matters: validate first, reserve an ID for a valid event, then return the stored result for that ID on replay. A set kept in memory demonstrates these batch outcomes. Across multiple workers or restarts, replay safety depends on the destination or a durable uniqueness contract.
+
 ## Worked example
 
 One reviewer looks for invalid input handling. Another replays a request ID with a changed payload. The integrator adds replay protection and records both checks.

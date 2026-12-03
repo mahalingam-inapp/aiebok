@@ -1,6 +1,6 @@
 # Concept Card Index
 
-**377 cards** — expand a letter group or use search. Featured topics live on the [concept index](../index.md).
+**379 cards** — expand a letter group or use search. Featured topics live on the [concept index](../index.md).
 
 Each row includes a one-line definition; open the card for examples, checklists, and links.
 
@@ -42,13 +42,14 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Azure Ai Search](azure-ai-search.md) | Azure AI Search provides hybrid lexical-vector search, semantic ranker, and skill pipelines for RAG on Azure |
     | [Azure Openai](azure-openai.md) | Azure OpenAI Service hosts OpenAI models in Azure regions with private networking, content filters, and Entra ID auth |
 
-??? abstract "B (16)"
+??? abstract "B (17)"
     | Topic | Definition |
     | --- | --- |
     | [Backpropagation](backpropagation.md) | Backpropagation applies the chain rule to compute gradients through layered computations efficiently |
     | [Backtracking](backtracking.md) | Backtracking abandons partial solutions that fail constraints and returns to earlier choices |
     | [Baseline Workflow](baseline-workflow.md) | Baseline workflow documents how users solve the task today—time, errors, tools—before AI intervention |
     | [Baselines](baselines.md) | Baselines are simple reference methods—majority class, linear model, keyword rules—that quantify what complexity must beat |
+    | [Batch Normalization](batch-normalization.md) | Batch normalization standardizes each feature channel using statistics estimated from the training batch, then applies learned scale and offset |
     | [Batching](batching.md) | Batching groups requests to amortize GPU kernel overhead, improving throughput at possible latency cost |
     | [Behavior Versus Knowledge](behavior-versus-knowledge.md) | Behavior changes how the model acts—tone, format, policy—while knowledge is factual content |
     | [Benchmarks](benchmarks.md) | Benchmarks standardize task comparisons—MMLU, HumanEval, BEIR—but may not reflect your production distribution |
@@ -231,13 +232,14 @@ Each row includes a one-line definition; open the card for examples, checklists,
     | [Knowledge Representation](knowledge-representation.md) | Knowledge representation chooses how facts, relations, and uncertainty are stored—graphs, frames, schemas, or vectors |
     | [Kv Cache](kv-cache.md) | The KV cache stores key and value tensors for prior tokens during autoregressive decoding, avoiding recomputation of the prefix |
 
-??? abstract "L (13)"
+??? abstract "L (14)"
     | Topic | Definition |
     | --- | --- |
     | [Lambda And Eks](lambda-and-eks.md) | AWS Lambda and EKS provide serverless functions and Kubernetes clusters for AI orchestration, agents, and custom servers |
     | [Langsmith](langsmith.md) | LangSmith records model-backed application runs as traces, organizes labeled examples in datasets, and records evaluations as experiments |
     | [Latency](latency.md) | Latency is time from request to usable response—dominated by model, retrieval, tools, and serialization |
     | [Latent Space](latent-space.md) | Latent space in generative models compresses images to lower-dimensional representations for efficient editing and generation |
+    | [Layer Normalization](layer-normalization.md) | Layer normalization computes the mean and variance across one example's selected feature dimensions |
     | [Layout Models](layout-models.md) | Layout models detect reading order, tables, figures, and headings in documents beyond raw OCR boxes |
     | [Leases](leases.md) | Leases grant temporary exclusive ownership of a resource—document, ticket, shard—preventing duplicate processing |
     | [Llm Judges](llm-judges.md) | LLM judges automate scoring using rubrics but must be calibrated against humans to avoid systematic bias |

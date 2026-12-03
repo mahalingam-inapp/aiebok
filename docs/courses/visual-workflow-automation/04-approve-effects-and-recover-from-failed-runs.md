@@ -39,6 +39,12 @@ Connectors can retry or redeliver events. A check followed by a separate write c
 
 Many triggers or destinations can redeliver the same request. If checking an ID and writing a record are separate operations, two runs can both see an empty ledger. Batch-local memory lets you demonstrate the expected routing, but it resets across executions. For a real effect, reserve the key durably or use a destination that can treat multiple attempts as one operation. Record what happened before replying. When the outcome is uncertain, show that state to the named operator.
 
+### Recover an acknowledgement lost after a write
+
+Suppose a draft record was created but the connector never received confirmation. A retry can query the destination by request ID or send the same idempotency key again. If the destination returns the previous result, record it and finish. If the outcome is unknown and duplication has consequences, hand off to the operator.
+
+Tie a reviewer decision to the draft version that person saw. A later edit needs fresh approval before the reviewed effect can run. Keep fixture tests for a repeated valid event, an uncertain result, and a declined or stale approval.
+
 ## Worked example
 
 Two deliveries arrive for the same rider request. The sandbox demonstrates a duplicate outcome within a batch. A production handoff would use persistent uniqueness and record the actual write result.

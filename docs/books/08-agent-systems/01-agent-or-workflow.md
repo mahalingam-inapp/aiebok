@@ -105,6 +105,16 @@ Control mechanisms—approvals, rate limits, tool allowlists— constrain agent 
 
 **Design question:** Which onboarding subtask justifies agent autonomy over a workflow state machine?
 
+## Worked walkthrough
+
+### Decide where the sequence is allowed to change
+
+A new employee needs an account, a laptop assignment, and access to a team workspace. When the sequence and its exceptions are known, a workflow can define each step, the required approval, and a pause on a service error. In the fixture, account creation succeeds and laptop assignment is unavailable. Pause with the account step recorded so it can be reused.
+
+Introduce dynamic planning for a specific decision. An unusual laptop request may need a different permitted supplier or a human handoff. Give the planner those options and limit what it can decide. A planner may suggest a revised route, while the execution service validates, authorizes, and records the effect.
+
+Compare fixed and dynamic versions on the same standard and unusual requests. Count correctly completed cases and duplicated effects as well as calls and time. If the fixed version handles the workload and is easier to operate, explicit branches are a defensible design.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

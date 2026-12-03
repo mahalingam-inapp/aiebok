@@ -105,6 +105,16 @@ Build versus buy weighs custom AI development against vendor APIs and platforms 
 
 **Design question:** Which metric would stop rollout despite positive average time savings?
 
+## Worked walkthrough
+
+### Count the work moved to another person
+
+A pilot reports 15% time savings. Before comparing with the old workflow, determine which work the clock includes. Verification, corrections, and handoffs may move from the requester to a reviewer. Count all required work for both approaches and keep the completed-task definition the same.
+
+The fixture blocks a candidate with a 2% missed-approval rate against a 1% maximum, and it also observes a regression for the pilot group. A time gain does not satisfy those conditions. The next decision is to investigate which cases failed, then replay the repaired workflow before expanding the cohort.
+
+Measure adoption among eligible users, not just sign-ins. Ask how often they finish a verified task and whether the use persists. Before deciding to build or buy, compare changes in work and risk alongside integration, support, and exit costs.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

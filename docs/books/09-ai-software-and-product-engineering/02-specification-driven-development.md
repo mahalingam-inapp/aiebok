@@ -105,6 +105,16 @@ Evaluation specs define datasets, metrics, slices, and release thresholds before
 
 **Design question:** Which acceptance example would fail if abstention behavior regresses?
 
+## Worked walkthrough
+
+### Give the acceptance test a precise observable outcome
+
+A requirement says that requests without policy evidence must be refused or reviewed. Turn it into two concrete inputs, one with an authorized current policy and one with the policy missing. An expected result includes the disposition and whether a write occurred. That lets a reviewer tell the difference between a fluent refusal and an actual blocked effect.
+
+For an interface, the contract specifies required fields, valid values, caller scope, and error results. For generation, a prompt describes the job and output form. The application must still validate the returned field and authorize the requested effect. The acceptance test exercises the combined behavior from a known starting state.
+
+Run the test against the original implementation or intentionally permissive fixture first. It should fail when that version approves the unsupported request. Then run it against the revised implementation and verify the valid request still succeeds. A test that only records that code ran can miss the central requirement.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

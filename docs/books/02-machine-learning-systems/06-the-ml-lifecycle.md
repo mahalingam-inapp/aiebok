@@ -105,6 +105,16 @@ Monitoring observes live inputs, outputs, latency, errors, and business metrics 
 
 **Design question:** Which monitor fires first—data validation or outcome-based performance—and why?
 
+## Worked walkthrough
+
+### Localize a release failure before moving the model
+
+One intake record contains income 42,000 and debt 1,200. Another arrives with income missing. The required-field check accepts the first and holds the second. Compare the number of held requests on each version of the ingestion pipeline. If valid records suddenly become incomplete only after a parser rollout, inspect changes to that parser before retraining the model.
+
+Use two clocks. The null-rate metric arrives as soon as the features are processed. The label may arrive days later when the case closes. An early alarm can justify a hold, but evaluating a change in prediction quality needs the delayed labels. Likewise, a shift in which channels customers use is a change in inputs and may occur without a change in the relation between inputs and outcomes.
+
+Record the compatible versions of the parser, feature schema, and model in the release record. If you restore a model that expects an old schema while the new parser stays active, the original defect can remain. Replay a complete request and a missing-field case after restoring the compatible versions.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -156,7 +166,8 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Hastie, Tibshirani & Friedman — The Elements of Statistical Learning
+- James et al. — [An Introduction to Statistical Learning](https://www.statlearning.com/)
+- Ioffe and Szegedy — [Batch Normalization](https://arxiv.org/abs/1502.03167)
 - Mitchell — Machine Learning
 
 ## Continue

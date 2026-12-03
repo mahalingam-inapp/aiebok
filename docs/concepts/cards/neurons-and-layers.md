@@ -31,7 +31,7 @@ Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
 
 - [Activations](../../concepts/cards/activations.md)
 - [Backpropagation](../../concepts/cards/backpropagation.md)
-- [Normalization](../../concepts/cards/normalization.md)
+- [Batch Normalization](../../concepts/cards/batch-normalization.md)
 - [Optimizers](../../concepts/cards/optimizers.md)
 
 ## Related chapters

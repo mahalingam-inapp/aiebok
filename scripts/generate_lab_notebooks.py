@@ -4,8 +4,10 @@ from __future__ import annotations
 from base64 import b64encode
 import json
 from pathlib import Path
+import re
 
 from applied_courses import APPLIED_COURSES
+from book_readings import BOOK_READINGS
 from chapter_catalog import get_worked_example
 from chapter_enrichments import check_parts
 from course_catalog import TECHNICAL_COURSES
@@ -34,6 +36,17 @@ REPO_ROOT = "https://github.com/mahalingam-inapp/aiebok"
 def repo_link(label: str, url: str) -> str:
     """Markdown link that opens the repository in a new tab (attr_list + site JS)."""
     return f'[{label}]({url}){{target="_blank" rel="noopener"}}'
+
+
+def figure_cells(course: int | str, lecture: int) -> list[dict]:
+    illustration = figure(course, lecture)
+    if illustration is None:
+        return []
+    filename, caption = illustration
+    image = ROOT / "docs" / "assets" / "illustrations" / filename
+    cell = _md(f"![{caption}](attachment:{filename})\n\n{caption}")
+    cell["attachments"] = {filename: {"image/png": b64encode(image.read_bytes()).decode("ascii")}}
+    return [cell]
 
 
 def write_ipynb(path: Path, cells: list[dict]) -> None:
@@ -83,33 +96,28 @@ def write_course_notebooks() -> None:
                     "\n\n".join((f"**{topic}**", *get_topic_entry(topic)[:2]))
                     for topic in topics
                 )
-                walkthrough = ""
                 if number == 1:
                     concepts = "\n\n".join(
                         f"**{topic}**\n\n{paragraph}"
                         for topic, paragraph in zip(topics, FOUNDATIONS_CONCEPTS[lecture - 1], strict=True)
                     )
-                    walkthrough = f"\n\n{FOUNDATIONS_WALKTHROUGHS[lecture - 1].replace('### ', '##### ', 1)}"
+                    reading = FOUNDATIONS_WALKTHROUGHS[lecture - 1]
+                else:
+                    reading = BOOK_READINGS[number][lecture - 1]
+                walkthrough = reading.replace("### ", "##### ", 1)
                 example = get_worked_example(number, lecture, title, summary, topics, WORKED_SCENARIOS[number - 1])
                 checks = check_parts(number, lecture, topics)
                 questions = "\n".join(f"{index}. {question}" for index, (question, _) in enumerate(checks, 1))
                 answers = "\n".join(f"{index}. {answer}" for index, (_, answer) in enumerate(checks, 1))
-                figure_cell = []
-                if illustration := figure(number, lecture):
-                    filename, caption = illustration
-                    image = ROOT / "docs" / "assets" / "illustrations" / filename
-                    cell = _md(f"![{caption}](attachment:{filename})\n\n{caption}")
-                    cell["attachments"] = {filename: {"image/png": b64encode(image.read_bytes()).decode("ascii")}}
-                    figure_cell.append(cell)
                 cells.extend([
                     _md(
                         f"### Lecture {lecture:02d} · {title}\n\n{summary}\n\n"
                         f"{lecture_case(number, lecture, level=4)}\n\n"
                         f"#### Read the mechanism\n\n{concepts}\n\n"
-                        f"#### Worked example\n\n{example}{walkthrough}\n\n"
+                        f"#### Worked example\n\n{example}\n\n{walkthrough}\n\n"
                         f"**Predict before running.** {principle} Identify the input you would hold fixed and the observation that would change your decision."
                     ),
-                    *figure_cell,
+                    *figure_cells(number, lecture),
                     _code(lab.read_text(encoding="utf-8")),
                     _md(
                         f"#### Interpret and apply\n\n{practice}\n\n"
@@ -168,12 +176,14 @@ def write_practicum_notebooks() -> None:
             cells.append(_md(f"## {section}"))
             for lecture in lectures:
                 number += 1
+                reading = re.sub(r"^### ", "##### ", READINGS[course.slug][number - 1], flags=re.MULTILINE)
                 cells.extend([
                     _md(f"### Lecture {number:02d} · {lecture.title}\n\n"
                         f"{lecture.outcome}\n\n{lecture_case(course.slug, number, level=4)}\n\n"
-                        f"#### How it works\n\n{lecture.explanation}\n\n##{READINGS[course.slug][number - 1]}\n\n"
+                        f"#### How it works\n\n{lecture.explanation}\n\n{reading}\n\n"
                         f"#### Worked example\n\n{lecture.example}\n\n"
                         f"#### Try it\n\n{lecture.practice}"),
+                    *figure_cells(course.slug, number),
                     _code(examples[number - 1]),
                     _md(f"**Compare your result**\n\n{lecture.answer}"),
                 ])

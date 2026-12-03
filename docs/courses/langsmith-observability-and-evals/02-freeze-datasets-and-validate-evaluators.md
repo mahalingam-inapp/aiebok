@@ -39,6 +39,12 @@ A LangSmith dataset contains examples with inputs and optional reference outputs
 
 The reference captures what the owner expects on the case. The evaluator implements the check, so a rubric edit can change a score without any application changes. Keep revisions for both. For a score from a model judge, ask reviewers to label a small set with known disagreements and check consistency before treating the score as release evidence. A deterministic check is easier to explain for a closed set of source IDs.
 
+### Grade the outcome before reading the prose
+
+Use two examples. When an answer is supported, expect answered and the ID of the current source. When evidence is missing, expect abstain and no source. A response can have persuasive text and still report the wrong ID. Record both status and provenance checks so the failed condition stays visible.
+
+Freeze the expected examples and evaluator revision before comparing candidates. If reviewers change what counts as a correct abstention, rerun both versions against the changed contract. A locally printed result demonstrates the evaluation logic before you wire it to a hosted experiment.
+
 ## Worked example
 
 The candidate returns a polished answer with the wrong policy ID. A rubric for readability can pass while the evidence check fails. The dataset keeps both expectations explicit.

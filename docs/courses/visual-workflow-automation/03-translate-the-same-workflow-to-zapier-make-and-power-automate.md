@@ -39,6 +39,12 @@ Use a sandbox record as the trigger. Filter or route using exact values. A Zapie
 
 Translate the same vocabulary of trigger, validation, state, branch, and effect into each tool. A Zapier filter can stop a run, whereas a path can carry a reject disposition to an inspection step. Make route filters must avoid unintended overlaps. In Power Automate, a Compose action can expose the output of either branch without a connector write. Choose one platform to implement and compare it case by case. Record the setup, permissions, and history the operator would need during a failure.
 
+### Map the same case to a visible outcome on each platform
+
+Start an urgent access event in a sandbox. In Zapier, use a Path or an explicit branch that writes to a review fixture. In Make, use a router branch with a matching filter. In Power Automate, use a condition or switch to send a mock review outcome. For n8n, inspect the bundled Code node output.
+
+A run that stops at a filter may leave only a platform run status. If staff need to distinguish rejected, unmatched, and duplicate records, decide where each outcome is recorded. Compare the exact case dispositions across tools before comparing the number of steps.
+
 ## Worked example
 
 Replay the urgent fixture in each design. It reaches review in all four tools even though one uses a router, another uses a path, and the third uses a condition.

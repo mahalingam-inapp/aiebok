@@ -105,6 +105,16 @@ Vector governance covers access control, versioning, retention, and audit for em
 
 **Design question:** What contract must the embedding service expose so product teams treat upgrades as data migrations?
 
+## Worked walkthrough
+
+### Roll out a vector change as a data migration
+
+The tiny evaluation has one English and one French case. Version 1 gets the English case right and misses French. Version 2 does the reverse. Both pool to one correct result in two, so an aggregate score would report a tie. Look first at the required language slices and the examples they contain. One case per slice demonstrates the calculation and cannot establish a reliable migration decision.
+
+With version 2, re-encode the documents and the queries together. Equal vector width says nothing about whether coordinate 42 has the same meaning across versions. Version the encoder, preprocessing, index generation, and filter rules as a unit. During a shadow evaluation, keep the old route serving users while the new route records its outcomes.
+
+Build hard negatives that share words or intent with the relevant passage but give an incorrect scope, revision, or answer. Include them before switching. If a required slice regresses, restore the old query encoder and compatible index together before replaying a known query.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

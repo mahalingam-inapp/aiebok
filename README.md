@@ -23,7 +23,7 @@ To publish, push to a GitHub repository, open **Settings → Pages**, and choose
 - 17 role-based learning paths, 36 courses, and 170 lectures
 - 29 downloadable course workbooks and 5 starter notebooks
 - 20 knowledge-area maps
-- 377 concepts in learning cards, 100 patterns, 25 architecture studios
+- 379 concepts in learning cards, 100 patterns, 25 architecture studios
 - 13 build guides · 26 cloud capability guides
 - 5 runnable starter labs (+ 78 chapter labs in the repo)
 - Content templates and editorial quality system

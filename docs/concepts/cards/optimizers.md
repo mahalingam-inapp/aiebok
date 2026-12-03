@@ -31,8 +31,8 @@ Skip when RAG, better prompts, or routing fix the gap with less regression risk.
 
 - [Activations](../../concepts/cards/activations.md)
 - [Backpropagation](../../concepts/cards/backpropagation.md)
+- [Batch Normalization](../../concepts/cards/batch-normalization.md)
 - [Neurons And Layers](../../concepts/cards/neurons-and-layers.md)
-- [Normalization](../../concepts/cards/normalization.md)
 
 ## Related chapters
 

@@ -43,6 +43,12 @@ Imagine the front desk redirects 60 of 100 routine callers to a useful source. T
 
 Before release, name the denominator, acceptable limit, and person who reviews a breach. Give rejected or uncertain cases an explicit fallback. A stop rule should say what to pause and what continues. The front desk may keep serving the routine directory workload while preparation questions return to staff.
 
+### Decide with both rows of the pilot report
+
+Suppose 60 of 100 directory requests are resolved without a call, and 1 of 10 exception requests gives a wrong next step. The directory resolution rate is 60%. The exception error rate is 10%. A blended 69 of 110 would mix successful redirects with correct exception answers and hide the exception error rate.
+
+Before the pilot, set a directory target and a separate exception requirement. If the approved threshold is at least 50% resolution and zero wrong exception steps in the trial, the directory meets its target and the exception route fails. Assign an owner who can pause the failing route while the front desk continues to handle it manually.
+
 ## Worked example
 
 A routing pilot aims to cut median routing time by 20% while keeping the wrong-team rate at or below the current 5%. Measure on the same ticket categories under both methods.

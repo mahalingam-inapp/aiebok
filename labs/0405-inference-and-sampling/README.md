@@ -2,7 +2,7 @@
 
 ## Objective
 
-Keep logits fixed and print their probabilities at two temperatures. Compare the probabilities rather than comparing a single random draw.
+Keep logits fixed and compare probabilities at temperatures 0.5 and 2.0. Then try equal logits and predict whether temperature will change the probabilities.
 
 ## Prerequisites
 

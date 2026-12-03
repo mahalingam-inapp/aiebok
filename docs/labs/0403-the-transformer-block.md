@@ -2,7 +2,7 @@
 
 ## Objective
 
-Sketch the sequence length and feature dimensions before and after splitting into heads. Repeat the shape calculation for width 12 and three heads.
+Trace the input, per-head scores, and both residual shapes. Repeat with width 12 and three heads, then confirm that changing the last token still leaves earlier outputs unchanged.
 
 ## Prerequisites
 

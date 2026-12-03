@@ -43,6 +43,12 @@ Suppose a caller waits six minutes to ask for opening hours. The staff answer ta
 
 Turn an observation into a narrow decision. State the audience, workflow step, measured baseline, and change you can verify. Ask which other paths users take when the new feature fails. A pilot focused on a real bottleneck is easier to stop, improve, or expand than one that promises to automate the entire service.
 
+### Calculate the part of the delay you can remove
+
+The six-minute wait and 20-second answer add up to 380 seconds. A perfect shortcut that compresses only the staff answer cannot save more than 20 seconds on that path. A correct, findable schedule could avoid the wait altogether. Measure whether users actually find and trust the current page before building a more elaborate interface.
+
+Write the first pilot around completing the opening-hours lookup. The audience is callers who can also use the site. The outcome is finding the correct time for the chosen branch. Compare time to the correct answer, the number of people who still call, and whether the page was accurate during a holiday closure.
+
 ## Worked example
 
 Instead of proposing an AI help desk, target the time to route incoming requests to the correct team. Measure routing time and how often requests are reassigned.

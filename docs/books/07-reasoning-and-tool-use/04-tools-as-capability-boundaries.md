@@ -105,6 +105,16 @@ Permissions bind tools and data access to authenticated identities and roles. Mo
 
 **Design question:** Where exactly does probabilistic intent cross into deterministic execution?
 
+## Worked walkthrough
+
+### Treat a model's tool request as a proposal
+
+A search tool requires a nonempty string. A blank string and a list both fail the input contract. A well-formed string can still request a record outside the caller's scope. The service checks trusted authorization and returns an allowed result or a controlled denial. These checks should work without a model in the loop.
+
+A timeout introduces a different ambiguity. For a read-only search, a bounded retry may be acceptable if the total deadline permits it. For a write, an expired timer does not establish that the destination did nothing. Confirm the previous effect or replay under a stable idempotency key before attempting it again.
+
+Record a test for each outcome: valid and permitted, malformed, well-formed and denied, and timeout. A tool's result should distinguish them so the caller can react appropriately. Repeatedly trying a denied action is neither useful recovery nor evidence of a transient failure.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

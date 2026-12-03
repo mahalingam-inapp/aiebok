@@ -39,6 +39,12 @@ Use a fixed set of representative cases with outcomes that an owner can verify. 
 
 Store model, prompt, data and evaluation revisions in the release record. An approver may accept a precise experiment today. If a fallback or dataset changes tomorrow, decide whether the same evidence still applies. A shadow run can expose real traffic patterns while leaving the existing workflow in charge. Treat the shadow plan itself as an approved data use and verify that the stable route continues to work.
 
+### Hold the release after one critical case fails
+
+A release has 11 routine passes and one failed critical case. Its overall rate is about 92%, above the illustrative 90% gate. The critical requirement still holds the release. Removing the failed row leaves no tested critical case and also results in a hold. Record those two reasons distinctly in the review evidence.
+
+If all cases pass, approval still has to name the candidate. An approval for r1 cannot release r2 in the fixture. The reviewer should be able to find the critical case, the result, the candidate revision, and the next owner without referring to a separate conversation.
+
 ## Worked example
 
 A new configuration improves eleven out of twelve cases but fails a cross-team source check. The reviewer holds release and retains the previous version, even if overall quality improves.

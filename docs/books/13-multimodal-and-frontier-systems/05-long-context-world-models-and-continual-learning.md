@@ -105,6 +105,16 @@ Test-time adaptation updates model behavior during inference from recent inputsâ
 
 **Design question:** Which failure mode proves long context did not solve retrieval?
 
+## Worked walkthrough
+
+### Compare long context, retrieval, and durable state on one request
+
+Suppose a policy assistant needs to resume a decision after a restart. Long context is a large working input. Retrieval selects evidence from a changing collection. Durable state records what was already decided and which effects occurred. A design can use all three, but each solves a different information problem.
+
+The fixture lists sample quality and cost estimates for these choices. A meaningful comparison should use the same authorized source revisions, prompts, workload, and outcome test. A model that accepts a large context may still have trouble using a critical detail buried in the middle. Test evidence at several locations in the input.
+
+A world model predicts how a state changes, possibly in response to actions. Continual learning updates model behavior over time and must be checked for regressions on old tasks. A restart problem can often be solved by persisting inspectable state without changing model weights. Start with the experiment that distinguishes the real requirement.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

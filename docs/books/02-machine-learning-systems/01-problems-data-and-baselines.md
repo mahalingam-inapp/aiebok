@@ -93,32 +93,43 @@ Baselines are simple reference methods—majority class, linear model, keyword r
 
 ## Worked example
 
-**Situation:** A lender needs a prediction service whose errors can be explained across customer groups. Product asks for "approve/deny" but data only has past committee decisions.
+**Situation:** The repair coordinator needs a baseline for routing new tickets under fixed intake conditions.
 
-**Baseline:** Predict majority class (approve) for every application—high accuracy, useless for risk.
+**Baseline:** Use the most frequent label among older, labeled requests and choose that route for every new ticket.
 
-**Application:** Frame unit of prediction (application at submission time), label (committee decision within 30 days), forbid future payment behavior as features, split by application date and customer entity, and ship a frequency baseline before any complex model.
+**Application:** The training fixture contains three routine and two urgent labels. The majority route is routine. Among six later tickets, four are routine, so the baseline scores four out of six.
 
-**Test cases:** (1) Normal: complete application with stable income fields. (2) Boundary: application submitted at midnight UTC boundary. (3) Adversarial: duplicate applications with synchronized IDs leaking target via entity overlap in train and test.
+**Test cases:** Evaluate a new incident, a duplicate tied to an earlier incident, and an example whose closing team is known only afterward.
 
-**Measurement:** AUC vs baseline, slice metrics by region, and leakage audit checklist pass/fail.
+**Measurement:** Report accuracy alongside urgent-case recall. The baseline catches zero of the two urgent cases.
 
-**Design question:** Which feature would you ban first after a leakage review, and how would slice metrics expose it?
+**Design question:** How would grouping copies of the same repair incident change how you make the split?
+
+## Worked walkthrough
+
+### Predict from an intake snapshot
+
+A repair coordinator wants to route each new request to the routine or urgent queue. One row represents one request at intake. The label is the priority a dispatcher confirms after checking the details. The channel and the initial description are available immediately. The closing team, final cost, and later corrections arrive after the decision and belong in the outcome record.
+
+Suppose four of six requests in a small validation set are routine. Always predicting routine scores 4/6, about 67%. Treat that as a check on arithmetic, not a deployment target. To compare a model fairly, fit the majority rule on the training data and evaluate both approaches on the same later requests. A model with similar overall accuracy might still help if it catches urgent cases the baseline invariably misses.
+
+Split by the time and entity that match deployment. If an initial tenant call and a mobile follow-up describe the same leak, put both on the same side of the split. Before fitting, inspect the earliest timestamp for every candidate feature. Leakage can make scores look excellent while the deployed service receives an empty column at the moment of prediction.
 
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
 
 ```python
-apps = [
-    {"id": 1, "income": 80000, "decision": 1},
-    {"id": 2, "income": 40000, "decision": 0},
-    {"id": 3, "income": 120000, "decision": 1},
-]
-baseline_rate = sum(a["decision"] for a in apps) / len(apps)
-pred = 1 if baseline_rate >= 0.5 else 0
-acc = sum(pred == a["decision"] for a in apps) / len(apps)
-print({"majority_pred": pred, "accuracy": round(acc, 3)})
+from collections import Counter
+
+# Separate earlier, labeled requests from the later evaluation cases.
+training = ["routine", "urgent", "routine", "routine", "urgent"]
+evaluation = ["urgent", "routine", "routine", "urgent", "routine", "routine"]
+majority = Counter(training).most_common(1)[0][0]
+correct = sum(label == majority for label in evaluation)
+assert majority == "routine" and correct == 4
+print(f"Predict {majority} for every case: {correct}/{len(evaluation)} correct.")
+print("Urgent cases caught:", sum(label == "urgent" and majority == "urgent" for label in evaluation))
 ```
 
 ## Engineering practice
@@ -149,7 +160,8 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Hastie, Tibshirani & Friedman — The Elements of Statistical Learning
+- James et al. — [An Introduction to Statistical Learning](https://www.statlearning.com/)
+- Ioffe and Szegedy — [Batch Normalization](https://arxiv.org/abs/1502.03167)
 - Mitchell — Machine Learning
 
 ## Continue

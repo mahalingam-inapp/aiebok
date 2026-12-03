@@ -105,6 +105,16 @@ Resilience designs for partial failure—retries, circuit breakers, multi-region
 
 **Design question:** What requirement forces self-host despite higher ops burden?
 
+## Worked walkthrough
+
+### Decide which deployment routes are eligible
+
+A hosted model meets the normal workload, but a restricted request cannot use its approved region. Filter routes for data and authorization requirements before price or speed. A cheap fallback in a different region remains ineligible. If no approved route is available, offer a manual path or controlled failure.
+
+A container lets a team control code and dependencies. Autoscaling also needs useful load and readiness signals. Compare a steady workload and a burst, then record the effect of cold starts and unavailable replicas. Keep a stable error result so clients can distinguish a temporary wait from a policy restriction.
+
+Version the route table and the model configuration together. Simulate a primary outage and verify that the fallback meets the minimum contract. Restore the former revision and replay a known request through the deployed entry point, rather than testing an internal function alone.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

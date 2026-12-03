@@ -105,6 +105,16 @@ Distillation trains smaller student models to mimic larger teachers, trading cap
 
 **Design question:** How much general capability regression is acceptable for a 5-point slice gain?
 
+## Worked walkthrough
+
+### Choose a training signal that matches the available evidence
+
+For the same request, a high-quality reference answer can supervise a model directly. A preferred and rejected answer form a different signal. The pair states a relative judgment, which is useful when multiple outputs can be valid but one better follows a requirement. Record why the preferred response wins and use the same input for both alternatives.
+
+A LoRA adapter learns a low-rank weight update while the base weights remain frozen. QLoRA also uses a quantized base during training to reduce memory. These techniques affect what is stored and trained. They do not determine whether the source data gives the right signal. Compare the configured base, prompt baseline, and adaptation on the same held-out inputs.
+
+The lecture's method scores are illustrative. A practitioner should measure task quality, a capability outside the adaptation target, and deployment constraints. If the candidate is better only on examples very close to training, collect fresh evaluation cases before choosing it.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -105,6 +105,16 @@ The KV cache stores key and value tensors for prior tokens during autoregressive
 
 **Design question:** At what concurrency does queueing dominate over compute?
 
+## Worked walkthrough
+
+### Measure serving under an offered workload
+
+A toy batching formula reports a higher throughput for eight requests than for one. A user still waits while the batch forms and while earlier operations occupy the device. Measure total successful tasks per second, per-request queue time, time to first token, and time to completion at the same offered load.
+
+Model weights use memory whether or not a particular request is running. The key–value cache grows with in-flight sequence lengths during decoding. An unrelated second prompt prevents sharing its prefix with the first, but both requests can still cache their own earlier keys and values. Weight quantization can reduce one part of memory use while leaving cache or other buffers as the bottleneck.
+
+Record model format, device, request sizes, and concurrency before comparing runtimes. Check the short-request and long-request tails separately. If overload causes dropped requests, report them in the denominator rather than calculating latency only for the requests that finished.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -105,6 +105,16 @@ Freshness policies define acceptable document age, re-ingest cadence, and TTL fo
 
 **Design question:** What failure cannot be fixed by adding another retrieval hop?
 
+## Worked walkthrough
+
+### Route a question that needs two pieces of evidence
+
+PTO cap can be resolved from one current passage. PTO carryover for employees above a tenure threshold may require both a tenure definition and a carryover policy. Figure out which evidence pieces are required before choosing a retrieval path. A longer list from single-hop search can still contain several copies of the same incomplete answer.
+
+An adaptive system may use a cheaper first pass and escalate when it recognizes a missing dependency. In the fixture, the costs are one and four arbitrary units. To evaluate routing, compare verified support and cost on both the simple and multi-source cases. Verify that a heuristic escalation rule actually catches paraphrases of the harder question.
+
+Graph edges can record useful relationships, such as which rule applies in a region. Each hop still needs permission and a current source. An expired edge could make the path look complete while applying yesterday's restriction. If necessary evidence is missing, stop the answer and hand off rather than traversing unrelated sources.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -147,8 +157,9 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Lewis et al. — Retrieval-Augmented Generation
-- Karpukhin et al. — Dense Passage Retrieval
+- Lewis et al. — [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- Karpukhin et al. — [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)
+- Cormack, Clarke, and Büttcher — [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114)
 
 ## Continue
 

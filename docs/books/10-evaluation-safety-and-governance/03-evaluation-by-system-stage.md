@@ -105,6 +105,16 @@ End-to-end evals measure full pipeline outcomes on realistic inputs including la
 
 **Design question:** Which component eval would you run first given wrong citations but right topic?
 
+## Worked walkthrough
+
+### Find the first stage that lost the correct result
+
+In the first fixture, the expected authorized passage never reaches the response stage. Check whether it was indexed and then whether retrieval ranked it. In the second, retrieval succeeds but the answer does not match the passage. The first false stage is now grounding. In the third, the claim matches but its output shape fails validation.
+
+Record these stages per request. A low average retrieval score cannot explain a wrong number in a particular case where the right passage was present. Conversely, a correct answer guessed from model memory does not establish that retrieval worked. Keep stage labels independent of the final aggregate.
+
+An end-to-end evaluation checks that inputs and outputs fit together as a user experiences them. A component test helps locate a fix. When a particular cohort regresses, inspect its traces for the first point where the expected record differs, then replay the whole journey after changing that component.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

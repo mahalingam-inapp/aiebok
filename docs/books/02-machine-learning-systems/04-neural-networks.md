@@ -75,13 +75,13 @@ Backpropagation applies the chain rule to compute gradients through layered comp
 
 **Evidence of understanding:** Verify gradients with finite differences on a tiny network for one batch.
 
-### Normalization
+### Batch Normalization
 
-Text normalization lowercases, strips diacritics, standardizes whitespace, and canonicalizes equivalents before indexing or tokenization. Over-normalization destroys discriminative identifiers. See the [Normalization concept card](../../concepts/cards/normalization.md).
+Batch normalization standardizes each feature channel using statistics estimated from the training batch, then applies learned scale and offset. At inference, the usual implementation uses stored running statistics. See the [Batch Normalization concept card](../../concepts/cards/batch-normalization.md).
 
-**Example:** Collapsing hyphens in SKUs merges distinct product codes; preserving case matters for camelCase APIs.
+**Example:** In a layer with two channels, compute a separate mean and variance for each channel across the training examples. The two channels need not have similar distributions.
 
-**Evidence of understanding:** Compare retrieval recall with and without aggressive normalization on identifier-heavy queries.
+**Evidence of understanding:** Hold the input fixed and check that inference does not depend on which other examples are in its batch.
 
 ### Optimizers
 
@@ -104,6 +104,16 @@ Optimizers like Adam, AdamW, and SGD with momentum adapt update rules beyond van
 **Measurement:** Val AUC vs epoch, gradient norm percentiles, and latency per inference at batch 1.
 
 **Design question:** At what point does adding layers stop improving the deny-recall slice?
+
+## Worked walkthrough
+
+### Trace the error backward through one hidden unit
+
+In the fixture, the input is 1.5. The first weight is 0.8 and the bias is −0.2, giving a preactivation of 1.0. ReLU leaves it at 1.0. The output weight 1.2 and bias 0.1 produce 1.3 against target 1.0. With squared loss the slope at the output is 2 × (1.3 − 1.0) = 0.6.
+
+For the output weight, multiply that slope by the hidden value, also 1.0, giving 0.6. For the first weight, pass the slope through the output weight, the ReLU derivative, and the input. The result is 0.6 × 1.2 × 1 × 1.5 = 1.08. If the hidden preactivation were negative, the ReLU derivative there would be zero and this path would contribute no gradient.
+
+Batch normalization is an additional operation, absent from this tiny fixture. A conventional batch-normalized network uses batch statistics during training and running estimates during inference. It would be a separate change to the experiment. To isolate its effect, compare loss curves on the same split and rerun both systems under the inference settings they will use.
 
 ## Follow the code
 
@@ -148,7 +158,8 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Hastie, Tibshirani & Friedman — The Elements of Statistical Learning
+- James et al. — [An Introduction to Statistical Learning](https://www.statlearning.com/)
+- Ioffe and Szegedy — [Batch Normalization](https://arxiv.org/abs/1502.03167)
 - Mitchell — Machine Learning
 
 ## Continue

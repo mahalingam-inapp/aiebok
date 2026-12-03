@@ -97,7 +97,8 @@ An employee can get the current travel answer but cannot see payroll text. Unkno
 
 ## Anchor readings
 
-- Lewis et al. — Retrieval-Augmented Generation
-- Karpukhin et al. — Dense Passage Retrieval
+- Lewis et al. — [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- Karpukhin et al. — [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)
+- Cormack, Clarke, and Büttcher — [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114)
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

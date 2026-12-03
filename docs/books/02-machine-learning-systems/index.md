@@ -95,7 +95,8 @@ The held-out points never enter fitting. Report the error of both predictors on 
 
 ## Anchor readings
 
-- Hastie, Tibshirani & Friedman — The Elements of Statistical Learning
+- James et al. — [An Introduction to Statistical Learning](https://www.statlearning.com/)
+- Ioffe and Szegedy — [Batch Normalization](https://arxiv.org/abs/1502.03167)
 - Mitchell — Machine Learning
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

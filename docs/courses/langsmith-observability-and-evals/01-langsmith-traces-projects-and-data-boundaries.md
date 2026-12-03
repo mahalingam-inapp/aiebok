@@ -39,6 +39,12 @@ In LangSmith, a trace is a tree of runs for one operation, with nested runs for 
 
 Use the parent run to align nested operations with the request outcome. Status, version and duration often explain where a problem occurred without recording payloads. Allowlist values and fields before export; a safe-looking metadata field can otherwise carry a full prompt or an exception with query text. Set environment-specific access and retention. Compare with pinned OpenTelemetry GenAI conventions if your organization needs portable spans. Inspect how your exporter handles each field before assuming equivalent semantics.
 
+### Read a trace from the parent into its stages
+
+The example records parent run r1 for answer_policy, then children r2 for retrieval and r3 for validation. Parent IDs let a reviewer find the children for that request. The recorded durations are 90 ms for the parent, 33 ms for retrieval, and 4 ms for validation. The children are a partial breakdown and need not sum to the parent time.
+
+Inspect the exported fields rather than assuming instrumentation omits content. The local records contain identifiers, stage, release, elapsed time, and an outcome label. A real tracing project also needs scoped read access and rules for when traces expire.
+
 ## Worked example
 
 A ticket with a stale citation came from the latest prompt version. Its retrieval run contains the old source revision, while the validator did its job. This points to the evidence service and gives the operator a narrower investigation than timing the request as one block.

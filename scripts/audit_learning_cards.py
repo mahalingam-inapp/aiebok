@@ -158,6 +158,8 @@ def audit(site, flat=False):
         required = {"outcome", "case", "mechanism", "example", "practice"}
         core = uri.parts[0] == "books"
         required |= {"concept", "evaluation", "check", "failure"} if core else {"explanation", "reading"}
+        if "Worked walkthrough" in sections:
+            required.add("reading")
         if "Follow the code" in sections:
             required.add("code")
         if "### Follow the example" in sections.get("Worked example", ""):
@@ -186,6 +188,10 @@ def audit(site, flat=False):
                 errors.append(f"{uri}: card code does not match the lecture")
 
         if core:
+            if walkthrough := sections.get("Worked walkthrough"):
+                title, _, body = walkthrough.strip().partition("\n\n")
+                expect("reading", title.removeprefix("### "))
+                expect("reading", body.split("\n\n", 1)[0])
             fields = dict(re.findall(r"^\*\*([^\n]+?):\*\* (.+)$", sections["Worked example"], re.MULTILINE))
             for key in ("Situation", "Baseline", "Application"):
                 expect("example", fields[key])

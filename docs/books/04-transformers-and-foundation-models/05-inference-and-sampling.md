@@ -93,46 +93,60 @@ Batching groups requests to amortize GPU kernel overhead, improving throughput a
 
 ## Worked example
 
-**Situation:** A team must explain why decoding settings change model output and latency when serving incident summaries from a local model.
+**Situation:** The next-token logits are fixed at 2.0, 1.0, 0.5, and 0.1.
 
-**Baseline:** Greedy decoding (argmax) only—deterministic but often repetitive.
+**Baseline:** Use the largest logit as a deterministic choice.
 
-**Application:** Build sampling playground: logits → temperature-scaled softmax → top-k and top-p filters; simulate KV cache hit on repeated prefix tokens; compare tokens/sec with and without cache.
+**Application:** Compare softmax probabilities at temperatures 0.5 and 2.0. The colder distribution allocates more probability to the first token.
 
-**Test cases:** (1) Normal: temperature=0.7, top_p=0.9. (2) Boundary: temperature→0 approaches greedy. (3) Adversarial: top_k=1 still stochastic if temperature high.
+**Test cases:** Use a unique largest logit and a second example with equal logits. Reject a temperature of zero rather than dividing by it.
 
-**Measurement:** Output diversity (distinct n-grams), latency per token, cache memory vs prefix length.
+**Measurement:** Compare full distributions before sampling. For equal logits, both temperatures produce the same uniform distribution.
 
-**Design question:** When does KV caching stop helping because the prefix changes every request?
+**Design question:** Why can a single observed token be the same at both temperatures even when the distributions differ?
+
+## Worked walkthrough
+
+### Explain one generation step before optimizing it
+
+Take one vector of next-token logits. Softmax converts them into probabilities, and dividing by a positive temperature changes how concentrated those probabilities are. Compare them at 0.5 and 2.0 without drawing a token. The leading token should have higher probability at the colder setting because its lead over the runner-up is amplified.
+
+Autoregressive decoding samples or selects a token, appends it, and performs the next prediction. Prefill processes the starting prompt. At later steps the key–value cache preserves earlier K and V tensors in the same sequence, so the model need not recompute those tensors for the full prefix. The current query still attends to permitted earlier positions, so the context continues to affect work and memory.
+
+When evaluating serving changes, measure time to first token, time between tokens, and time to completion separately. Batching can raise throughput while some requests wait longer. Keep prompts and output lengths fixed across comparisons, and evaluate task correctness as well as decoding speed.
 
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
 
 ```python
-import random
+from math import exp, isfinite
+from random import Random
+
+def probabilities(logits, temperature):
+    if temperature <= 0 or not isfinite(temperature):
+        raise ValueError("temperature must be finite and positive")
+    largest = max(logits)
+    weights = [exp((value - largest) / temperature) for value in logits]
+    total = sum(weights)
+    return [weight / total for weight in weights]
+
 logits = [2.0, 1.0, 0.5, 0.1]
-def sample_temp(logits, temp=1.0):
-    scaled = [l/temp for l in logits]
-    m = max(scaled)
-    ex = [math.exp(l-m) for l in scaled]
-    s = sum(ex)
-    probs = [e/s for e in ex]
-    r = random.random()
-    c = 0
-    for i, p in enumerate(probs):
-        c += p
-        if r <= c:
-            return i, probs
-    return len(probs)-1, probs
-import math
-idx, probs = sample_temp(logits, temp=0.8)
-print({"sampled_index": idx, "probs": [round(p, 3) for p in probs]})
+cold = probabilities(logits, 0.5)
+warm = probabilities(logits, 2.0)
+assert cold[0] > warm[0]
+assert abs(sum(warm) - 1) < 1e-12
+assert probabilities([1.0, 1.0], 0.5) == probabilities([1.0, 1.0], 2.0)
+print("Cold:", [round(p, 3) for p in cold])
+print("Warm:", [round(p, 3) for p in warm])
+print("One reproducible warm draw:", Random(7).choices(range(len(logits)), weights=warm)[0])
 ```
+
+**Read the result.** Temperature changes probabilities before drawing a token. Equal logits remain equal after applying any positive temperature.
 
 ## Engineering practice
 
-Keep logits fixed and print their probabilities at two temperatures. Compare the probabilities rather than comparing a single random draw.
+Keep logits fixed and compare probabilities at temperatures 0.5 and 2.0. Then try equal logits and predict whether temperature will change the probabilities.
 
 Use the cases in the worked example to check your result. If you write code, add the new case beside the supplied assertions and keep the original case passing. The [course notebook](../../assets/notebooks/04-transformers-and-foundation-models.ipynb){ download } includes the demonstration and workshop. See [notebook setup](../../labs/notebooks/index.md) if you are new to Jupyter.
 
@@ -158,9 +172,11 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Vaswani et al. — Attention Is All You Need
-- Devlin et al. — BERT
-- Brown et al. — Language Models are Few-Shot Learners
+- Vaswani et al. — [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- Ba, Kiros, and Hinton — [Layer Normalization](https://arxiv.org/abs/1607.06450)
+- Xiong et al. — [On Layer Normalization in the Transformer Architecture](https://proceedings.mlr.press/v119/xiong20b.html)
+- Devlin et al. — [BERT](https://arxiv.org/abs/1810.04805)
+- Brown et al. — [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 
 ## Continue
 

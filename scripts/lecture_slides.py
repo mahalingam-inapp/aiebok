@@ -16,6 +16,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from applied_courses import APPLIED_COURSES
+from book_readings import BOOK_READINGS
 from catalog_helpers import title_from_slug
 from concept_card_enrichments import MODEL_POLICY_NOTES, TOPIC_CATEGORY, card_enrichment
 from chapter_catalog import get_chapter_hook, get_worked_example
@@ -86,11 +87,11 @@ def code_card(code, note):
     return Slide("Code experiment", note, role="code", back_section="follow-the-code", code=code)
 
 
-def reading_cards(reading):
+def reading_cards(reading, section="how-it-works"):
     for title, body in re.findall(r"^### ([^\n]+)\n([\s\S]*?)(?=^### |\Z)", reading, re.MULTILINE):
         first_paragraph = re.split(r"\n\s*\n", body.strip(), maxsplit=1)[0]
         if first_paragraph:
-            yield Slide(title, " ".join(first_paragraph.split()), role="reading", back_section="how-it-works")
+            yield Slide(title, " ".join(first_paragraph.split()), role="reading", back_section=section)
 
 
 def build_decks():
@@ -101,6 +102,7 @@ def build_decks():
             example = get_worked_example(book_no, number, title, summary, topics, WORKED_SCENARIOS[book_no - 1])
             fields = dict(re.findall(r"^\*\*([^\n]+?):\*\* (.+)$", example, re.MULTILINE))
             questions, answers = zip(*check_parts(book_no, number, topics), strict=True)
+            walkthrough = BOOK_READINGS[book_no][number - 1] if book_no > 1 else ""
             yield Deck(f"books/{directory}/{chapter_filename(number, title)}", book["title"], (
                 Slide(title, principle),
                 Slide("What you’ll learn", summary, role="outcome", back_section="why-this-chapter-exists"),
@@ -111,6 +113,7 @@ def build_decks():
                     ("Baseline", fields["Baseline"]), ("Application", fields["Application"]),
                 ), role="example", back_section="worked-example"),
                 *figure_card(book_no, number, "worked-example"),
+                *reading_cards(walkthrough, "worked-walkthrough"),
                 Slide("How to evaluate it", terms=(
                     ("Test cases", fields["Test cases"]), ("Measurement", fields["Measurement"]),
                 ), role="evaluation", back_section="worked-example"),

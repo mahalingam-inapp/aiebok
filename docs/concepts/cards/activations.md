@@ -30,8 +30,8 @@ Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
 ## Related concepts
 
 - [Backpropagation](../../concepts/cards/backpropagation.md)
+- [Batch Normalization](../../concepts/cards/batch-normalization.md)
 - [Neurons And Layers](../../concepts/cards/neurons-and-layers.md)
-- [Normalization](../../concepts/cards/normalization.md)
 - [Optimizers](../../concepts/cards/optimizers.md)
 
 ## Related chapters

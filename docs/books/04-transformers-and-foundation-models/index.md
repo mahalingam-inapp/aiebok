@@ -95,8 +95,10 @@ Show 6.5 before masking and 2 after masking the second value. The colder distrib
 
 ## Anchor readings
 
-- Vaswani et al. — Attention Is All You Need
-- Devlin et al. — BERT
-- Brown et al. — Language Models are Few-Shot Learners
+- Vaswani et al. — [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- Ba, Kiros, and Hinton — [Layer Normalization](https://arxiv.org/abs/1607.06450)
+- Xiong et al. — [On Layer Normalization in the Transformer Architecture](https://proceedings.mlr.press/v119/xiong20b.html)
+- Devlin et al. — [BERT](https://arxiv.org/abs/1810.04805)
+- Brown et al. — [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 
 [All courses](../../courses/index.md) · [Learning paths](../../getting-started/learning-paths/index.md)

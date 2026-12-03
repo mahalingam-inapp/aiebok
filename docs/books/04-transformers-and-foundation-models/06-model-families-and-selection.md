@@ -105,6 +105,16 @@ Model routing directs requests to appropriate models by task, risk, cost, or lat
 
 **Design question:** Which requirement would force a dedicated reranker instead of a larger generative model?
 
+## Worked walkthrough
+
+### Choose a model for a job with a failure condition
+
+A support team needs three tasks: locate a policy paragraph, summarize a permitted source, and review a disputed expense. An embedding encoder can help with lookup. A small instruction model may be sufficient for the summary. The dispute still needs a decision rule, evidence, and a reviewer with authority. More reasoning tokens do not supply evidence or permission by themselves.
+
+The routing example uses declared cost and risk. Treat those as inputs and test the quality claims separately. Freeze a request set with routine answers, unsupported questions, and at least one restricted record. Record verified successes, critical failures, cost, and tail latency on the same set. If a route fails a required data constraint or a critical case, it is ineligible even if it is cheaper.
+
+Open weights can help with deployment control. They still require checking license, hardware, version pinning, and operational support. Set a fallback for each eligible route and replay a case where the preferred model is unavailable. The output of model selection is an operating decision with evidence, not a universal ranking.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -148,9 +158,11 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Vaswani et al. — Attention Is All You Need
-- Devlin et al. — BERT
-- Brown et al. — Language Models are Few-Shot Learners
+- Vaswani et al. — [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- Ba, Kiros, and Hinton — [Layer Normalization](https://arxiv.org/abs/1607.06450)
+- Xiong et al. — [On Layer Normalization in the Transformer Architecture](https://proceedings.mlr.press/v119/xiong20b.html)
+- Devlin et al. — [BERT](https://arxiv.org/abs/1810.04805)
+- Brown et al. — [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 
 ## Continue
 

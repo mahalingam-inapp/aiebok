@@ -74,3 +74,19 @@ The catalog-wide scan covered the published Markdown pages, including practice, 
 For a representative check, try the group B threshold exercise before revealing its answers. The overall confusion matrix must include every group B outcome. The exercise asks what happens to precision and recall when specific counts move, because the fixture has counts and no individual prediction scores. [Evaluation lecture](../books/02-machine-learning-systems/05-evaluation-and-error-analysis.md) · [Machine Learning Systems project](../books/02-machine-learning-systems/index.md#course-project)
 
 The structural scan reached the whole published catalog. It was not a line-by-line editorial rewrite of the library or a test with learners. Many lectures still use ordered text outlines, and the library still includes concise reference entries.
+
+## Textbook edition review · 3 December 2026
+
+The technical books had assessment prompts and short code examples, but many chapters jumped from definitions to a design brief. The reader had to infer the intermediate reasoning. In several places the demonstration exercised only a small part of what the surrounding prose claimed. The transformer-block chapter also reused the glossary definition for text normalization, a different operation.
+
+The six Foundations chapters already have full walkthroughs. The other 72 technical chapters now each add a worked reading that follows a case through its mechanism, gives an observation or calculation the reader can check, and explains where the example stops supporting a conclusion. The same readings appear in the course notebooks. The learning cards use excerpts and return to the walkthrough for the derivation and limits.
+
+| Test the material with | What to check |
+|---|---|
+| [Problems, Data, and Baselines](../books/02-machine-learning-systems/01-problems-data-and-baselines.md) | Fit the majority rule on earlier tickets, score it on six later tickets, and explain why four correct routes still leave both urgent requests missed. |
+| [The Transformer Block](../books/04-transformers-and-foundation-models/03-the-transformer-block.md) | Follow both residual additions in the diagram and verify that changing the last token leaves all earlier outputs unchanged. The implementation uses fixed weights to isolate that behavior. |
+| [Ranking and Context Selection](../books/06-knowledge-and-retrieval-systems/04-ranking-and-context-selection.md) | Compute both reciprocal-rank contributions to candidate B and distinguish fusion from reranking and evidence verification. |
+| [AI Product Decisions](../courses/ai-product-decisions/index.md) | Use one front-desk pilot to connect the bottleneck, mechanism, benefit, guardrail, and next decision. |
+| [Decision Models and Policies](../courses/decision-models-and-policies/index.md) | Calculate the costs of acting, waiting, and review. Work through a capacity-constrained assignment, an off-policy estimate, and a two-period plan. |
+
+The revision also expands the six applied or no-code courses with the shortest readings. Learners can now recompute an enterprise pilot's cost, trace a fixed release revision through coding and evaluation, derive sparse serving costs, compare inference policies, and replay the same intake cases across workflow tools. In total, 32 applied or no-code lectures received new worked material. The other courses retain their existing readings. The reference library and learner outcomes require separate review.

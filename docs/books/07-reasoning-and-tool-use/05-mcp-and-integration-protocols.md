@@ -105,6 +105,16 @@ Authentication verifies identity of users, clients, and services before access t
 
 **Design question:** What does MCP standardize—and what must your org still decide?
 
+## Worked walkthrough
+
+### Trace discovery, invocation, and permission separately
+
+A client connects to a local agenda service and asks what tools it provides. Discovery describes a read-only lookup with a meeting ID. The client can use that schema to form a request. It has acquired a description, so it still needs an authenticated identity and authorization to read the actual meeting.
+
+MCP supplies interaction conventions for capabilities, messages, and transports. An application still defines which server it trusts, which data it sends, and which actions a user can authorize. A process connected by standard streams and a service connected over HTTP can expose the same tool description. Their authentication and deployment boundaries are different.
+
+Replay an allowed meeting, an allowed-looking meeting from another team, and an invalid ID type. Note whether each request stops at validation, authorization, or the operation itself. Keep exposed discovery metadata and audit records within the intended data boundary.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -39,6 +39,12 @@ In LangSmith, an experiment records the result of running a target and evaluator
 
 Use the same cases, evaluator, and decision rule for both candidates. Record the target configuration separately from the human-readable experiment name. In CI, a failed critical fixture or missing critical coverage can block promotion even if the overall pass rate is unchanged. Preserve both experiment records so the person approving a release can see exactly which cases improved and which regressed.
 
+### Read the failed critical row in an experiment
+
+The candidate passes current and unknown. It fails restricted, which expects abstention without a source. The report says two of three cases passed and marks the release ineligible. Check the row's two failed fields before changing the prompt or retrieval. Earlier trace evidence can show whether the restricted passage entered the context.
+
+Evaluate the baseline and candidate on the same fixed dataset and head revisions. Then remove the critical example and check the gate again. That result represents missing coverage, which also blocks promotion in this exercise. It is a different investigation from a confirmed failure.
+
 ## Worked example
 
 Two experiments each pass two of three cases. The candidate fails the restricted-source example. A gate requiring every critical case rejects it while the aggregate difference stays zero.

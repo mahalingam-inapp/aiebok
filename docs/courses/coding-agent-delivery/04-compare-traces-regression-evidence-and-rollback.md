@@ -39,6 +39,12 @@ Compare the same frozen cases across candidate implementations. Keep request-lev
 
 A release record needs the same IDs and expected dispositions as the original contract. A summary that says five runs succeeded is weaker than the five actual outputs. Ask who approved the specific revision and what they ran. Keep a previous definition or commit and a manual route the next operator can reach. The notebook uses exact comparisons to show why dropping one result or accepting a second draft must block release.
 
+### Write the handoff at the first changed disposition
+
+The fixture expects draft, review, reject, draft, and duplicate in order. If the fifth outcome becomes draft, both an expected duplicate is missing and an extra draft was allowed. That record blocks the revision even if the first four outcomes are correct.
+
+Capture the expected and actual outcome, the input identifier, the reviewed revision, and the next owner. The local test can report an eligible revision, while a real release also needs an approved environment, connectors, and rollback owner. Re-run the accepted cases against the actual revision selected for release.
+
 ## Worked example
 
 The candidate matches all four outcomes. A deliberately wrong implementation leaks a duplicate into the draft queue and fails the critical release check.

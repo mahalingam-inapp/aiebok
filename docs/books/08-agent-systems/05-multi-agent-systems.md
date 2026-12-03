@@ -105,6 +105,16 @@ Role isolation restricts each agent to tools and data matching its role, limitin
 
 **Design question:** When do parallel tools inside one agent suffice instead of multiple agents?
 
+## Worked walkthrough
+
+### Resolve conflicting evidence before merging results
+
+Two workers report 240 and 300 for the same leave-v2 cap. Averaging yields 270, which neither worker found. Store each extracted claim with its field, source revision, and evidence location. Keep the conflicting results visible and ask for the controlling source or human review before applying any effect.
+
+A report of 500 for another document's expense cap is a different claim. The demonstration groups values by source and field so those unrelated numbers do not conflict. Real claims may also need region, audience, or effective date. Define the identity of the claim before defining agreement.
+
+Delegation creates useful parallelism only when responsibilities and information boundaries are clear. Test a late worker and a conflicting worker, not just unanimous clean results. Compare against one workflow making parallel reads to see whether separate agent roles solve a problem that simpler concurrency cannot.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

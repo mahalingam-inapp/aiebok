@@ -105,6 +105,16 @@ Provenance for generated media records model, prompt, timestamp, and user for co
 
 **Design question:** Which rubric dimension gates release before aesthetic quality?
 
+## Worked walkthrough
+
+### Separate a successful image from permission to use it
+
+A team generates an illustration for a public notice. Conditioning defines what the model is asked to produce, such as visual composition or style. The resulting image can look appropriate while depicting an unapproved identity or incorporating a source with unclear rights. Score those release conditions separately from appearance.
+
+A diffusion model learns to transform noise toward an output, often in a compressed latent representation. Conditioning guides that process. Later editing may change the asset after generation, so record versions of source inputs, generated output, approved edits, and permitted use. For video, compare adjacent frames for continuity rather than judging only the first still.
+
+Prepare two test assets that meet the appearance criterion. Give one clear provenance and the other an unresolved source. The second remains on hold. State the missing evidence and reviewer instead of allowing a strong visual score to outweigh the release requirement.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

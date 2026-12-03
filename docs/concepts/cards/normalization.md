@@ -29,16 +29,14 @@ Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
 
 ## Related concepts
 
-- [Activations](../../concepts/cards/activations.md)
-- [Backpropagation](../../concepts/cards/backpropagation.md)
 - [Corpora](../../concepts/cards/corpora.md)
 - [Data Provenance](../../concepts/cards/data-provenance.md)
+- [Segmentation](../../concepts/cards/segmentation.md)
+- [Unicode](../../concepts/cards/unicode.md)
 
 ## Related chapters
 
-- [04 Neural Networks](../../books/02-machine-learning-systems/04-neural-networks.md)
 - [02 Corpora And Text Pipelines](../../books/03-language-and-representation/02-corpora-and-text-pipelines.md)
-- [03 The Transformer Block](../../books/04-transformers-and-foundation-models/03-the-transformer-block.md)
 
 ## Related study
 

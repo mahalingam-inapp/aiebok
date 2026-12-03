@@ -105,6 +105,16 @@ Memory retrieval selects relevant past facts given the current query—vector se
 
 **Design question:** When would you allow a summary to supply a preference, even though it cannot supply an approval?
 
+## Worked walkthrough
+
+### Decide what is still true on the next turn
+
+An approval was entered in the database on day 3, while a day 4 summary says pending. Newer text wins a pure recency rule. The fixture instead selects an authoritative database entry first and compares versions within that source. With both records it returns approved. With only the summary it marks the approval unverified.
+
+Different information needs different rules. A preferred writing style might be safe to store as a user-editable preference. Approval status needs an owner, version, and verification policy. Session memory can help interpret “that claim” during a conversation. Long-term memory should retain only facts with a purpose, allowed scope, and lifecycle.
+
+Test a missing source and a corrected source. On one query, save the version selected and the reason. On another, remove the authority and observe the explicit uncertainty. Do not treat persistence as truth or summarize away a correction that matters to a decision.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

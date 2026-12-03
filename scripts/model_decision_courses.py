@@ -115,7 +115,7 @@ MODEL_DECISION_COURSES = (
                         "Estimate a target policy from logged actions, rewards and propensities while checking support.",
                         "A contextual bandit observes context, chooses one action and receives feedback for that action. Logged outcomes are therefore selected by the behavior policy. Inverse propensity scoring reweights a logged reward by target probability divided by logging probability. For a deterministic target, the numerator is an indicator. A policy that chooses actions with zero logging probability cannot be evaluated this way in those contexts.",
                         "When an action has probability one quarter under the logger and the new policy always chooses it, a matching action contributes weight four. High weights can make a few examples dominate the estimate.",
-                        "Compute the weighted mean and effective sample size, then set one required logging probability to zero.",
+                        "Compute ordinary IPS by dividing the weighted reward sum by the number of logged rows. Calculate effective sample size, then set one required logging probability to zero.",
                         "The estimate must report missing support even if the logged action on that row is different. Doubly robust estimators can also use a reward model. Validate their assumptions before comparing policies."),
                 Lecture("Sequential decisions and safe policy rollout",
                         "Compare myopic choices with finite-horizon planning and set a release contract for feedback-driven policies.",

@@ -56,6 +56,12 @@ Read a sparse result carefully. Five correct answers about preparation are encou
 
 When you choose to pause, preserve the benefit evidence as well as the failure. The organization may still have a valuable directory or a better handoff even if one proposed form of automation is unsuitable. A clear decision memo helps separate a failed experiment from a judgment about all uses of the technology.
 
+### Record what you will do on Monday
+
+Use the two counts from the previous lecture. A decision note could say: continue directing the current audience to the published directory. Return exception questions to the front desk. The operations lead owns the change. Staff will test a repaired exception route on newly labeled examples before considering another trial.
+
+Give the next reviewer a concrete reason to revisit the decision. For example, a changing office schedule makes directory maintenance part of the release. If observed hours do not match the authoritative schedule, switch back to the staffed route until updates are verified. A decision memo should make this response possible without reconstructing the pilot from a slide.
+
 ## Worked example
 
 A pilot meets its time target and misses its accuracy guardrail. Hold rollout, inspect which cases failed, and rerun a targeted pilot after correcting those failures.

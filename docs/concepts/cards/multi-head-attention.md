@@ -2,7 +2,7 @@
 
 ## Core explanation
 
-Multi-head attention runs several attention operations in parallel with separate projections, letting different heads capture diverse relations. Heads are often redundant but increase capacity.
+Multi-head attention runs several attention operations in parallel with separate projections, letting different heads capture diverse relations. Multiple heads allow different weighting patterns. Which patterns are learned depends on the task and weights.
 
 ## Example
 
@@ -29,8 +29,8 @@ Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
 
 ## Related concepts
 
+- [Layer Normalization](../../concepts/cards/layer-normalization.md)
 - [Mlp Blocks](../../concepts/cards/mlp-blocks.md)
-- [Normalization](../../concepts/cards/normalization.md)
 - [Position](../../concepts/cards/position.md)
 - [Residual Connections](../../concepts/cards/residual-connections.md)
 

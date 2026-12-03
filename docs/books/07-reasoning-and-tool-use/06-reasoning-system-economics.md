@@ -105,6 +105,16 @@ Budgets cap tokens, tool calls, wall time, or dollars per task or session. Hard 
 
 **Design question:** What signal routes a query to expensive reasoning without sending everything there?
 
+## Worked walkthrough
+
+### Compare escalation with a fixed serving budget
+
+The fixture lists a single route at cost 1 and quality 0.78, and a wider search at cost 3 and quality 0.86. If quality represents the verified fraction, these declared values imply eight additional verified outcomes per hundred attempts at two extra cost units per attempt. Treat the numbers as a comparison exercise, then measure them on the intended workloads before making an operating decision.
+
+A cascade first tries the cheap route and sends difficult cases onward. If a case escalates, count the cost and latency of both attempts including the verifier. Report the easy and hard slices separately. A policy that sends nearly every request onward may cost more than directly selecting the more capable route.
+
+A maximum cost or deadline can eliminate every option in the list. Return an explicit unresolved result with a manual path. Score that outcome under the same contract as the other routes rather than leaving it out of the denominator.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

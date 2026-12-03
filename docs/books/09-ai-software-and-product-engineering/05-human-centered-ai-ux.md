@@ -105,6 +105,16 @@ Accessibility ensures AI features work with screen readers, keyboard navigation,
 
 **Design question:** What UX pattern reduces irreversible confirmations without blocking flow entirely?
 
+## Worked walkthrough
+
+### Put the evidence at the point of decision
+
+A reviewer is about to approve a drafted notice. Place the cited deadline next to the wording that depends on it. If the record gives a date and no time, show what is confirmed and what remains unknown. A source link far below the button is unlikely to help someone understand which claim will affect recipients.
+
+When an action changes state, describe the target and consequence before confirmation. For a draft, an edit or undo may be possible. If a notice has already been published, an explanatory correction is a distinct operation and needs ownership. A prompt cannot substitute for a usable cancel path.
+
+Test the interface with a keyboard and with a realistic wrong claim. Check whether the reviewer can find the supporting text, catch the mistake, and stop the action. Measure time including review and correction. Displaying uncertainty is useful when it gives a person a concrete way to decide.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

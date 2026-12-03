@@ -105,6 +105,16 @@ Success metrics tie releases to user-valued outcomes—task success, time saved,
 
 **Design question:** What non-AI alternative would you ship if models were unavailable?
 
+## Worked walkthrough
+
+### Find the step that actually delays a new hire
+
+An onboarding team reports a median wait of 6.5 hours. Follow a few real or simulated episodes from request to verified access. Ask when work actually waited and which role could act next. If minutes are lost interpreting requests, a drafting assistant might help. If most delay comes from awaiting a mandatory reviewer, changing the draft alone will not remove that wait.
+
+Describe the job in the user's terms: get the approved access needed to start work. Draw the current workflow with its approvals and failures. Compare a checklist, a search tool, and an assistant against that shared baseline. Measure elapsed time, reviewer effort, and missing checks.
+
+Keep one case that should fail even if a prototype is fast. For example, an unverified request must not provision access. A pilot that skips validation may save time and still fail the outcome the team needs.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

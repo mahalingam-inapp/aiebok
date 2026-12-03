@@ -105,6 +105,16 @@ Fine-tuning adapts pretrained weights with supervised or preference data when pr
 
 **Design question:** Which requirement forces retrieval even if fine-tuning improves tone?
 
+## Worked walkthrough
+
+### Choose the source that can establish the claim
+
+A user asks for three things: today's headcount, the exact handbook page for an expense rule, and a clearer explanation of the reimbursement process. Headcount requires an authorized query to the current system of record. The policy citation needs an effective document revision and a page or passage locator. A wording change can be evaluated with a prompt and examples after the facts are supplied.
+
+Fine-tuning updates model behavior through examples. It does not give the model a reliable way to look up a fact that changed yesterday. If the source owner changed the cap this morning, the system should read the active record and cite it. If the authorized source is unavailable, a transparent handoff is a valid outcome.
+
+Make a table mapping request to source, freshness, permission, and evidence needed. Benchmark competing mechanisms on the same user questions. If a whole document fits and is authorized, direct context may work well. Retrieval becomes valuable when the collection is larger, changes often, or requires narrowing evidence for each person.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -147,8 +157,9 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Lewis et al. — Retrieval-Augmented Generation
-- Karpukhin et al. — Dense Passage Retrieval
+- Lewis et al. — [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- Karpukhin et al. — [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)
+- Cormack, Clarke, and Büttcher — [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114)
 
 ## Continue
 

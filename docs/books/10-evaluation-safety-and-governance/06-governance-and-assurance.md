@@ -105,6 +105,16 @@ Incident response defines detect, triage, mitigate, communicate, and postmortem 
 
 **Design question:** What artifact distinguishes tier-2 from tier-1 without bureaucratic overload?
 
+## Worked walkthrough
+
+### Build a release packet another reviewer can reconstruct
+
+A team asks to release a policy assistant. The fixture's higher risk tier requires a model card, an evaluation report, and a rollback plan. An absent rollback plan is an incomplete packet even when the benchmark passes. Record who may approve the release and who owns the recovery decision.
+
+An inventory entry points to the exact model, prompt, adapters, evidence sources, and approved scope. Store the decisions and the versions reviewed with those references. When a provider update or a permission change affects behavior, the record makes it possible to identify which approvals and evaluations have to be repeated.
+
+Replay a known problem after restoring the previous revision, and confirm a routine path still works. A recovery document listing tools and names is useful only when operators also know how to execute and verify the procedure.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

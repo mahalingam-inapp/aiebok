@@ -31,7 +31,7 @@ BOOK_MAPS = (
     (
         "Input sequence | Update state one step at a time | Use retained context for prediction",
         "Query and keys | Scale dot products | Apply mask and softmax | Weight the values",
-        "Incoming hidden state | Add attention and feed-forward updates | Normalize the residual stream",
+        "Incoming residual stream | Normalize, compute attention, and add update | Normalize, compute feed-forward update, and add again",
         "Training corpus | Build prediction targets | Update model | Check clean held-out data",
         "Token logits | Apply decoding settings | Select next token | Stop or extend the sequence",
         "Task workload | Compare model families on paired cases | Choose within quality and cost limits",
@@ -275,6 +275,8 @@ DEMONSTRATION_NOTES = {
     (3, 4): "The allowance document wins because it repeats equipment and contains the rarer query term allowance. The demonstration compares lexical weights. An embedding baseline would be tested on paraphrases using the same labels.",
     (3, 6): "Version v1 wins the English case and v2 wins the French case. The tiny fixture shows why the same version must be scored on every cohort and why a one-case result cannot establish production gains.",
     (4, 2): "The last key would match the query but its weight is zero after masking. The value 99 makes a masking error visible in the final weighted output.",
+    (4, 3): "The block preserves shape. Changing the final row changes its own output while every earlier row remains equal. The example omits learned projections and trains no weights.",
+    (4, 5): "Temperature changes probabilities before drawing a token. Equal logits remain equal after applying any positive temperature.",
     (5, 2): "The validator rejects a numeric string, a boolean, a non-finite value, and an extra field. Parsing JSON and enforcing a contract are separate steps.",
     (5, 3): "The required fields take 90 units. The long passage is skipped and the 10-unit passage fits. If the required fields cannot fit together, the packer returns an explicit failure.",
     (5, 5): "Storing instructions and evidence under different fields retains provenance. The allowlist is a separate action gate. Labeling evidence does not authorize a proposed action.",

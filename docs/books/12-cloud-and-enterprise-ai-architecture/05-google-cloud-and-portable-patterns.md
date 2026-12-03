@@ -105,6 +105,16 @@ Portable interfaces—OpenAI-compatible APIs, OTel traces, standard embedding di
 
 **Design question:** Which seam is worth duplicating to preserve data ownership?
 
+## Worked walkthrough
+
+### Move the contract and decide what must be rebuilt
+
+Map the same policy assistant to Vertex AI for model access and a suitable Google Cloud runtime such as Cloud Run or GKE. Choose a search capability based on the actual corpus, latency, and metadata needs. Pin down which identities the services use and which application decisions limit each caller's evidence.
+
+Source files, stable record IDs, access metadata, and an indexing manifest can be portable. Embedding vectors depend on the encoder and preprocessing that produced them, even when stored in a common file format. A replacement encoder generally requires rebuilding from the authorized sources. Compare query results and explicit denials across adapters.
+
+Choose one boundary to keep stable, such as the search response containing source ID, revision, and access outcome. The same contract test can run under both mappings. Performance, provider limits, and operational recovery remain properties to measure separately.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -105,6 +105,16 @@ Information bottlenecks force compressive representations—fixed-size context v
 
 **Design question:** At what context length does the n-gram baseline break on the book scenario, and why?
 
+## Worked walkthrough
+
+### Compare what two sequence models remember
+
+Suppose two report prefixes end in region east. In one, a distant earlier sentence says the backup was turned off. In the other, it says the backup is ready. A model that only sees the final two tokens uses the same next-token distribution for both prefixes. Adding more n-gram history increases the number of histories that need counts and leaves many rare or unseen.
+
+A recurrent model instead updates a hidden vector at each step. That vector can carry useful evidence across multiple tokens, but every update must preserve the relevant detail. An LSTM uses gates to control what information is written, retained, and exposed. The computation still progresses through the sequence one step at a time.
+
+An encoder–decoder model separates processing the input from producing the output. When a decoder only gets a single final encoding, it must recover earlier details from that bottleneck. Attention gives the decoder access to a set of encoded positions. A useful experiment holds the local ending fixed, moves the decisive fact earlier, and checks whether each system still uses it.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -147,9 +157,11 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Vaswani et al. — Attention Is All You Need
-- Devlin et al. — BERT
-- Brown et al. — Language Models are Few-Shot Learners
+- Vaswani et al. — [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- Ba, Kiros, and Hinton — [Layer Normalization](https://arxiv.org/abs/1607.06450)
+- Xiong et al. — [On Layer Normalization in the Transformer Architecture](https://proceedings.mlr.press/v119/xiong20b.html)
+- Devlin et al. — [BERT](https://arxiv.org/abs/1810.04805)
+- Brown et al. — [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 
 ## Continue
 

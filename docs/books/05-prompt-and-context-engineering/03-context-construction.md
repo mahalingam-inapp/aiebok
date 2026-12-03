@@ -105,6 +105,16 @@ Context assembly is the pipeline that gathers instructions, state, evidence, too
 
 **Design question:** Which section would you never compress, even when over budget?
 
+## Worked walkthrough
+
+### Spend the context budget in order
+
+The fixture gives system instructions 30 units, authorization information 20, and the user request 40. These required sections consume 90. At budget 100, an 80-unit passage cannot fit, but a 10-unit passage can. At budget 80 even the required sections do not fit, so a valid request cannot be assembled.
+
+A top-ranked result can be too long or duplicate another passage. Ranking chooses relevance. Packing must also account for size and distinct evidence. For a model integration, count tokens using the actual tokenizer and serialized messages, and reserve room for the expected output. The fixture's additive units are simple enough to check by hand.
+
+If optional history crowds out a current source, the final response may be polished and wrong. Log which authorized record IDs entered the request and which were skipped. Compare a tighter and a looser budget using the same cases, then decide whether compression removed a term that changes the answer.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

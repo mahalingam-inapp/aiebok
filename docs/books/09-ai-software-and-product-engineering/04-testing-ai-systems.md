@@ -105,6 +105,16 @@ Release gates block deployment until eval, security, and performance criteria pa
 
 **Design question:** Which layer catches abstention regression fastest and cheapest?
 
+## Worked walkthrough
+
+### Match the check to the kind of failure
+
+A generated answer is valid JSON and cites a policy ID, but the source is missing. A unit test can catch a malformed field or validate a deterministic rule. A contract test checks what one component sends to another. The missing-evidence failure can pass both if those layers do not see the real source. Use a scenario test that checks the final answer, the evidence available to the system, and whether a write happened.
+
+A set of labeled cases then tells you how frequently the behavior holds for varied wording. Keep critical invariants such as access checks deterministic wherever possible. For probabilistic output, report performance by case and slice and keep the evaluator's own limitations visible.
+
+A useful release decision can reject a candidate with a high average. Preserve the failed case and the exact version in the release record. Also keep ordinary happy-path tests so repairing a guardrail does not accidentally block every request.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

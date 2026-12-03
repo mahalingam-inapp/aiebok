@@ -39,6 +39,12 @@ Name the files, public interface, stable behavior, and a case that exposes the g
 
 An agent needs enough context to reproduce a problem and review its own change. Point it to the contract, the allowed file scope, and a known failure. Ask it to preserve a passing case, report the exact check, and leave a small diff. A rejected event and a corrected event with the same ID protect a stronger invariant than a test that only asks whether a routine request succeeds.
 
+### Show the coding agent a failing case with a stable result
+
+Use a routine fare request as the control. It should still enter the draft queue after the change. An urgent access request currently enters the draft queue and should instead need review. Record the input and expected disposition for both before requesting a patch.
+
+In a brief, identify the local routing function and permitted files. Require the original results beside the new ones. Save the implementation choice for the patch proposal. A reviewer can judge whether the change meets the requirement by replaying those same cases and looking for unintended changes.
+
 ## Worked example
 
 The baseline assumes every request goes into the draft queue. An urgent access request should go to review. That difference is a reproducible counterexample.

@@ -105,6 +105,16 @@ Idempotent tools produce the same effect when called repeatedly with the same id
 
 **Design question:** What guarantee would the destination need if two workers could resume concurrently?
 
+## Worked walkthrough
+
+### Recover the effect recorded before a checkpoint
+
+A laptop assignment is written under req-1. The worker stops before changing its local checkpoint to complete. On restart, the incomplete checkpoint says what the worker intended, while the destination shows what actually happened. Read both before attempting another write.
+
+The demonstration persists the request ID in one local file and the result in another. Reloading the files and replaying the ID returns the old assignment. The result count remains one. This fixture assumes a single worker and no crash during a file write. For two workers, a durable uniqueness constraint or an idempotent destination is needed to prevent concurrent duplicate effects.
+
+If the effect cannot be confirmed and the destination cannot deduplicate, send the case to an operator. Compensation is a new action, such as canceling a reservation. It needs its own identity, authorization, and possible failure handling. Drawing the timeline of requested, applied, and recorded states makes these cases much easier to evaluate.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -40,6 +40,12 @@ Apply the router to a token's hidden state and inspect the scores before interpr
 
 A request-level cascade may choose a sparse model as an endpoint. That service decision happens at a different layer from the token router, and you can change it without altering the checkpoint.
 
+### Calculate one routed token by hand
+
+The logits for two experts are 1 and 0, and their outputs are 2 and 6. Top-1 chooses the first, so its normalized weight is 1 and the result is 2. For top-2, subtract the maximum before exponentiating. The weights become approximately 0.731 and 0.269, producing 2 × 0.731 + 6 × 0.269, about 3.076.
+
+In the fixture 100 shared parameters and two 400-parameter experts reside in memory. Top-1 uses 500 parameters for this token and top-2 uses 900. Both still store 900. This explains why multiplying active parameters by tokens cannot by itself size the device memory for serving.
+
 ## Worked example
 
 If two experts return 2 and 6 with normalized weights 0.75 and 0.25, the mixed output is 3. With eight equally sized experts and top-2, 25% of the expert-bank parameters are active per token in this toy layer. The attention block and shared parameters still execute.

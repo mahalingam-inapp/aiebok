@@ -40,6 +40,12 @@ Choose a quality gate that can be checked against the request and its authoritat
 
 An inference budget chooses how much compute to use for a deployed checkpoint. Post-training methods change the checkpoint itself. For example, reinforcement learning from verifiable rewards can use an outcome checker to score training responses. If you compare checkpoints as well as budgets, change one axis at a time. Include checks for whether the outputs satisfy the intended task beyond the reward signal.
 
+### Count the first attempt when a case escalates
+
+The four-case fixture gives cheap-only two verified results for four units of spend. Expensive-only gives three for 16 units. The cascade tries all four cheaply and escalates two for four units each. It gets three verified results for 12 units.
+
+Divide by verified results to compare successful work. The cascade costs 4 units per verified result, expensive-only about 5.33, and cheap-only 2. Cheap-only still misses a third result that the expensive routes can verify. Choose among cost, required coverage, and case-level failures. The fixture labels illustrate the calculation and carry no measured model or latency claims.
+
 ## Worked example
 
 A transit analyst uses a cheap extraction pass for routine tickets. Tickets with conflicting documents reach a more expensive evidence check. If both fail the answer contract, the workflow hands off.

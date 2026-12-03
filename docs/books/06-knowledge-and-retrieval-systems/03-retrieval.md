@@ -105,6 +105,16 @@ Parent–child retrieval indexes small child chunks for precision but returns pa
 
 **Design question:** When does parent-child retrieval beat flat chunking on update frequency?
 
+## Worked walkthrough
+
+### Measure candidate selection before judging answers
+
+The fixture's word-overlap search puts document a first for PTO cap. The labeled set contains a, so recall at one is one. If a phrasing with no matching terms puts an irrelevant result first, recall at one becomes zero for that query. Across the two examples the mean would be one half. That describes retrieval, even if a generator sometimes guesses the right answer.
+
+Lexical search is strong on exact terms and rare IDs. Dense search can recover different wording. Use both baselines with the same permitted collection and record who should be able to see each correct source. An irrelevant top result and an unauthorized top result call for different fixes.
+
+When rewriting a query, preserve explicit identifiers, time scope, and constraints from the original. When retrieving a small child passage, carry back only the authorized surrounding section needed to interpret it. The candidate set should reach the next stage with IDs, revisions, and enough context to check what the evidence says.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -149,8 +159,9 @@ Use the cases in the worked example to check your result. If you write code, add
 
 ## Evidence and further study
 
-- Lewis et al. — Retrieval-Augmented Generation
-- Karpukhin et al. — Dense Passage Retrieval
+- Lewis et al. — [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- Karpukhin et al. — [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)
+- Cormack, Clarke, and Büttcher — [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114)
 
 ## Continue
 

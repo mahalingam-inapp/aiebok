@@ -6,6 +6,7 @@ depends on this script. Edit the catalog, rerun, review the diff, then build.
 from pathlib import Path
 import re
 
+from book_readings import BOOK_READINGS
 from chapter_catalog import get_worked_example
 from chapter_enrichments import (
     failure_clinic,
@@ -65,7 +66,7 @@ BOOKS = [
             ("Problems, Data, and Baselines", "Frame an ML task before choosing an algorithm. Define the unit of prediction, target, decision, population, time boundary, data availability, and a simple baseline.", ["problem framing", "features and labels", "sampling", "data leakage", "baselines"], "Draw a split for six synthetic tickets, two of which share an incident ID. Reserve the newest incident and show which features exist before a new ticket is routed.", "Most model failures begin as problem or data-definition failures."),
             ("Supervised Learning", "Understand regression and classification as function approximation under a chosen loss. Connect linear models, trees, and neural networks through their assumptions.", ["regression", "classification", "loss functions", "regularization", "optimization"], "Run the logistic regression demo. Record its weights, add a small L2 penalty to the gradient, then compare how the weight magnitudes change on the same rows.", "The best model is the simplest one that meets the real decision requirement."),
             ("Unsupervised and Representation Learning", "Use unlabeled data to discover structure, compress observations, and learn reusable representations.", ["clustering", "dimensionality reduction", "autoencoders", "self-supervision", "representation learning"], "Run the term-vector example. Add another synthetic ticket to each group and compare dot products with and without a shared boilerplate term.", "Structure found by an algorithm is a hypothesis to validate, not a fact."),
-            ("Neural Networks", "Build the mental model of layers, activations, losses, backpropagation, initialization, normalization, and optimization.", ["neurons and layers", "activations", "backpropagation", "normalization", "optimizers"], "Compute the displayed output-weight gradient by hand. Change the target in a copy of the fixture and predict the gradient's sign before running it.", "Neural networks learn compositions of transformations; training adjusts those transformations to reduce loss."),
+            ("Neural Networks", "Build the mental model of layers, activations, losses, backpropagation, initialization, normalization, and optimization.", ["neurons and layers", "activations", "backpropagation", "batch normalization", "optimizers"], "Compute the displayed output-weight gradient by hand. Change the target in a copy of the fixture and predict the gradient's sign before running it.", "Neural networks learn compositions of transformations; training adjusts those transformations to reduce loss."),
             ("Evaluation and Error Analysis", "Choose metrics from the decision context, estimate uncertainty, inspect slices, and turn mistakes into the next experiment.", ["confusion matrix", "precision and recall", "calibration", "cross-validation", "slice analysis"], "Use the demonstration's overall and group B counts. Model a lower cutoff by moving two group B false negatives to true positives and three true negatives to false positives. Update both group B and overall counts, then recompute precision and recall.", "An aggregate metric can hide the exact population where a system is unsafe or useless."),
             ("The ML Lifecycle", "Connect data, experiments, models, releases, monitoring, drift, retraining, and retirement into an accountable lifecycle.", ["experiment tracking", "model registry", "data validation", "drift", "monitoring"], "Run the complete and incomplete records. Add a record with debt missing, then check the reported field. Explain why one bad request may call for a hold while a sudden rise in invalid records may justify rollback.", "A trained model is an artifact; value and risk emerge from its full operating system."),
         ],
@@ -88,9 +89,9 @@ BOOKS = [
         "chapters": [
             ("Sequence Models Before Transformers", "Understand n-grams, recurrent networks, LSTMs, encoder–decoder models, bottlenecks, and why long-range dependencies and serial computation were difficult.", ["n-grams", "RNNs", "LSTMs", "seq2seq", "bottlenecks"], "List the candidates returned from the bigram example. Construct two prefixes with the same final token but different required next tokens and show why a bigram cannot distinguish them.", "Architectures evolve in response to information-flow and optimization bottlenecks."),
             ("Attention", "Build attention from queries, keys, values, similarity scores, normalization, and weighted aggregation.", ["queries", "keys", "values", "scaled dot product", "attention masks"], "Run the attention example and compute the weighted value by hand. Change which key is masked, then record the output and the masked key's weight.", "Attention is content-dependent routing of information."),
-            ("The Transformer Block", "Compose multi-head attention, feed-forward layers, residual paths, normalization, positional information, and masking.", ["multi-head attention", "residual connections", "normalization", "MLP blocks", "position"], "Sketch the sequence length and feature dimensions before and after splitting into heads. Repeat the shape calculation for width 12 and three heads.", "Depth repeatedly mixes information and transforms representations."),
+            ("The Transformer Block", "Compose multi-head attention, feed-forward layers, residual paths, normalization, positional information, and masking.", ["multi-head attention", "residual connections", "layer normalization", "MLP blocks", "position"], "Trace the input, per-head scores, and both residual shapes. Repeat with width 12 and three heads, then confirm that changing the last token still leaves earlier outputs unchanged.", "Depth repeatedly mixes information and transforms representations."),
             ("Training Foundation Models", "Study autoregressive, masked, and sequence-to-sequence objectives; data mixtures; scaling; checkpoints; and mixture-of-experts.", ["pretraining objectives", "data mixtures", "scaling laws", "checkpoints", "mixture of experts"], "Use the demo's token and batch assumptions to estimate updates for a corpus twice as large. Mark which assumptions would break if many rows were duplicated.", "Pretraining compresses statistical regularities into parameters; it does not create a fact database."),
-            ("Inference and Sampling", "Trace logits, softmax, temperature, top-k, top-p, streaming, batching, KV cache, prefix cache, and speculative decoding.", ["logits", "sampling", "temperature", "KV cache", "batching"], "Keep logits fixed and print their probabilities at two temperatures. Compare the probabilities rather than comparing a single random draw.", "Generation is repeated conditional prediction shaped by decoding and system context."),
+            ("Inference and Sampling", "Trace logits, softmax, temperature, top-k, top-p, streaming, batching, KV cache, prefix cache, and speculative decoding.", ["logits", "sampling", "temperature", "KV cache", "batching"], "Keep logits fixed and compare probabilities at temperatures 0.5 and 2.0. Then try equal logits and predict whether temperature will change the probabilities.", "Generation is repeated conditional prediction shaped by decoding and system context."),
             ("Model Families and Selection", "Compare base, instruction, reasoning, code, embedding, reranking, reward, safety, speech, vision, and diffusion models.", ["instruction tuning", "reasoning models", "multimodal models", "open weights", "model routing"], "Write down the example router's costs for its low- and high-risk cases. Add a case where the cheapest option misses a required behavior and define a measurement that would establish whether it is eligible.", "Select models as replaceable components against requirements, not by reputation."),
         ],
     },
@@ -246,11 +247,19 @@ PREREQUISITES = [
 
 READINGS = [
     ["Russell & Norvig — Artificial Intelligence: A Modern Approach", "Sutton & Barto — Reinforcement Learning: An Introduction"],
-    ["Hastie, Tibshirani & Friedman — The Elements of Statistical Learning", "Mitchell — Machine Learning"],
+    ["James et al. — [An Introduction to Statistical Learning](https://www.statlearning.com/)",
+     "Ioffe and Szegedy — [Batch Normalization](https://arxiv.org/abs/1502.03167)",
+     "Mitchell — Machine Learning"],
     ["Manning, Raghavan & Schütze — Introduction to Information Retrieval", "Mikolov et al. — Efficient Estimation of Word Representations in Vector Space"],
-    ["Vaswani et al. — Attention Is All You Need", "Devlin et al. — BERT", "Brown et al. — Language Models are Few-Shot Learners"],
+    ["Vaswani et al. — [Attention Is All You Need](https://arxiv.org/abs/1706.03762)",
+     "Ba, Kiros, and Hinton — [Layer Normalization](https://arxiv.org/abs/1607.06450)",
+     "Xiong et al. — [On Layer Normalization in the Transformer Architecture](https://proceedings.mlr.press/v119/xiong20b.html)",
+     "Devlin et al. — [BERT](https://arxiv.org/abs/1810.04805)",
+     "Brown et al. — [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)"],
     ["Provider documentation for structured output and tool calling", "Current prompt-injection guidance from authoritative security sources"],
-    ["Lewis et al. — Retrieval-Augmented Generation", "Karpukhin et al. — Dense Passage Retrieval"],
+    ["Lewis et al. — [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)",
+     "Karpukhin et al. — [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)",
+     "Cormack, Clarke, and Büttcher — [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114)"],
     ["Yao et al. — ReAct", "Primary protocol specifications for the tool interfaces studied"],
     ["Primary papers for the selected agent pattern", "Distributed-systems references for durable execution and idempotency"],
     ["Repository contribution and test documentation", "Architecture Decision Record guidance and product experiment literature"],
@@ -304,6 +313,7 @@ def render_chapter(book_no: int, chapter_no: int, book: dict, chapter: tuple) ->
     teaching = "".join(
         f"\n\n{item}" for item in (lecture_figure(book_no, chapter_no).strip(), walkthrough) if item
     )
+    close_reading = f"\n\n## Worked walkthrough\n\n{BOOK_READINGS[book_no][chapter_no - 1]}" if book_no > 1 else ""
     prerequisite_lines = "\n".join(f"- {item}" for item in PREREQUISITES[book_no - 1])
     reading_lines = "\n".join(f"- {item}" for item in READINGS[book_no - 1])
     spec_section = render_chapter_spec_section(book_no, chapter_no, title)
@@ -357,7 +367,7 @@ def render_chapter(book_no: int, chapter_no: int, book: dict, chapter: tuple) ->
 
 ## Worked example
 
-{worked}{teaching}
+{worked}{teaching}{close_reading}
 
 {hook}
 

@@ -105,6 +105,16 @@ Code review evaluates correctness, security, and maintainability of changes—in
 
 **Design question:** Which repo instruction prevents agents from inventing nonexistent internal APIs?
 
+## Worked walkthrough
+
+### Review the evidence left by a coding agent
+
+A developer asks for a recovery fix to a synthetic checkpoint bug. Write a brief with the failing replay, the expected final result, the files that matter, and the constraints that already apply. Repository instructions provide standing rules. A reusable skill can describe the specific sequence for reproducing the crash and checking for duplicate effects.
+
+A completion statement from the assistant is an assertion to verify. Read the diff, run the tests, and confirm the test actually reproduces the old bug before accepting the fix. If parallel reviewers investigate different issues, let them return separate findings tied to the same revision. Integrate and retest one reviewed patch so that the final evidence refers to what will ship.
+
+Use a narrow test case: one request, one simulated interruption, one replay, and one final record. Include an ordinary successful request as a control. This gives a reviewer evidence about the actual recovery behavior without requiring a large agent workflow.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

@@ -39,6 +39,12 @@ Start with the person who does the work and the action they would take from an o
 
 Ask for one ordinary request and one request the workflow should send to a person. Those are more useful than a description like ‘automate policy’. Write down the unit of value, the current process, who owns the outcome, and what data the workflow needs. If the proposal cannot name who corrects a wrong result, send it back with that question. A reusable intake packet helps the next reviewer make the same decision.
 
+### Compare two requests at intake
+
+The policy-help proposal has an owner in Support, approved evidence, and a manual route. It can enter a bounded pilot. The refund proposal estimates eight times as many minutes saved but has no owner, no approved data, and no manual route. Applying refunds also changes payment state and requires review.
+
+Increasing the savings estimate from 800 to 2,000 minutes leaves all four blockers in place. To move the proposal forward, name an owner and propose a bounded first use, such as arranging documents for an authorized reviewer. Show what information the service may read and which role can authorize an actual payment.
+
 ## Worked example
 
 HarborLink receives proposals for an internal policy helper and automatic reimbursement approval. Both promise time savings. The policy helper has approved sources and a staffed fallback. The reimbursement proposal can change payments and lacks an accountable reviewer, so it stays in review.

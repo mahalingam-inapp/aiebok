@@ -39,6 +39,12 @@ Repository instructions define working boundaries. A skill packages a repeatable
 
 Use the repository's supported rule mechanism to record boundaries and build commands. Put a repeatable acceptance procedure in a short verification skill, then ask the agent to use it for this change. Codex, Cursor, OpenCode, and Claude Code organize these files differently. The procedure can remain the same. Actual permissive tool settings may extend beyond a prompt, so restrict available tools and use a sandbox for the exercise.
 
+### Decide what belongs in a rule, a skill, and a permission
+
+A standing rule might say to retain existing public dispositions. A verification skill can say to run the intake fixture and compare the results for a routine record, an urgent record, and a malformed one. Runtime permissions decide whether the assistant may edit the local module or reach a network destination.
+
+For the malformed trial, use a category supplied as a list. The patched code returns reject rather than guessing a category. Record the result beside a valid request. When verifying the same change in another editor, reuse the acceptance cases and report the exact patch or revision you evaluated.
+
 ## Worked example
 
 A patch routes allowed categories and validates urgency. A verification skill runs the same contract regardless of which coding agent wrote the function.

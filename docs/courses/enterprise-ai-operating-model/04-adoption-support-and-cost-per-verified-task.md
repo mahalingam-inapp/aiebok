@@ -39,6 +39,12 @@ Track intended workflows that reach verified completion, review time, escalation
 
 Count staff who can use the workflow, staff or tasks that actually use it, and outcomes people verified. Compare total service costs and review time across the same task boundary. Track costs per team and review load before deciding how to allocate funding. If quality holds but adoption falls, interview the people relying on the old route and check which requests the new one can handle.
 
+### Compare cost after counting review
+
+The stable cohort attempts 70 of 100 eligible tasks and verifies 60. Its service cost is 80 and review takes 30 minutes. At a labor rate of 60 per hour, that is 110/60 or about 1.83 per verified task. The candidate attempts 80, verifies 75, and spends 50 in service cost and 90 in review. Its comparable cost is 140/75 or about 1.87.
+
+The candidate handles more attempts and finishes more verified work. It also costs slightly more per verified result at this labor rate. Identify the extra review step before deciding whether to expand. Funding may still make sense if the added verified work justifies its cost and the critical requirements pass.
+
 ## Worked example
 
 A cheaper model serves more requests but requires repeated manual corrections. A pilot with a higher endpoint bill can cost less per verified task once the reviewer time is included.

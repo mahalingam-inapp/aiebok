@@ -105,6 +105,16 @@ Budgets cap tokens, tool calls, wall time, or dollars per task or session. Hard 
 
 **Design question:** Which state variable prevents an unreliable retry loop masquerading as an agent?
 
+## Worked walkthrough
+
+### Give each turn a verifiable state transition
+
+Start with the goal, an empty observation list, and a budget of three actions. The loop chooses an allowed operation, persists the result, and checks the new state against the goal. Spending all three actions is possible even if no goal check passes. Use different outcomes for goal reached, needs review, and budget exhausted.
+
+In the fixture, the completion condition is tied to the third observed step. Lower the budget to two and predict the result before running. The loop stops with a partial history and no goal completion. In a real application, replace the step-count stand-in with an invariant, such as a requested record exists with the expected revision.
+
+A retry is appropriate for a known transient condition while time and attempts remain. If a permission check fails, the next action is to pause or ask for the missing approval. Store a reason for each transition so an operator can see whether repeated attempts came from policy, missing information, or an unreliable dependency.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

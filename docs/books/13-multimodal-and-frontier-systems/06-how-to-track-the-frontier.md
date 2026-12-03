@@ -105,6 +105,16 @@ Technology forecasting estimates when emerging capabilities become production-re
 
 **Design question:** What confidence level triggers a paid pilot versus continued monitoring?
 
+## Worked walkthrough
+
+### Turn a headline into an experiment someone can repeat
+
+A vendor says its framework is twice as fast. Ask what was measured: successful completions per second, time to first token, or something else. Record the baseline, model version, hardware, input and output lengths, concurrency, and how failed requests count. Without those details the claim cannot be reproduced.
+
+Run the candidate and baseline on the same workload. To understand the result, disable or replace one component while keeping the remaining conditions fixed. That ablation estimates the component's effect in this setup. A speed gain may disappear for another request mix or after including verifier calls.
+
+Publish enough steps and measurements for another person to rerun the comparison. If results differ, report the difference and the plausible setup differences. Decide which claims warrant further work using the strength and relevance of evidence, rather than treating either a demo or a failed replication as conclusive.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

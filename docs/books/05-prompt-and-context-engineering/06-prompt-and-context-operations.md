@@ -105,6 +105,16 @@ Regression evaluation re-runs fixed test suites after prompt or context changes 
 
 **Design question:** What must invalidate a cached prefix besides prompt text changes?
 
+## Worked walkthrough
+
+### Isolate a regression to one assembled request
+
+The example holds v1.3 at 0.84 and reports 0.81 for candidate v1.4. That is a fall of three percentage points. With a tolerance of two points, the gate cannot promote the candidate. In a staged rollout, interpretation also depends on whether v1.4 was already serving a small cohort or was evaluated offline only.
+
+To find what changed, compare the versions of the system instruction, packing rules, source set, and model configuration. Keep private evidence out of default traces. Log safe identifiers for the sections that made it into requests. A prompt change can appear responsible when a new retriever silently provided a different source.
+
+If a cache key ignores prompt revision or user scope, a cached response can conceal a regression or outlive authorization. Include the relevant versions and scope in the cache contract. Replay the failed case after restoring the approved configuration and separately check a request that was unaffected.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

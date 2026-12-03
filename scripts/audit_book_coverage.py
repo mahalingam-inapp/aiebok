@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 from applied_courses import APPLIED_COURSES
+from book_readings import BOOK_READINGS
 from chapter_enrichments import render_knowledge_check
 from course_checkpoints import CHECKPOINT_GUIDANCE
 from course_projects import PROJECT_INPUTS, TECHNICAL_PROJECTS
@@ -14,6 +15,7 @@ from generate_learning_paths import lecture_filename
 from no_code_courses import NO_CODE_COURSES
 from practicum_code import lecture_cells
 from supplemental_checks import SUPPLEMENTAL_CHECKS
+from textbook_readings import READINGS
 
 ROOT = Path(__file__).resolve().parents[1]
 chapters = sorted((ROOT / "docs" / "books").glob("[0-9][0-9]-*/*[0-9]-*.md"))
@@ -80,6 +82,9 @@ for number, book in enumerate(BOOKS, 1):
     slug = course_slug(number, book["title"])
     directory = ROOT / "docs" / "books" / slug
     overview = directory / "index.md"
+    readings = BOOK_READINGS.get(number)
+    if number > 1 and (readings is None or len(readings) != len(book["chapters"])):
+        raise ValueError(f"Missing authored chapter readings for {book['title']}")
     project = TECHNICAL_PROJECTS[number - 1]
     checkpoints = CHECKPOINT_GUIDANCE[number - 1]
     check_text(overview, overview.read_text(encoding="utf-8"), (*project_headings, *project, *checkpoints))
@@ -90,6 +95,10 @@ for number, book in enumerate(BOOKS, 1):
         check = render_knowledge_check(number, chapter, topics)
         check_text(path, path.read_text(encoding="utf-8"), (practice, check))
         check_text(workbook, workbook_text, (practice,))
+        if readings:
+            reading = readings[chapter - 1]
+            check_text(path, path.read_text(encoding="utf-8"), (f"## Worked walkthrough\n\n{reading}",))
+            check_text(workbook, workbook_text, (reading.replace("### ", "##### ", 1),))
 
 
 for chapter in chapters:
@@ -131,6 +140,8 @@ for course in (*APPLIED_COURSES, *NO_CODE_COURSES):
         audit_diagram(path, text)
         if course.workbook:
             audit_code(path, text, examples[number - 1])
+            reading = re.sub(r"^### ", "##### ", READINGS[course.slug][number - 1], flags=re.MULTILINE)
+            check_text(workbook, workbook_text, (reading, lecture.practice, lecture.answer))
         extra = re.search(r"^## How it works\n([\s\S]+?)^## Worked example", text, re.MULTILINE)
         if not extra or len(extra[1].split()) < 90:
             failures.append(f"{path.relative_to(ROOT)}: explanation is shorter than 90 words")

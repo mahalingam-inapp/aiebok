@@ -39,6 +39,12 @@ A shared platform can give teams an approved model gateway, environment-specific
 
 Separate the caller's identity from the model's service identity. For a model-backed lookup, both the gateway and data service may enforce policy, but they protect different resources. Verify that evidence is scoped before ranking, and that the chosen provider is approved for the environment. Keep budget limits and telemetry rules versioned. Teams can then use the same supported integration and still own their workflows.
 
+### Apply two independent permissions to one support request
+
+Start with a Support caller, the stable model, and the Support policy. The fixture returns allowed. Keep everything else fixed and substitute a Claims policy. The result is source_denied. Restore the Support source and choose an unapproved model. The result is unapproved_model.
+
+These outcomes belong to different owners. The model catalog owner approves model routes, and the data owner defines who can see a policy. Retain controlled outcome codes for diagnosis. In a deployed service, check the approved access and retention of those records and keep restricted policy content out of them.
+
 ## Worked example
 
 A claims team and the support desk share one gateway. Each request carries a trusted team identity. The gateway can choose approved model endpoints, while the evidence service rejects source records owned by another team before ranking.

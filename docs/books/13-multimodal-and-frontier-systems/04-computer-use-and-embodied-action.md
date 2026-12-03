@@ -105,6 +105,16 @@ Robotics interfaces connect AI planners to sensors and actuators with safety int
 
 **Design question:** When are coordinate actions unacceptable compared to semantic targeting?
 
+## Worked walkthrough
+
+### Keep the observed interface separate from the authorized action
+
+A mock administrative interface moves a confirmation button after a redesign. A replay based on stored coordinates now points to an unrelated option. Resolve a control using current labels or structure and confirm both the page and target record before proposing a state change.
+
+Describe the action to the approver in terms of its effect. An internal preview and a write to a shared record have different consequences. If communication fails after the write was requested, look for the new state or a durable result before repeating it. Record an explicit unresolved outcome if the destination cannot be checked.
+
+For physical interfaces, observation latency and safe stopping become part of the contract. Use a simulator or bounded fixture to exercise those states. Test a moved control, an unavailable target, and an unexpected outcome without allowing the demonstration to affect real accounts or equipment.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

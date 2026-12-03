@@ -105,6 +105,16 @@ State captures variables the system believes true at a point in execution—inve
 
 **Design question:** What observation should trigger replanning rather than continuing the current branch?
 
+## Worked walkthrough
+
+### Check dependencies independently from the list of steps
+
+Suppose a plan must read a policy, draft a proposed notice, review it, and publish. The four names appearing somewhere is the completeness check. The review has to occur after drafting, and publication must follow a valid review. A plan that lists all four in the wrong order fails even though its vocabulary is complete.
+
+Represent each step and its prerequisites so a deterministic validator can check them. At execution, conditions can still change. If reading fails, mark its state and either find a permitted alternative or pause. Do not set “read complete” just to proceed. A successful review also applies to an exact draft revision, so rewriting the draft after review can invalidate the step.
+
+Add three fixtures: a complete ordered plan, a complete misordered plan, and a plan missing review. Inspect the separate error reasons. They tell an operator whether to reorder, complete, or escalate the work.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.

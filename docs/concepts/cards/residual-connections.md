@@ -29,9 +29,9 @@ Skip when complexity, latency, or ops burden exceeds demonstrated benefit.
 
 ## Related concepts
 
+- [Layer Normalization](../../concepts/cards/layer-normalization.md)
 - [Mlp Blocks](../../concepts/cards/mlp-blocks.md)
 - [Multi Head Attention](../../concepts/cards/multi-head-attention.md)
-- [Normalization](../../concepts/cards/normalization.md)
 - [Position](../../concepts/cards/position.md)
 
 ## Related chapters

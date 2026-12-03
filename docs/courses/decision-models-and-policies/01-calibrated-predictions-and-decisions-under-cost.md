@@ -31,12 +31,25 @@ Write the action and review costs before choosing a threshold. Track how often t
 
 <ol class="lecture-flow" aria-label="Steps of the mechanism"><li>Estimated probability and outcome costs</li><li>Compare act, wait and review</li><li>Pick lowest expected cost</li></ol>
 
+<figure class="lecture-figure" markdown="1">
+
+![At probability 0.19, expected costs are 1.62 to act, 1.52 to wait, and 0.50 to review. The curves for act and wait meet at probability 0.20.](../../assets/illustrations/decisions-01.png)
+
+<figcaption>At probability 0.19, expected costs are 1.62 to act, 1.52 to wait, and 0.50 to review. The curves for act and wait meet at probability 0.20.</figcaption>
+</figure>
+
 ## How it works
 
 A predictive model estimates outcomes. A policy chooses an action given the estimate, constraints and consequences. For binary action with two wrong-decision costs and zero cost for correct decisions, act when the probability exceeds the false-positive cost divided by the sum of error costs. Deferral adds a third option with its own cost and capacity. A reliability diagram checks calibration across groups of forecasts.
 
 ### Put utility above the score
 Write a table of actions and their costs conditional on each outcome. Take expectations using the estimated probability, then compare these expected costs with a review option. On historical cases, measure realized outcomes and costs separately. Compare calibration by slice because a score can be calibrated overall and biased in a smaller group. If the options consume shared reviewer time, defer thresholds alone cannot enforce that budget.
+
+### Calculate the three costs at one probability
+
+At score 0.19, acting costs 2 × (1 − 0.19) = 1.62 in expectation. Waiting costs 8 × 0.19 = 1.52. With a review cost of 0.50, choose review. At a review cost of 2, waiting is cheapest. Without review the two expected costs intersect at probability 2/(2 + 8) = 0.20.
+
+In the fixture the 0.19 report later proves urgent. Waiting then incurs a realized cost of 8, even though its expected cost was 1.52. The numbers answer different questions. The simplified review calculation assumes review resolves the case perfectly and instantly. If review can miss urgent work or creates a delay, include those costs and limit the capacity it consumes.
 
 ## Worked example
 

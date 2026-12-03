@@ -115,6 +115,16 @@ Answer validation runs programmatic checks—schema, arithmetic, citation alignm
 
 **Design question:** What validator catches correct-doc wrong-claim citations?
 
+## Worked walkthrough
+
+### Check a claim where the number is right and the unit is wrong
+
+One policy states that a claim must be filed within 30 days. An answer says 30 hours and cites the correct source ID. A link resolver passes this citation, and a number-only validator may pass it too. A meaningful claim check compares number, unit, condition, and revision with the precise passage.
+
+The code uses a separate accrual-cap fixture of 240 hours. Its original statement passes, the changed number 300 fails, and the changed unit days fails. For a general paraphrase, validation also has to decide whether the wording preserves the same conditions. Treat this as another evaluated component. Ask a reviewer to inspect cases that are not simple structured comparisons.
+
+Separate relevance from support. Retrieval can return the right paragraph and the generator still misstate it. If there is no authorized, current passage that supports the required claim, return an explicit abstention or a request for clarification. A graceful fallback keeps the unresolved outcome visible for future evaluation.
+
 ## Follow the code
 
 Run the Python example and compare its output with your prediction.
@@ -207,8 +217,9 @@ for terms, role, expected_sources in cases:
 
 ## Evidence and further study
 
-- Lewis et al. — Retrieval-Augmented Generation
-- Karpukhin et al. — Dense Passage Retrieval
+- Lewis et al. — [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- Karpukhin et al. — [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)
+- Cormack, Clarke, and Büttcher — [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114)
 
 ## Continue
 
